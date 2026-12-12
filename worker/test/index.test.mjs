@@ -89,3 +89,34 @@ test("protected identity endpoint requires a bearer token", async () => {
   const response = await worker.fetch(new Request("https://api.example/v1/me"), { FIREBASE_PROJECT_ID: "qryntex-test-project" });
   assert.equal(response.status, 401);
 });
+
+test("admin API stays closed until the server-side UID allowlist is configured", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/admin/records", { headers: { origin: "https://vpwriter50.github.io" } }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    FIREBASE_PROJECT_ID: "qryntex-test-project",
+    DB: { prepare: () => { throw new Error("Database must not be reached before admin authorization."); } }
+  });
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /not configured/);
+});
+
+test("public content submissions reject unsupported categories before writing", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/submissions", {
+    method: "POST",
+    headers: { origin: "https://vpwriter50.github.io", "content-type": "application/json" },
+    body: JSON.stringify({ category: "arbitrary-table", title: "Unexpected write", payload: {} })
+  }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    DB: { prepare: () => { throw new Error("Invalid submissions must not reach D1."); } }
+  });
+  assert.equal(response.status, 400);
+});
+
+test("admin mutation preflight permits the required CRUD methods", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/admin/records", {
+    method: "OPTIONS",
+    headers: { origin: "https://vpwriter50.github.io", "access-control-request-method": "DELETE" }
+  }), { ALLOWED_ORIGINS: "https://vpwriter50.github.io" });
+  assert.equal(response.status, 204);
+  assert.match(response.headers.get("access-control-allow-methods"), /DELETE/);
+});

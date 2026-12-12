@@ -14,7 +14,7 @@ export type WalletState = { address: string; chainId: number };
 
 const ANCHOR_SELECTOR = "0x6147c173"; // anchorEvidence(bytes32,bytes32)
 
-function provider(): Eip1193Provider {
+export function getEvmProvider(): Eip1193Provider {
   const candidates=[...(window.ethereum?.providers??[]),...(window.ethereum?[window.ethereum]:[]),...(window.coinbaseWalletExtension?[window.coinbaseWalletExtension]:[])];
   const coinbase=candidates.find(candidate=>candidate.isCoinbaseWallet);
   const selected=coinbase??candidates[0];
@@ -22,11 +22,11 @@ function provider(): Eip1193Provider {
   return selected;
 }
 export async function getWalletConnection():Promise<WalletState|null>{
-  const p=provider();const accounts=await p.request({method:"eth_accounts"}) as string[];if(!accounts?.[0]||!isEvmAddress(accounts[0]))return null;
+  const p=getEvmProvider();const accounts=await p.request({method:"eth_accounts"}) as string[];if(!accounts?.[0]||!isEvmAddress(accounts[0]))return null;
   const chainHex=await p.request({method:"eth_chainId"}) as string;return{address:accounts[0],chainId:Number.parseInt(chainHex,16)};
 }
 export function onWalletChange(callback:()=>void):()=>void{
-  const p=provider();const handler=()=>callback();p.on?.("accountsChanged",handler);p.on?.("chainChanged",handler);
+  const p=getEvmProvider();const handler=()=>callback();p.on?.("accountsChanged",handler);p.on?.("chainChanged",handler);
   return()=>{p.removeListener?.("accountsChanged",handler);p.removeListener?.("chainChanged",handler)};
 }
 export type BaseWalletBalances={sepolia:{balanceEth:string;transactionCount:number};mainnet:{balanceEth:string;transactionCount:number}};
@@ -51,7 +51,7 @@ export function isBytes32(value: string): boolean {
 }
 
 export async function connectBaseSepoliaWallet(): Promise<WalletState> {
-  const p = provider();
+  const p = getEvmProvider();
   const accounts = await p.request({ method: "eth_requestAccounts" }) as string[];
   if (!accounts?.[0] || !isEvmAddress(accounts[0])) throw new Error("Wallet did not return a valid account.");
   const chainHex = await p.request({ method: "eth_chainId" }) as string;
@@ -81,7 +81,7 @@ export async function connectBaseSepoliaWallet(): Promise<WalletState> {
 }
 
 export async function readWalletState(): Promise<WalletState> {
-  const p = provider();
+  const p = getEvmProvider();
   const accounts = await p.request({ method: "eth_accounts" }) as string[];
   const chainHex = await p.request({ method: "eth_chainId" }) as string;
   const chainId = Number.parseInt(chainHex, 16);
@@ -112,7 +112,7 @@ export async function anchorEvidenceOnBase(input: {
   const deployedCode = await rpc<string>("eth_getCode", [input.contractAddress, "latest"]);
   if (!deployedCode || deployedCode === "0x") throw new Error("No contract bytecode exists at this address on Base Sepolia. Check the deployed contract address.");
   const data = ANCHOR_SELECTOR + input.evidenceHash.slice(2).toLowerCase() + input.sourceHash.slice(2).toLowerCase();
-  const result = await provider().request({
+  const result = await getEvmProvider().request({
     method: "eth_sendTransaction",
     params: [{ from: wallet.address, to: input.contractAddress, data, value: "0x0" }],
   });

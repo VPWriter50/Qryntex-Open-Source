@@ -3,7 +3,8 @@ import { Activity, ArrowDownToLine, ArrowUpRight, CheckCircle2, CircleAlert, Ext
 import { connectBaseSepoliaWallet, getWalletConnection, type WalletState } from "../lib/evidenceAnchor";
 import { BASE_SEPOLIA } from "../lib/baseSepolia";
 
-type WalletRpc = { request(args:{method:string;params?:unknown[]}):Promise<unknown> };\nconst walletProvider = () => window.ethereum as unknown as WalletRpc | undefined;
+type WalletRpc = { request(args:{method:string;params?:unknown[]}):Promise<unknown> };
+const walletProvider = () => window.ethereum as unknown as WalletRpc | undefined;
 const faucets=[
  {name:"Coinbase Developer Platform",asset:"Base Sepolia ETH",url:"https://portal.cdp.coinbase.com/products/faucet",note:"Official Coinbase developer faucet; account and claim limits may apply."},
  {name:"Alchemy",asset:"Base Sepolia ETH",url:"https://www.alchemy.com/faucets",note:"Choose Base Sepolia. Current eligibility and daily limits are shown by Alchemy."},

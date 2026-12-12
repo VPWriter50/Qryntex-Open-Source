@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, Archive, ArrowDownToLine, CircleAlert, Database, ExternalLink, GitBranch, History, Search, ShieldCheck } from "lucide-react";
+import { Activity, ArrowDownToLine, CircleAlert, Database, ExternalLink, GitBranch, History, Search, ShieldCheck } from "lucide-react";
 import type { LiveGraphSnapshot } from "../domain/liveGraph";
 import { isUsableEvidence } from "../domain/intelligenceGraph";
 

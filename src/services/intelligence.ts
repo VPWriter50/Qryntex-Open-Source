@@ -7,7 +7,8 @@ export type MarketAsset = { id: string; name: string; symbol: string; image: str
 export type Protocol = { id: string; name: string; symbol?: string; category?: string; chains: string[]; tvl: number; change_1d?: number; change_7d?: number; url?: string; slug?: string };
 export type DexPair = { chainId: string; dexId: string; url: string; pairAddress: string; baseToken: { address: string; name: string; symbol: string }; quoteToken: { address: string; name: string; symbol: string }; priceUsd?: string; liquidity?: { usd?: number }; volume?: { h24?: number }; priceChange?: { h24?: number } };
 export type ChainTvl = { name: string; tvl: number; gecko_id?: string; tokenSymbol?: string };
-export type Stablecoin = { id: string; name: string; symbol: string; price?: number; circulating?: { peggedUSD?: number }; chains?: string[] };
+export type Stablecoin = { id: string; name: string; symbol: string; price?: number; circulating?: { peggedUSD?: number }; chains?: string[]; pegType?: string; gecko_id?: string };
+export type YieldPool = { pool: string; chain: string; project: string; symbol: string; tvlUsd: number; apy?: number | null; apyBase?: number | null; apyReward?: number | null; stablecoin?: boolean; ilRisk?: string; exposure?: string; underlyingTokens?: string[] };
 
 async function request<T>(url: string, timeoutMs = 10000): Promise<T> {
   const controller = new AbortController();
@@ -44,6 +45,11 @@ export const fetchPairs = () => loadFeed<DexPair[]>("DEX Screener · Base pairs"
 export const fetchStablecoins = () => loadFeed<Stablecoin[]>("DefiLlama · Stablecoins", "https://stablecoins.llama.fi/stablecoins?includePrices=true", "base-mainnet", raw => {
   const assets = (raw as { peggedAssets?: Stablecoin[] } | null)?.peggedAssets ?? [];
   return assets.sort((a,b) => (b.circulating?.peggedUSD ?? 0)-(a.circulating?.peggedUSD ?? 0)).slice(0,100);
+});
+
+export const fetchBaseYields = () => loadFeed<YieldPool[]>("DefiLlama · Yields", "https://yields.llama.fi/pools", "base-mainnet", raw => {
+  const pools = (raw as { data?: YieldPool[] } | null)?.data ?? [];
+  return pools.filter(p => p.chain?.toLowerCase() === "base" && Number.isFinite(p.tvlUsd) && p.tvlUsd > 0).sort((a,b) => b.tvlUsd-a.tvlUsd).slice(0,100);
 });
 
 export type BaseNetwork = { chainId: number; blockNumber: number; gasGwei: number; blockTimestamp: string; latencyMs: number };

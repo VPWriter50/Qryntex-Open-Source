@@ -5,7 +5,7 @@ import worker, { allowedOrigin, validateGraph } from "../src/index.mjs";
 const validGraph = () => ({
   generatedAt: "2026-12-12T00:00:00.000Z",
   entities: [{ kind: "protocol", canonicalId: "protocol:offchain:sample", displayName: "Sample" }],
-  evidence: [{ id: "e1", providerId: "sample-api", providerName: "Sample API", sourceUrl: "https://example.com/data", retrievedAt: "2026-12-12T00:00:00.000Z", status: "unverified", confidence: "medium" }],
+  evidence: [{ id: "e1", providerId: "sample-api", providerName: "Sample API", sourceUrl: "https://example.com/data", retrievedAt: "2026-12-12T00:00:00.000Z", networkScope: "global", status: "unverified", confidence: "medium" }],
   claims: [{ id: "c1", subjectEntityId: "protocol:offchain:sample", predicate: "reported-tvl", objectValue: 10, asOf: "2026-12-12T00:00:00.000Z", evidenceIds: ["e1"] }],
   relationships: []
 });

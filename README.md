@@ -40,3 +40,14 @@ forge test -vvv
 Qryntex is an intelligence and workflow product, not an exchange, custodian, issuer, broker, investment adviser or auditor. Provider-reported metrics are not independently verified facts. An evidence hash proves only that a commitment was recorded; it does not prove truth, authenticity, backing, safety or legal validity.
 
 Never commit secrets or publish sensitive source material on-chain.
+
+
+## Product transparency and token status
+
+- [Platform overview, features and intended use cases](docs/PLATFORM_OVERVIEW.md)
+- [Privacy policy](docs/PRIVACY_POLICY.md)
+- [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)
+- [QRYN token utility and tokenomics proposal](docs/QRYN_TOKENOMICS_PROPOSAL.md)
+- [Testnet-to-mainnet release policy](docs/TESTNET_TO_MAINNET_RELEASE_POLICY.md)
+
+The in-app Platform, privacy & cautions and QRYN token utility pages explain current capabilities and conditional roadmap items. QRYN remains a Base Sepolia test-token profile only; no mainnet token launch, allocation, sale or listing is approved or promised.

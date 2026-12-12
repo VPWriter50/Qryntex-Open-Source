@@ -37,12 +37,12 @@ export const fetchGlobal = () => loadFeed("CoinGecko · Global", "https://api.co
 export const fetchCoins = () => loadFeed<MarketAsset[]>("CoinGecko · Markets", "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&sparkline=false", "global", raw => Array.isArray(raw) ? raw as MarketAsset[] : []);
 export const fetchProtocols = () => loadFeed<Protocol[]>("DefiLlama · Protocols", "https://api.llama.fi/protocols", "base-mainnet", raw => Array.isArray(raw) ? (raw as Protocol[]).filter(p => Array.isArray(p.chains) && p.chains.some(c => c.toLowerCase() === "base") && typeof p.tvl === "number").sort((a,b) => b.tvl-a.tvl).slice(0,100) : []);
 export const fetchAllProtocols = () => loadFeed<Protocol[]>("DefiLlama · Multi-chain protocols", "https://api.llama.fi/protocols", "multi-chain-mainnet", raw => Array.isArray(raw) ? (raw as Protocol[]).filter(p => Array.isArray(p.chains) && p.chains.length>0 && typeof p.tvl === "number").sort((a,b) => b.tvl-a.tvl) : []);
-export const fetchChains = () => loadFeed<ChainTvl[]>("DefiLlama · Chains", "https://api.llama.fi/v2/chains", "base-mainnet", raw => Array.isArray(raw) ? raw as ChainTvl[] : []);
+export const fetchChains = () => loadFeed<ChainTvl[]>("DefiLlama · Chains", "https://api.llama.fi/v2/chains", "multi-chain-mainnet", raw => Array.isArray(raw) ? raw as ChainTvl[] : []);
 export const fetchPairs = () => loadFeed<DexPair[]>("DEX Screener · Base pairs", "https://api.dexscreener.com/latest/dex/search?q=base", "base-mainnet", raw => {
   const pairs = (raw as { pairs?: DexPair[] } | null)?.pairs ?? [];
   return pairs.filter(p => p.chainId?.toLowerCase() === "base").sort((a,b) => (b.liquidity?.usd ?? 0)-(a.liquidity?.usd ?? 0)).slice(0,30);
 });
-export const fetchStablecoins = () => loadFeed<Stablecoin[]>("DefiLlama · Stablecoins", "https://stablecoins.llama.fi/stablecoins?includePrices=true", "base-mainnet", raw => {
+export const fetchStablecoins = () => loadFeed<Stablecoin[]>("DefiLlama · Stablecoins", "https://stablecoins.llama.fi/stablecoins?includePrices=true", "multi-chain-mainnet", raw => {
   const assets = (raw as { peggedAssets?: Stablecoin[] } | null)?.peggedAssets ?? [];
   return assets.sort((a,b) => (b.circulating?.peggedUSD ?? 0)-(a.circulating?.peggedUSD ?? 0)).slice(0,100);
 });

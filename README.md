@@ -30,9 +30,9 @@ The public Base RPC is rate-limited and intended for development/light usage.
 
 ## Product divisions
 
-Market Intelligence · Ecosystem Intelligence · Project Intelligence · Capital Intelligence · On-Chain Intelligence · Research Intelligence · Security Intelligence · Developer Tools.
+Market Intelligence · Ecosystem Intelligence · Project Intelligence · Capital Intelligence · DeFi Intelligence · Stablecoin Intelligence · RWA Intelligence · Multi-chain Intelligence · On-Chain Intelligence · Research Intelligence · Security Intelligence · Developer Tools.
 
-All divisions share a Data Quality & Verification Centre for provenance, freshness, confidence, coverage, duplicates, conflicts, and source health.
+All divisions share a Data Quality & Verification Centre for provenance, freshness, confidence, coverage, duplicates, conflicts, and source health.\n\nSee `docs/DEFI-RWA-STABLECOIN-STRATEGY.md`, `docs/MULTICHAIN-ARCHITECTURE.md`, and `docs/FINANCIAL-USE-CASES.md` for the business and data architecture. RWA protocol matches are discovery candidates only; issuer, legal, custody, backing and redemption evidence must be independently verified.
 
 ## Local development
 

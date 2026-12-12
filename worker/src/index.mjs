@@ -151,7 +151,7 @@ function makeGraph(feeds) {
   if (protocolEvidence) for (const p of feeds.protocols.data) {
     const id = "protocol:offchain:" + encodeURIComponent(("defillama:" + p.id).toLowerCase());
     entities.push({ kind: "protocol", canonicalId: id, displayName: p.name });
-    for (const chain of p.chains || []) { const networkId = addNetwork(chain); relationships.push({ id: "rel:" + id + ":" + networkId, fromEntityId: id, relation: "deployed-on", toEntityId: networkId, evidenceIds: [protocolEvidence] }); }
+    for (const chain of (p.chains || []).slice(0, 8)) { const networkId = addNetwork(chain); relationships.push({ id: "rel:" + id + ":" + networkId, fromEntityId: id, relation: "deployed-on", toEntityId: networkId, evidenceIds: [protocolEvidence] }); }
     claims.push({ id: "claim:" + id + ":tvl:" + feeds.protocols.fetchedAt, subjectEntityId: id, predicate: "provider-reported-tvl", objectValue: p.tvl, unit: "USD", currency: "USD", asOf: feeds.protocols.fetchedAt, evidenceIds: [protocolEvidence] });
   }
   if (assetEvidence) for (const a of feeds.assets.data) {
@@ -163,7 +163,7 @@ function makeGraph(feeds) {
   if (stableEvidence) for (const s of feeds.stablecoins.data) {
     const id = "stablecoin:offchain:" + encodeURIComponent(("defillama:" + s.id).toLowerCase());
     entities.push({ kind: "stablecoin", canonicalId: id, displayName: s.name });
-    for (const chain of s.chains || []) { const networkId = addNetwork(chain); relationships.push({ id: "rel:" + id + ":" + networkId, fromEntityId: id, relation: "deployed-on", toEntityId: networkId, evidenceIds: [stableEvidence] }); }
+    for (const chain of (s.chains || []).slice(0, 8)) { const networkId = addNetwork(chain); relationships.push({ id: "rel:" + id + ":" + networkId, fromEntityId: id, relation: "deployed-on", toEntityId: networkId, evidenceIds: [stableEvidence] }); }
     if (typeof s.circulating?.peggedUSD === "number") claims.push({ id: "claim:" + id + ":circulating:" + feeds.stablecoins.fetchedAt, subjectEntityId: id, predicate: "provider-reported-circulating-value", objectValue: s.circulating.peggedUSD, unit: "USD-equivalent", currency: "USD", asOf: feeds.stablecoins.fetchedAt, evidenceIds: [stableEvidence] });
   }
   const seen = new Set();

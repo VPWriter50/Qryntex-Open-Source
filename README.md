@@ -44,7 +44,7 @@ Never commit secrets or publish sensitive source material on-chain.
 
 ## Product transparency and token status
 
-- [Platform guide, privacy, early-build status and cautions](docs/TERMS_AND_CAUTIONS.md)
+- [Platform overview, features and intended use cases](docs/PLATFORM_OVERVIEW.md)
 - [Privacy policy](docs/PRIVACY_POLICY.md)
 - [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)
 - [QRYN token utility and tokenomics proposal](docs/QRYN_TOKENOMICS_PROPOSAL.md)

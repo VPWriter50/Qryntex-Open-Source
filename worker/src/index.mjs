@@ -1,3 +1,4 @@
+import { verifyFirebaseIdToken } from "./firebaseAuth.mjs";
 const MAX_BODY_BYTES = 1_000_000;
 const LIMITS = { entities: 1_000, evidence: 250, claims: 2_500, relationships: 3_000 };
 
@@ -194,6 +195,19 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
     try {
+      if (request.method === "GET" && url.pathname === "/v1/me") {
+        if (!env.FIREBASE_PROJECT_ID || env.FIREBASE_PROJECT_ID.startsWith("REPLACE_")) return json({ error: "Email identity verification is not configured." }, 503, cors);
+        const authorization = request.headers.get("authorization") || "";
+        if (!authorization.startsWith("Bearer ")) return json({ error: "Authentication required." }, 401, cors);
+        try {
+          const identity = await verifyFirebaseIdToken(authorization.slice(7), { projectId: env.FIREBASE_PROJECT_ID, requireVerifiedEmail: true });
+          return json({ authenticated: true, user: { uid: identity.uid, email: identity.email, emailVerified: identity.emailVerified } }, 200, { ...cors, "cache-control": "no-store" });
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "";
+          const unavailable = message.includes("signing-key service") || message.includes("signing-key response");
+          return json({ error: unavailable ? "Identity verification is temporarily unavailable." : "A valid, email-verified Qryntex account is required." }, unavailable ? 503 : 401, { ...cors, "cache-control": "no-store" });
+        }
+      }
       if (request.method === "GET" && url.pathname === "/health") {
         await env.DB.prepare("SELECT 1 AS ok").first();
         return json({ status: "ok", service: "qryntex-intelligence-api", database: "connected", timestamp: new Date().toISOString() }, 200, cors);

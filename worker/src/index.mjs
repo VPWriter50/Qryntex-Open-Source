@@ -356,6 +356,12 @@ export default {
           .bind(id,category,title,safeJson(payload),email,now).run();
         return json({accepted:true,id,status:"pending",message:"Submission received for administrator review."},201,cors);
       }
+      if(request.method==="GET" && url.pathname==="/v1/site/settings") {
+        const result=await env.DB.prepare("SELECT setting_key,value_json FROM site_settings").all();
+        const settings={...DEFAULT_SITE_SETTINGS};
+        for(const row of result.results||[]) settings[row.setting_key]=parseJson(row.value_json);
+        return json({settings},200,{...cors,"cache-control":"public, max-age=60, stale-while-revalidate=300"});
+      }
       if (request.method === "GET" && url.pathname === "/health") {
         await env.DB.prepare("SELECT 1 AS ok").first();
         return json({ status: "ok", service: "qryntex-intelligence-api", database: "connected", timestamp: new Date().toISOString() }, 200, cors);

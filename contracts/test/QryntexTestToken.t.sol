@@ -10,8 +10,8 @@ contract QryntexTestTokenTest {
  function testBurnReducesSupply() public {token.burn(10 ether);require(token.totalSupply()==90 ether,"supply");require(token.balanceOf(address(this))==90 ether,"balance");}
  function testOwnerCanMintWithinCap() public {token.mint(address(this),50 ether);require(token.totalSupply()==150 ether,"mint");}
  function testRejectMintAboveCap() public {(bool ok,)=address(token).call(abi.encodeWithSelector(token.mint.selector,address(this),901 ether));require(!ok,"cap");}
- function testRejectNonOwnerMint() public {TokenSpender helper=new TokenSpender();(bool ok,)=address(helper).call(abi.encodeWithSelector(token.mint.selector,address(helper),1 ether));require(!ok,"non-owner mint");}
+ function testRejectNonOwnerMint() public {TokenSpender helper=new TokenSpender();(bool ok,)=address(helper).call(abi.encodeWithSelector(helper.tryMint.selector,token,address(helper),1 ether));require(!ok,"non-owner mint");}
  function testRejectZeroRecipient() public {(bool ok,)=address(token).call(abi.encodeWithSelector(token.transfer.selector,address(0),1));require(!ok,"zero recipient");}
  function testRejectInsufficientAllowance() public {TokenSpender helper=new TokenSpender();(bool ok,)=address(helper).call(abi.encodeWithSelector(helper.spend.selector,token,address(this),address(0xBEEF),1 ether));require(!ok,"allowance");}
 }
-contract TokenSpender {function spend(QryntexTestToken token,address from,address to,uint256 value) external {token.transferFrom(from,to,value);}}
+contract TokenSpender {function spend(QryntexTestToken token,address from,address to,uint256 value) external {token.transferFrom(from,to,value);} function tryMint(QryntexTestToken token,address to,uint256 value) external {token.mint(to,value);}}

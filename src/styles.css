@@ -234,3 +234,33 @@ html[data-theme="light"] .admin-submission pre,html[data-theme="light"] .admin-c
 html[data-theme="light"] .company-preview a{border-color:#dce3ef;color:#365d9d}
 @media(max-width:900px){.admin-layout{grid-template-columns:1fr}}
 @media(max-width:650px){.admin-login-grid{grid-template-columns:1fr}.admin-heading{flex-direction:column}.admin-session small{width:100%;margin-left:0}.admin-filters{grid-template-columns:1fr}.app-footer{align-items:flex-start}.footer-socials{gap:11px}}
+
+/* Public editorial directory */
+.directory-shell{display:flex;flex-direction:column;gap:15px}
+.directory-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.directory-toolbar h2{font-size:22px;letter-spacing:-.8px;margin:9px 0 6px}
+.directory-toolbar p{margin:0;color:#8fa1bc;font-size:10px;line-height:1.7}
+.directory-filter{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:9px}
+.directory-filter input,.directory-filter select{padding:11px 12px;border:1px solid #2b405e;border-radius:7px;background:#0b1728;color:#eaf0fb;font-size:10px;outline:0}
+.directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.directory-card{display:flex;flex-direction:column;min-width:0;padding:17px;border:1px solid #263751;border-radius:9px;background:linear-gradient(145deg,#111e32ed,#0d1727ed)}
+.directory-card-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.directory-card-meta span{padding:4px 7px;border:1px solid #34517b;border-radius:5px;color:#9abaff;font:8px "DM Mono",monospace;text-transform:uppercase}
+.directory-card-meta small,.directory-card-foot code{color:#71839f;font:7px "DM Mono",monospace}
+.directory-card h3{font-size:14px;letter-spacing:-.2px;margin:14px 0 7px}
+.directory-card p{min-height:38px;color:#91a2bd;font-size:10px;line-height:1.7;margin:0 0 15px}
+.directory-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid #ffffff12}
+.directory-card-foot a{display:flex;align-items:center;gap:6px;color:#9abaff;font-size:9px}
+.directory-card-foot>span{color:#7d8da6;font-size:9px}
+.directory-empty{grid-column:1/-1;display:flex;align-items:center;gap:11px;flex-direction:column;text-align:center;padding:30px}
+.directory-empty svg{color:#8eaff0}
+.directory-empty b{font-size:11px}
+.directory-empty span{max-width:440px;color:#8597b2;font-size:9px;line-height:1.7}
+.directory-submit{max-width:850px}
+.directory-submit .panel-head>svg{color:#8fb2ff}
+.directory-submit .admin-form{max-width:620px}
+html[data-theme="light"] .directory-filter input,html[data-theme="light"] .directory-filter select{background:#fff;border-color:#ccd7e6;color:#26364d}
+html[data-theme="light"] .directory-card{background:#fff;border-color:#dce3ef}
+html[data-theme="light"] .directory-card h3{color:#17243a}
+html[data-theme="light"] .directory-card p{color:#65748b}
+@media(max-width:650px){.directory-grid{grid-template-columns:1fr}.directory-filter{grid-template-columns:1fr}.directory-toolbar{flex-direction:column}}

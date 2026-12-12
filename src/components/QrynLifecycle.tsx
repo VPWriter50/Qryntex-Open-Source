@@ -11,7 +11,6 @@ const OWNERSHIP_TOPIC="0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186
 const valid=(v:string)=>/^0x[0-9a-fA-F]{40}$/.test(v);
 const short=(v?:string)=>v?v.slice(0,8)+"…"+v.slice(-6):"—";
 const decodeString=(hex:string)=>{const h=hex.replace(/^0x/,"");try{if(h.length===64)return h.replace(/00+$/,"").match(/../g)?.map(x=>String.fromCharCode(parseInt(x,16))).join("")??"";const offset=Number(BigInt("0x"+h.slice(0,64)))*2;const length=Number(BigInt("0x"+h.slice(offset,offset+64)));const bytes=h.slice(offset+64,offset+64+length*2).match(/../g)??[];return new TextDecoder().decode(new Uint8Array(bytes.map(x=>parseInt(x,16))))}catch{return ""}};
-const word=(v:string)=>"0x"+v.replace(/^0x/,"").padStart(64,"0");
 const amount=(n:bigint,d:number)=>{const base=10n**BigInt(d);const frac=(n%base).toString().padStart(d,"0").replace(/0+$/,"");return (n/base).toString()+(frac?"."+frac:"")};
 const topicAddress=(v?:string)=>v&&v.length>=66?"0x"+v.slice(-40):"";
 async function loadLogs(address:string){const r=await fetch(API+"/addresses/"+address+"/logs",{headers:{accept:"application/json"},signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error("Blockscout logs endpoint returned HTTP "+r.status);const j=await r.json() as {items?:ExplorerLog[]};return Array.isArray(j.items)?j.items:[]}

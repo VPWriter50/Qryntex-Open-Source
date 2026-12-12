@@ -1,178 +1,36 @@
 import { useCallback, useEffect, useState } from "react";
-import { Activity, ArrowUpRight, Blocks, CircleCheck, CircleX, Clock3, Copy, ExternalLink, Gauge, RefreshCw, Wallet } from "lucide-react";
-import { BASE_SEPOLIA, formatEth, rpc, shortenAddress } from "./lib/baseSepolia";
-
-type WalletProvider = {
-  request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
-  on?: (event: string, callback: (...args: unknown[]) => void) => void;
-};
-
-declare global {
-  interface Window { ethereum?: WalletProvider }
-}
-
-type NetworkData = {
-  blockNumber: number;
-  blockTime: string;
-  gasGwei: string;
-  latency: number;
-};
-
-export default function App() {
-  const [data, setData] = useState<NetworkData | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [wallet, setWallet] = useState("");
-  const [walletChain, setWalletChain] = useState("");
-  const [balance, setBalance] = useState("");
-  const [copied, setCopied] = useState(false);
-
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    const started = performance.now();
-    try {
-      const [blockHex, gasHex] = await Promise.all([
-        rpc<string>("eth_blockNumber"),
-        rpc<string>("eth_gasPrice"),
-      ]);
-      const block = await rpc<{ timestamp: string }>("eth_getBlockByNumber", [blockHex, false]);
-      setData({
-        blockNumber: Number.parseInt(blockHex, 16),
-        blockTime: new Date(Number.parseInt(block.timestamp, 16) * 1000).toLocaleString(),
-        gasGwei: (Number.parseInt(gasHex, 16) / 1e9).toFixed(4),
-        latency: Math.round(performance.now() - started),
-      });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Unable to reach Base Sepolia RPC");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  const loadBalance = useCallback(async (address: string) => {
-    if (!window.ethereum) return;
-    try {
-      const result = await window.ethereum.request({
-        method: "eth_getBalance",
-        params: [address, "latest"],
-      }) as string;
-      setBalance(formatEth(result));
-    } catch {
-      setBalance("");
-    }
-  }, []);
-
-  const connectWallet = async () => {
-    if (!window.ethereum) {
-      setError("No injected wallet found. Install a compatible EVM wallet to connect.");
-      return;
-    }
-    try {
-      const accounts = await window.ethereum.request({ method: "eth_requestAccounts" }) as string[];
-      const chain = await window.ethereum.request({ method: "eth_chainId" }) as string;
-      if (accounts[0]) {
-        setWallet(accounts[0]);
-        setWalletChain(chain);
-        await loadBalance(accounts[0]);
-      }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Wallet connection was not completed");
-    }
-  };
-
-  const switchNetwork = async () => {
-    if (!window.ethereum) return;
-    try {
-      await window.ethereum.request({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId: BASE_SEPOLIA.chainIdHex }],
-      });
-      const chain = await window.ethereum.request({ method: "eth_chainId" }) as string;
-      setWalletChain(chain);
-      if (wallet) await loadBalance(wallet);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not switch network");
-    }
-  };
-
-  useEffect(() => {
-    void refresh();
-    if (!window.ethereum?.on) return;
-    const onAccounts = (...args: unknown[]) => {
-      const accounts = args[0] as string[];
-      setWallet(accounts?.[0] || "");
-      if (accounts?.[0]) void loadBalance(accounts[0]);
-      else setBalance("");
-    };
-    const onChain = (...args: unknown[]) => setWalletChain(String(args[0] || ""));
-    window.ethereum.on("accountsChanged", onAccounts);
-    window.ethereum.on("chainChanged", onChain);
-  }, [refresh, loadBalance]);
-
-  const copyAddress = async () => {
-    if (!wallet) return;
-    await navigator.clipboard.writeText(wallet);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
-  };
-
-  const correctChain = walletChain.toLowerCase() === BASE_SEPOLIA.chainIdHex;
-
-  return (
-    <main className="shell">
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="Qryntex home"><span className="brand-mark">Q</span><span>qryntex<span className="brand-dot">.</span></span></a>
-        <div className="top-meta"><span className="live-dot" /> TESTNET ENVIRONMENT <span className="top-divider" /> BASE SEPOLIA</div>
-        <a className="top-link" href={BASE_SEPOLIA.explorerUrl} target="_blank" rel="noreferrer">Explorer <ExternalLink size={14} /></a>
-      </header>
-
-      <section className="hero">
-        <div className="eyebrow"><span className="eyebrow-line" /> DEVELOPER TOOLKIT / 001</div>
-        <h1>Build on Base.<br /><span>Verify every layer.</span></h1>
-        <p className="hero-copy">A read-only network intelligence console for Base Sepolia. Inspect network health, block production, gas conditions, and your connected wallet.</p>
-        <div className="hero-actions">
-          <button className="button button-primary" onClick={() => void refresh()} disabled={loading}><RefreshCw size={16} className={loading ? "spin" : ""} /> {loading ? "Refreshing…" : "Refresh network"}</button>
-          <span className="network-pill"><span className="live-dot" /> Base Sepolia · 84532</span>
-        </div>
-      </section>
-
-      {error && <div className="error-banner"><CircleX size={17} /> {error}</div>}
-
-      <section className="section-heading"><div><div className="eyebrow">LIVE NETWORK TELEMETRY</div><h2>Network overview</h2></div><span className="updated-label">{data ? "RPC response received" : "Awaiting RPC response"}</span></section>
-
-      <section className="metrics-grid">
-        <article className="metric-card"><div className="metric-top"><span>Latest block</span><Blocks size={17} /></div><strong>{data ? data.blockNumber.toLocaleString() : "—"}</strong><small>Base Sepolia height</small></article>
-        <article className="metric-card"><div className="metric-top"><span>RPC latency</span><Gauge size={17} /></div><strong>{data ? `${data.latency} ms` : "—"}</strong><small>Measured round-trip time</small></article>
-        <article className="metric-card"><div className="metric-top"><span>Gas price</span><Activity size={17} /></div><strong>{data ? data.gasGwei : "—"}</strong><small>Gwei · current estimate</small></article>
-        <article className="metric-card"><div className="metric-top"><span>Network status</span>{data ? <CircleCheck size={17} /> : <Clock3 size={17} />}</div><strong className={data ? "status-good" : ""}>{data ? "Operational" : loading ? "Checking" : "Unknown"}</strong><small>{data ? "Public RPC responding" : "Waiting for response"}</small></article>
-      </section>
-
-      <section className="lower-grid">
-        <article className="panel">
-          <div className="panel-heading"><div><div className="eyebrow">NETWORK DETAILS</div><h3>Chain diagnostics</h3></div><Blocks size={19} /></div>
-          <div className="detail-row"><span>Network</span><strong>Base Sepolia</strong></div>
-          <div className="detail-row"><span>Chain ID</span><strong>84532</strong></div>
-          <div className="detail-row"><span>Native currency</span><strong>Ether (ETH)</strong></div>
-          <div className="detail-row"><span>Latest block time</span><strong>{data?.blockTime || "—"}</strong></div>
-          <div className="detail-row"><span>RPC endpoint</span><strong className="mono">sepolia.base.org</strong></div>
-          <a className="panel-link" href={BASE_SEPOLIA.explorerUrl} target="_blank" rel="noreferrer">Open Base Sepolia explorer <ArrowUpRight size={15} /></a>
-        </article>
-
-        <article className="panel wallet-panel">
-          <div className="panel-heading"><div><div className="eyebrow">OPTIONAL CONNECTION</div><h3>Wallet inspector</h3></div><Wallet size={19} /></div>
-          <p className="panel-copy">Connect an injected EVM wallet to inspect its address, active chain, and testnet balance. This tool never signs or sends transactions.</p>
-          {!wallet ? <button className="button button-primary full-button" onClick={() => void connectWallet()}><Wallet size={16} /> Connect wallet</button> : <>
-            <div className="wallet-address"><span>{shortenAddress(wallet)}</span><button className="icon-button" onClick={() => void copyAddress()} aria-label="Copy wallet address"><Copy size={15} /></button>{copied && <small>Copied</small>}</div>
-            <div className="detail-row"><span>Active chain</span><strong>{correctChain ? "Base Sepolia" : `Chain ${Number.parseInt(walletChain || "0x0", 16)}`}</strong></div>
-            <div className="detail-row"><span>Testnet balance</span><strong>{balance ? `${balance} ETH` : "Unavailable"}</strong></div>
-            {!correctChain && <button className="button button-secondary full-button" onClick={() => void switchNetwork()}>Switch to Base Sepolia</button>}
-          </>}
-          <div className="safety-note"><CircleCheck size={15} /> Read-only wallet inspection · No signing · No transactions</div>
-        </article>
-      </section>
-
-      <footer><span>QRYNTEX <span className="brand-dot">/</span> THE INTELLIGENCE LAYER FOR WEB3</span><span>EARLY DEVELOPMENT BUILD · NOT A COMMERCIAL RELEASE</span></footer>
-    </main>
-  );
-}
+import { Activity, ArrowUpRight, BarChart3, Blocks, BookOpen, Check, CircleAlert, CircleCheck, Clock3, Compass, Database, ExternalLink, Eye, Globe2, Layers3, Menu, RefreshCw, Search, ShieldCheck, Sparkles, Wallet, X, Zap } from "lucide-react";
+import { fetchBaseNetwork, fetchChains, fetchCoins, fetchGlobal, fetchPairs, fetchProtocols, fetchStablecoins, type Feed, type MarketAsset, type Protocol, type DexPair, type ChainTvl, type Stablecoin, type BaseNetwork } from "./services/intelligence";
+type Page = "overview"|"markets"|"ecosystem"|"defi"|"projects"|"security"|"developer"|"research"|"quality";
+type GlobalData = {marketCap:number|null;volume:number|null;btcDominance:number|null;change24h:number|null}|null;
+type Feeds = {global:Feed<GlobalData>;coins:Feed<MarketAsset[]>;protocols:Feed<Protocol[]>;chains:Feed<ChainTvl[]>;pairs:Feed<DexPair[]>;stablecoins:Feed<Stablecoin[]>;network:Feed<BaseNetwork|null>};
+const items:{id:Page;name:string;icon:typeof Activity;group:string}[]=[
+{id:"overview",name:"Intelligence overview",icon:BarChart3,group:"INTELLIGENCE"},{id:"markets",name:"Market intelligence",icon:Activity,group:"INTELLIGENCE"},{id:"ecosystem",name:"Base ecosystem",icon:Globe2,group:"INTELLIGENCE"},{id:"defi",name:"DeFi & liquidity",icon:Layers3,group:"INTELLIGENCE"},{id:"projects",name:"Projects & capital",icon:Compass,group:"INTELLIGENCE"},{id:"security",name:"Security centre",icon:ShieldCheck,group:"TOOLS"},{id:"developer",name:"Base developer lab",icon:Blocks,group:"TOOLS"},{id:"research",name:"Research desk",icon:BookOpen,group:"TOOLS"},{id:"quality",name:"Data quality centre",icon:Database,group:"SYSTEM"}];
+const money=(n:number|null|undefined)=>n==null?"—":n>=1e12?"$"+(n/1e12).toFixed(2)+"T":n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(1)+"K":"$"+n.toFixed(2);
+const percent=(n:number|null|undefined)=>n==null?"—":(n>=0?"+":"")+n.toFixed(2)+"%";
+const time=(s:string|null)=>s?new Date(s).toLocaleTimeString():"Not refreshed";
+function State({feed}:{feed:Feed<unknown>}){return <span className={"source-status "+feed.status}><i/>{feed.status==="live"?"LIVE":"UNAVAILABLE"}</span>}
+function Metric({name,value,note,change,icon:Icon}:{name:string;value:string;note:string;change?:number|null;icon:typeof Activity}){return <article className="metric"><div className="metric-label">{name}<Icon size={16}/></div><strong>{value}</strong><div className="metric-foot">{change==null?<span className="muted">SOURCE DATA</span>:<span className={change>=0?"positive":"negative"}>{percent(change)}</span>}<span>{note}</span></div></article>}
+function Panel({title,subtitle,children}:{title:string;subtitle:string;children:React.ReactNode}){return <section className="panel"><div className="panel-head"><div><h2>{title}</h2><p>{subtitle}</p></div></div>{children}</section>}
+function App(){
+const [page,setPage]=useState<Page>("overview"),[feeds,setFeeds]=useState<Feeds|null>(null),[loading,setLoading]=useState(false),[mobile,setMobile]=useState(false),[search,setSearch]=useState(""),[theme,setTheme]=useState<"dark"|"light">("dark"),[updated,setUpdated]=useState<string|null>(null);
+const refresh=useCallback(async()=>{setLoading(true);const [global,coins,protocols,chains,pairs,stablecoins,network]=await Promise.all([fetchGlobal(),fetchCoins(),fetchProtocols(),fetchChains(),fetchPairs(),fetchStablecoins(),fetchBaseNetwork()]);setFeeds({global,coins,protocols,chains,pairs,stablecoins,network});setUpdated(new Date().toISOString());setLoading(false)},[]);
+useEffect(()=>{void refresh()},[refresh]);useEffect(()=>{document.documentElement.dataset.theme=theme},[theme]);
+const live=feeds?[feeds.global,feeds.coins,feeds.protocols,feeds.chains,feeds.pairs,feeds.stablecoins,feeds.network].filter(f=>f.status==="live").length:0;
+const baseTvl=feeds?.chains.data.find(c=>c.name.toLowerCase()==="base")?.tvl;
+const current=items.find(x=>x.id===page)!;
+const navigate=(p:Page)=>{setPage(p);setMobile(false);setSearch("")};
+return <div className="app-shell"><aside className={"sidebar "+(mobile?"mobile-open":"")}><div className="brand-row"><div className="brand-symbol">Q</div><div className="brand-word">qryntex<span>.</span><small>INTELLIGENCE NETWORK</small></div><button className="mobile-close" onClick={()=>setMobile(false)}><X size={18}/></button></div><div className="workspace"><b>Qryntex 2.0</b><small>Base intelligence workspace</small></div>{["INTELLIGENCE","TOOLS","SYSTEM"].map(g=><div className="nav-group" key={g}><div className="nav-caption">{g}</div>{items.filter(x=>x.group===g).map(x=><button className={"nav-item "+(page===x.id?"active":"")} key={x.id} onClick={()=>navigate(x.id)}><x.icon size={17}/><span>{x.name}</span>{x.id==="quality"&&<small>{live}/7</small>}</button>)}</div>)}<div className="sidebar-bottom"><div className="network-mini"><i className="pulse"/><div><b>Base Sepolia</b><small>TESTNET · CHAIN 84532</small></div><span>DEV</span></div><div className="user-row"><b>Qryntex builder workspace</b><small>Early access</small></div></div></aside>{mobile&&<button className="mobile-scrim" onClick={()=>setMobile(false)}/>}<main className="main-area"><header className="topbar"><div className="topbar-left"><button className="mobile-menu" onClick={()=>setMobile(true)}><Menu size={18}/></button><span>Workspace</span><b>/ {current.name}</b></div><div className="topbar-actions"><div className="global-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search this view…"/></div><button className="icon-action" onClick={()=>setTheme(t=>t==="dark"?"light":"dark")}><Eye size={17}/></button><button className="refresh-button" onClick={()=>void refresh()} disabled={loading}><RefreshCw size={15} className={loading?"spin":""}/>{loading?"Syncing":"Refresh data"}</button></div></header><div className="content"><div className="page-intro"><div><div className="overline"><i className="pulse"/> QRYNTEX INTELLIGENCE / BASE EDITION</div><h1>{page==="overview"?"The intelligence layer for Web3.":current.name}</h1><p>{pageDescription(page)}</p></div><div className="intro-actions"><span className="environment-chip">BASE SEPOLIA · TESTNET</span><a href="https://sepolia-explorer.base.org" target="_blank" rel="noreferrer">Explorer <ExternalLink size={13}/></a></div></div>{!feeds?<div className="loading-panel"><div className="loader"/><b>Connecting intelligence sources</b><span>Fetching public market, ecosystem and Base Sepolia network data.</span></div>:<>{page==="overview"&&<Overview f={feeds} tvl={baseTvl} updated={updated} go={navigate}/ >}{page==="markets"&&<Markets f={feeds} search={search}/ >}{page==="ecosystem"&&<Ecosystem f={feeds} tvl={baseTvl}/ >}{page==="defi"&&<Defi f={feeds} search={search}/ >}{page==="projects"&&<Projects f={feeds} search={search}/ >}{page==="security"&&<Security/>}{page==="developer"&&<Developer feed={feeds.network}/ >}{page==="research"&&<Research f={feeds}/ >}{page==="quality"&&<Quality f={feeds}/ >}</>}</div><footer className="app-footer"><span>QRYNTEX · THE INTELLIGENCE LAYER FOR WEB3</span><span>EARLY DEVELOPMENT BUILD · VERIFY SOURCES BEFORE DECISIONS</span></footer></main></div>}
+function pageDescription(p:Page){const d:Record<Page,string>={overview:"One research-grade workspace for markets, ecosystems, protocols, capital, security and on-chain signals.",markets:"Global market structure and asset-level signals from attributed public market data.",ecosystem:"A Base-first view of network metrics, protocol coverage and ecosystem structure.",defi:"Protocol TVL, DEX liquidity venues and stablecoin infrastructure across Base.",projects:"A source-backed project directory and the foundation for capital intelligence.",security:"Evidence-led contract and token risk investigation. Automated indicators are not audits.",developer:"Read-only Base Sepolia diagnostics and developer utilities.",research:"A structured workspace for turning source-backed observations into research briefs.",quality:"Provider health, data freshness, source attribution and coverage transparency."};return d[p]}
+function AssetTable({assets,status}:{assets:MarketAsset[];status:string}){return <div className="table-wrap"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>24H CHANGE</th><th>MARKET CAP</th><th>VOLUME 24H</th></tr></thead><tbody>{assets.map(a=><tr key={a.id}><td><div className="asset-cell"><img src={a.image} alt="" loading="lazy"/><b>{a.name}</b><span>{a.symbol.toUpperCase()}</span></div></td><td>{a.current_price.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:a.current_price<1?6:2})}</td><td className={(a.price_change_percentage_24h??0)>=0?"positive":"negative"}>{percent(a.price_change_percentage_24h)}</td><td>{money(a.market_cap)}</td><td>{money(a.total_volume)}</td></tr>)}</tbody></table>{status!=="live"&&<p className="table-note">Live source unavailable. No fabricated fallback values are shown.</p>}</div>}
+function Overview({f,tvl,updated,go}:{f:Feeds;tvl?:number;updated:string|null;go:(p:Page)=>void}){const g=f.global.data;return <><div className="metric-grid"><Metric name="Global crypto market cap" value={money(g?.marketCap)} change={g?.change24h} note="24H MARKET CHANGE" icon={Globe2}/><Metric name="24H trading volume" value={money(g?.volume)} note="GLOBAL MARKET" icon={BarChart3}/><Metric name="Base DeFi TVL" value={money(tvl)} note="DEFILLAMA · BASE MAINNET" icon={Layers3}/><Metric name="Base protocols indexed" value={String(f.protocols.data.length)} note="LIVE DIRECTORY" icon={Database}/></div><div className="overview-grid"><Panel title="Base network intelligence" subtitle="Testnet diagnostics are separate from mainnet ecosystem metrics."><div className="network-feature"><div className="network-feature-top"><div className="base-glyph">◉</div><div><b>Base Sepolia</b><small>Development network · Chain ID 84532</small></div><State feed={f.network}/></div><div className="network-stats"><div><small>Latest block</small><b>{f.network.data?.blockNumber.toLocaleString()??"—"}</b></div><div><small>Gas price</small><b>{f.network.data?f.network.data.gasGwei.toFixed(4)+" Gwei":"—"}</b></div><div><small>RPC latency</small><b>{f.network.latencyMs==null?"—":f.network.latencyMs+" ms"}</b></div></div><div className="network-foot"><span>Block time: {f.network.data?new Date(f.network.data.blockTimestamp).toLocaleTimeString():"Unavailable"}</span><a href="https://sepolia-explorer.base.org" target="_blank" rel="noreferrer">Inspect chain <ArrowUpRight size={13}/></a></div></div></Panel><Panel title="Data source pulse" subtitle="Independent provider checks from this browser session."><div className="source-list">{[f.global,f.coins,f.protocols,f.chains,f.pairs,f.stablecoins,f.network].map(x=><div className="source-row" key={x.source}><div><b>{x.source}</b><small>{x.status==="live"?"Updated "+time(x.fetchedAt):x.error}</small></div><State feed={x}/></div>)}</div><button className="inline-link" onClick={()=>go("quality")}>Open data quality centre <ArrowUpRight size={14}/></button></Panel></div><div className="section-title-row"><div><span className="overline">MARKET SNAPSHOT</span><h2>What’s moving</h2></div><button className="inline-link" onClick={()=>go("markets")}>Explore markets <ArrowUpRight size={14}/></button></div><AssetTable assets={f.coins.data.slice(0,6)} status={f.coins.status}/><div className="quick-grid">{[{id:"ecosystem" as Page,icon:Globe2,title:"Base ecosystem",desc:"Network metrics, protocol coverage and structure."},{id:"defi" as Page,icon:Layers3,title:"DeFi & liquidity",desc:"TVL, DEX pairs and stablecoin infrastructure."},{id:"projects" as Page,icon:Compass,title:"Projects & capital",desc:"Project footprints and evidence gaps."},{id:"research" as Page,icon:Sparkles,title:"Research desk",desc:"Build briefs from source-backed observations."}].map(x=><button className="quick-card" key={x.id} onClick={()=>go(x.id)}><x.icon size={18}/><b>{x.title}</b><span>{x.desc}</span><ArrowUpRight size={14}/></button>)}</div><p className="last-updated">LAST REFRESH · {updated?new Date(updated).toLocaleString():"—"} · SOURCE TIMES SHOWN ABOVE</p></>}
+function Markets({f,search}:{f:Feeds;search:string}){const a=f.coins.data.filter(x=>(x.name+" "+x.symbol).toLowerCase().includes(search.toLowerCase()));const g=f.global.data;return <><div className="metric-grid"><Metric name="Global market cap" value={money(g?.marketCap)} change={g?.change24h} note="COINGECKO GLOBAL" icon={Globe2}/><Metric name="24H volume" value={money(g?.volume)} note="GLOBAL MARKET" icon={Activity}/><Metric name="BTC dominance" value={g?.btcDominance==null?"—":g.btcDominance.toFixed(2)+"%"} note="MARKET SHARE" icon={BarChart3}/><Metric name="Assets displayed" value={String(a.length)} note="TOP MARKET-CAP ASSETS" icon={Database}/></div><Panel title="Digital asset markets" subtitle="CoinGecko public market data. Values may be delayed."><AssetTable assets={a} status={f.coins.status}/><p className="panel-source"><State feed={f.coins}/> Fetched {time(f.coins.fetchedAt)} · {f.coins.source}</p></Panel></>}
+function Ecosystem({f,tvl}:{f:Feeds;tvl?:number}){const base=f.chains.data.find(c=>c.name.toLowerCase()==="base");return <><div className="metric-grid"><Metric name="Base mainnet TVL" value={money(tvl)} note="DEFILLAMA · MAINNET" icon={Layers3}/><Metric name="Base protocols" value={String(f.protocols.data.length)} note="INDEXED DEPLOYMENTS" icon={Database}/><Metric name="DEX pairs" value={String(f.pairs.data.length)} note="DEXSCREENER" icon={Activity}/><Metric name="Stablecoins" value={String(f.stablecoins.data.length)} note="BASE PRESENCE" icon={Wallet}/></div><div className="two-col"><Panel title="Base network profile" subtitle="Mainnet ecosystem metrics, not testnet telemetry."><div className="detail-list"><div><span>Network</span><b>Base</b></div><div><span>Stack</span><b>OP Stack · Ethereum L2</b></div><div><span>DeFi TVL</span><b>{money(base?.tvl)}</b></div><div><span>Test environment</span><b>Base Sepolia · 84532</b></div></div><a className="inline-link" href="https://docs.base.org/" target="_blank" rel="noreferrer">Base developer docs <ExternalLink size={13}/></a></Panel><Panel title="Stablecoin footprint" subtitle="Public supply data for assets with Base presence."><div className="rank-list">{f.stablecoins.data.slice(0,10).map((s,i)=><div className="rank-row" key={s.id}><span>{String(i+1).padStart(2,"0")}</span><div><b>{s.name}</b><small>{s.symbol} · {(s.chains??[]).length} chains</small></div><strong>{money(s.circulating?.peggedUSD)}</strong></div>)}</div></Panel></div></>}
+function Defi({f,search}:{f:Feeds;search:string}){const ps=f.protocols.data.filter(p=>p.name.toLowerCase().includes(search.toLowerCase()));return <><div className="metric-grid"><Metric name="Base protocols" value={String(ps.length)} note="DEFILLAMA DIRECTORY" icon={Layers3}/><Metric name="Base TVL" value={money(f.chains.data.find(c=>c.name.toLowerCase()==="base")?.tvl)} note="BASE MAINNET" icon={Database}/><Metric name="DEX pairs" value={String(f.pairs.data.length)} note="DEXSCREENER" icon={Activity}/><Metric name="Stablecoins" value={String(f.stablecoins.data.length)} note="BASE PRESENCE" icon={Wallet}/></div><Panel title="Protocol landscape" subtitle="Base-deployed protocols ranked by reported total TVL."><div className="protocol-list">{ps.slice(0,40).map((p,i)=><div className="protocol-row" key={p.id}><span>{String(i+1).padStart(2,"0")}</span><div><b>{p.name}</b><small>{p.category??"Unclassified"} · {(p.chains??[]).length} chains</small></div><strong>{money(p.tvl)}</strong><span className={(p.change_7d??0)>=0?"positive":"negative"}>{percent(p.change_7d)}</span>{p.url&&<a href={p.url} target="_blank" rel="noreferrer"><ExternalLink size={14}/></a>}</div>)}</div>{ps.length===0&&<p className="empty-state">No protocol records available for this search.</p>}</Panel><Panel title="Base DEX pairs" subtitle="DEX Screener search results ordered by reported liquidity."><PairTable pairs={f.pairs.data.slice(0,15)}/></Panel></>}
+function PairTable({pairs}:{pairs:DexPair[]}){return <div className="table-wrap"><table><thead><tr><th>PAIR</th><th>DEX</th><th>PRICE</th><th>LIQUIDITY</th><th>24H VOLUME</th><th>24H Δ</th></tr></thead><tbody>{pairs.map(p=><tr key={p.pairAddress}><td><b>{p.baseToken.symbol}/{p.quoteToken.symbol}</b></td><td>{p.dexId}</td><td>{p.priceUsd??"—"}</td><td>{money(p.liquidity?.usd)}</td><td>{money(p.volume?.h24)}</td><td>{percent(p.priceChange?.h24)}</td></tr>)}</tbody></table></div>}
+function Projects({f,search}:{f:Feeds;search:string}){const ps=f.protocols.data.filter(p=>p.name.toLowerCase().includes(search.toLowerCase()));return <><div className="callout"><FileSearch size={18}/><div><b>Evidence-first project intelligence</b><span>These initial records are protocol directory entries with Base deployment and TVL—not verified funding rounds, team biographies or investment recommendations.</span></div></div><Panel title="Base project and protocol index" subtitle="Source-backed starting directory; deeper project enrichment is next."><div className="protocol-list">{ps.slice(0,50).map(p=><div className="protocol-row" key={p.id}><span className="project-glyph">{p.name.slice(0,1)}</span><div><b>{p.name}</b><small>{p.category??"Unclassified"} · {p.symbol??"No token symbol supplied"}</small></div><strong>{money(p.tvl)}</strong>{p.url&&<a href={p.url} target="_blank" rel="noreferrer"><ExternalLink size={14}/></a>}</div>)}</div></Panel></>}
+function Feature({icon:Icon,title,body}:{icon:typeof Activity;title:string;body:string}){return <div className="feature-card"><Icon/><b>{title}</b><span>{body}</span><em>BUILD TARGET · BASE FIRST</em></div>}
+function Security(){return <><div className="callout warning"><ShieldCheck size={18}/><div><b>Security tooling must be evidence-led</b><span>Automated indicators are not audits. No contract will be labelled safe from one provider or heuristic.</span></div></div><div className="feature-grid"><Feature icon={ShieldCheck}title="Contract intelligence"body="Verified source, proxy patterns, owner privileges, mint/freeze controls and provenance."/><Feature icon={Eye}title="Token risk signals"body="Liquidity, holder concentration, tax simulation evidence and suspicious control surfaces."/><Feature icon={Activity}title="Approval awareness"body="Wallet approval visibility and user-controlled revocation links. No custody."/></div><div className="empty-state"><CircleAlert/><b>No security verdicts generated yet</b><span>We will not fabricate scan results or display a false safety score.</span></div></>}
+function Developer({feed}:{feed:Feed<BaseNetwork|null>}){const n=feed.data;return <><div className="metric-grid"><Metric name="Chain ID" value={n?String(n.chainId):"—"} note="EXPECTED 84532" icon={Blocks}/><Metric name="Latest block" value={n?n.blockNumber.toLocaleString():"—"} note="BASE SEPOLIA" icon={Activity}/><Metric name="Gas price" value={n?n.gasGwei.toFixed(5)+" Gwei":"—"} note="TESTNET ESTIMATE" icon={Zap}/><Metric name="RPC latency" value={feed.latencyMs==null?"—":feed.latencyMs+" ms"} note="BROWSER MEASUREMENT" icon={Clock3}/></div><Panel title="Base Sepolia connection" subtitle="Public RPC · read-only diagnostics · no signing or transactions."><div className="detail-list"><div><span>Network</span><b>Base Sepolia</b></div><div><span>Chain ID</span><b>84532 (0x14a34)</b></div><div><span>RPC endpoint</span><b className="mono">https://sepolia.base.org</b></div><div><span>Explorer</span><a href="https://sepolia-explorer.base.org" target="_blank" rel="noreferrer">Open explorer <ExternalLink size={13}/></a></div><div><span>Latest block time</span><b>{n?new Date(n.blockTimestamp).toLocaleString():"Unavailable"}</b></div><div><span>RPC status</span><State feed={feed}/></div></div><div className="safety-strip"><CircleCheck size={15}/> Read-only JSON-RPC. No wallet signatures or transactions.</div></Panel><div className="feature-grid"><Feature icon={Blocks}title="Contract workbench"body="ABI read calls, verified source links, event decoding and deployment metadata."/><Feature icon={Wallet}title="Wallet inspector"body="Optional connection, chain detection, testnet balance and address activity."/><Feature icon={Database}title="Event explorer"body="Filter logs by contract, topics, block ranges and event signatures."/></div></>}
+function Research({f}:{f:Feeds}){return <><div className="callout"><Sparkles size={18}/><div><b>Research intelligence, not generic AI summaries</b><span>Briefs will combine attributable observations, timestamps, confidence and source evidence. AI conclusions remain distinct from verified facts.</span></div></div><Panel title="Available evidence sets" subtitle="Live datasets currently available to research workflows."><div className="source-list">{[{name:"Base protocol landscape",count:f.protocols.data.length,source:f.protocols.source},{name:"Global market structure",count:f.coins.data.length,source:f.coins.source},{name:"Base DEX pairs",count:f.pairs.data.length,source:f.pairs.source},{name:"Base Sepolia diagnostics",count:f.network.status==="live"?1:0,source:f.network.source}].map(x=><div className="source-row" key={x.name}><div><b>{x.name}</b><small>{x.source}</small></div><strong>{x.count} records</strong></div>)}</div></Panel><div className="feature-grid"><Feature icon={FileSearch}title="Project due diligence"body="Team, product, traction, contracts, tokenomics, backers, funding and source confidence."/><Feature icon={BookOpen}title="Research briefs"body="Market, ecosystem, project, capital and on-chain reports with evidence trails."/><Feature icon={Sparkles}title="Research automation"body="Source collection, claim extraction, cross-checking and human review."/></div></>}
+function Quality({f}:{f:Feeds}){const all=[f.global,f.coins,f.protocols,f.chains,f.pairs,f.stablecoins,f.network];return <><div className="metric-grid"><Metric name="Live providers" value={String(all.filter(x=>x.status==="live").length)} note="OF 7 PROVIDERS" icon={CircleCheck}/><Metric name="Unavailable" value={String(all.filter(x=>x.status!=="live").length)} note="SEE PROVIDER ERRORS" icon={CircleAlert}/><Metric name="Refresh mode" value="Manual" note="NO BACKGROUND POLLING" icon={RefreshCw}/><Metric name="Last refresh" value={time(f.global.fetchedAt)} note="LOCAL BROWSER TIME" icon={Clock3}/></div><Panel title="Provider health and provenance" subtitle="Each source is fetched independently; failures do not silently substitute invented values."><div className="quality-list">{all.map(x=><div className="quality-row" key={x.source}><div className="quality-main"><b>{x.source}</b><small>{x.status==="live"?"Fetched "+time(x.fetchedAt):x.error}</small></div><b>{x.latencyMs==null?"—":x.latencyMs+" ms"}</b><State feed={x}/></div>)}</div></Panel><div className="callout warning"><Database size={18}/><div><b>Data governance baseline</b><span>Production datasets need provider identity, retrieval time, source URL, schema version, freshness threshold, confidence and error history. These browser feeds are first-stage integrations, not a historical data pipeline.</span></div></div></>}

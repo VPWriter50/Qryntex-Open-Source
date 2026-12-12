@@ -213,6 +213,7 @@ export default {
         if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return json({ error: "Payload exceeds 1 MB." }, 413, cors);
         let payload;
         try { payload = JSON.parse(raw); } catch { return json({ error: "Invalid JSON." }, 400, cors); }
+        try { validateGraph(payload.graph); } catch (error) { return json({ error: error instanceof Error ? error.message : "Invalid graph payload." }, 400, cors); }
         const summary = await storeGraph(env.DB, payload.graph, payload.sourceStatus || {});
         return json({ accepted: true, snapshot: summary }, 201, cors);
       }

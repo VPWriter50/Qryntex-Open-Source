@@ -40,6 +40,7 @@ export function buildLiveIntelligenceGraph(input: {
       providerName: feed.source,
       sourceUrl: feed.sourceUrl,
       retrievedAt: feed.fetchedAt,
+      networkScope: feed.networkScope,
       status: "unverified",
       confidence: "medium",
       methodology: "Provider response captured by the Qryntex browser adapter; no independent corroboration performed.",
@@ -65,12 +66,12 @@ export function buildLiveIntelligenceGraph(input: {
       });
       return id;
     }
-    const id = offchainEntityId("network", `defillama-chain:${normalized}`);
+    const id = `network:provider:${encodeURIComponent(`defillama-chain:${normalized}`)}`;
     entities.push({
       kind: "network",
       canonicalId: id,
       displayName: label,
-      network: { namespace: "offchain", chainId: `defillama:${normalized}`, name: label, environment: "offchain" }
+      network: { namespace: "provider", chainId: `defillama:${normalized}`, name: label, environment: "mainnet" }
     });
     return id;
   };

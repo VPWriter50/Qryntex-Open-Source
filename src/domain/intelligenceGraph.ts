@@ -21,7 +21,7 @@ export type EntityKind =
   | "funding-round"
   | "source";
 
-export type ChainNamespace = "eip155" | "solana" | "cosmos" | "offchain";
+export type ChainNamespace = "eip155" | "solana" | "cosmos" | "provider" | "offchain";
 export type EvidenceStatus = "unverified" | "corroborated" | "conflicted" | "rejected";
 export type EvidenceConfidence = "low" | "medium" | "high";
 
@@ -44,6 +44,8 @@ export type EntityIdentity = {
 };
 
 export type EvidenceRecord = {
+  /** Scope reported by the upstream feed; not a claim that every record is on one chain. */
+  networkScope?: "global" | "multi-chain-mainnet" | "base-mainnet" | "base-sepolia";
   id: string;
   providerId: string;
   providerName: string;

@@ -10,13 +10,17 @@ Qryntex is a Base-first, evidence-led Web3 intelligence and developer workspace.
 - Optional persistent intelligence backend: Cloudflare Worker + D1 schema, six-hour public-feed capture, provenance-linked graph storage, read-only API and protected server-side ingestion (see [worker setup](worker/README.md)).
 - First smart contract: `EvidenceAnchor`, a minimal registry for tamper-evident commitments to off-chain research records.
 - Foundry CI tests and a Base Sepolia-only deployment script.
-- Browser wallet connection and user-approved testnet evidence submission.\n- Editorial directory for projects, funding, VCs, research, airdrops, unlocks, grants, events and sources.\n- Owner-only admin/company console with server-verified access, full content CRUD, moderated submissions, company/social settings and audit history (requires Worker/D1 activation).
+- Browser wallet connection and user-approved testnet evidence submission.
+- Editorial directory for projects, funding, VCs, research, airdrops, unlocks, grants, events and sources.
+- Owner-only admin/company console with server-verified access, full content CRUD, moderated submissions, company/social settings and audit history (requires Worker/D1 activation).
 
 ## Base development policy
 
 All on-chain development starts on Base Sepolia (chain ID 84532). The deployment script refuses any other chain. Base mainnet (8453) is not part of the current deployment workflow and requires a separate reviewed release and explicit approval.
 
-See [Base Sepolia build and deployment guide](docs/BASE-SEPOLIA-BUILD.md).\n\nSee [Admin & Company Console activation](docs/ADMIN_COMPANY_CONSOLE.md) before attempting to use persistent admin features.
+See [Base Sepolia build and deployment guide](docs/BASE-SEPOLIA-BUILD.md).
+
+See [Admin & Company Console activation](docs/ADMIN_COMPANY_CONSOLE.md) before attempting to use persistent admin features.
 
 ## Run locally
 

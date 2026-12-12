@@ -1,61 +1,54 @@
-# Qryntex — The Intelligence Layer for Web3
+# Qryntex 2.0 — The Intelligence Layer for Web3
 
-Qryntex is an open-source development project for evidence-based, multi-chain crypto intelligence.
+Qryntex is being rebuilt as a research-grade, multi-layer crypto intelligence platform with a Base-first development experience.
 
-The long-term platform is organized around six intelligence areas:
+The ambition is larger than a market dashboard: Qryntex will connect market structure, ecosystem intelligence, protocol and project research, capital activity, on-chain data, security evidence, and developer tooling through a shared data-quality and verification layer.
 
-- Market Intelligence
-- Ecosystem Intelligence
-- Project Intelligence
-- Capital Intelligence
-- On-Chain Intelligence
-- Research Intelligence
+## Current application
 
-A shared Data Quality & Verification Centre will track sources, freshness, confidence, missing fields, duplicates, conflicts, and research evidence.
+- Premium dark, responsive multi-module workspace with light mode.
+- Global market and asset data from CoinGecko public endpoints.
+- Base mainnet protocol and TVL discovery through DefiLlama.
+- Base DEX pair discovery through DEX Screener.
+- Stablecoin footprint discovery through DefiLlama.
+- Read-only Base Sepolia RPC diagnostics: chain ID, latest block, gas estimate, block timestamp, and latency.
+- Per-provider live/unavailable status, timestamps, latency, and errors.
+- Explicit separation between Base Sepolia testnet diagnostics and Base mainnet ecosystem/market data.
+- No invented fallback prices, funding rounds, or security verdicts.
 
-## Development principles
+## Base network
 
-- Evidence-first: important claims should be traceable to sources.
-- Clear data provenance, timestamps, and confidence.
-- Separate testnet development activity from real market data.
-- Prefer free, openly documented data sources where their terms permit.
-- Never expose API keys, private keys, or other secrets in client code.
-- No transaction signing or mainnet deployment in the initial testnet developer lab.
+| Property | Value |
+|---|---|
+| Development network | Base Sepolia |
+| Chain ID | 84532 (0x14a34) |
+| Public RPC | https://sepolia.base.org |
+| Explorer | https://sepolia-explorer.base.org |
+| Native currency | Test ETH |
 
-## Initial milestone: Base Sepolia Developer Lab
+The public Base RPC is rate-limited and intended for development/light usage.
 
-The first milestone is a read-only developer lab for Base Sepolia (chain ID 84532). It will provide RPC diagnostics, latest block information, gas-price readings, and optional wallet connection/network detection. It will not submit transactions or request signatures.
+## Product divisions
 
-- Network: Base Sepolia
-- Chain ID: 84532
-- Public RPC: https://sepolia.base.org
-- Explorer: https://sepolia-explorer.base.org
+Market Intelligence · Ecosystem Intelligence · Project Intelligence · Capital Intelligence · On-Chain Intelligence · Research Intelligence · Security Intelligence · Developer Tools.
 
-Public RPC endpoints are intended for development and testing and may be rate limited.
-
-## Project status
-
-Early-stage independent development. This repository is a new codebase and is not a copy of the existing Qryntex production or private repositories.
+All divisions share a Data Quality & Verification Centre for provenance, freshness, confidence, coverage, duplicates, conflicts, and source health.
 
 ## Local development
 
-The application uses React, TypeScript, and Vite. Once the application files are added:
+    npm install
+    npm run dev
+    npm run build
 
-```bash
-npm install
-npm run dev
-```
+## Safety and operating principles
 
-Build verification:
+- Use free public sources only within their documented limits and terms.
+- Do not present testnet activity as real adoption, TVL, token price, or market performance.
+- Important claims must link to their source and retrieval time.
+- Automated security signals are not audits.
+- Never place private keys, seed phrases, API secrets, or production credentials in browser code or Git.
+- No signing, transaction submission, token deployment, or mainnet actions in the initial milestone.
+- Free infrastructure may not be suitable for production SLAs.
+- This is a clean independent development repository. Existing private and live Qryntex projects are not modified.
 
-```bash
-npm run build
-```
-
-## Security
-
-Do not commit secrets, credentials, private keys, wallet seed phrases, production environment files, or personal data. Report suspected vulnerabilities privately to the repository owner rather than publishing exploit details.
-
-## License
-
-No license has been selected yet. Until a license is added, standard copyright applies and reuse is not automatically granted.
+Status: early development build, not a commercial release.

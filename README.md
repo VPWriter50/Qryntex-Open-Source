@@ -7,6 +7,7 @@ Qryntex is a Base-first, evidence-led Web3 intelligence and developer workspace.
 - Live market, DeFi, stablecoin, RWA discovery and Base ecosystem intelligence from attributed public feeds.
 - Base Sepolia read-only RPC tools: network diagnostics, address and contract inspection, block and transaction lookups, event logs and `eth_call`.
 - Canonical intelligence graph with source-linked evidence and browser-local snapshot history.
+- Optional persistent intelligence backend: Cloudflare Worker + D1 schema, six-hour public-feed capture, provenance-linked graph storage, read-only API and protected server-side ingestion (see [worker setup](worker/README.md)).
 - First smart contract: `EvidenceAnchor`, a minimal registry for tamper-evident commitments to off-chain research records.
 - Foundry CI tests and a Base Sepolia-only deployment script.
 - Browser wallet connection and user-approved testnet evidence submission.

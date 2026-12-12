@@ -2,7 +2,7 @@ name: Base contract verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, "**"]
     paths:
       - "contracts/**"
       - "foundry.toml"

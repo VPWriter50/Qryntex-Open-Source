@@ -16,14 +16,16 @@ Qryntex is primarily an intelligence, research, analytics, evidence, and workflo
 - Use mocked data, local tests, and public read-only endpoints where practical.
 - Keep credentials and private keys out of browser code, Git history, logs, and issues.
 - Label simulated, stale, incomplete, and unverified data clearly.
-- Keep all blockchain writes, signing, swaps, approvals, custody, and contract deployments disabled unless separately authorized.
+- Keep blockchain writes, signing, swaps, approvals, and contract deployments disabled on mainnet. Testnet writes and deployments may be implemented when initiated and confirmed by the connected user wallet, with explicit testnet-only UI labels and chain-ID guards.
 
 **Exit criteria:** CI passes; feature behavior and failure states are tested; data provenance and limitations are documented.
 
 ### Stage B — Testnet integration
 - Use Base Sepolia (chain ID 84532) for supported wallet and contract interaction testing.
 - Use faucet-funded test assets only; clearly label all balances, activity, and metrics as testnet.
-- Test wallet connection, chain switching, transaction construction, contract reads/writes (only when explicitly enabled), event indexing, and error handling in isolated testnet conditions.
+- Test wallet connection, chain switching, contract deployment, native test transactions, ERC-20 transfers, approvals, DEX swaps, event indexing, and error handling in isolated testnet conditions where supported by available testnet contracts, faucet assets, and liquidity. Every write must be user-initiated and individually confirmed in the wallet.
+- Provide a curated faucet directory linking to official network or ecosystem faucet pages. State clearly that faucet eligibility, quotas, waitlists, and token availability can change; never promise a successful claim.
+- Use only free public RPCs, free developer tiers, open-source tooling, and faucet-funded test assets for this phase. Do not introduce paid APIs, hosting, databases, relayers, or wallet services.
 - Never describe testnet balances, TVL, transactions, users, or activity as real economic adoption, revenue, liquidity, or production usage.
 - Do not assume that a testnet contract or address is safe or production-ready.
 
@@ -60,8 +62,8 @@ Required checks:
 | Research, markets, dashboards, evidence graph | Public data + test fixtures | Can operate without a contract; publish source/freshness labels |
 | Wallet connection | Base Sepolia first; read-only provider checks | Read-only mainnet visibility may be enabled after validation |
 | Portfolio and balances | Testnet and public read endpoints | Read-only only by default; never request signing for display |
-| Smart contracts | Local tests, then Base Sepolia | Separate review and explicit approval before deployment |
-| Transactions / approvals / swaps | Disabled by default | Disabled unless explicitly authorized and independently reviewed |
+| Smart contracts | Local tests, then user-approved Base Sepolia deployments | Separate review and explicit approval before deployment |
+| Transactions / approvals / swaps | User-initiated and wallet-confirmed on supported testnets only | Disabled unless separately reviewed and explicitly authorized |
 | Indexing and cloud data | Testnet-labelled records and public sources | Separate network identifiers and provenance; never mix testnet with mainnet |
 | Testnet incentives / campaigns | Clearly marked testnet activity | Never present as guaranteed rewards or real economic value |
 
@@ -80,7 +82,8 @@ Required checks:
 Until the product owner explicitly changes this policy:
 - No private keys, seed phrases, signing keys, or wallet secrets are collected or stored by Qryntex.
 - No server-side wallet or transaction-signing capability.
-- No automatic swaps, approvals, transfers, staking, bridging, or other asset movement.
+- No automatic swaps, approvals, transfers, staking, bridging, or other asset movement. Testnet asset operations may only be initiated by the user and confirmed by their connected wallet.
+- No mainnet transaction signing or asset movement in the testnet phase.
 - No mainnet contract deployment.
 - No production write endpoint exposed to unauthenticated clients.
 - API credentials, if later required, remain server-side in platform secrets and are never embedded in frontend bundles.
@@ -101,7 +104,8 @@ Before any testnet release:
 - [ ] Supported chain and environment are visible in the UI.
 - [ ] Testnet-only data and balances are clearly labelled.
 - [ ] No secrets are present in frontend assets or repository history.
-- [ ] No unapproved write/signing path is active.
+- [ ] All enabled testnet writes are user-initiated, wallet-confirmed, chain-ID guarded, and visibly testnet-labelled.
+- [ ] Mainnet write/signing paths remain disabled.
 - [ ] Failure and unsupported-network states are tested.
 
 Before any mainnet feature is enabled:

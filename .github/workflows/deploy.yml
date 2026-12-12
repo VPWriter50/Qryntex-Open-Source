@@ -27,6 +27,8 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build static application
+        env:
+          VITE_QRYNTEX_API_URL: ${{ vars.QRYNTEX_API_URL }}
         run: npm run build
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

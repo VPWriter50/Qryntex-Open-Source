@@ -14,6 +14,10 @@ Build a research-grade, Base-first Web3 intelligence platform that improves on t
 - [x] Per-source status, timestamps, latency and error visibility.
 - [x] Explicit testnet/mainnet data separation.
 - [x] GitHub Actions TypeScript and production build check (initial foundation commit).
+- [x] Add multi-chain explorer using attributed chain-level TVL data.
+- [x] Add dedicated stablecoin intelligence workspace with supply scope warnings.
+- [x] Add initial RWA discovery workspace and explicit diligence evidence framework.
+- [x] Expand DeFi product direction and canonical data catalogue.
 - [ ] Verify the newest expanded build in CI and fix compiler/runtime issues.
 
 ## Product divisions
@@ -23,8 +27,12 @@ Build a research-grade, Base-first Web3 intelligence platform that improves on t
 4. Capital Intelligence — funding rounds, investors, accelerators, grants, launchpads, token unlocks and public funding signals. Every round needs attributable evidence.
 5. On-Chain Intelligence — blocks, transactions, events, contracts, tokens, wallets, holders and protocol usage.
 6. Research Intelligence — evidence collection, source comparison, claim extraction, briefs, due diligence, watchlists and human review.
-7. Security Intelligence — verified source, proxy/upgradeability, privileged roles, mint/freeze controls, tax/transfer behaviour, holder concentration, liquidity and risk evidence. Never present automated output as a formal audit.
-8. Developer Tools — Base Sepolia inspector, RPC diagnostics, wallet connection, contract read workbench, ABI utilities, event/log explorer and deployment references.
+7. DeFi Intelligence — protocol discovery, lending markets, DEX pools, liquidity, yield quality, staking/restaking, derivatives and composability risk.
+8. Stablecoin Intelligence — issuer/reserve evidence, supply by chain, liquidity, peg deviations, payments/settlement signals, redemption and contract privileges.
+9. RWA Intelligence — tokenized treasuries, private credit, commodities, real estate and funds; issuer/legal/custody/attestation/redemption diligence.
+10. Multi-chain Intelligence — canonical chain registry, chain-scoped deployments, asset lineage and cross-chain comparisons with Base as the first ecosystem.
+11. Security Intelligence — verified source, proxy/upgradeability, privileged roles, mint/freeze controls, tax/transfer behaviour, holder concentration, liquidity and risk evidence. Never present automated output as a formal audit.
+12. Developer Tools — Base Sepolia inspector, RPC diagnostics, wallet connection, contract read workbench, ABI utilities, event/log explorer and deployment references.
 
 ## Shared Data Quality & Verification Centre
 Provider registry and terms; source URL and attribution; retrieval timestamp and schema version; freshness thresholds; field-level confidence and completeness; duplicate and conflict detection; provider health, latency, quotas and error logs; human review and publication status.
@@ -32,13 +40,14 @@ Provider registry and terms; source URL and attribution; retrieval timestamp and
 ## Delivery sequence
 1. Foundation: build, browser smoke tests, design review, accessibility and error states.
 2. Data layer: typed adapters, normalization, source registry, entity IDs, caching policy, freshness metadata and provider limits.
-3. Base ecosystem: protocols, projects, contracts, tokens, stablecoins, DEX venues, infrastructure, grants and events.
-4. On-chain lab: block/log explorer, contract reads, wallet inspector, token and address profiles.
-5. Project/capital intelligence: evidence-backed profiles, fundraising, investors, grants, unlocks and launchpads.
-6. Security and research: multi-source evidence, research briefs, due diligence and verification.
-7. Persistence and collaboration: saved watchlists, research workspaces, exports and secure accounts only after free-tier/security review.
-8. Pilot readiness: source/license audit, threat model, rate-limit tests, privacy review and documentation.
-9. Commercial readiness: after validation, legal review, support and sustainable data/infrastructure plan.
+3. DeFi/stablecoin/RWA + Base ecosystem: protocol markets, lending, DEXs, pools, stablecoin issuers/supply, RWA issuers/products, contracts, infrastructure, grants and events.
+4. Multi-chain foundation: chain registry, canonical asset mapping, deployments, bridge lineage and network-scoped historical snapshots.
+5. On-chain lab: block/log explorer, contract reads, wallet inspector, token and address profiles.
+6. Project/capital intelligence: evidence-backed profiles, fundraising, investors, grants, unlocks and launchpads.
+7. Security and research: multi-source evidence, research briefs, due diligence and verification.
+8. Persistence and collaboration: saved watchlists, research workspaces, exports and secure accounts only after free-tier/security review.
+9. Pilot readiness: source/license audit, threat model, rate-limit tests, privacy review and documentation.
+10. Commercial readiness: after validation, legal review, support and sustainable data/infrastructure plan.
 
 ## Zero-cost constraints
 Use free public APIs and RPC within documented limits and terms. No paid APIs, domains, hosting or AI services without explicit approval. Do not build high-volume production indexing on rate-limited public RPC. Keep secrets out of frontend bundles. No real funds or mainnet transaction execution during testnet-first development. Testnet tokens have no monetary value.

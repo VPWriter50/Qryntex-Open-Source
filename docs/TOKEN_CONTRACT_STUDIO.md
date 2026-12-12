@@ -42,3 +42,16 @@ Keep the deployment address and transaction hash in your own release notes. Add 
 - Ownership can be transferred; an incorrect destination can permanently remove owner control.
 
 This is a deliberately small educational implementation, not a substitute for OpenZeppelin, independent review or a production token standard assessment.
+
+
+## Lifecycle workspace additions
+
+The Token & Contract Studio now includes three additional read/record workflows:
+
+- **Wallet token discovery:** queries the public Base Sepolia Blockscout explorer for indexed ERC-20 balances belonging to the connected wallet. This is a read-only indexer view; it may be incomplete, delayed, unavailable, or include arbitrary test tokens. It is not a curated or trusted token list. Selecting a result only fills the contract-address field; the user must still inspect it.
+- **Contract source-verification lookup:** after on-chain bytecode and ERC-20 metadata/supply/balance reads succeed, Qryntex checks the Base Sepolia Blockscout contract record. “Source verified” means the explorer reports a published source record; it does **not** mean audited, safe, legitimate, or bug-free. Explorer lookup failure is shown separately from on-chain inspection.
+- **Local deployment records:** users can save inspected contract addresses and an optional transaction hash in browser local storage. Records are local to that browser/profile and are not synced, backed up, or attached to a Qryntex account. They contain no wallet credentials, seed phrases, private keys, or authentication tokens. Clearing browser storage removes them.
+
+The inspector treats owner() as optional because it is not part of the standard ERC-20 interface. Tokens that do not expose owner() can still be read; owner-only mint controls remain disabled unless ownership is explicitly returned and matches the connected wallet.
+
+Explorer dependency: Base Sepolia Blockscout (https://base-sepolia.blockscout.com/). Its API is a third-party read/indexing service; Qryntex falls back to an “unavailable” status rather than treating an explorer outage as proof that a contract is unverified.

@@ -38,6 +38,7 @@ The owner should sign in at the Admin & company page using the Firebase account 
 
 - `GET /v1/content`: public, published records only.
 - `POST /v1/submissions`: public intake, pending status only.
+- `GET /v1/admin/me`: verifies that the current Firebase identity is on the admin allowlist.
 - `/v1/admin/records`: allowlisted admin CRUD.
 - `/v1/admin/submissions`: allowlisted review queue; approval creates a **draft**, not an automatically published record.
 - `/v1/admin/settings`: allowlisted company profile editing.

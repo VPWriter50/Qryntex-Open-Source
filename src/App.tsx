@@ -40,7 +40,7 @@ return <div className="app-shell"><aside className={"sidebar "+(mobile?"mobile-o
 
 function SiteFooter(){
  const [profile,setProfile]=useState({companyName:"Qryntex",tagline:"The Intelligence Layer for Web3",email:"qryntexbusiness@gmail.com",x:"https://x.com/QryntexHQ",linkedin:"https://www.linkedin.com/company/qryntex",telegram:"https://t.me/qryntex"});
- useEffect(()=>{const base=(import.meta.env.VITE_QRYNTEX_API_URL||"").replace(/\\/$/,"");if(!base)return;let active=true;fetch(base+"/v1/site/settings",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(active&&data?.settings)setProfile(p=>({...p,...data.settings}))}).catch(()=>{});return()=>{active=false}},[]);
+ useEffect(()=>{const base=(import.meta.env.VITE_QRYNTEX_API_URL||"").replace(/\/$/,"");if(!base)return;let active=true;fetch(base+"/v1/site/settings",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(active&&data?.settings)setProfile(p=>({...p,...data.settings}))}).catch(()=>{});return()=>{active=false}},[]);
  return <footer className="app-footer"><div className="footer-brand"><b>{profile.companyName} · {profile.tagline}</b><span>THE INTELLIGENCE LAYER FOR WEB3 · VERIFY SOURCES BEFORE DECISIONS</span></div><nav className="footer-socials" aria-label="Official Qryntex channels"><a href={profile.x} target="_blank" rel="noreferrer">X</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={profile.telegram} target="_blank" rel="noreferrer">Telegram announcements</a><a href={"mailto:"+profile.email}>Email</a></nav></footer>
 }
 

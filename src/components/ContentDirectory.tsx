@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, BookOpen, CircleAlert, ExternalLink, FilePlus2, RefreshCw, Send } from "lucide-react";
+import { BookOpen, CircleAlert, ExternalLink, FilePlus2, RefreshCw, Send } from "lucide-react";
 type Category="projects"|"fundraising"|"vcs"|"articles"|"airdrops"|"unlocks"|"grants"|"events"|"sources";
 type Entry={id:string;category:Category;title:string;slug:string;summary:string;body:Record<string,unknown>;sourceUrl:string|null;status:string;updatedAt:string};
 const cats:Category[]=["projects","fundraising","vcs","articles","airdrops","unlocks","grants","events","sources"];

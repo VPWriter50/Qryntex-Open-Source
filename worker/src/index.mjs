@@ -25,6 +25,7 @@ export function validateGraph(graph) {
     if (value.length > LIMITS[key]) throw new Error("Graph exceeds the " + key + " ingestion limit.");
   }
   if (entities.length + evidence.length + claims.length + relationships.length === 0) throw new Error("An empty graph cannot be ingested.");
+  if (1 + entities.length + evidence.length + claims.length + relationships.length > 1_900) throw new Error("Graph exceeds the atomic D1 batch limit.");
   const entityIds = new Set();
   for (const item of entities) {
     if (!item || typeof item.canonicalId !== "string" || !item.canonicalId.trim() || typeof item.displayName !== "string" || !item.displayName.trim() || typeof item.kind !== "string") throw new Error("Every entity needs kind, canonicalId and displayName.");

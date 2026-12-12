@@ -12,6 +12,10 @@ A small Cloudflare Worker + D1 service for persistent, provenance-preserving Qry
 - Rejects unlinked claims, unlinked entities, non-HTTPS evidence URLs, duplicate identities and oversized batches.
 - Keeps all evidence unverified; no reserve, safety, audit or truth claim is inferred.
 
+## Network scope and environment separation
+
+Every archived evidence record carries an explicit source scope: `global`, `multi-chain-mainnet`, `base-mainnet`, or `base-sepolia`. CoinGecko market observations are global; DefiLlama protocol and stablecoin observations are multi-chain mainnet data. Provider-reported chain names are stored as provider-scoped network identities with a `mainnet` environment label unless a native chain identifier is known. They are not assigned invented EVM chain IDs. The evidence `network_scope` column is added by migration `0002_evidence_network_scope.sql`; apply all migrations in order. Base Sepolia RPC diagnostics are not mixed into these scheduled mainnet/global snapshots.
+
 ## Free-tier operating envelope
 
 The current Cloudflare Workers Free and D1 Free allowances are limited. The design uses one Worker, one D1 database, one scheduled capture every six hours and small source slices. Current published limits include 100,000 Worker requests/day, 10 ms CPU per invocation, D1 500 MB/database, 5 million rows read/day and 100,000 rows written/day. Limits can change and must be monitored in the Cloudflare dashboard. Exceeding D1 daily limits causes queries to fail until reset; this project must not auto-upgrade or incur paid usage.

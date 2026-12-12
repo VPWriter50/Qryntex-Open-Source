@@ -1,0 +1,26 @@
+name = "qryntex-intelligence-api"
+main = "src/index.mjs"
+compatibility_date = "2026-12-12"
+
+# Create a free D1 database first, then replace the placeholder with its ID.
+# From this directory:
+#   npx wrangler@latest d1 create qryntex-intelligence
+#   npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
+#   npx wrangler@latest secret put INGEST_TOKEN
+#   npx wrangler@latest deploy
+# Do not commit secrets or real account/database credentials here.
+
+[vars]
+ALLOWED_ORIGINS = "https://vpwriter50.github.io,http://localhost:5173"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "qryntex-intelligence"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[observability]
+enabled = true

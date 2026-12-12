@@ -1,49 +1,47 @@
-# Qryntex 2.0 — Build Roadmap
+# Qryntex 2.0 Product & Engineering Roadmap
 
-This roadmap keeps the first release practical, verifiable, and independent from the existing Qryntex deployment.
+## Product ambition
+Build a research-grade, Base-first Web3 intelligence platform that improves on the existing pilot across experience, data coverage, verification, workflows and commercial use cases. Preserve the pilot's premium visual direction while rebuilding the foundations independently.
 
-## Phase 1 — Base Sepolia developer foundation
+## Implemented foundation
+- [x] Independent public development repository.
+- [x] React + TypeScript + Vite application and responsive design system.
+- [x] Multi-module navigation and workspace layout.
+- [x] Live global market and asset feeds.
+- [x] Base mainnet protocol and TVL discovery.
+- [x] Base DEX pair and stablecoin footprint feeds.
+- [x] Base Sepolia read-only RPC diagnostics.
+- [x] Per-source status, timestamps, latency and error visibility.
+- [x] Explicit testnet/mainnet data separation.
+- [x] GitHub Actions TypeScript and production build check (initial foundation commit).
+- [ ] Verify the newest expanded build in CI and fix compiler/runtime issues.
 
-- [x] Establish a clean repository independent from legacy Qryntex source.
-- [x] Add a React + TypeScript + Vite application shell.
-- [x] Add read-only Base Sepolia RPC diagnostics.
-- [x] Add optional injected-wallet inspection without signing or transactions.
-- [x] Add an automated TypeScript and production-build workflow.
-- [ ] Obtain a passing CI build.
-- [ ] Add browser-level smoke tests and responsive review.
+## Product divisions
+1. Market Intelligence — global market overview, asset prices, market cap, volume, dominance, liquidity, stablecoins, DEX structure, cross-chain comparisons and snapshots.
+2. Ecosystem Intelligence — Base directory, chain health, protocol categories, deployments, ecosystem growth, infrastructure, grants, events and developer activity.
+3. Project Intelligence — identity, team, product, business model, technology, contracts, tokenomics, traction, partnerships, risks and evidence quality.
+4. Capital Intelligence — funding rounds, investors, accelerators, grants, launchpads, token unlocks and public funding signals. Every round needs attributable evidence.
+5. On-Chain Intelligence — blocks, transactions, events, contracts, tokens, wallets, holders and protocol usage.
+6. Research Intelligence — evidence collection, source comparison, claim extraction, briefs, due diligence, watchlists and human review.
+7. Security Intelligence — verified source, proxy/upgradeability, privileged roles, mint/freeze controls, tax/transfer behaviour, holder concentration, liquidity and risk evidence. Never present automated output as a formal audit.
+8. Developer Tools — Base Sepolia inspector, RPC diagnostics, wallet connection, contract read workbench, ABI utilities, event/log explorer and deployment references.
 
-## Phase 2 — Base ecosystem intelligence
+## Shared Data Quality & Verification Centre
+Provider registry and terms; source URL and attribution; retrieval timestamp and schema version; freshness thresholds; field-level confidence and completeness; duplicate and conflict detection; provider health, latency, quotas and error logs; human review and publication status.
 
-- [ ] Define canonical ecosystem, protocol, token, contract, and chain entities.
-- [ ] Add source registry, attribution, update timestamps, and confidence metadata.
-- [ ] Separate official ecosystem records from community-submitted records.
-- [ ] Add Base ecosystem directory and evidence-backed project profiles.
+## Delivery sequence
+1. Foundation: build, browser smoke tests, design review, accessibility and error states.
+2. Data layer: typed adapters, normalization, source registry, entity IDs, caching policy, freshness metadata and provider limits.
+3. Base ecosystem: protocols, projects, contracts, tokens, stablecoins, DEX venues, infrastructure, grants and events.
+4. On-chain lab: block/log explorer, contract reads, wallet inspector, token and address profiles.
+5. Project/capital intelligence: evidence-backed profiles, fundraising, investors, grants, unlocks and launchpads.
+6. Security and research: multi-source evidence, research briefs, due diligence and verification.
+7. Persistence and collaboration: saved watchlists, research workspaces, exports and secure accounts only after free-tier/security review.
+8. Pilot readiness: source/license audit, threat model, rate-limit tests, privacy review and documentation.
+9. Commercial readiness: after validation, legal review, support and sustainable data/infrastructure plan.
 
-## Phase 3 — Project and contract intelligence
+## Zero-cost constraints
+Use free public APIs and RPC within documented limits and terms. No paid APIs, domains, hosting or AI services without explicit approval. Do not build high-volume production indexing on rate-limited public RPC. Keep secrets out of frontend bundles. No real funds or mainnet transaction execution during testnet-first development. Testnet tokens have no monetary value.
 
-- [ ] Add verified contract-address records and explorer references.
-- [ ] Record deployment chain, deployer where publicly available, verification status, and source links.
-- [ ] Add project funding and team information only where evidence is attributable.
-- [ ] Flag unknown, stale, and conflicting fields instead of inventing values.
-
-## Phase 4 — On-chain intelligence
-
-- [ ] Start with public Base data and documented free endpoints.
-- [ ] Track block freshness, contract events, and selected public metrics.
-- [ ] Record provider limits and ingestion failures.
-- [ ] Never represent testnet activity as mainnet adoption or market activity.
-
-## Phase 5 — Research and data quality
-
-- [ ] Source registry and provenance for every important claim.
-- [ ] Freshness, confidence, completeness, duplicate, and conflict checks.
-- [ ] Human review before publishing high-impact research.
-- [ ] Clear distinction between sourced facts, estimates, and analysis.
-
-## Operating constraints
-
-- Target a zero-cost development path; no paid APIs, domains, or hosting without explicit approval.
-- Respect provider terms, rate limits, and redistribution restrictions.
-- Keep secrets and private credentials out of browser code and Git history.
-- No mainnet transactions, signing flows, or production deployments in the initial milestone.
-- The existing Qryntex production and private repositories are out of scope and must remain untouched.
+## Business hypotheses
+Research subscriptions; project due-diligence reports; ecosystem intelligence; licensed data/API access; disclosed sponsored listings/research; developer utilities; institutional and white-label research. These are hypotheses, not existing revenue or partnerships.

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { allowedOrigin, validateGraph } from "../src/index.mjs";
+import worker, { allowedOrigin, makeGraph, validateGraph } from "../src/index.mjs";
 
 const validGraph = () => ({
   generatedAt: "2026-12-12T00:00:00.000Z",
@@ -55,4 +55,27 @@ test("rejects cross-origin browser requests", async () => {
 test("does not expose ingestion without a server-side secret", async () => {
   const response = await worker.fetch(new Request("https://api.example/v1/ingest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ graph: validGraph() }) }), {});
   assert.equal(response.status, 503);
+});
+
+test("rejects unsupported evidence network scopes", () => {
+  const graph = validGraph();
+  graph.evidence[0].networkScope = "testnet-ish";
+  assert.throws(() => validateGraph(graph), /unsupported network scope/);
+});
+
+test("keeps global, multi-chain mainnet and Base mainnet scopes distinct", () => {
+  const timestamp = "2026-12-12T00:00:00.000Z";
+  const feed = (source, networkScope, data) => ({ source, sourceUrl: "https://example.com/" + source, status: "live", fetchedAt: timestamp, networkScope, data });
+  const graph = makeGraph({
+    protocols: feed("Protocols", "multi-chain-mainnet", [{ id: "sample", name: "Sample", tvl: 100, chains: ["Base", "Ethereum"] }]),
+    assets: feed("Markets", "global", [{ id: "eth", name: "Ethereum", current_price: 2000, market_cap: 1 }]),
+    stablecoins: feed("Stablecoins", "multi-chain-mainnet", [])
+  });
+  assert.equal(graph.evidence.find(x => x.providerId === "coingecko-markets").networkScope, "global");
+  assert.equal(graph.evidence.find(x => x.providerId === "defillama-protocols").networkScope, "multi-chain-mainnet");
+  const base = graph.entities.find(x => x.canonicalId === "network:eip155:8453");
+  const ethereum = graph.entities.find(x => x.displayName === "Ethereum" && x.kind === "network");
+  assert.equal(base.network.environment, "mainnet");
+  assert.equal(ethereum.network.environment, "mainnet");
+  assert.equal(ethereum.network.namespace, "provider");
 });

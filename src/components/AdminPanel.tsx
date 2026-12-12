@@ -10,7 +10,7 @@ const categories:Category[]=["projects","fundraising","vcs","articles","airdrops
 const defaultSettings:Settings={companyName:"Qryntex",tagline:"Multi-Chain Crypto Intelligence",email:"qryntexbusiness@gmail.com",x:"https://x.com/QryntexHQ",linkedin:"https://www.linkedin.com/company/qryntex",telegram:"https://t.me/qryntex",website:"https://vpwriter50.github.io/Qryntex-Open-Source/"};
 const apiBase=(import.meta.env.VITE_QRYNTEX_API_URL||"").replace(/\/$/,"");
 const firebaseKey=import.meta.env.VITE_FIREBASE_API_KEY||"";
-function slugify(value:string){return value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80)}
+function slugify(value:string){return value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80)}\nfunction Panel({title,subtitle,children}:{title:string;subtitle:string;children:React.ReactNode}){return <section className="panel"><div className="panel-head"><div><h2>{title}</h2><p>{subtitle}</p></div></div>{children}</section>}
 export default function AdminPanel(){
  const [email,setEmail]=useState(""),[password,setPassword]=useState(""),[token,setToken]=useState(""),[user,setUser]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const [tab,setTab]=useState<"records"|"submissions"|"company"|"audit">("records"),[records,setRecords]=useState<RecordItem[]>([]),[submissions,setSubmissions]=useState<Submission[]>([]),[audit,setAudit]=useState<AuditEvent[]>([]),[settings,setSettings]=useState<Settings>(defaultSettings),[category,setCategory]=useState<Category>("projects"),[filterCategory,setFilterCategory]=useState<"all"|Category>("all"),[query,setQuery]=useState("");

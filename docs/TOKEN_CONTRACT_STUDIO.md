@@ -74,3 +74,12 @@ The canonical community test profile is **Qryntex Test Token (QRYN)** on Base Se
 These are test configuration values only. QRYN on Base Sepolia has no promised monetary value, redemption, market, liquidity, governance rights or investment utility. It must not be represented as a mainnet asset or offered for sale. A separate contract deployment creates a separate test-token instance; do not assume different instances are interchangeable.
 
 The existing generic deployment script accepts different test-only name, symbol, initial supply and cap values through local environment variables. Keep all private-key material outside source control and ChatGPT. Do not deploy until you have reviewed the source, tests, deployment address and testnet wallet yourself.
+
+
+## On-chain Activity Intelligence — pagination and evidence export
+
+The Base Sepolia activity page supports cursor-based pagination for wallet transactions, ERC-20/721/1155 token transfers and contract event logs using Blockscout's `next_page_params` response. Cursor values are serialized as query parameters; the UI loads only the currently selected view when the user requests another page. Pages are merged with duplicate suppression.
+
+Users can export the records loaded in the current browser session as a JSON evidence bundle. The bundle includes the query addresses, Base Sepolia chain ID, Blockscout provider identity, export timestamp, loaded page counts, whether each view's cursor is exhausted, returned records and explicit limitations. Exporting does not upload the file or write to a Qryntex account.
+
+The bundle is a research aid, not an immutable attestation or complete chain archive. It may contain incomplete, delayed, reorg-affected or incorrectly indexed third-party data. It does not prove identity, ownership, legal status, token safety or audit status. Keep the exported file private if it contains wallet addresses or activity.

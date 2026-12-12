@@ -356,6 +356,13 @@ export default {
           .bind(id,category,title,safeJson(payload),email,now).run();
         return json({accepted:true,id,status:"pending",message:"Submission received for administrator review."},201,cors);
       }
+      if(request.method==="GET" && url.pathname==="/v1/content") {
+        const category=url.searchParams.get("category");
+        const result=category && ADMIN_CATEGORIES.has(category)
+          ? await env.DB.prepare("SELECT * FROM content_records WHERE status='published' AND category=? ORDER BY updated_at DESC LIMIT 300").bind(category).all()
+          : await env.DB.prepare("SELECT * FROM content_records WHERE status='published' ORDER BY updated_at DESC LIMIT 300").all();
+        return json({records:(result.results||[]).map(recordShape)},200,{...cors,"cache-control":"public, max-age=60, stale-while-revalidate=300"});
+      }
       if(request.method==="GET" && url.pathname==="/v1/site/settings") {
         const result=await env.DB.prepare("SELECT setting_key,value_json FROM site_settings").all();
         const settings={...DEFAULT_SITE_SETTINGS};

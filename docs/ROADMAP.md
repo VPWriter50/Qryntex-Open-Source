@@ -18,6 +18,8 @@ Build a research-grade, Base-first Web3 intelligence platform that improves on t
 - [x] Add dedicated stablecoin intelligence workspace with supply scope warnings.
 - [x] Add initial RWA discovery workspace and explicit diligence evidence framework.
 - [x] Expand DeFi product direction and canonical data catalogue.
+- [x] Add a Base Sepolia read-only address and contract inspector (balance, nonce and bytecode; chain ID checked before inspection).
+- [ ] Add contract ABI read calls, event/log query and receipt verification.
 - [ ] Verify the newest expanded build in CI and fix compiler/runtime issues.
 
 ## Product divisions

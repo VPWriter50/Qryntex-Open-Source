@@ -1,4 +1,4 @@
-import { BASE_SEPOLIA } from "./baseSepolia";
+import { BASE_SEPOLIA, rpc } from "./baseSepolia";
 
 type Eip1193Provider = {
   request(args: { method: string; params?: unknown[] | object }): Promise<unknown>;
@@ -86,6 +86,8 @@ export async function anchorEvidenceOnBase(input: {
   if (!isEvmAddress(input.contractAddress)) throw new Error("Enter a valid EvidenceAnchor contract address.");
   if (!isBytes32(input.evidenceHash) || !isBytes32(input.sourceHash)) throw new Error("Evidence and source hashes must each be 32 bytes.");
   const wallet = await readWalletState();
+  const deployedCode = await rpc<string>("eth_getCode", [input.contractAddress, "latest"]);
+  if (!deployedCode || deployedCode === "0x") throw new Error("No contract bytecode exists at this address on Base Sepolia. Check the deployed contract address.");
   const data = ANCHOR_SELECTOR + input.evidenceHash.slice(2).toLowerCase() + input.sourceHash.slice(2).toLowerCase();
   const result = await provider().request({
     method: "eth_sendTransaction",

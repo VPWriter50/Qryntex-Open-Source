@@ -13,6 +13,10 @@ Qryntex turns fragmented Web3 information into decision-grade intelligence. Its 
 
 ## Product pillars
 - Market Intelligence: global and chain-specific market structure, assets, liquidity, DEX pools, stablecoins, unlocks and catalysts.
+- DeFi Intelligence: protocol discovery, lending, DEXs, liquidity, yield sustainability, staking/restaking, derivatives and composability risk.
+- Stablecoin Intelligence: issuer and reserve evidence, chain supply, peg/liquidity, payment/settlement signals, redemption and contract controls.
+- RWA Intelligence: tokenized treasuries, private credit, commodities, real estate and funds, with issuer, legal rights, custody, attestations, redemption and jurisdiction evidence.
+- Multi-chain Intelligence: chain registry, deployments, cross-chain asset lineage and normalized comparisons, with Base as first-class ecosystem.
 - Ecosystem Intelligence: chain profiles, protocol maps, deployments, categories, grants, events, developer signals and ecosystem comparisons.
 - Project Intelligence: canonical profiles, teams, products, traction, integrations, contracts, tokenomics, governance and risks.
 - Capital Intelligence: funding rounds, investors, funds, accelerators, grants, launchpads, token sales and unlock calendars.

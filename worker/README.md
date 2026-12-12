@@ -1,0 +1,79 @@
+# Qryntex Intelligence API
+
+A small Cloudflare Worker + D1 service for persistent, provenance-preserving Qryntex snapshots. It is deliberately separate from the existing NEXORA Supabase project and from both Qryntex pilot repositories.
+
+## What it does
+
+- Captures public CoinGecko market data and DefiLlama protocol/stablecoin data every six hours.
+- Normalizes each capture into canonical entities, evidence records, claims and relationships.
+- Stores immutable snapshot rows in D1; keeps the latest 120 snapshots.
+- Exposes read-only endpoints for health, recent snapshots and the latest graph.
+- Provides a separate optional bearer-protected ingestion endpoint for trusted server-side jobs.
+- Rejects unlinked claims, unlinked entities, non-HTTPS evidence URLs, duplicate identities and oversized batches.
+- Keeps all evidence unverified; no reserve, safety, audit or truth claim is inferred.
+
+## Free-tier operating envelope
+
+The current Cloudflare Workers Free and D1 Free allowances are limited. The design uses one Worker, one D1 database, one scheduled capture every six hours and small source slices. Current published limits include 100,000 Worker requests/day, 10 ms CPU per invocation, D1 500 MB/database, 5 million rows read/day and 100,000 rows written/day. Limits can change and must be monitored in the Cloudflare dashboard. Exceeding D1 daily limits causes queries to fail until reset; this project must not auto-upgrade or incur paid usage.
+
+## Create the isolated database
+
+From this directory, with Node.js installed and the Cloudflare account signed in:
+
+\`\`\`sh
+npx wrangler@latest login
+npx wrangler@latest d1 create qryntex-intelligence
+\`\`\`
+
+Copy the returned database ID into \`database_id\` in \`wrangler.toml\`. This creates a separate Qryntex database; do not select or reuse a NEXORA database.
+
+Apply the schema:
+
+\`\`\`sh
+npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
+\`\`\`
+
+Set a random ingestion token only if an external trusted job needs the protected \`POST /v1/ingest\` endpoint:
+
+\`\`\`sh
+openssl rand -hex 32
+npx wrangler@latest secret put INGEST_TOKEN
+\`\`\`
+
+Never put that token in Vite variables, GitHub source files, browser storage or chat.
+
+Deploy the Worker:
+
+\`\`\`sh
+npx wrangler@latest deploy
+\`\`\`
+
+The first scheduled capture runs at the next six-hour UTC boundary. A manual trusted ingestion can be submitted to \`POST /v1/ingest\` with \`Authorization: Bearer <server-side-token>\` and a \`{ "graph": ..., "sourceStatus": ... }\` JSON body. The API does not expose a public write endpoint.
+
+## Endpoints
+
+- \`GET /health\` — Worker and D1 connectivity.
+- \`GET /v1/snapshots\` — latest 30 snapshot summaries and source statuses.
+- \`GET /v1/graph/latest\` — latest snapshot with normalized graph arrays.
+- \`POST /v1/ingest\` — optional protected ingestion; 1 MB maximum body.
+
+CORS defaults to the Qryntex GitHub Pages origin and local Vite development. Override \`ALLOWED_ORIGINS\` only with explicit trusted origins. No wildcard CORS is used.
+
+## Test
+
+From the repository root:
+
+\`\`\`sh
+npm run test:worker
+npm run build
+\`\`\`
+
+## Current limitations
+
+- Public provider endpoints may rate-limit, change schema or return partial data. A failed source is recorded; if every source fails, no empty snapshot is written.
+- CoinGecko public API access is rate-limited and has no uptime guarantee.
+- This is a scheduled market/protocol snapshotter, not a full chain indexer, wallet transaction indexer, AI research engine or verification service.
+- No wallet addresses, personal data, private keys or secrets are collected.
+- No mainnet writes, transactions, signing, custody or contract deployment are performed.
+- Retention is capped at 120 snapshots. Review D1 storage and daily row usage before increasing frequency or coverage.
+- Cloudflare resources are not created by GitHub commits. Database creation and deployment require the account owner to run the commands above.

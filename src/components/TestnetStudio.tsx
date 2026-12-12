@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Activity, ArrowDownToLine, ArrowUpRight, CheckCircle2, CircleAlert, ExternalLink, Fuel, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, CheckCircle2, CircleAlert, ExternalLink, Fuel, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
 import { connectBaseSepoliaWallet, getWalletConnection, type WalletState } from "../lib/evidenceAnchor";
 import { BASE_SEPOLIA } from "../lib/baseSepolia";
 

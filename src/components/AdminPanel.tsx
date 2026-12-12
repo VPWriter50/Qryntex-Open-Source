@@ -4,7 +4,8 @@ import { Activity, Building2, Check, CircleAlert, Database, ExternalLink, FilePl
 type Category = "projects"|"fundraising"|"vcs"|"articles"|"airdrops"|"unlocks"|"grants"|"events"|"sources";
 type RecordItem = {id:string;category:Category;title:string;slug:string;summary:string;body?:Record<string,unknown>;sourceUrl:string|null;status:"draft"|"published"|"archived";createdAt:string;updatedAt:string};
 type Submission = {id:string;category:Category;title:string;payload:Record<string,unknown>;submitterEmail:string|null;status:"pending"|"approved"|"rejected";createdAt:string};
-type Settings = {companyName:string;tagline:string;email:string;x:string;linkedin:string;telegram:string;website:string};\ntype AuditEvent={id:string;actor:string;action:string;resourceType:string;resourceId:string|null;details:Record<string,unknown>;createdAt:string};
+type Settings = {companyName:string;tagline:string;email:string;x:string;linkedin:string;telegram:string;website:string};
+type AuditEvent={id:string;actor:string;action:string;resourceType:string;resourceId:string|null;details:Record<string,unknown>;createdAt:string};
 const categories:Category[]=["projects","fundraising","vcs","articles","airdrops","unlocks","grants","events","sources"];
 const defaultSettings:Settings={companyName:"Qryntex",tagline:"Multi-Chain Crypto Intelligence",email:"qryntexbusiness@gmail.com",x:"https://x.com/QryntexHQ",linkedin:"https://www.linkedin.com/company/qryntex",telegram:"https://t.me/qryntex",website:"https://vpwriter50.github.io/Qryntex-Open-Source/"};
 const apiBase=(import.meta.env.VITE_QRYNTEX_API_URL||"").replace(/\/$/,"");

@@ -21,5 +21,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Worker API security and schema tests
+        run: npm run test:worker
       - name: TypeScript and production build
         run: npm run build

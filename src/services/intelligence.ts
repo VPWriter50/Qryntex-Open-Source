@@ -83,3 +83,18 @@ export async function inspectSepoliaAddress(input: string): Promise<SepoliaAddre
   const codeBytes = code === "0x" ? 0 : Math.max(0, (code.length - 2) / 2);
   return { address, balanceEth: balance.toFixed(8), transactionCount: Number.parseInt(nonceHex, 16), codeBytes, isContract: codeBytes > 0, chainId, inspectedAt: new Date().toISOString() };
 }
+
+export type SepoliaLog = { address: string; blockNumber: string; transactionHash: string; transactionIndex: string; logIndex: string; topics: string[]; data: string; removed?: boolean };
+export async function querySepoliaLogs(input: { address: string; fromBlock: number; toBlock: number; topic0?: string }): Promise<SepoliaLog[]> {
+  const address = input.address.trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(address)) throw new Error("Enter a valid contract address.");
+  if (!Number.isSafeInteger(input.fromBlock) || !Number.isSafeInteger(input.toBlock) || input.fromBlock < 0 || input.toBlock < input.fromBlock) throw new Error("Enter a valid inclusive block range.");
+  if (input.toBlock - input.fromBlock > 2000) throw new Error("Keep the range to 2,000 blocks or fewer for this public RPC tool.");
+  const topic0 = input.topic0?.trim();
+  if (topic0 && !/^0x[a-fA-F0-9]{64}$/.test(topic0)) throw new Error("Topic 0 must be a 32-byte hex event signature hash.");
+  const chainHex = await rpc<string>("eth_chainId");
+  const chainId = Number.parseInt(chainHex, 16);
+  if (chainId !== BASE_NETWORKS.sepolia.chainId) throw new Error(`Network safety check failed: expected Base Sepolia (${BASE_NETWORKS.sepolia.chainId}), received ${chainId}.`);
+  const logs = await rpc<SepoliaLog[]>("eth_getLogs", [{ address, fromBlock: `0x${input.fromBlock.toString(16)}`, toBlock: `0x${input.toBlock.toString(16)}`, ...(topic0 ? { topics: [topic0] } : {}) }]);
+  return logs;
+}

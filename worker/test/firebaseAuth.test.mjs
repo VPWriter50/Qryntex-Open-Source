@@ -42,17 +42,17 @@ test("verifies a valid Firebase ID token and returns UID from signed claims", as
 
 test("rejects a token signed for a different Firebase project", async () => {
   await setupKeys();
-  await assert.rejects(async () => verifyFirebaseIdToken(await token({ aud: "other-project", iss: "https://securetoken.google.com/other-project" }), { projectId, fetchImpl, nowSeconds: now }), /issuer or audience/);
+  await assert.rejects(async async () => verifyFirebaseIdToken(await token({ aud: "other-project", iss: "https://securetoken.google.com/other-project" }), { projectId, fetchImpl, nowSeconds: now }), /issuer or audience/);
 });
 
 test("rejects expired tokens", async () => {
   await setupKeys();
-  await assert.rejects(async () => verifyFirebaseIdToken(await token({ exp: now - 1 }), { projectId, fetchImpl, nowSeconds: now }), /expired/);
+  await assert.rejects(async async () => verifyFirebaseIdToken(await token({ exp: now - 1 }), { projectId, fetchImpl, nowSeconds: now }), /expired/);
 });
 
 test("rejects unverified email identities", async () => {
   await setupKeys();
-  await assert.rejects(async () => verifyFirebaseIdToken(await token({ email_verified: false }), { projectId, fetchImpl, nowSeconds: now }), /verified email/);
+  await assert.rejects(async async () => verifyFirebaseIdToken(await token({ email_verified: false }), { projectId, fetchImpl, nowSeconds: now }), /verified email/);
 });
 
 test("rejects malformed tokens and invalid algorithms", async () => {
@@ -64,5 +64,5 @@ test("rejects malformed tokens and invalid algorithms", async () => {
 
 test("rejects missing project configuration", async () => {
   await setupKeys();
-  await assert.rejects(async () => verifyFirebaseIdToken(await token(), { projectId: "", fetchImpl, nowSeconds: now }), /not configured/);
+  await assert.rejects(async async () => verifyFirebaseIdToken(await token(), { projectId: "", fetchImpl, nowSeconds: now }), /not configured/);
 });

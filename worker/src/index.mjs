@@ -176,13 +176,13 @@ async function captureAndStore(env) {
   const [protocols, assets, stablecoins] = await Promise.all([
     fetchSource("DefiLlama · Multi-chain protocols", "https://api.llama.fi/protocols", raw => Array.isArray(raw) ? raw.filter(p => p && typeof p.id === "string" && typeof p.name === "string" && Number.isFinite(p.tvl) && Array.isArray(p.chains)).sort((a,b) => b.tvl - a.tvl).slice(0, 80) : [], "multi-chain-mainnet"),
     fetchSource("CoinGecko · Markets", "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=false", raw => Array.isArray(raw) ? raw.filter(x => x && typeof x.id === "string" && Number.isFinite(x.current_price)).slice(0,20) : [], "global"),
-    fetchSource("DefiLlama · Stablecoins", "https://stablecoins.llama.fi/stablecoins?includePrices=true", raw => { const list = Array.isArray(raw?.peggedAssets) ? raw.peggedAssets : []; return list.filter(x => x && typeof x.id === "string" && typeof x.name === "string").sort((a,b) => (b.circulating?.peggedUSD || 0) - (a.circulating?.peggedUSD || 0)).slice(0,40); })
+    fetchSource("DefiLlama · Stablecoins", "https://stablecoins.llama.fi/stablecoins?includePrices=true", raw => { const list = Array.isArray(raw?.peggedAssets) ? raw.peggedAssets : []; return list.filter(x => x && typeof x.id === "string" && typeof x.name === "string").sort((a,b) => (b.circulating?.peggedUSD || 0) - (a.circulating?.peggedUSD || 0)).slice(0,40); }, "multi-chain-mainnet")
   ]);
   const feeds = { protocols, assets, stablecoins };
   const liveSources = Object.values(feeds).filter(x => x.status === "live").length;
   if (!liveSources) throw new Error("All scheduled data sources are unavailable; no empty snapshot was written.");
   const graph = makeGraph(feeds);
-  const sourceStatus = Object.fromEntries(Object.entries(feeds).map(([key, value]) => [key, { source: value.source, sourceUrl: value.sourceUrl, status: value.status, fetchedAt: value.fetchedAt, latencyMs: value.latencyMs, error: value.error }]));
+  const sourceStatus = Object.fromEntries(Object.entries(feeds).map(([key, value]) => [key, { source: value.source, sourceUrl: value.sourceUrl, networkScope: value.networkScope, status: value.status, fetchedAt: value.fetchedAt, latencyMs: value.latencyMs, error: value.error }]));
   return storeGraph(env.DB, graph, sourceStatus);
 }
 

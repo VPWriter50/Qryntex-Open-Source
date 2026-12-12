@@ -187,6 +187,50 @@ async function captureAndStore(env) {
   return storeGraph(env.DB, graph, sourceStatus);
 }
 
+
+const ADMIN_CATEGORIES = new Set(["projects","fundraising","vcs","articles","airdrops","unlocks","grants","events","sources"]);
+const DEFAULT_SITE_SETTINGS = { companyName:"Qryntex", tagline:"Multi-Chain Crypto Intelligence", email:"qryntexbusiness@gmail.com", x:"https://x.com/QryntexHQ", linkedin:"https://www.linkedin.com/company/qryntex", telegram:"https://t.me/qryntex", website:"https://vpwriter50.github.io/Qryntex-Open-Source/" };
+function parseJson(value, fallback = {}) { try { return value == null ? fallback : JSON.parse(value); } catch { return fallback; } }
+function slugValue(value) { return String(value || "").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80); }
+async function adminIdentity(request, env) {
+  if (!env.FIREBASE_PROJECT_ID || !env.ADMIN_UIDS) return { error:"Admin access is not configured on the server.", status:503 };
+  const authorization = request.headers.get("authorization") || "";
+  if (!authorization.startsWith("Bearer ")) return { error:"Administrator authentication required.", status:401 };
+  try {
+    const identity = await verifyFirebaseIdToken(authorization.slice(7), { projectId:env.FIREBASE_PROJECT_ID, requireVerifiedEmail:true });
+    const allowlist = env.ADMIN_UIDS.split(",").map(value=>value.trim()).filter(Boolean);
+    if (!allowlist.includes(identity.uid)) return { error:"This verified account is not on the Qryntex administrator allowlist.", status:403 };
+    return { identity };
+  } catch {
+    return { error:"A valid, email-verified Qryntex identity is required.", status:401 };
+  }
+}
+async function auditAdmin(db, actor, action, resourceType, resourceId, details = {}) {
+  await db.prepare("INSERT INTO admin_audit_log (id,actor_uid,action,resource_type,resource_id,details_json,created_at) VALUES (?,?,?,?,?,?,?)")
+    .bind(crypto.randomUUID(),actor,action,resourceType,resourceId || null,safeJson(details),new Date().toISOString()).run();
+}
+function recordShape(row) {
+  return { id:row.id, category:row.category, title:row.title, slug:row.slug, summary:row.summary, body:parseJson(row.body_json), sourceUrl:row.source_url, status:row.status, createdAt:row.created_at, updatedAt:row.updated_at };
+}
+async function readJsonBody(request, limit = 100_000) {
+  const length=Number(request.headers.get("content-length")||0);
+  if(length>limit) throw new Error("Payload is too large.");
+  const raw=await request.text();
+  if(new TextEncoder().encode(raw).byteLength>limit) throw new Error("Payload is too large.");
+  try { return JSON.parse(raw); } catch { throw new Error("Invalid JSON."); }
+}
+function validateRecord(input) {
+  if(!input || typeof input!=="object" || !ADMIN_CATEGORIES.has(input.category)) throw new Error("Choose a supported content category.");
+  const title=String(input.title||"").trim(), summary=String(input.summary||"").trim(), slug=slugValue(input.slug||title);
+  if(!title || title.length>160 || !slug) throw new Error("A title between 1 and 160 characters is required.");
+  if(summary.length>1200) throw new Error("Summary exceeds 1,200 characters.");
+  if(input.sourceUrl && (typeof input.sourceUrl!=="string" || !/^https:\/\/[^ ]+/i.test(input.sourceUrl))) throw new Error("Source URL must use HTTPS.");
+  if(!["draft","published","archived"].includes(input.status)) throw new Error("Invalid publication status.");
+  const body=input.body??{};
+  if(!body || typeof body!=="object" || Array.isArray(body) || JSON.stringify(body).length>30_000) throw new Error("Additional fields must be a JSON object under 30 KB.");
+  return { category:input.category,title,slug,summary,sourceUrl:input.sourceUrl||null,status:input.status,body };
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("origin");
@@ -207,6 +251,110 @@ export default {
           const unavailable = message.includes("signing-key service") || message.includes("signing-key response");
           return json({ error: unavailable ? "Identity verification is temporarily unavailable." : "A valid, email-verified Qryntex account is required." }, unavailable ? 503 : 401, { ...cors, "cache-control": "no-store" });
         }
+      }
+
+      if (url.pathname.startsWith("/v1/admin/")) {
+        const auth = await adminIdentity(request, env);
+        if (auth.error) return json({ error:auth.error },auth.status,cors);
+        const actor=auth.identity.uid;
+        if (request.method==="GET" && url.pathname==="/v1/admin/records") {
+          const category=url.searchParams.get("category");
+          const result=category && ADMIN_CATEGORIES.has(category)
+            ? await env.DB.prepare("SELECT * FROM content_records WHERE category=? ORDER BY updated_at DESC LIMIT 500").bind(category).all()
+            : await env.DB.prepare("SELECT * FROM content_records ORDER BY updated_at DESC LIMIT 500").all();
+          return json({records:(result.results||[]).map(recordShape)},200,{...cors,"cache-control":"no-store"});
+        }
+        if (request.method==="POST" && url.pathname==="/v1/admin/records") {
+          let input; try { input=validateRecord(await readJsonBody(request)); } catch(e) { return json({error:e.message},400,cors); }
+          const id=crypto.randomUUID(),now=new Date().toISOString();
+          try {
+            await env.DB.prepare("INSERT INTO content_records (id,category,title,slug,summary,body_json,source_url,status,created_at,updated_at,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+              .bind(id,input.category,input.title,input.slug,input.summary,safeJson(input.body),input.sourceUrl,input.status,now,now,actor).run();
+          } catch(e) { if(String(e).includes("UNIQUE")) return json({error:"That slug is already in use. Change the title."},409,cors); throw e; }
+          await auditAdmin(env.DB,actor,"create","content_record",id,{category:input.category,title:input.title,status:input.status});
+          return json({record:{id,...input,createdAt:now,updatedAt:now}},201,cors);
+        }
+        const recordMatch=url.pathname.match(/^\/v1\/admin\/records\/([a-f0-9-]{36})$/i);
+        if(recordMatch && request.method==="PUT") {
+          let input; try { input=validateRecord(await readJsonBody(request)); } catch(e) { return json({error:e.message},400,cors); }
+          const id=recordMatch[1],now=new Date().toISOString();
+          try {
+            const result=await env.DB.prepare("UPDATE content_records SET category=?,title=?,slug=?,summary=?,body_json=?,source_url=?,status=?,updated_at=?,updated_by=? WHERE id=?")
+              .bind(input.category,input.title,input.slug,input.summary,safeJson(input.body),input.sourceUrl,input.status,now,actor,id).run();
+            if(!result.meta?.changes) return json({error:"Record not found."},404,cors);
+          } catch(e) { if(String(e).includes("UNIQUE")) return json({error:"That slug is already in use."},409,cors); throw e; }
+          await auditAdmin(env.DB,actor,"update","content_record",id,{category:input.category,title:input.title,status:input.status});
+          return json({updated:true,id,updatedAt:now},200,cors);
+        }
+        if(recordMatch && request.method==="DELETE") {
+          const id=recordMatch[1];
+          const existing=await env.DB.prepare("SELECT title,category FROM content_records WHERE id=?").bind(id).first();
+          if(!existing) return json({error:"Record not found."},404,cors);
+          await env.DB.prepare("DELETE FROM content_records WHERE id=?").bind(id).run();
+          await auditAdmin(env.DB,actor,"delete","content_record",id,{category:existing.category,title:existing.title});
+          return json({deleted:true,id},200,cors);
+        }
+        if(request.method==="GET" && url.pathname==="/v1/admin/submissions") {
+          const result=await env.DB.prepare("SELECT * FROM public_submissions ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END,created_at DESC LIMIT 300").all();
+          return json({submissions:(result.results||[]).map(row=>({id:row.id,category:row.category,title:row.title,payload:parseJson(row.payload_json),submitterEmail:row.submitter_email,status:row.status,createdAt:row.created_at,reviewedAt:row.reviewed_at,reviewNote:row.review_note}))},200,{...cors,"cache-control":"no-store"});
+        }
+        const submissionMatch=url.pathname.match(/^\/v1\/admin\/submissions\/([a-f0-9-]{36})$/i);
+        if(submissionMatch && request.method==="PATCH") {
+          let input; try { input=await readJsonBody(request,10_000); } catch(e) { return json({error:e.message},400,cors); }
+          if(!["approved","rejected"].includes(input.status)) return json({error:"Choose approved or rejected."},400,cors);
+          const id=submissionMatch[1],row=await env.DB.prepare("SELECT * FROM public_submissions WHERE id=?").bind(id).first();
+          if(!row) return json({error:"Submission not found."},404,cors);
+          if(row.status!=="pending") return json({error:"This submission has already been reviewed."},409,cors);
+          const now=new Date().toISOString();
+          await env.DB.prepare("UPDATE public_submissions SET status=?,reviewed_at=?,reviewed_by=? WHERE id=?").bind(input.status,now,actor,id).run();
+          if(input.status==="approved") {
+            const payload=parseJson(row.payload_json,{});
+            const title=String(payload.title||row.title).trim().slice(0,160);
+            const slug=slugValue(title)+"-"+id.slice(0,8);
+            await env.DB.prepare("INSERT INTO content_records (id,category,title,slug,summary,body_json,source_url,status,created_at,updated_at,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+              .bind(crypto.randomUUID(),row.category,title,slug,String(payload.summary||"").slice(0,1200),safeJson(payload),typeof payload.sourceUrl==="string" && /^https:\/\//i.test(payload.sourceUrl)?payload.sourceUrl:null,"draft",now,now,actor).run();
+          }
+          await auditAdmin(env.DB,actor,"review_"+input.status,"submission",id,{title:row.title});
+          return json({reviewed:true,status:input.status},200,cors);
+        }
+        if(request.method==="GET" && url.pathname==="/v1/admin/settings") {
+          const result=await env.DB.prepare("SELECT setting_key,value_json FROM site_settings").all();
+          const settings={...DEFAULT_SITE_SETTINGS};
+          for(const row of result.results||[]) settings[row.setting_key]=parseJson(row.value_json);
+          return json({settings},200,{...cors,"cache-control":"no-store"});
+        }
+        if(request.method==="PUT" && url.pathname==="/v1/admin/settings") {
+          let input; try { input=await readJsonBody(request,20_000); } catch(e) { return json({error:e.message},400,cors); }
+          const allowed=["companyName","tagline","email","x","linkedin","telegram","website"];
+          const settings={};
+          for(const key of allowed) {
+            const value=String(input[key]??DEFAULT_SITE_SETTINGS[key]).trim();
+            if(value.length>500) return json({error:"A company setting is too long."},400,cors);
+            if(["x","linkedin","telegram","website"].includes(key) && value && !/^https:\/\/[^ ]+/i.test(value)) return json({error:key+" must be an HTTPS URL."},400,cors);
+            if(key==="email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return json({error:"Enter a valid contact email."},400,cors);
+            settings[key]=value;
+          }
+          const now=new Date().toISOString();
+          for(const [key,value] of Object.entries(settings)) await env.DB.prepare("INSERT INTO site_settings (setting_key,value_json,updated_at,updated_by) VALUES (?,?,?,?) ON CONFLICT(setting_key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at,updated_by=excluded.updated_by")
+            .bind(key,safeJson(value),now,actor).run();
+          await auditAdmin(env.DB,actor,"update","site_settings","company_profile",{keys:allowed});
+          return json({saved:true,settings},200,cors);
+        }
+        if(request.method==="GET" && url.pathname==="/v1/admin/audit") {
+          const result=await env.DB.prepare("SELECT id,actor_uid AS actor,action,resource_type AS resourceType,resource_id AS resourceId,details_json AS detailsJson,created_at AS createdAt FROM admin_audit_log ORDER BY created_at DESC LIMIT 200").all();
+          return json({events:(result.results||[]).map(row=>({...row,details:parseJson(row.detailsJson),detailsJson:undefined}))},200,{...cors,"cache-control":"no-store"});
+        }
+        return json({error:"Admin route not found."},404,cors);
+      }
+      if(request.method==="POST" && url.pathname==="/v1/submissions") {
+        let input; try { input=await readJsonBody(request,10_000); } catch(e) { return json({error:e.message},400,cors); }
+        const category=input?.category,title=String(input?.title||"").trim(),payload=input?.payload??input;
+        if(!ADMIN_CATEGORIES.has(category) || !title || title.length>160 || !payload || typeof payload!=="object" || Array.isArray(payload)) return json({error:"A supported category, title and structured submission are required."},400,cors);
+        const email=typeof input.submitterEmail==="string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.submitterEmail)?input.submitterEmail.slice(0,254):null;
+        const id=crypto.randomUUID(),now=new Date().toISOString();
+        await env.DB.prepare("INSERT INTO public_submissions (id,category,title,payload_json,submitter_email,status,created_at) VALUES (?,?,?,?,?,'pending',?)")
+          .bind(id,category,title,safeJson(payload),email,now).run();
+        return json({accepted:true,id,status:"pending",message:"Submission received for administrator review."},201,cors);
       }
       if (request.method === "GET" && url.pathname === "/health") {
         await env.DB.prepare("SELECT 1 AS ok").first();

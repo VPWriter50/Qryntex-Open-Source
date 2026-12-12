@@ -12,8 +12,8 @@ compatibility_date = "2026-12-12"
 
 [vars]
 ALLOWED_ORIGINS = "https://vpwriter50.github.io,http://localhost:5173"
-# Replace only after creating the dedicated Firebase Spark project.
-FIREBASE_PROJECT_ID = "REPLACE_WITH_QRYNTEX_FIREBASE_PROJECT_ID"
+# Firebase project ID is public configuration, not a secret.
+FIREBASE_PROJECT_ID = "qryntex-767a7"
 
 [[d1_databases]]
 binding = "DB"

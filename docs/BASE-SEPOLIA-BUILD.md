@@ -1,41 +1,67 @@
 # Base build: Sepolia first
 
-Qryntex's first on-chain component is a minimal evidence-commitment anchor. It is intended to make a later research record tamper-evident without placing research content, personal data, or confidential source material on-chain.
+Qryntex is now building and testing its first on-chain component on Base. The current stage is a testnet deployment and integration workflow, not a production launch.
 
-## Current implementation
+## Network boundaries
+
+- Base Sepolia: chain ID `84532` (`0x14a34`), RPC `https://sepolia.base.org`, explorer `https://sepolia-explorer.base.org`.
+- Base Mainnet: chain ID `8453` (`0x2105`), RPC `https://mainnet.base.org`, explorer `https://basescan.org`.
+- The deployment script hard-reverts unless the connected chain ID is exactly 84532.
+- Never use a mainnet private key for testnet development. Never commit private keys, seed phrases or RPC credentials.
+
+## EvidenceAnchor
 
 - Contract: `contracts/src/EvidenceAnchor.sol`
 - Tests: `contracts/test/EvidenceAnchor.t.sol`
-- Toolchain: Foundry, Solidity 0.8.24
-- Network target for initial deployment: Base Sepolia
-- Chain ID: `84532` (`0x14a34`)
-- RPC: `https://sepolia.base.org`
-- Explorer: `https://sepolia-explorer.base.org`
+- Deployment script: `contracts/script/DeployEvidenceAnchor.s.sol`
+- Solidity: 0.8.24; Foundry.
+- The contract accepts non-zero evidence and source hashes, records the submitter and timestamp, emits an indexed event, and rejects duplicate evidence hashes.
 
-The contract accepts a non-zero evidence hash and source-metadata hash, records the submitter and block timestamp, and emits an indexed event. A commitment can only be anchored once.
+A blockchain commitment proves that a hash was submitted by a wallet and recorded on a chain. It does not prove the underlying evidence is true, authentic, safe, audited or legally sufficient.
 
-## Trust and privacy boundaries
-
-An on-chain hash proves only that a particular commitment was submitted by an address and recorded at a particular chain time. It does **not** establish that the source is authentic, that the evidence is accurate, or that a research conclusion is true.
-
-- Hash a canonical, versioned serialization off-chain.
-- Include a random salt in commitments where low-entropy content could be guessed.
-- Never publish personal data, private documents, API keys, or confidential source material.
-- Keep the source document and full provenance off-chain; publish only the commitment hashes.
-- Do not treat a successful transaction as an audit, verification, legal conclusion, or endorsement.
-
-## Test and promotion policy
-
-1. Run the Foundry test suite and static checks.
-2. Deploy only to Base Sepolia using a dedicated test wallet and test ETH.
-3. Verify the deployed bytecode and exercise writes, reads, events, duplicate handling, and failure cases.
-4. Review contract design, deployment artifacts, gas behavior, and operational controls.
-5. Mainnet deployment is a separate release decision requiring explicit human approval. No mainnet signing or deployment is enabled by this repository's CI.
-
-## Local commands
+## Automated tests
 
 ```sh
 forge test -vvv
 ```
 
-For a later Base Sepolia deployment, configure `BASE_SEPOLIA_RPC_URL` and a dedicated test-only `DEPLOYER_PRIVATE_KEY` in a secure local environment. Never commit secrets or use a mainnet key for testnet work. No deployment has been performed by this change.
+The CI suite currently covers successful anchoring, zero evidence hash, zero source hash and duplicate prevention.
+
+## Testnet deployment (manual, wallet-owner controlled)
+
+1. Install Foundry and obtain Base Sepolia test ETH from a faucet you trust.
+2. Create a dedicated test-only wallet. Do not use a wallet holding real assets.
+3. Set the testnet RPC and test-only key in your local shell; do not put either secret in source control:
+
+```sh
+export BASE_SEPOLIA_RPC_URL="https://sepolia.base.org"
+export DEPLOYER_PRIVATE_KEY="0x<TESTNET-ONLY-PRIVATE-KEY>"
+```
+
+4. Run the deployment script, explicitly targeting Base Sepolia:
+
+```sh
+forge script contracts/script/DeployEvidenceAnchor.s.sol:DeployEvidenceAnchor \
+  --rpc-url "$BASE_SEPOLIA_RPC_URL" \
+  --broadcast -vvvv
+```
+
+The script checks `block.chainid == 84532` before reading the key or broadcasting. Review the deployed address and transaction receipt in the Base Sepolia explorer. Keep the deployment address and transaction hash in your own release record.
+
+## Browser wallet integration
+
+The Qryntex Base Developer Lab supports a user-controlled EIP-1193 wallet connection, chain switching to Base Sepolia, browser-side salted SHA-256 commitments and an explicit `eth_sendTransaction` call to the configured EvidenceAnchor address. The wallet must show and approve the transaction. The browser sends only two 32-byte hashes to the contract; the evidence text and source reference remain in the browser.
+
+The app's local transaction proof is not a substitute for checking the receipt. Confirm transaction status, destination contract, event log and chain ID on the explorer before treating an anchor as confirmed.
+
+## Privacy and integrity
+
+- Never anchor personal data, private documents, API keys, confidential material or low-entropy secrets.
+- Use a fresh random salt to reduce guessing attacks against low-entropy evidence.
+- Preserve the salt and canonical evidence representation separately; without them, the commitment cannot be reproduced.
+- Keep original source documents and provenance off-chain.
+- Hashes are not encryption. Do not assume an opaque hash makes sensitive content safe to publish.
+
+## Mainnet promotion gate
+
+Mainnet is a separate release decision. It requires a reviewed contract, reproducible deployment artifact, independent security review appropriate to the risk, tested monitoring and recovery procedures, and explicit human approval. No mainnet deployment, signing, or transaction is enabled by this development workflow.

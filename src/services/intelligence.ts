@@ -1,0 +1,97 @@
+export type FeedStatus = "live" | "unavailable";
+export type Feed<T> = {
+  data: T;
+  status: FeedStatus;
+  source: string;
+  fetchedAt: string | null;
+  latencyMs: number | null;
+  error: string | null;
+};
+
+export type MarketAsset = {
+  id: string; name: string; symbol: string; image: string;
+  current_price: number; market_cap: number; total_volume: number;
+  price_change_percentage_24h: number | null;
+};
+export type Protocol = {
+  id: string; name: string; symbol?: string; category?: string;
+  chains: string[]; tvl: number; change_1d?: number; change_7d?: number;
+  url?: string; slug?: string;
+};
+export type DexPair = {
+  chainId: string; dexId: string; url: string; pairAddress: string;
+  baseToken: { address: string; name: string; symbol: string };
+  quoteToken: { address: string; name: string; symbol: string };
+  priceUsd?: string; liquidity?: { usd?: number };
+  volume?: { h24?: number }; priceChange?: { h24?: number };
+};
+export type ChainTvl = { name: string; tvl: number; gecko_id?: string; tokenSymbol?: string };
+export type Stablecoin = {
+  id: string; name: string; symbol: string; price?: number;
+  circulating?: { peggedUSD?: number }; chains?: string[];
+};
+
+async function request<T>(url: string, timeoutMs = 10000): Promise<T> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { signal: controller.signal, headers: { accept: "application/json" } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json() as T;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+export async function loadFeed<T>(source: string, url: string, map: (raw: unknown) => T): Promise<Feed<T>> {
+  const start = performance.now();
+  try {
+    const raw = await request<unknown>(url);
+    return { data: map(raw), status: "live", source, fetchedAt: new Date().toISOString(), latencyMs: Math.round(performance.now() - start), error: null };
+  } catch (error) {
+    return { data: map(null), status: "unavailable", source, fetchedAt: null, latencyMs: Math.round(performance.now() - start), error: error instanceof Error ? error.message : "Source unavailable" };
+  }
+}
+
+const empty = <T,>(value: T) => (_raw: unknown): T => value;
+
+export const fetchGlobal = () => loadFeed("CoinGecko · Global", "https://api.coingecko.com/api/v3/global", (raw) => {
+  const d = (raw as { data?: { total_market_cap?: { usd?: number }; total_volume?: { usd?: number }; market_cap_percentage?: { btc?: number }; market_cap_change_percentage_24h_usd?: number } } | null)?.data;
+  return d ? { marketCap: d.total_market_cap?.usd ?? null, volume: d.total_volume?.usd ?? null, btcDominance: d.market_cap_percentage?.btc ?? null, change24h: d.market_cap_change_percentage_24h_usd ?? null } : null;
+});
+export const fetchCoins = () => loadFeed<MarketAsset[]>("CoinGecko · Markets", "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&sparkline=false", (raw) => Array.isArray(raw) ? raw as MarketAsset[] : []);
+export const fetchProtocols = () => loadFeed<Protocol[]>("DefiLlama · Protocols", "https://api.llama.fi/protocols", (raw) => Array.isArray(raw) ? (raw as Protocol[]).filter(p => Array.isArray(p.chains) && p.chains.some(c => c.toLowerCase() === "base") && typeof p.tvl === "number").sort((a,b) => b.tvl-a.tvl).slice(0, 100) : []);
+export const fetchChains = () => loadFeed<ChainTvl[]>("DefiLlama · Chains", "https://api.llama.fi/v2/chains", (raw) => Array.isArray(raw) ? raw as ChainTvl[] : []);
+export const fetchPairs = () => loadFeed<DexPair[]>("DEX Screener · Base pairs", "https://api.dexscreener.com/latest/dex/search?q=base", (raw) => {
+  const pairs = (raw as { pairs?: DexPair[] } | null)?.pairs ?? [];
+  return pairs.filter(p => p.chainId?.toLowerCase() === "base").sort((a,b) => (b.liquidity?.usd ?? 0)-(a.liquidity?.usd ?? 0)).slice(0, 30);
+});
+export const fetchStablecoins = () => loadFeed<Stablecoin[]>("DefiLlama · Stablecoins", "https://stablecoins.llama.fi/stablecoins?includePrices=true", (raw) => {
+  const assets = (raw as { peggedAssets?: Stablecoin[] } | null)?.peggedAssets ?? [];
+  return assets.filter(a => (a.chains ?? []).some(c => c.toLowerCase() === "base")).sort((a,b) => (b.circulating?.peggedUSD ?? 0)-(a.circulating?.peggedUSD ?? 0)).slice(0, 30);
+});
+
+export type BaseNetwork = { chainId: number; blockNumber: number; gasGwei: number; blockTimestamp: string; latencyMs: number };
+async function rpc<T>(method: string, params: unknown[] = []): Promise<T> {
+  const response = await fetch("https://sepolia.base.org", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw new Error(`Base Sepolia RPC HTTP ${response.status}`);
+  const json = await response.json() as { result?: T; error?: { message?: string } };
+  if (json.error) throw new Error(json.error.message || "RPC error");
+  if (json.result === undefined) throw new Error("RPC returned no result");
+  return json.result;
+}
+export const fetchBaseNetwork = async (): Promise<Feed<BaseNetwork | null>> => {
+  const start = performance.now();
+  try {
+    const [chainHex, blockHex, gasHex] = await Promise.all([rpc<string>("eth_chainId"), rpc<string>("eth_blockNumber"), rpc<string>("eth_gasPrice")]);
+    if (Number.parseInt(chainHex, 16) !== 84532) throw new Error("RPC chain ID mismatch; expected Base Sepolia 84532");
+    const block = await rpc<{ timestamp: string }>("eth_getBlockByNumber", [blockHex, false]);
+    return { data: { chainId: 84532, blockNumber: Number.parseInt(blockHex, 16), gasGwei: Number(BigInt(gasHex))/1e9, blockTimestamp: new Date(Number.parseInt(block.timestamp, 16)*1000).toISOString(), latencyMs: Math.round(performance.now()-start) }, status: "live", source: "Base · Public Sepolia RPC", fetchedAt: new Date().toISOString(), latencyMs: Math.round(performance.now()-start), error: null };
+  } catch (error) {
+    return { data: null, status: "unavailable", source: "Base · Public Sepolia RPC", fetchedAt: null, latencyMs: Math.round(performance.now()-start), error: error instanceof Error ? error.message : "RPC unavailable" };
+  }
+};

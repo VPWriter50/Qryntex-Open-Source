@@ -15,6 +15,20 @@ Network diagnostics, contract inspection, event discovery, token/wallet risk evi
 ## Traders and advanced users
 Market/liquidity monitoring, token/pool discovery, watchlists, risk signals and cross-chain context. Potential models: premium dashboards, alerts, advanced filters and professional exports.
 
+## DeFi, stablecoin and RWA use cases
+
+### DeFi capital and risk intelligence
+Compare lending utilization, collateral quality, liquidity depth, pool concentration, yield composition, emissions, liquidation conditions, oracle dependencies and protocol admin controls. Customers: funds, treasury teams, professional users and protocol operators. Potential revenue: Pro screening, portfolio monitoring, team risk workspaces and commissioned research.
+
+### Stablecoin business intelligence
+Map issuer and reserve evidence, chain distribution, transfer/payment activity, redemption access, liquidity venues, peg deviations, freeze/blacklist controls and settlement corridors. Customers: payment companies, fintechs, exchanges, funds, foundations and stablecoin issuers. Potential revenue: issuer/chain analytics, payment corridor research, institutional monitoring and APIs where source rights allow.
+
+### RWA market intelligence
+Discover tokenized treasuries, private credit, commodities, real estate and funds; connect issuer, legal vehicle, custodian, asset evidence, valuation, redemption terms, eligibility and on-chain contracts. Customers: asset managers, fintechs, funds, RWA issuers and ecosystem teams. Potential revenue: product/issuer directories, diligence reports, institutional workspaces and ecosystem research. Legal rights and backing claims require primary evidence and jurisdiction-aware review.
+
+### Cross-chain intelligence
+Track project deployments, liquidity and canonical/bridged asset lineage across networks while keeping chain-specific records distinct. Customers: funds, foundations, infrastructure providers and developers. Potential revenue: cross-chain research, deployment monitoring and data access.
+
 ## Monetization principles
 - Never sell rankings or risk scores without transparent methodology and disclosure.
 - Sponsored listings must be visibly labelled.

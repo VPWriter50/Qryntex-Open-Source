@@ -53,7 +53,6 @@ export async function loadFeed<T>(source: string, url: string, map: (raw: unknow
   }
 }
 
-const empty = <T,>(value: T) => (_raw: unknown): T => value;
 
 export const fetchGlobal = () => loadFeed("CoinGecko · Global", "https://api.coingecko.com/api/v3/global", (raw) => {
   const d = (raw as { data?: { total_market_cap?: { usd?: number }; total_volume?: { usd?: number }; market_cap_percentage?: { btc?: number }; market_cap_change_percentage_24h_usd?: number } } | null)?.data;

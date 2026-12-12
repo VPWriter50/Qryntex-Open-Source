@@ -65,3 +65,38 @@ The app's local transaction proof is not a substitute for checking the receipt. 
 ## Mainnet promotion gate
 
 Mainnet is a separate release decision. It requires a reviewed contract, reproducible deployment artifact, independent security review appropriate to the risk, tested monitoring and recovery procedures, and explicit human approval. No mainnet deployment, signing, or transaction is enabled by this development workflow.
+
+
+## Qryntex Test Token (QRYN) deployment profile
+
+The optional test-token script is `contracts/script/DeployQryntexTestToken.s.sol`. It refuses to broadcast unless the RPC reports Base Sepolia chain ID `84532`.
+
+The default test profile is:
+
+| Setting | Default |
+|---|---:|
+| Token name | Qryntex Test Token |
+| Symbol | QRYN |
+| Decimals | 18 |
+| Initial supply | 1,000,000 QRYN |
+| Maximum supply | 10,000,000 QRYN |
+
+Only `DEPLOYER_PRIVATE_KEY` is mandatory. The remaining settings can be overridden locally if you intentionally need a separate test instance:
+
+```sh
+export BASE_SEPOLIA_RPC_URL="https://sepolia.base.org"
+export DEPLOYER_PRIVATE_KEY="0x<TESTNET-ONLY-PRIVATE-KEY>"
+# Optional overrides:
+# export TOKEN_NAME="Qryntex Test Token"
+# export TOKEN_SYMBOL="QRYN"
+# export TOKEN_INITIAL_SUPPLY=1000000
+# export TOKEN_MAX_SUPPLY=10000000
+
+forge script contracts/script/DeployQryntexTestToken.s.sol:DeployQryntexTestToken \
+  --rpc-url "$BASE_SEPOLIA_RPC_URL" \
+  --broadcast -vvvv
+```
+
+The script checks the chain ID before reading the key, requires a non-zero key, validates the initial supply against the cap, and checks that converting whole-token supply values to 18-decimal base units cannot overflow. Keep the private key in your local shell environment only; never paste it into ChatGPT, GitHub issues, source files or logs.
+
+**Deployment remains a deliberate manual action.** Qryntex has not deployed QRYN by merging this code. Use a dedicated disposable test wallet and obtain test ETH from a faucet you independently trust. A QRYN Base Sepolia token is a valueless test asset only; it has no promised redemption, market, liquidity, governance rights or investment utility. Do not sell it, market it as an investment or imply it is a mainnet token.

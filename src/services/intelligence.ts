@@ -134,3 +134,18 @@ export async function lookupSepoliaTransaction(input: string): Promise<SepoliaTr
   const status = !receipt ? "pending" : receipt.status === "0x1" ? "success" : "reverted";
   return { hash: tx.hash, from: tx.from, to: tx.to, valueEth: (Number(BigInt(tx.value))/1e18).toFixed(8), nonce: Number.parseInt(tx.nonce,16), blockNumber: tx.blockNumber ? Number.parseInt(tx.blockNumber,16) : null, gas: BigInt(tx.gas).toString(), gasPriceGwei: tx.gasPrice ? (Number(BigInt(tx.gasPrice))/1e9).toFixed(5) : null, status, transactionIndex: receipt?.transactionIndex ? Number.parseInt(receipt.transactionIndex,16) : null };
 }
+
+
+export type SepoliaReadCall = { to: string; calldata: string; returnData: string; returnedBytes: number; calledAt: string };
+export async function callSepoliaContract(input: { to: string; calldata: string }): Promise<SepoliaReadCall> {
+  const to = input.to.trim();
+  const calldata = input.calldata.trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(to)) throw new Error("Enter a valid 20-byte contract address.");
+  if (!/^0x(?:[a-fA-F0-9]{2})*$/.test(calldata) || calldata.length < 10) throw new Error("Enter 0x followed by valid even-length hex calldata, including a 4-byte function selector.");
+  const chainHex = await rpc<string>("eth_chainId");
+  const chainId = Number.parseInt(chainHex, 16);
+  if (chainId !== BASE_NETWORKS.sepolia.chainId) throw new Error(`Network safety check failed: expected Base Sepolia (${BASE_NETWORKS.sepolia.chainId}), received ${chainId}.`);
+  const returnData = await rpc<string>("eth_call", [{ to, data: calldata }, "latest"]);
+  if (!/^0x(?:[a-fA-F0-9]{2})*$/.test(returnData)) throw new Error("RPC returned malformed call data.");
+  return { to, calldata, returnData, returnedBytes: Math.max(0,(returnData.length-2)/2), calledAt: new Date().toISOString() };
+}

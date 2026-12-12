@@ -79,3 +79,13 @@ test("keeps global, multi-chain mainnet and Base mainnet scopes distinct", () =>
   assert.equal(ethereum.network.environment, "mainnet");
   assert.equal(ethereum.network.namespace, "provider");
 });
+
+test("protected identity endpoint refuses unconfigured identity projects", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/me"), {});
+  assert.equal(response.status, 503);
+});
+
+test("protected identity endpoint requires a bearer token", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/me"), { FIREBASE_PROJECT_ID: "qryntex-test-project" });
+  assert.equal(response.status, 401);
+});

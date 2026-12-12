@@ -235,7 +235,7 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("origin");
     if (!allowedOrigin(origin, env.ALLOWED_ORIGINS)) return json({ error: "Origin is not allowed." }, 403);
-    const cors = origin ? { "access-control-allow-origin": origin, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "Content-Type,Authorization", "access-control-max-age": "86400", "vary": "Origin" } : {};
+    const cors = origin ? { "access-control-allow-origin": origin, "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "Content-Type,Authorization", "access-control-max-age": "86400", "vary": "Origin" } : {};
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
     try {

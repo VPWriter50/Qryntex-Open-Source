@@ -10,7 +10,10 @@ The ambition is larger than a market dashboard: Qryntex will connect market stru
 - Global market and asset data from CoinGecko public endpoints.
 - Base mainnet protocol and TVL discovery through DefiLlama.
 - Base DEX pair discovery through DEX Screener.
-- Stablecoin footprint discovery through DefiLlama.
+- Base yield-pool discovery through DefiLlama, with reported APY and TVL labelled as variable provider observations.
+- Cross-chain stablecoin supply, chain footprint and reported market-price observations through DefiLlama.
+- Cross-chain RWA protocol candidate discovery from provider categories and names; candidates are not verified asset-backed products.
+- DeFi, stablecoin and RWA business-workflow discovery for treasury, payments, settlement, tokenized funds and due diligence.
 - Read-only Base Sepolia RPC diagnostics: chain ID, latest block, gas estimate, block timestamp, and latency.
 - Per-provider live/unavailable status, timestamps, latency, and errors.
 - Explicit separation between Base Sepolia testnet diagnostics and Base mainnet ecosystem/market data.
@@ -32,7 +35,9 @@ The public Base RPC is rate-limited and intended for development/light usage.
 
 Market Intelligence · Ecosystem Intelligence · Project Intelligence · Capital Intelligence · DeFi Intelligence · Stablecoin Intelligence · RWA Intelligence · Multi-chain Intelligence · On-Chain Intelligence · Research Intelligence · Security Intelligence · Developer Tools.
 
-All divisions share a Data Quality & Verification Centre for provenance, freshness, confidence, coverage, duplicates, conflicts, and source health.\n\nSee `docs/DEFI-RWA-STABLECOIN-STRATEGY.md`, `docs/MULTICHAIN-ARCHITECTURE.md`, and `docs/FINANCIAL-USE-CASES.md` for the business and data architecture. RWA protocol matches are discovery candidates only; issuer, legal, custody, backing and redemption evidence must be independently verified.
+All divisions share a Data Quality & Verification Centre for provenance, freshness, confidence, coverage, duplicates, conflicts, and source health.
+
+See `docs/DEFI-RWA-STABLECOIN-STRATEGY.md`, `docs/MULTICHAIN-ARCHITECTURE.md`, and `docs/FINANCIAL-USE-CASES.md` for the business and data architecture. RWA protocol matches are discovery candidates only; issuer, legal, custody, backing and redemption evidence must be independently verified.
 
 ## Local development
 

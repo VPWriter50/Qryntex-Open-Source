@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Activity, ArrowUpRight, BarChart3, Blocks, BookOpen, Check, CircleAlert, CircleCheck, Clock3, Compass, Database, ExternalLink, Eye, Globe2, Layers3, Menu, RefreshCw, Search, ShieldCheck, Sparkles, Wallet, X, Zap } from "lucide-react";
+import { Activity, ArrowUpRight, BarChart3, Blocks, BookOpen, CircleAlert, CircleCheck, Clock3, Compass, Database, ExternalLink, Eye, Globe2, Layers3, Menu, RefreshCw, Search, ShieldCheck, Sparkles, Wallet, X, Zap } from "lucide-react";
 import { fetchBaseNetwork, fetchChains, fetchCoins, fetchGlobal, fetchPairs, fetchProtocols, fetchStablecoins, type Feed, type MarketAsset, type Protocol, type DexPair, type ChainTvl, type Stablecoin, type BaseNetwork } from "./services/intelligence";
 type Page = "overview"|"markets"|"ecosystem"|"defi"|"projects"|"security"|"developer"|"research"|"quality";
 type GlobalData = {marketCap:number|null;volume:number|null;btcDominance:number|null;change24h:number|null}|null;

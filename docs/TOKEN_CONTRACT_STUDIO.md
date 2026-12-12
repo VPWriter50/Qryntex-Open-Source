@@ -55,3 +55,22 @@ The Token & Contract Studio now includes three additional read/record workflows:
 The inspector treats owner() as optional because it is not part of the standard ERC-20 interface. Tokens that do not expose owner() can still be read; owner-only mint controls remain disabled unless ownership is explicitly returned and matches the connected wallet.
 
 Explorer dependency: Base Sepolia Blockscout (https://base-sepolia.blockscout.com/). Its API is a third-party read/indexing service; Qryntex falls back to an “unavailable” status rather than treating an explorer outage as proof that a contract is unverified.
+
+
+## Qryntex test token profile
+
+The canonical community test profile is **Qryntex Test Token (QRYN)** on Base Sepolia:
+
+| Parameter | Test profile |
+|---|---:|
+| Name | Qryntex Test Token |
+| Symbol | QRYN |
+| Decimals | 18 |
+| Initial supply | 1,000,000 QRYN |
+| Maximum supply | 10,000,000 QRYN |
+| Initial recipient | Deploying test wallet |
+| Network | Base Sepolia (84532) |
+
+These are test configuration values only. QRYN on Base Sepolia has no promised monetary value, redemption, market, liquidity, governance rights or investment utility. It must not be represented as a mainnet asset or offered for sale. A separate contract deployment creates a separate test-token instance; do not assume different instances are interchangeable.
+
+The existing generic deployment script accepts different test-only name, symbol, initial supply and cap values through local environment variables. Keep all private-key material outside source control and ChatGPT. Do not deploy until you have reviewed the source, tests, deployment address and testnet wallet yourself.

@@ -66,3 +66,20 @@ export const fetchBaseNetwork = async (): Promise<Feed<BaseNetwork | null>> => {
     return { data: null, status: "unavailable", source: "Base · Public Sepolia RPC", sourceUrl: BASE_NETWORKS.sepolia.rpcUrl, networkScope: "base-sepolia", fetchedAt: null, latencyMs: Math.round(performance.now()-start), error: error instanceof Error ? error.message : "RPC unavailable" };
   }
 };
+
+export type SepoliaAddressInspection = { address: string; balanceEth: string; transactionCount: number; codeBytes: number; isContract: boolean; chainId: number; inspectedAt: string };
+export async function inspectSepoliaAddress(input: string): Promise<SepoliaAddressInspection> {
+  const address = input.trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(address)) throw new Error("Enter a valid 20-byte EVM address (0x followed by 40 hexadecimal characters).");
+  const chainHex = await rpc<string>("eth_chainId");
+  const chainId = Number.parseInt(chainHex, 16);
+  if (chainId !== BASE_NETWORKS.sepolia.chainId) throw new Error(`Network safety check failed: expected Base Sepolia (${BASE_NETWORKS.sepolia.chainId}), received ${chainId}.`);
+  const [balanceHex, nonceHex, code] = await Promise.all([
+    rpc<string>("eth_getBalance", [address, "latest"]),
+    rpc<string>("eth_getTransactionCount", [address, "latest"]),
+    rpc<string>("eth_getCode", [address, "latest"])
+  ]);
+  const balance = Number(BigInt(balanceHex)) / 1e18;
+  const codeBytes = code === "0x" ? 0 : Math.max(0, (code.length - 2) / 2);
+  return { address, balanceEth: balance.toFixed(8), transactionCount: Number.parseInt(nonceHex, 16), codeBytes, isContract: codeBytes > 0, chainId, inspectedAt: new Date().toISOString() };
+}

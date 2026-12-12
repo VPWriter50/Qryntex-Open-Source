@@ -35,6 +35,7 @@ export function validateGraph(graph) {
   const evidenceIds = new Set();
   for (const item of evidence) {
     if (!item || typeof item.id !== "string" || !item.id.trim() || typeof item.providerId !== "string" || typeof item.providerName !== "string" || typeof item.sourceUrl !== "string" || !/^https:\/\/[^ ]+/i.test(item.sourceUrl) || !Number.isFinite(Date.parse(item.retrievedAt))) throw new Error("Evidence requires an ID, provider, HTTPS source URL and valid retrieval timestamp.");
+    if (item.networkScope != null && !["global","multi-chain-mainnet","base-mainnet","base-sepolia"].includes(item.networkScope)) throw new Error("Evidence has an unsupported network scope.");
     if (evidenceIds.has(item.id)) throw new Error("Duplicate evidence ID: " + item.id);
     evidenceIds.add(item.id);
   }
@@ -76,8 +77,8 @@ async function storeGraph(db, rawGraph, sourceStatus = {}) {
   ).bind(id, item.canonicalId, item.kind, item.displayName, safeJson(item.network), item.address ?? null, item.underlyingEntityId ?? null));
 
   for (const item of graph.evidence) statements.push(db.prepare(
-    "INSERT INTO evidence (snapshot_id, id, provider_id, provider_name, source_url, retrieved_at, provider_observed_at, network_json, status, confidence, methodology, limitations_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-  ).bind(id, item.id, item.providerId, item.providerName, item.sourceUrl, item.retrievedAt, item.providerObservedAt ?? null, safeJson(item.network), item.status || "unverified", item.confidence || "low", item.methodology ?? null, safeJson(item.limitations ?? [])));
+    "INSERT INTO evidence (snapshot_id, id, provider_id, provider_name, source_url, retrieved_at, provider_observed_at, network_json, network_scope, status, confidence, methodology, limitations_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, item.id, item.providerId, item.providerName, item.sourceUrl, item.retrievedAt, item.providerObservedAt ?? null, safeJson(item.network), item.networkScope ?? "unknown", item.status || "unverified", item.confidence || "low", item.methodology ?? null, safeJson(item.limitations ?? [])));
 
   for (const item of graph.claims) statements.push(db.prepare(
     "INSERT INTO claims (snapshot_id, id, subject_entity_id, predicate, object_value_json, unit, currency, as_of, evidence_ids_json, analysis_only) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
@@ -107,22 +108,22 @@ async function latestGraph(db) {
     graph: {
       generatedAt: snapshot.captured_at,
       entities: (entityRows.results || []).map(x => ({ kind: x.kind, canonicalId: x.canonical_id, displayName: x.display_name, ...(parse(x.network_json) ? { network: parse(x.network_json) } : {}), ...(x.address ? { address: x.address } : {}), ...(x.underlying_entity_id ? { underlyingEntityId: x.underlying_entity_id } : {}) })),
-      evidence: (evidenceRows.results || []).map(x => ({ id: x.id, providerId: x.provider_id, providerName: x.provider_name, sourceUrl: x.source_url, retrievedAt: x.retrieved_at, ...(x.provider_observed_at ? { providerObservedAt: x.provider_observed_at } : {}), ...(parse(x.network_json) ? { network: parse(x.network_json) } : {}), status: x.status, confidence: x.confidence, ...(x.methodology ? { methodology: x.methodology } : {}), limitations: parse(x.limitations_json, []) })),
+      evidence: (evidenceRows.results || []).map(x => ({ id: x.id, providerId: x.provider_id, providerName: x.provider_name, sourceUrl: x.source_url, retrievedAt: x.retrieved_at, ...(x.provider_observed_at ? { providerObservedAt: x.provider_observed_at } : {}), ...(parse(x.network_json) ? { network: parse(x.network_json) } : {}), ...(x.network_scope && x.network_scope !== "unknown" ? { networkScope: x.network_scope } : {}), status: x.status, confidence: x.confidence, ...(x.methodology ? { methodology: x.methodology } : {}), limitations: parse(x.limitations_json, []) })),
       claims: (claimRows.results || []).map(x => ({ id: x.id, subjectEntityId: x.subject_entity_id, predicate: x.predicate, objectValue: parse(x.object_value_json), ...(x.unit ? { unit: x.unit } : {}), ...(x.currency ? { currency: x.currency } : {}), asOf: x.as_of, evidenceIds: parse(x.evidence_ids_json, []), ...(x.analysis_only ? { analysisOnly: true } : {}) })),
       relationships: (relationshipRows.results || []).map(x => ({ id: x.id, fromEntityId: x.from_entity_id, relation: x.relation, toEntityId: x.to_entity_id, evidenceIds: parse(x.evidence_ids_json, []) }))
     }
   };
 }
 
-async function fetchSource(name, url, map) {
+async function fetchSource(name, url, map, networkScope) {
   const started = Date.now();
   try {
     const response = await fetch(url, { headers: { accept: "application/json", "user-agent": "Qryntex-Intelligence/2.0" }, signal: AbortSignal.timeout(12_000) });
     if (!response.ok) throw new Error("HTTP " + response.status);
     const raw = await response.json();
-    return { data: map(raw), status: "live", source: name, sourceUrl: url, fetchedAt: new Date().toISOString(), latencyMs: Date.now() - started, error: null };
+    return { data: map(raw), status: "live", source: name, sourceUrl: url, networkScope, fetchedAt: new Date().toISOString(), latencyMs: Date.now() - started, error: null };
   } catch (error) {
-    return { data: [], status: "unavailable", source: name, sourceUrl: url, fetchedAt: null, latencyMs: Date.now() - started, error: error instanceof Error ? error.message : "Source unavailable" };
+    return { data: [], status: "unavailable", source: name, sourceUrl: url, networkScope, fetchedAt: null, latencyMs: Date.now() - started, error: error instanceof Error ? error.message : "Source unavailable" };
   }
 }
 
@@ -131,7 +132,7 @@ function makeGraph(feeds) {
   const addEvidence = (feed, providerId) => {
     if (feed.status !== "live" || !feed.fetchedAt) return null;
     const id = "evidence:" + providerId + ":" + feed.fetchedAt;
-    evidence.push({ id, providerId, providerName: feed.source, sourceUrl: feed.sourceUrl, retrievedAt: feed.fetchedAt, status: "unverified", confidence: "medium", methodology: "Scheduled public-provider capture by Qryntex; no independent corroboration performed.", limitations: ["Provider-reported data; field-level accuracy is not independently verified.", "Historical record reflects the provider response at retrieval time."] });
+    evidence.push({ id, providerId, providerName: feed.source, sourceUrl: feed.sourceUrl, retrievedAt: feed.fetchedAt, networkScope: feed.networkScope, status: "unverified", confidence: "medium", methodology: "Scheduled public-provider capture by Qryntex; no independent corroboration performed.", limitations: ["Provider-reported data; field-level accuracy is not independently verified.", "Historical record reflects the provider response at retrieval time."] });
     return id;
   };
   const protocolEvidence = addEvidence(feeds.protocols, "defillama-protocols");
@@ -144,8 +145,8 @@ function makeGraph(feeds) {
       entities.push({ kind: "network", canonicalId: id, displayName: "Base", network: { namespace: "eip155", chainId: "8453", name: "Base", environment: "mainnet" } });
       return id;
     }
-    const id = "network:offchain:" + encodeURIComponent(("defillama-chain:" + label).toLowerCase());
-    entities.push({ kind: "network", canonicalId: id, displayName: label, network: { namespace: "offchain", chainId: "defillama:" + label.toLowerCase(), name: label, environment: "offchain" } });
+    const id = "network:provider:" + encodeURIComponent(("defillama-chain:" + label).toLowerCase());
+    entities.push({ kind: "network", canonicalId: id, displayName: label, network: { namespace: "provider", chainId: "defillama:" + label.toLowerCase(), name: label, environment: "mainnet" } });
     return id;
   };
   if (protocolEvidence) for (const p of feeds.protocols.data) {
@@ -173,8 +174,8 @@ function makeGraph(feeds) {
 
 async function captureAndStore(env) {
   const [protocols, assets, stablecoins] = await Promise.all([
-    fetchSource("DefiLlama · Multi-chain protocols", "https://api.llama.fi/protocols", raw => Array.isArray(raw) ? raw.filter(p => p && typeof p.id === "string" && typeof p.name === "string" && Number.isFinite(p.tvl) && Array.isArray(p.chains)).sort((a,b) => b.tvl - a.tvl).slice(0, 80) : []),
-    fetchSource("CoinGecko · Markets", "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=false", raw => Array.isArray(raw) ? raw.filter(x => x && typeof x.id === "string" && Number.isFinite(x.current_price)).slice(0,20) : []),
+    fetchSource("DefiLlama · Multi-chain protocols", "https://api.llama.fi/protocols", raw => Array.isArray(raw) ? raw.filter(p => p && typeof p.id === "string" && typeof p.name === "string" && Number.isFinite(p.tvl) && Array.isArray(p.chains)).sort((a,b) => b.tvl - a.tvl).slice(0, 80) : [], "multi-chain-mainnet"),
+    fetchSource("CoinGecko · Markets", "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=false", raw => Array.isArray(raw) ? raw.filter(x => x && typeof x.id === "string" && Number.isFinite(x.current_price)).slice(0,20) : [], "global"),
     fetchSource("DefiLlama · Stablecoins", "https://stablecoins.llama.fi/stablecoins?includePrices=true", raw => { const list = Array.isArray(raw?.peggedAssets) ? raw.peggedAssets : []; return list.filter(x => x && typeof x.id === "string" && typeof x.name === "string").sort((a,b) => (b.circulating?.peggedUSD || 0) - (a.circulating?.peggedUSD || 0)).slice(0,40); })
   ]);
   const feeds = { protocols, assets, stablecoins };

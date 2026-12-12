@@ -40,10 +40,10 @@ The browser key is intentionally compiled into the public frontend. Never put Fi
 
 ## Important security boundary
 
-**Email signup is not the same as application authorization.** The current app remains a public intelligence site. The initial account component does not yet protect user data, D1 records, or Worker endpoints. Do not add private/user-specific data or sensitive API actions on the assumption that the frontend sign-in state is sufficient.
+**Email signup is not the same as application authorization.** The current app remains a public intelligence site. The initial account component does not yet protect user data or D1 records. A Worker identity probe at GET /v1/me now validates Firebase ID-token signatures and requires verified email, but no private data or user-scoped storage endpoint exists yet. Do not add private/user-specific data or sensitive API actions on the assumption that the frontend sign-in state is sufficient.
 
-Before introducing authenticated backend features, implement and test all of the following on the Cloudflare Worker:
-1. Verify Firebase ID-token signatures using Google's published Secure Token JWKS; validate issuer, audience (the exact Firebase project ID), subject, expiration, issued-at time, authentication time, and allowed signing algorithm. Cache JWKS only for the provider's published cache lifetime and handle key rotation.
+Before introducing authenticated backend features, extend and test the existing Worker verifier and implement all of the following:
+1. The initial verifier now checks Firebase ID-token RS256 signatures using Google's Secure Token JWKS; validates issuer, audience (exact Firebase project ID), subject, expiration, issued-at time, authentication time, algorithm and verified email; and caches keys according to the provider's cache-control max-age. Extend tests for key rotation and failure/recovery cases before protected data is added.
 2. Require a verified email claim (email_verified === true) for protected routes. Never trust a client-supplied user ID or email; derive the identity from the verified token's subject.
 3. Authorize every object read/write against that authenticated UID. Deny by default. Use prepared D1 statements and explicit schemas.
 4. Add server-side rate limits and abuse controls for signup-adjacent and sensitive endpoints. CORS is not authentication and is not an abuse-control boundary.
@@ -57,9 +57,9 @@ Before introducing authenticated backend features, implement and test all of the
 - [ ] Email/Password enabled; phone auth and paid Identity Platform upgrade remain off.
 - [ ] Authorized domains and API-key referrer/API restrictions configured.
 - [ ] Email verification and password reset tested on deployed domain.
-- [ ] Firebase project ID and public API key are configured through repository variable; no service credentials committed.
+- [ ] Firebase project ID is set in Worker vars and public API key is configured through repository variable; no service credentials committed.
 - [ ] Security headers and Content Security Policy are reviewed against every required data/RPC provider before deployment.
-- [ ] Worker validates Firebase ID tokens cryptographically before any private route is added.
+- [x] Worker has a cryptographic Firebase ID-token verifier and a verified-email identity probe (/v1/me).\n- [ ] Worker validates key rotation, provider outage, and all invalid-token cases in deployed integration tests before private routes are added.
 - [ ] UID-scoped authorization, rate limiting, abuse monitoring, and account lifecycle controls are tested.
 - [ ] Independent security review completed before production user data or sensitive operations are enabled.
 

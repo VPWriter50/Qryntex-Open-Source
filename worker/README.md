@@ -48,6 +48,8 @@ Deploy the Worker:
 npx wrangler@latest deploy
 \`\`\`
 
+After the Worker is deployed, add a **GitHub Actions repository variable** named `QRYNTEX_API_URL` containing its public base URL (for example, `https://qryntex-intelligence-api.<your-subdomain>.workers.dev`). This is a public endpoint URL, not a secret. The Pages deployment workflow injects it as `VITE_QRYNTEX_API_URL`; leave it unset until the API is reachable. Then rerun the Pages deployment workflow so the Intelligence Engine can show the persistent archive status.
+
 The first scheduled capture runs at the next six-hour UTC boundary. A manual trusted ingestion can be submitted to \`POST /v1/ingest\` with \`Authorization: Bearer <server-side-token>\` and a \`{ "graph": ..., "sourceStatus": ... }\` JSON body. The API does not expose a public write endpoint.
 
 ## Endpoints

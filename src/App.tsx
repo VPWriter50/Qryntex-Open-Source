@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Activity, ArrowUpRight, BarChart3, Blocks, BookOpen, CircleAlert, CircleCheck, Clock3, Compass, Database, ExternalLink, Eye, Globe2, Layers3, Menu, RefreshCw, Search, ShieldCheck, Sparkles, Wallet, X, Zap } from "lucide-react";
+import { Activity, ArrowUpRight, BarChart3, Blocks, BookOpen, CircleAlert, CircleCheck, Clock3, Compass, Database, ExternalLink, Eye, FileSearch, Globe2, Layers3, Menu, RefreshCw, Search, ShieldCheck, Sparkles, Wallet, X, Zap } from "lucide-react";
 import { fetchBaseNetwork, fetchChains, fetchCoins, fetchGlobal, fetchPairs, fetchProtocols, fetchStablecoins, type Feed, type MarketAsset, type Protocol, type DexPair, type ChainTvl, type Stablecoin, type BaseNetwork } from "./services/intelligence";
 type Page = "overview"|"markets"|"ecosystem"|"defi"|"projects"|"security"|"developer"|"research"|"quality";
 type GlobalData = {marketCap:number|null;volume:number|null;btcDominance:number|null;change24h:number|null}|null;
@@ -12,7 +12,7 @@ const time=(s:string|null)=>s?new Date(s).toLocaleTimeString():"Not refreshed";
 function State({feed}:{feed:Feed<unknown>}){return <span className={"source-status "+feed.status}><i/>{feed.status==="live"?"LIVE":"UNAVAILABLE"}</span>}
 function Metric({name,value,note,change,icon:Icon}:{name:string;value:string;note:string;change?:number|null;icon:typeof Activity}){return <article className="metric"><div className="metric-label">{name}<Icon size={16}/></div><strong>{value}</strong><div className="metric-foot">{change==null?<span className="muted">SOURCE DATA</span>:<span className={change>=0?"positive":"negative"}>{percent(change)}</span>}<span>{note}</span></div></article>}
 function Panel({title,subtitle,children}:{title:string;subtitle:string;children:React.ReactNode}){return <section className="panel"><div className="panel-head"><div><h2>{title}</h2><p>{subtitle}</p></div></div>{children}</section>}
-function App(){
+export default function App(){
 const [page,setPage]=useState<Page>("overview"),[feeds,setFeeds]=useState<Feeds|null>(null),[loading,setLoading]=useState(false),[mobile,setMobile]=useState(false),[search,setSearch]=useState(""),[theme,setTheme]=useState<"dark"|"light">("dark"),[updated,setUpdated]=useState<string|null>(null);
 const refresh=useCallback(async()=>{setLoading(true);const [global,coins,protocols,chains,pairs,stablecoins,network]=await Promise.all([fetchGlobal(),fetchCoins(),fetchProtocols(),fetchChains(),fetchPairs(),fetchStablecoins(),fetchBaseNetwork()]);setFeeds({global,coins,protocols,chains,pairs,stablecoins,network});setUpdated(new Date().toISOString());setLoading(false)},[]);
 useEffect(()=>{void refresh()},[refresh]);useEffect(()=>{document.documentElement.dataset.theme=theme},[theme]);

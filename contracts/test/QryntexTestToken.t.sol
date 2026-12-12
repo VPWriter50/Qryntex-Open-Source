@@ -3,7 +3,7 @@ pragma solidity ^0.8.24;
 import "../src/QryntexTestToken.sol";
 contract QryntexTestTokenTest {
  QryntexTestToken private token;
- function setUp() public {token=new QryntexTestToken("Qryntex Lab Token","QLAB",100 ether,1_000 ether);}
+ function setUp() public {token=new QryntexTestToken("Qryntex Test Token","QRYN",100 ether,1_000 ether);}
  function testInitialSupplyAndMetadata() public view {require(token.totalSupply()==100 ether,"supply");require(token.balanceOf(address(this))==100 ether,"balance");require(token.maxSupply()==1_000 ether,"cap");require(token.decimals()==18,"decimals");require(token.owner()==address(this),"owner");}
  function testTransferAndApproval() public {address recipient=address(0xBEEF);require(token.transfer(recipient,10 ether),"transfer");require(token.balanceOf(recipient)==10 ether,"recipient");require(token.approve(recipient,5 ether),"approve");require(token.allowance(address(this),recipient)==5 ether,"allowance");}
  function testTransferFromConsumesAllowance() public {TokenSpender helper=new TokenSpender();address recipient=address(0xBEEF);token.approve(address(helper),7 ether);helper.spend(token,address(this),recipient,3 ether);require(token.allowance(address(this),address(helper))==4 ether,"allowance decrement");require(token.balanceOf(recipient)==3 ether,"recipient balance");}

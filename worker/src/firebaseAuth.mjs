@@ -62,7 +62,7 @@ export async function verifyFirebaseIdToken(token, {
   if (claims.iss !== "https://securetoken.google.com/" + projectId || claims.aud !== projectId) throw new Error("Firebase token issuer or audience does not match this project.");
   if (typeof claims.sub !== "string" || !claims.sub || claims.sub.length > 128) throw new Error("Firebase token subject is invalid.");
   if (!Number.isFinite(claims.exp) || !Number.isFinite(claims.iat) || !Number.isFinite(claims.auth_time)) throw new Error("Firebase token time claims are invalid.");
-  if (claims.exp <= nowSeconds || claims.iat > nowSeconds + 60 || claims.auth_time > nowSeconds + 60 || claims.auth_time > claims.iat + 60) throw new Error("Firebase token is expired or has invalid time claims.");
+  if (claims.exp <= nowSeconds || claims.iat > nowSeconds + 60 || claims.iat < nowSeconds - 3660 || claims.auth_time > nowSeconds + 60 || claims.auth_time > claims.iat + 60 || (claims.nbf != null && claims.nbf > nowSeconds + 60)) throw new Error("Firebase token is expired or has invalid time claims.");
   if (claims.exp - claims.iat > 3660) throw new Error("Firebase token lifetime exceeds the accepted limit.");
   if (requireVerifiedEmail && (claims.email_verified !== true || typeof claims.email !== "string")) throw new Error("A verified email account is required.");
   if (maxAuthAgeSeconds != null && nowSeconds - claims.auth_time > maxAuthAgeSeconds) throw new Error("Recent re-authentication is required for this action.");

@@ -2,7 +2,7 @@ name: Base contract verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, "**"]
     paths:
       - "contracts/**"
       - "foundry.toml"
@@ -26,4 +26,4 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
       - name: Run contract tests
-        run: forge test -vvv
+        run: forge build && forge test -vvv

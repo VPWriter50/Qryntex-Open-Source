@@ -10,6 +10,10 @@ contract EvidenceAnchorTest {
         registry = new EvidenceAnchor();
     }
 
+    function testFrontendFunctionSelector() public pure {
+        require(EvidenceAnchor.anchorEvidence.selector == 0x6147c173, "frontend selector mismatch");
+    }
+
     function testAnchorEvidence() public {
         bytes32 evidenceHash = keccak256("qryntex:evidence:sample-001");
         bytes32 sourceHash = keccak256("https://example.org/research");

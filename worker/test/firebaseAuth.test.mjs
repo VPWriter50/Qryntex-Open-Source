@@ -42,7 +42,7 @@ test("verifies a valid Firebase ID token and returns UID from signed claims", as
 
 test("rejects a token signed for a different Firebase project", async () => {
   await setupKeys();
-  await assert.rejects(() => verifyFirebaseIdToken(await token({ aud: "other-project", iss: "https://securetoken.google.com/other-project" }), { projectId, fetchImpl, nowSeconds: now }), /issuer or audience/);
+  await assert.rejects(async () => verifyFirebaseIdToken(await token({ aud: "other-project", iss: "https://securetoken.google.com/other-project" }), { projectId, fetchImpl, nowSeconds: now }), /issuer or audience/);
 });
 
 test("rejects expired tokens", async () => {

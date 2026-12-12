@@ -100,3 +100,16 @@ forge script contracts/script/DeployQryntexTestToken.s.sol:DeployQryntexTestToke
 The script checks the chain ID before reading the key, requires a non-zero key, validates the initial supply against the cap, and checks that converting whole-token supply values to 18-decimal base units cannot overflow. Keep the private key in your local shell environment only; never paste it into ChatGPT, GitHub issues, source files or logs.
 
 **Deployment remains a deliberate manual action.** Qryntex has not deployed QRYN by merging this code. Use a dedicated disposable test wallet and obtain test ETH from a faucet you independently trust. A QRYN Base Sepolia token is a valueless test asset only; it has no promised redemption, market, liquidity, governance rights or investment utility. Do not sell it, market it as an investment or imply it is a mainnet token.
+
+
+## Token Distribution Intelligence
+
+The app's Token Distribution page uses Blockscout API v2 read endpoints for token metadata, holder records and transfer history on Base Sepolia. It supports cursor pagination for holder and transfer lists and a browser-generated JSON research export.
+
+- Holder balances are displayed using the token's reported decimals; raw values remain in the export.
+- The displayed top-ten share is calculated only from the first ten returned holder rows against the indexed total supply. It is not a complete ownership or concentration assessment.
+- The page intentionally omits token price, market capitalisation, liquidity, TVL and any monetary valuation for testnet assets.
+- Explorer holder counts and transfer records are indexed observations and can be incomplete or delayed.
+- Exports are generated locally; they are not uploaded to Qryntex or persisted to a Qryntex account.
+
+Use this for testnet contract observation, not investment, compliance or security conclusions.

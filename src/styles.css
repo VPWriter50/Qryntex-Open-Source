@@ -136,3 +136,23 @@ html[data-theme="light"] .engine-search,html[data-theme="light"] .engine-tabs,ht
 .cloud-archive{margin-top:14px}.cloud-state{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;color:var(--muted);font-size:10px;line-height:1.7}.cloud-state>div{display:flex;flex-direction:column;gap:5px;min-width:0}.cloud-state b{color:var(--text);font-size:10px}.cloud-state small{color:var(--muted);font-size:9px;line-height:1.7}.cloud-state code{font-size:9px;color:var(--accent)}.cloud-dot{width:9px;height:9px;flex:0 0 9px;margin-top:4px;border-radius:50%;background:#8794a8}.cloud-dot.live{background:#4fd3a5;box-shadow:0 0 0 4px #4fd3a51c}.cloud-dot.error{background:#ed9a70;box-shadow:0 0 0 4px #ed9a701c}.cloud-dot.idle{background:#8c9bb4}.cloud-source-status{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.cloud-source-status span{padding:4px 7px;border:1px solid var(--border);border-radius:5px;font-size:8px;color:var(--muted)}.cloud-source-status b{font-size:8px;color:#55c99d}
 
 .account-hero{border-color:#35537c;background:linear-gradient(130deg,#142744,#0d1727 70%)}.account-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}.account-tabs button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px solid #2b405e;border-radius:7px;background:#101d30;color:#9eb1cf;font-size:10px}.account-tabs button.selected{border-color:#5685d7;background:#1a3459;color:#e7f0ff}.account-form{max-width:560px}.account-input{display:flex;align-items:center;gap:9px;padding:0 11px;border:1px solid #2b405e;border-radius:7px;background:#091423;color:#7892b8}.account-input input{width:100%;min-width:0;padding:11px 0;border:0;outline:0;background:transparent;color:#eaf0fb;font-size:11px}.account-input:focus-within{border-color:#6996ed;box-shadow:0 0 0 3px #477bfa20}.account-form>button{margin-top:8px}.account-form small{display:block;color:#8295b2;font-size:9px;line-height:1.6}.account-form label{display:block;margin:8px 0;font-size:10px;color:#a9bad3}.inspection-result .secondary-button{margin:12px 8px 0 0}.callout a{display:inline-flex;margin-top:8px;color:#9abaff;font-size:10px;text-decoration:underline}
+
+/* Base Sepolia token and contract studio */
+.token-hero{border-color:#3c5d8b;background:linear-gradient(125deg,#142a49,#10192b 72%)}
+.token-form-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 0}
+.token-form-row input{min-width:240px;flex:1;padding:10px 12px;border:1px solid #304764;border-radius:7px;background:#0b1728;color:#eaf0fb;font-size:10px}
+.token-form-row button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:1px solid #42669a;border-radius:7px;background:#203b63;color:#e7f0ff;font-size:10px}
+.token-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.token-metrics>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.token-metrics small{color:var(--muted);font:8px "DM Mono",monospace;letter-spacing:.5px}
+.token-metrics b{color:var(--text);font-size:10px;overflow-wrap:anywhere}
+.token-operation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 14px 14px}
+.token-operation-grid .inspector-form{min-width:0;padding:13px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.token-operation-grid .inspector-form>b{margin-bottom:5px;color:var(--text);font-size:11px}
+.token-approval{max-width:760px}
+.token-approval .token-form-row{padding:4px 0}
+.token-approval .token-form-row button{font-size:9px}
+html[data-theme="light"] .token-form-row input{background:#fff;border-color:#ccd7e6;color:#26364d}
+html[data-theme="light"] .token-metrics>div,html[data-theme="light"] .token-operation-grid .inspector-form{background:#f7f9fd;border-color:#dce5f1}
+@media(max-width:850px){.token-operation-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.token-metrics{grid-template-columns:1fr 1fr}.token-operation-grid{grid-template-columns:1fr}.token-form-row input{min-width:100%}}

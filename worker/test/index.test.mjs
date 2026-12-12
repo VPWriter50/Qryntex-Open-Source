@@ -120,3 +120,11 @@ test("admin mutation preflight permits the required CRUD methods", async () => {
   assert.equal(response.status, 204);
   assert.match(response.headers.get("access-control-allow-methods"), /DELETE/);
 });
+
+test("admin session endpoint does not reveal an admin session without the UID allowlist", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/admin/me", { headers: { origin: "https://vpwriter50.github.io" } }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    FIREBASE_PROJECT_ID: "qryntex-test-project"
+  });
+  assert.equal(response.status, 503);
+});

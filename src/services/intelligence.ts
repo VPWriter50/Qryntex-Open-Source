@@ -105,3 +105,32 @@ export async function querySepoliaLogs(input: { address: string; fromBlock: numb
   const logs = await rpc<SepoliaLog[]>("eth_getLogs", [{ address, fromBlock: `0x${input.fromBlock.toString(16)}`, toBlock: `0x${input.toBlock.toString(16)}`, ...(topic0 ? { topics: [topic0] } : {}) }]);
   return logs;
 }
+
+
+export type SepoliaBlockLookup = { number: number; hash: string; parentHash: string; timestamp: string; transactions: number; gasUsed: string; gasLimit: string };
+export async function lookupSepoliaBlock(input: string): Promise<SepoliaBlockLookup> {
+  const value = input.trim().toLowerCase();
+  if (value !== "latest" && !/^(0|[1-9][0-9]*)$/.test(value)) throw new Error("Enter latest or a non-negative block number.");
+  if (value !== "latest" && !Number.isSafeInteger(Number(value))) throw new Error("Block number is outside the safe integer range.");
+  const chainHex = await rpc<string>("eth_chainId");
+  const chainId = Number.parseInt(chainHex, 16);
+  if (chainId !== BASE_NETWORKS.sepolia.chainId) throw new Error(`Network safety check failed: expected Base Sepolia (${BASE_NETWORKS.sepolia.chainId}), received ${chainId}.`);
+  const tag = value === "latest" ? "latest" : `0x${Number(value).toString(16)}`;
+  const block = await rpc<{ number: string; hash: string; parentHash: string; timestamp: string; transactions: unknown[]; gasUsed: string; gasLimit: string } | null>("eth_getBlockByNumber", [tag, false]);
+  if (!block) throw new Error("Block not found on Base Sepolia.");
+  return { number: Number.parseInt(block.number,16), hash: block.hash, parentHash: block.parentHash, timestamp: new Date(Number.parseInt(block.timestamp,16)*1000).toISOString(), transactions: block.transactions.length, gasUsed: BigInt(block.gasUsed).toString(), gasLimit: BigInt(block.gasLimit).toString() };
+}
+
+export type SepoliaTransactionLookup = { hash: string; from: string; to: string | null; valueEth: string; nonce: number; blockNumber: number | null; gas: string; gasPriceGwei: string | null; status: "success" | "reverted" | "pending"; transactionIndex: number | null };
+export async function lookupSepoliaTransaction(input: string): Promise<SepoliaTransactionLookup> {
+  const hash = input.trim();
+  if (!/^0x[a-fA-F0-9]{64}$/.test(hash)) throw new Error("Enter a valid 32-byte transaction hash.");
+  const chainHex = await rpc<string>("eth_chainId");
+  const chainId = Number.parseInt(chainHex, 16);
+  if (chainId !== BASE_NETWORKS.sepolia.chainId) throw new Error(`Network safety check failed: expected Base Sepolia (${BASE_NETWORKS.sepolia.chainId}), received ${chainId}.`);
+  const tx = await rpc<{ hash: string; from: string; to: string | null; value: string; nonce: string; blockNumber: string | null; gas: string; gasPrice?: string } | null>("eth_getTransactionByHash", [hash]);
+  if (!tx) throw new Error("Transaction not found on Base Sepolia.");
+  const receipt = await rpc<{ status?: string; transactionIndex?: string } | null>("eth_getTransactionReceipt", [hash]);
+  const status = !receipt ? "pending" : receipt.status === "0x1" ? "success" : "reverted";
+  return { hash: tx.hash, from: tx.from, to: tx.to, valueEth: (Number(BigInt(tx.value))/1e18).toFixed(8), nonce: Number.parseInt(tx.nonce,16), blockNumber: tx.blockNumber ? Number.parseInt(tx.blockNumber,16) : null, gas: BigInt(tx.gas).toString(), gasPriceGwei: tx.gasPrice ? (Number(BigInt(tx.gasPrice))/1e9).toFixed(5) : null, status, transactionIndex: receipt?.transactionIndex ? Number.parseInt(receipt.transactionIndex,16) : null };
+}

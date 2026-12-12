@@ -52,25 +52,43 @@ export function buildLiveIntelligenceGraph(input: {
   const assetEvidence = addEvidence(input.assets, "coingecko-markets");
   const stablecoinEvidence = addEvidence(input.stablecoins, "defillama-stablecoins");
 
-  const baseId = "network:eip155:8453";
-  entities.push({
-    kind: "network",
-    canonicalId: baseId,
-    displayName: "Base",
-    network: { namespace: "eip155", chainId: "8453", name: "Base", environment: "mainnet" }
-  });
+  const addNetwork = (chainName: string): string => {
+    const label = chainName.trim();
+    const normalized = label.toLowerCase();
+    if (normalized === "base") {
+      const id = "network:eip155:8453";
+      entities.push({
+        kind: "network",
+        canonicalId: id,
+        displayName: "Base",
+        network: { namespace: "eip155", chainId: "8453", name: "Base", environment: "mainnet" }
+      });
+      return id;
+    }
+    const id = offchainEntityId("network", `defillama-chain:${normalized}`);
+    entities.push({
+      kind: "network",
+      canonicalId: id,
+      displayName: label,
+      network: { namespace: "offchain", chainId: `defillama:${normalized}`, name: label, environment: "offchain" }
+    });
+    return id;
+  };
 
   if (protocolEvidence) {
     for (const protocol of input.protocols.data) {
       const id = offchainEntityId("protocol", `defillama:${protocol.id}`);
       entities.push({ kind: "protocol", canonicalId: id, displayName: protocol.name });
-      relationships.push({
-        id: `relationship:${id}:deployed-on:${baseId}`,
-        fromEntityId: id,
-        relation: "deployed-on",
-        toEntityId: baseId,
-        evidenceIds: [protocolEvidence]
-      });
+      for (const chain of protocol.chains ?? []) {
+        const networkId = addNetwork(chain);
+        relationships.push({
+          id: `relationship:${id}:deployed-on:${networkId}`,
+          fromEntityId: id,
+          relation: "deployed-on",
+          toEntityId: networkId,
+          evidenceIds: [protocolEvidence]
+        });
+      }
       claims.push({
         id: `claim:${id}:reported-tvl:${input.protocols.fetchedAt}`,
         subjectEntityId: id,
@@ -117,6 +135,16 @@ export function buildLiveIntelligenceGraph(input: {
     for (const stablecoin of input.stablecoins.data) {
       const id = offchainEntityId("stablecoin", `defillama:${stablecoin.id}`);
       entities.push({ kind: "stablecoin", canonicalId: id, displayName: stablecoin.name });
+      for (const chain of stablecoin.chains ?? []) {
+        const networkId = addNetwork(chain);
+        relationships.push({
+          id: `relationship:${id}:deployed-on:${networkId}`,
+          fromEntityId: id,
+          relation: "deployed-on",
+          toEntityId: networkId,
+          evidenceIds: [stablecoinEvidence]
+        });
+      }
       if (typeof stablecoin.circulating?.peggedUSD === "number") {
         claims.push({
           id: `claim:${id}:reported-circulating:${input.stablecoins.fetchedAt}`,

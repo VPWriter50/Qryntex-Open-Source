@@ -4,19 +4,42 @@ type Eip1193Provider = {
   request(args: { method: string; params?: unknown[] | object }): Promise<unknown>;
   on?: (event: string, listener: (...args: unknown[]) => void) => void;
   removeListener?: (event: string, listener: (...args: unknown[]) => void) => void;
+  isCoinbaseWallet?: boolean;
+  isMetaMask?: boolean;
+  providers?: Eip1193Provider[];
 };
-
-declare global {
-  interface Window { ethereum?: Eip1193Provider }
-}
+declare global { interface Window { ethereum?: Eip1193Provider; coinbaseWalletExtension?: Eip1193Provider } }
 
 export type WalletState = { address: string; chainId: number };
 
 const ANCHOR_SELECTOR = "0x6147c173"; // anchorEvidence(bytes32,bytes32)
 
 function provider(): Eip1193Provider {
-  if (!window.ethereum) throw new Error("No EVM wallet detected. Install or unlock a browser wallet such as MetaMask.");
-  return window.ethereum;
+  const candidates=[...(window.ethereum?.providers??[]),...(window.ethereum?[window.ethereum]:[]),...(window.coinbaseWalletExtension?[window.coinbaseWalletExtension]:[])];
+  const coinbase=candidates.find(candidate=>candidate.isCoinbaseWallet);
+  const selected=coinbase??candidates[0];
+  if(!selected) throw new Error("No EVM wallet detected. Install or unlock Coinbase Wallet in this browser.");
+  return selected;
+}
+export async function getWalletConnection():Promise<WalletState|null>{
+  const p=provider();const accounts=await p.request({method:"eth_accounts"}) as string[];if(!accounts?.[0]||!isEvmAddress(accounts[0]))return null;
+  const chainHex=await p.request({method:"eth_chainId"}) as string;return{address:accounts[0],chainId:Number.parseInt(chainHex,16)};
+}
+export function onWalletChange(callback:()=>void):()=>void{
+  const p=provider();const handler=()=>callback();p.on?.("accountsChanged",handler);p.on?.("chainChanged",handler);
+  return()=>{p.removeListener?.("accountsChanged",handler);p.removeListener?.("chainChanged",handler)};
+}
+export type BaseWalletBalances={sepolia:{balanceEth:string;transactionCount:number};mainnet:{balanceEth:string;transactionCount:number}};
+async function readNetworkBalance(rpcUrl:string,expectedChainId:number,address:string){
+  const request=async(method:string,params:unknown[])=>{const response=await fetch(rpcUrl,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params}),signal:AbortSignal.timeout(10000)});if(!response.ok)throw new Error("Public RPC HTTP "+response.status);const body=await response.json() as {result?:string;error?:{message?:string}};if(body.error)throw new Error(body.error.message??"RPC error");if(typeof body.result!=="string")throw new Error("RPC returned no result");return body.result};
+  const chain=Number.parseInt(await request("eth_chainId",[]),16);if(chain!==expectedChainId)throw new Error("RPC network mismatch: expected "+expectedChainId+", received "+chain);
+  const [balance,nonce]=await Promise.all([request("eth_getBalance",[address,"latest"]),request("eth_getTransactionCount",[address,"latest"])]);
+  return{balanceEth:(Number(BigInt(balance))/1e18).toFixed(6),transactionCount:Number.parseInt(nonce,16)};
+}
+export async function readBaseWalletBalances(address:string):Promise<BaseWalletBalances>{
+  if(!isEvmAddress(address))throw new Error("Wallet address is invalid.");
+  const [sepolia,mainnet]=await Promise.all([readNetworkBalance("https://sepolia.base.org",84532,address),readNetworkBalance("https://mainnet.base.org",8453,address)]);
+  return{sepolia,mainnet};
 }
 
 export function isEvmAddress(value: string): boolean {

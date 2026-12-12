@@ -83,3 +83,16 @@ The Base Sepolia activity page supports cursor-based pagination for wallet trans
 Users can export the records loaded in the current browser session as a JSON evidence bundle. The bundle includes the query addresses, Base Sepolia chain ID, Blockscout provider identity, export timestamp, loaded page counts, whether each view's cursor is exhausted, returned records and explicit limitations. Exporting does not upload the file or write to a Qryntex account.
 
 The bundle is a research aid, not an immutable attestation or complete chain archive. It may contain incomplete, delayed, reorg-affected or incorrectly indexed third-party data. It does not prove identity, ownership, legal status, token safety or audit status. Keep the exported file private if it contains wallet addresses or activity.
+
+
+## QRYN Deployment Verification dashboard
+
+The QRYN Deployment Verification page performs read-only checks against the public Base Sepolia RPC and Blockscout:
+
+- Confirms the RPC-reported chain ID is 84532 and contract bytecode exists at the supplied address.
+- Reads ERC-20 name, symbol, decimals and total supply, plus the Qryntex contract's `maxSupply()` and optional `owner()` methods.
+- Compares name, symbol, decimals and cap with the canonical QRYN test profile.
+- Retrieves the explorer's currently returned contract logs and classifies recognized ERC-20 Transfer events involving the zero address as mint or burn events; it also counts recognized ownership-transfer events.
+- Exports the checked contract fields and returned log records as a local JSON evidence file.
+
+A profile match is not proof that deployed bytecode is identical to the repository source. Bytecode size and explorer logs are descriptive metadata, not an audit. The first log response may not contain the contract's complete lifetime history; event counts must be interpreted as counts in the returned explorer sample. No wallet connection, signature, approval, transaction or contract write is performed by this page.

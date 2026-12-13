@@ -644,3 +644,19 @@ html[data-theme="light"] .callout span{color:#334155}
 :root[data-theme="light"] .home-command-heading p{color:#52647d}
 @media(max-width:1050px){.home-command-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.home-command-center{padding:14px}.home-command-heading{align-items:flex-start;flex-direction:column}.home-command-grid>button{min-height:132px;padding:11px}}
+
+/* Persistent global wallet entry point and five Web3 operating suites */
+.wallet-top-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid #38577f;border-radius:8px;background:linear-gradient(135deg,#172e50,#102039);color:#dceaff;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer;transition:border-color .15s,transform .15s}
+.wallet-top-button:hover{border-color:#8bb2ff;transform:translateY(-1px)}
+.wallet-top-button.connected{border-color:#2b846b;background:#102c2a;color:#a5f2d8}
+.wallet-top-button small{padding-left:7px;border-left:1px solid #ffffff2c;color:#a8c0e2;font:8px "DM Mono",monospace;letter-spacing:.5px}
+.wallet-top-button:disabled{opacity:.65;cursor:wait}
+.nav-caption{letter-spacing:1.15px}
+.nav-group{margin-bottom:10px}
+:root[data-theme="light"] .wallet-top-button{background:#eef4ff;color:#23446e;border-color:#c5d5ed}
+:root[data-theme="light"] .wallet-top-button.connected{background:#eaf8f2;color:#17654e;border-color:#b6dfcf}
+@media(max-width:700px){.wallet-top-button{min-height:34px;padding:0 9px;font-size:9px}.wallet-top-button small{display:none}}
+
+.dashboard-suite-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1050px){.dashboard-suite-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.dashboard-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -150,12 +150,13 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
     </section>
 
     <section className="dashboard-operator-launchpad">
-      <div className="dashboard-section-heading"><div><span className="overline">OPERATE YOUR ONCHAIN WORLD</span><h2>What do you want to do?</h2><p>Launch a real Qryntex workflow instead of stopping at market observations.</p></div></div>
-      <div className="dashboard-operator-grid">
-        <button onClick={() => onNavigate("wallet")}><span><Wallet size={19}/></span><b>Manage wallet</b><small>Account and Base balances</small><em>Open workspace <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("approvals")}><span><ShieldCheck size={19}/></span><b>Review permissions</b><small>ERC-20 allowances and testnet revoke</small><em>Open Approval Guard <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("defi")}><span><Layers3 size={19}/></span><b>Use DeFi intelligence</b><small>Protocols, DEX liquidity and yield markets</small><em>Open DeFi <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("onchain")}><span><Activity size={19}/></span><b>Verify activity</b><small>Transactions and contract events</small><em>Inspect onchain <ArrowUpRight size={12}/></em></button>
+      <div className="dashboard-section-heading"><div><span className="overline">FIVE OPERATING SUITES</span><h2>What do you want to do?</h2><p>Choose one of five operating suites. Each suite groups related workflows without crowding the main navigation.</p></div></div>
+      <div className="dashboard-operator-grid dashboard-suite-grid">
+        <button onClick={() => onNavigate("wallet")}><span><Wallet size={19}/></span><b>Trade & Earn</b><small>Wallet, DeFi, swaps and permissions</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("projects")}><span><Layers3 size={19}/></span><b>Launchpad</b><small>Projects, builders and launch workflows</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("markets")}><span><Activity size={19}/></span><b>Alpha & Data</b><small>Markets, research and onchain intelligence</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("testnet")}><span><Sparkles size={19}/></span><b>Rewards & Quests</b><small>Learning and Base Sepolia testnet tasks</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("account")}><span><ShieldCheck size={19}/></span><b>Identity & DAO</b><small>Wallet access, governance and account controls</small><em>Open suite <ArrowUpRight size={12}/></em></button>
       </div>
     </section>
 

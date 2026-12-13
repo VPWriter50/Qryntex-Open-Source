@@ -260,11 +260,24 @@ const DEFAULT_SITE_SETTINGS = { companyName:"Qryntex", tagline:"Multi-Chain Cryp
 function parseJson(value, fallback = {}) { try { return value == null ? fallback : JSON.parse(value); } catch { return fallback; } }
 function slugValue(value) { return String(value || "").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80); }
 async function adminIdentity(request, env) {
-  if (!env.FIREBASE_PROJECT_ID || !env.ADMIN_UIDS) return { error:"Admin access is not configured on the server.", status:503 };
+  if (!env.ADMIN_WALLET_ADDRESSES && (!env.FIREBASE_PROJECT_ID || !env.ADMIN_UIDS)) return { error:"Admin access is not configured on the server.", status:503 };
   const authorization = request.headers.get("authorization") || "";
   if (!authorization.startsWith("Bearer ")) return { error:"Administrator authentication required.", status:401 };
+  const bearer=authorization.slice(7).trim();
+  // Wallet sessions are opaque 256-bit tokens, not JWTs. Verify them against
+  // D1, the browser origin and the configured owner-wallet allowlist.
+  if (/^[a-f0-9]{64}$/i.test(bearer)) {
+    if (!env.ADMIN_WALLET_ADDRESSES) return { error:"Owner wallet administration is not configured on the server.", status:503 };
+    const auth=await walletSession(request,env);
+    if (auth.error) return auth;
+    const allowlist=env.ADMIN_WALLET_ADDRESSES.split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);
+    const address=String(auth.session.wallet_address||"").toLowerCase();
+    if (!allowlist.includes(address)) return { error:"This connected wallet is not on the Qryntex administrator allowlist.", status:403 };
+    return { identity:{uid:"wallet:"+address,walletAddress:address,chainId:auth.session.chain_id,authType:"wallet"} };
+  }
+  if (!env.FIREBASE_PROJECT_ID || !env.ADMIN_UIDS) return { error:"Admin access is not configured on the server.", status:503 };
   try {
-    const identity = await verifyFirebaseIdToken(authorization.slice(7), { projectId:env.FIREBASE_PROJECT_ID, requireVerifiedEmail:true });
+    const identity = await verifyFirebaseIdToken(bearer, { projectId:env.FIREBASE_PROJECT_ID, requireVerifiedEmail:true });
     const allowlist = env.ADMIN_UIDS.split(",").map(value=>value.trim()).filter(Boolean);
     if (!allowlist.includes(identity.uid)) return { error:"This verified account is not on the Qryntex administrator allowlist.", status:403 };
     return { identity };
@@ -338,7 +351,7 @@ export default {
         const auth = await adminIdentity(request, env);
         if (auth.error) return json({ error:auth.error },auth.status,cors);
         const actor=auth.identity.uid;
-        if(request.method==="GET" && url.pathname==="/v1/admin/me") return json({authenticated:true,admin:true,user:{uid:actor,email:auth.identity.email,emailVerified:auth.identity.emailVerified}},200,{...cors,"cache-control":"no-store"});
+        if(request.method==="GET" && url.pathname==="/v1/admin/me") return json({authenticated:true,admin:true,user:{uid:actor,email:auth.identity.email??null,emailVerified:auth.identity.emailVerified??false,walletAddress:auth.identity.walletAddress??null,authType:auth.identity.authType??"firebase",chainId:auth.identity.chainId??null}},200,{...cors,"cache-control":"no-store"});
         if (request.method==="GET" && url.pathname==="/v1/admin/records") {
           const category=url.searchParams.get("category");
           const result=category && ADMIN_CATEGORIES.has(category)

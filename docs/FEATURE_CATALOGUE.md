@@ -4,9 +4,9 @@
 **Release stage:** Early build / Base Sepolia testnet-first preview  
 **Updated:** 13 December 2026
 
-This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
+This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. The app navigation is organized as Home plus five operating suites: Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO. The 30-module long-range architecture is documented separately. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
 
-## How to read status
+## Five operating suites\n\n- **Trade & Earn:** Swap & liquidity, DeFi, portfolio, Approval Guard, stablecoin utility.\n- **Launchpad:** Projects, capital, opportunities, Token Studio, contract verification and developer tools.\n- **Alpha & Data:** Markets, ecosystem, networks, RWA, directory, diligence, research, evidence graph, security research, data quality, on-chain activity, token analytics and watchlists.\n- **Rewards & Quests:** My dashboard and Base Sepolia learning/testnet workflows. Learning points remain local, self-attested and non-redeemable; no QRYN airdrop is promised.\n- **Identity & DAO:** Wallet account, QRYN information, use cases, platform information, admin, user guide, FAQs and legal documents.\n\nSee [ECOSYSTEM_MODULES_ROADMAP.md](ECOSYSTEM_MODULES_ROADMAP.md) for all 30 researched modules, build phases, token policy and risk gates.\n\n## How to read status
 
 - **Available · provider-dependent:** the interface and data workflow exist; source availability, freshness and coverage vary.
 - **Available · read-only:** the page inspects public data or wallet context without sending a transaction.
@@ -67,11 +67,11 @@ This catalogue maps the current application navigation to its purpose, a sensibl
 
 | Navigation item | Purpose and how to use it | Current status and boundary |
 |---|---|---|
-| Wallet & account | Connect or inspect a supported wallet session and review account-related controls. Use only a trusted wallet provider. | Wallet connection exists in supported flows. Server-backed public account login is not active while Worker/D1 provisioning is pending. |
+| Wallet & account | Connect or inspect a supported wallet session and review account-related controls. Use only a trusted wallet provider. | Wallet connection is available in the global top bar. Wallet sign-in requires the Worker and D1 migration 0004; the session is Base Sepolia scoped. |
 | QRYN token | Read the test-token profile and the proposed, conditional utility discussion. Review the token exclusions and launch gates. | Test-token profile/proposal only. No confirmed deployed address, mainnet token, sale, allocation, listing, liquidity or yield programme. |
 | Use cases | Understand how different Web3 user groups may use the platform and which workflows are available. | Explanatory view. Use cases do not imply that every workflow is implemented. |
 | About Qryntex | Read the platform description, mission, vision, product map, roadmap, potential business model and cautions. | Explanatory view. Commercial models and roadmap items are proposals, not active services or revenue. |
-| Admin console | Review the administrative/editorial workspace where exposed in the preview. | Preview only. Public backend persistence and production administrative workflows are not active until separately provisioned, tested and enabled. |
+| Admin console | Manage content, submissions, company settings, infrastructure status and audit records. Sign in with the server-allowlisted owner wallet using a one-time Base Sepolia signature. | Wallet-based admin authorization is implemented in code and configured for the supplied owner address in `worker/wrangler.toml`. It is not operational until the dedicated Worker is deployed, D1 migration 0004 is applied and the Pages API URL is configured. Every admin request is rechecked server-side. |
 | Privacy | Read the current privacy disclosure and understand local storage, wallet connection and third-party data boundaries. | Policy draft for an early build; obtain qualified legal review before commercial launch. |
 | Terms | Read the terms, disclaimers and risk cautions before using the preview. | Operational draft; not a substitute for jurisdiction-specific legal advice or a completed commercial legal review. |
 

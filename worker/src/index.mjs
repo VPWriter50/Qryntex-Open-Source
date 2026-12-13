@@ -238,8 +238,8 @@ async function verifyWalletNonce(request, env, cors) {
   const challenge=await env.DB.prepare("SELECT * FROM wallet_auth_nonces WHERE id=? AND wallet_address=? AND origin=? AND chain_id=? AND consumed_at IS NULL AND expires_at>? LIMIT 1")
     .bind(challengeId,normalized,origin,WALLET_LOGIN_CHAIN_ID,now).first();
   if (!challenge) return json({error:"This sign-in challenge is invalid, expired, already used or bound to another wallet/origin."},401,cors);
-  if (challenge.attempts>=5) return json({error:"This sign-in challenge has reached its verification limit. Request a new challenge."},429,cors);
-  await env.DB.prepare("UPDATE wallet_auth_nonces SET attempts=attempts+1 WHERE id=? AND consumed_at IS NULL AND attempts<5").bind(challengeId).run();
+  const attempt=await env.DB.prepare("UPDATE wallet_auth_nonces SET attempts=attempts+1 WHERE id=? AND consumed_at IS NULL AND expires_at>? AND attempts<5 RETURNING attempts").bind(challengeId,now).first();
+  if (!attempt) return json({error:"This sign-in challenge has reached its verification limit or expired. Request a new challenge."},429,cors);
   let recovered;
   try { recovered=await recoverWalletSigner(challenge.message_text,signature); }
   catch { return json({error:"Wallet signature verification failed. Sign the exact Qryntex login message."},401,cors); }

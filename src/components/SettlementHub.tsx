@@ -14,6 +14,7 @@ const short=(value:string)=>value.length>15?value.slice(0,8)+"…"+value.slice(-
 const statusName=(value:number)=>["NOT FOUND","OPEN","RELEASED","REFUNDED"][value]??"UNKNOWN";
 const explorer="https://sepolia-explorer.base.org";
 function walletClient(wallet:WalletState){return createWalletClient({account:getAddress(wallet.address),chain:CHAIN,transport:custom(getEvmProvider() as never)});}
+async function assertActiveWallet(wallet:WalletState){const provider=getEvmProvider();const chainHex=await provider.request({method:"eth_chainId"}) as string;const chainId=Number.parseInt(chainHex,16);if(chainId!==84532)throw new Error("Wrong network. Switch back to Base Sepolia (84532); no transaction was sent.");const accounts=await provider.request({method:"eth_accounts"}) as string[];if(!accounts?.[0]||accounts[0].toLowerCase()!==wallet.address.toLowerCase())throw new Error("The active wallet account changed. Reconnect before signing.");}
 
 export default function SettlementHub(){
  const [wallet,setWallet]=useState<WalletState|null>(null),[escrowAddress,setEscrowAddress]=useState(""),[tokenAddress,setTokenAddress]=useState("");
@@ -49,6 +50,7 @@ export default function SettlementHub(){
   try{
    if(!ready||!wallet)throw new Error("Connect to Base Sepolia and verify both contract addresses first.");
    const value=parseUnits(amount,decimals);if(value<=0n)throw new Error("Enter a positive milestone amount.");
+   await assertActiveWallet(wallet);
    const hash=await walletClient(wallet).writeContract({address:getAddress(tokenAddress),abi:TOKEN_ABI,functionName:"approve",args:[getAddress(escrowAddress),value]});
    await publicClient.waitForTransactionReceipt({hash});
    setActivity(items=>[{hash,action:"TOKEN APPROVAL",orderId:orderHash(orderReference),state:"confirmed"},...items].slice(0,10));
@@ -76,6 +78,7 @@ export default function SettlementHub(){
    const id=orderHash(orderReference);
    const current=await publicClient.readContract({address:getAddress(tokenAddress),abi:TOKEN_ABI,functionName:"allowance",args:[getAddress(wallet.address),getAddress(escrowAddress)]});
    if(current<value)throw new Error("Insufficient allowance. Approve the exact milestone amount first.");
+   await assertActiveWallet(wallet);
    const hash=await walletClient(wallet).writeContract({address:getAddress(escrowAddress),abi:ESCROW_ABI,functionName:"createEscrow",args:[id,getAddress(seller),value,orderHash(terms)]});
    setActivity(items=>[{hash,action:"CREATE ESCROW",orderId:id,state:"pending"},...items].slice(0,10));
    await publicClient.waitForTransactionReceipt({hash});
@@ -94,7 +97,9 @@ export default function SettlementHub(){
    if(!wallet||wallet.chainId!==84532||!isAddress(escrowAddress)||!lookupId.trim())throw new Error("Connect to Base Sepolia and load an escrow first.");
    if(!record||record.status!==1)throw new Error("Only an open escrow can be settled.");
    if(record.buyer.toLowerCase()!==wallet.address.toLowerCase())throw new Error("Only the recorded buyer can release or refund this escrow.");
-   const id=orderHash(lookupId),hash=await walletClient(wallet).writeContract({address:getAddress(escrowAddress),abi:ESCROW_ABI,functionName:action,args:[id]});
+   const id=orderHash(lookupId);
+   await assertActiveWallet(wallet);
+   const hash=await walletClient(wallet).writeContract({address:getAddress(escrowAddress),abi:ESCROW_ABI,functionName:action,args:[id]});
    setActivity(items=>[{hash,action:action.toUpperCase(),orderId:id,state:"pending"},...items].slice(0,10));
    await publicClient.waitForTransactionReceipt({hash});setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed"}:item));
    await lookup(lookupId,false);setNotice(action==="release"?"Milestone released to the seller on Base Sepolia.":"Open milestone refunded to the buyer on Base Sepolia.");

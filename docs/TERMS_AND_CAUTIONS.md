@@ -1,6 +1,6 @@
 # Qryntex Terms, Disclaimers & Cautions
 
-**Last updated:** 12 December 2026  
+**Last updated:** 13 December 2026  
 **Product stage:** Early build / testnet-first preview.
 
 ## 1. Acceptance and scope
@@ -35,7 +35,7 @@ Any future QRYN mainnet token, utility, distribution, allocation, sale, listing,
 
 ## 7. No custody or financial intermediation
 
-Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor. Wallet features are intended to read public data or initiate user-controlled wallet prompts in explicitly supported testnet workflows. Qryntex does not ask for or store wallet seed phrases or private keys. Always verify the network, recipient, contract, permissions and transaction details in your wallet before signing.
+Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor. Wallet features currently connect public wallet addresses and support user-controlled Base Sepolia workflows. Wallet connection is not server-verified authentication; do not treat a connected address as a Qryntex account or administrator identity. Qryntex does not ask for or store wallet seed phrases or private keys. Always verify the network, recipient, contract, permissions and transaction details in your wallet before signing.
 
 ## 8. Third-party services
 

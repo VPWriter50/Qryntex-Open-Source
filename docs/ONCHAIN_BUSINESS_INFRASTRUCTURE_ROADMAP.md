@@ -1,6 +1,6 @@
-# Qryntex 2.0 — On-chain Business & DeFi Infrastructure Roadmap
+# Qryntex Web3 — Business Infrastructure Roadmap
 
-**Product direction:** additive expansion of Qryntex 2.0 as a DeFi and on-chain infrastructure platform.  
+**Product direction:** additive expansion of Qryntex Web3 as a DeFi, digital-asset intelligence and real-world business infrastructure platform.  
 **Initial environment:** zero-cost development and Base Sepolia testnet validation.  
 **Current implementation branch:** integrated testnet product suite (stacked on PR #53 and the pilot visualization foundation).  
 **Mainnet status:** no new mainnet write capability is authorized or enabled by this roadmap.

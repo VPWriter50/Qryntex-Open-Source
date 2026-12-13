@@ -6,13 +6,14 @@
 
 This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. The app navigation is organized around Qryntex DealFlow, Business Passport and GrantFlow alongside DeFi & Digital Assets, Intelligence & Research, Build & Test, and Account & Governance. The business product family and testnet pilot rules are documented in [DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md) and [TESTNET-BUSINESS-PILOT-CAMPAIGN.md](TESTNET-BUSINESS-PILOT-CAMPAIGN.md). The 30-module long-range architecture is documented separately. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
 
-## Five operating suites
+## Product pillars and operating areas
 
-- **Trade & Earn:** Swap & liquidity, DeFi, portfolio, Approval Guard, stablecoin utility, Business Infrastructure and Settlement.
-- **Launchpad:** Projects, capital, opportunities, Token Studio, contract verification and developer tools.
-- **Alpha & Data:** Markets, ecosystem, networks, RWA, directory, diligence, research, evidence graph, security research, data quality, on-chain activity, token analytics and watchlists.
-- **Rewards & Quests:** My dashboard and Base Sepolia learning/testnet workflows. Learning points remain local, self-attested and non-redeemable; no QRYN airdrop is promised.
-- **Identity & DAO:** Wallet account, QRYN information, use cases, platform information, admin, user guide, FAQs and legal documents.
+- **Business Infrastructure:** Qryntex DealFlow (primary), Qryntex Business Passport and Qryntex GrantFlow. Shared workflows connect counterparties, orders, milestones, invoices, evidence and testnet settlement demonstrations.
+- **DeFi & Digital Assets:** Swap & liquidity, DeFi research, portfolio, Approval Guard, stablecoin and RWA intelligence.
+- **Intelligence & Research:** Markets, ecosystem, networks, projects, capital, opportunities, directory, diligence, research, evidence graph, security research, data quality, on-chain activity, token analytics and watchlists.
+- **Build & Test:** Base Sepolia, Token Studio, contract verification and developer tools.
+- **Account & Governance:** Wallet account, QRYN disclosures, use cases, platform information, admin, user guide, FAQs and legal documents.
+- **User dashboard:** Local learning and Testnet Business Pilot preview activities. Points remain self-attested and local until a separately approved server-verified campaign is launched.
 
 See [ECOSYSTEM_MODULES_ROADMAP.md](ECOSYSTEM_MODULES_ROADMAP.md) for all 30 researched modules, build phases, token policy and risk gates.
 

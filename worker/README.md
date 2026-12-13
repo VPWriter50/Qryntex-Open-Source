@@ -24,22 +24,29 @@ Every archived evidence record carries an explicit source scope: `global`, `mult
 
 The current Cloudflare Workers Free and D1 Free allowances are limited. The design uses one Worker, one D1 database, one scheduled capture every six hours and small source slices. Current published limits include 100,000 Worker requests/day, 10 ms CPU per invocation, D1 500 MB/database, 5 million rows read/day and 100,000 rows written/day. Limits can change and must be monitored in the Cloudflare dashboard. Exceeding D1 daily limits causes queries to fail until reset; this project must not auto-upgrade or incur paid usage.
 
-## Create the isolated database
+## Verify the existing D1 binding and deploy the 2.0 Worker
+
+The current Worker is already deployed at `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev`, and its health endpoint has returned HTTP 200 with D1 connected. Do not create a second Worker or database.
 
 From this directory, with Node.js installed and the Cloudflare account signed in:
 
-\`\`\`sh
+```sh
 npx wrangler@latest login
-npx wrangler@latest d1 create qryntex-intelligence
-\`\`\`
+npx wrangler@latest d1 list
+```
 
-Copy the returned database ID into \`database_id\` in \`wrangler.toml\`. This creates a separate Qryntex database; do not select or reuse a NEXORA database.
+Identify the exact D1 database bound to the existing `qryntex-intelligence-api` Worker in the Cloudflare dashboard. Verify its database name, ID and migration history. Reuse that exact database only after confirming it belongs to Qryntex. The repository's `wrangler.toml` intentionally contains a placeholder ID; the guarded deployment workflow injects the owner-supplied existing ID at runtime. Never reuse NEXORA's Supabase project or another product's database.
 
-Apply the schema:
+The Qryntex 2.0 Worker upgrade expects migrations 0001–0005 in order. Confirm which are already applied before proceeding. Wrangler's migration runner applies only pending migrations recorded in its migration history; if the live database was created or modified outside this migration history, stop and reconcile the schema before running migrations.
 
-\`\`\`sh
+After the PR stack is merged into the default branch, the owner can use the manually gated GitHub Actions workflow **Deploy Qryntex Worker and D1 migrations**. It runs Worker tests and the frontend build, applies the pending migrations to the existing D1 database, and deploys the updated Worker only when `confirm_deploy=yes`. Until then, the same commands can be run locally after injecting the verified database ID and account ID into a local copy of `wrangler.toml`:
+
+```sh
 npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
-\`\`\`
+npx wrangler@latest deploy
+```
+
+The workflow does not create databases, alter billing plans, add credentials, or configure the frontend URL. After the Worker upgrade, set the GitHub Actions repository variable `QRYNTEX_API_URL` to `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev` (or the verified deployed URL), then rerun the Pages deployment workflow. This URL is public configuration, not a secret.
 
 Set a random ingestion token only if an external trusted job needs the protected \`POST /v1/ingest\` endpoint:
 
@@ -60,7 +67,7 @@ After the Worker is deployed, add a **GitHub Actions repository variable** named
 
 ### Wallet authentication activation
 
-Wallet login is implemented in the Worker but remains unavailable until the owner provisions the Worker and applies migration `0004_wallet_authentication.sql` to the dedicated Qryntex D1 database. It does not use Firebase public signup.
+Wallet login is implemented in the new Worker code but remains unavailable on the currently deployed Worker until the Qryntex 2.0 Worker upgrade is deployed and migration `0004_wallet_authentication.sql` is applied to the verified existing Qryntex D1 database. It does not use Firebase public signup.
 
 - `POST /v1/auth/nonce` — issues a five-minute, one-use challenge bound to the configured browser origin, wallet address and Base Sepolia chain ID 84532.
 - `POST /v1/auth/verify` — recovers the signer from the exact EIP-191 message, atomically consumes the challenge and issues a 12-hour opaque bearer session.

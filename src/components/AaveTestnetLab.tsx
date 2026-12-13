@@ -59,8 +59,8 @@ export default function AaveTestnetLab(){
  const chainReady=wallet?.chainId===84532;
  const refresh=useCallback(async(address:string)=>{
   const asset=assetAddress(selected),user=address as Address;
-  const [code,poolCode]=await Promise.all([publicClient.getCode({address:asset}),publicClient.getCode({address:POOL as Address})]);
-  if(!code||code==="0x"||!poolCode||poolCode==="0x")throw new Error("Aave testnet reserve or Pool contract bytecode could not be verified.");
+  const [code,poolCode,dataCode]=await Promise.all([publicClient.getCode({address:asset}),publicClient.getCode({address:POOL as Address}),publicClient.getCode({address:DATA_PROVIDER as Address})]);
+  if(!code||code==="0x"||!poolCode||poolCode==="0x"||!dataCode||dataCode==="0x")throw new Error("Aave testnet reserve or Pool contract bytecode could not be verified.");
   const [reserveData,walletBalance,allowance,config,paused,account]=await Promise.all([
    publicClient.readContract({address:DATA_PROVIDER as Address,abi:dataProviderAbi,functionName:"getUserReserveData",args:[asset,user]}),
    publicClient.readContract({address:asset,abi:tokenAbi,functionName:"balanceOf",args:[user]}),
@@ -95,6 +95,8 @@ export default function AaveTestnetLab(){
   if(!activeWallet||activeWallet.chainId!==84532||activeWallet.address.toLowerCase()!==account.toLowerCase())throw new Error("Wallet changed away from Base Sepolia or the active account changed. No transaction was submitted.");
   if(await publicClient.getChainId()!==84532)throw new Error("Public RPC network mismatch. No transaction was submitted.");
   const simulation=await publicClient.simulateContract({address,abi:abi as never,functionName:functionName as never,args:args as never,account});
+  const beforeSend=await getWalletConnection();
+  if(!beforeSend||beforeSend.chainId!==84532||beforeSend.address.toLowerCase()!==account.toLowerCase())throw new Error("Wallet changed during transaction preflight. No transaction was submitted.");
   const walletClient=createWalletClient({chain,transport:custom(getEvmProvider() as never)});
   const hash=await walletClient.writeContract(simulation.request as never) as Hash;
   setTxs(current=>[{hash,label,status:"pending"},...current].slice(0,5));
@@ -117,7 +119,8 @@ export default function AaveTestnetLab(){
     publicClient.readContract({address:DATA_PROVIDER as Address,abi:dataProviderAbi,functionName:"getReserveConfigurationData",args:[asset]}),
     publicClient.readContract({address:DATA_PROVIDER as Address,abi:dataProviderAbi,functionName:"getPaused",args:[asset]})
    ]);
-   const [, , , , , , borrowingEnabled, , isActive, isFrozen]=config;
+   const [, , , , , collateralEnabled, borrowingEnabled, , isActive, isFrozen]=config;
+   if(operation==="collateral-on"&&!collateralEnabled)throw new Error("Collateral use is disabled for this reserve.");
    if(!isActive||isFrozen||paused)throw new Error("This Aave reserve is inactive, frozen or paused. The action is blocked.");
    const amountRaw=operation==="collateral-on"||operation==="collateral-off"?0n:parseUnits(amount,selected.decimals);
    if(operation!=="collateral-on"&&operation!=="collateral-off"&&amountRaw<=0n)throw new Error("Enter a positive amount.");

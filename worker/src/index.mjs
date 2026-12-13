@@ -441,13 +441,13 @@ export default {
         }
         if(request.method==="PUT" && url.pathname==="/v1/admin/feature-controls") {
           let input; try { input=await readJsonBody(request,30_000); } catch(e) { return json({error:e.message},400,cors); }
-          const allowed=new Set(["home","markets","trade","settlement","business","ecosystem","multichain","defi","stablecoins","rwa","projects","capital","opportunities","directory","testnet","tokenstudio","approvals","onchain","tokenanalytics","qrynlifecycle","developer","wallet","watchlist","diligence","research","engine","security","quality","account","tokenutility","usecases","about","userguide","faq","regulatory","business.work","business.trade","business.payments","business.treasury","business.trust","business.credit"]);
+          const allowed=new Set(["home","markets","trade","settlement","business","ecosystem","multichain","defi","stablecoins","rwa","projects","capital","opportunities","directory","testnet","tokenstudio","approvals","onchain","tokenanalytics","qrynlifecycle","developer","wallet","watchlist","diligence","research","engine","security","quality","account","tokenutility","usecases","about","userguide","faq","privacy","terms","userdashboard","regulatory","business.work","business.trade","business.payments","business.treasury","business.trust","business.credit"]);
           if(!Array.isArray(input.controls)||input.controls.length>60) return json({error:"Controls must be an array with at most 60 entries."},400,cors);
           const seen=new Set(),now=new Date().toISOString(),saved=[];
           for(const item of input.controls) {
             if(!item||!allowed.has(item.key)||seen.has(item.key)||typeof item.enabled!=="boolean"||!["normal","limited","maintenance","hidden"].includes(item.mode)||typeof (item.message??"")!=="string"||(item.message??"").length>300) return json({error:"A feature control contains an unsupported key or invalid value."},400,cors);
             if(item.key==="home"&&!item.enabled) return json({error:"The Home workspace cannot be disabled."},400,cors);
-            if(item.key.startsWith("business.")&&item.enabled&&!input.controls.some(x=>x&&x.key==="business"&&x.enabled)) return json({error:"Enable the Business Infrastructure parent before enabling its child workspaces."},400,cors);
+            if(item.key.startsWith("business.")&&item.enabled&&!input.controls.some(x=>x&&x.key==="business"&&x.enabled&&x.mode!=="hidden")) return json({error:"Enable the Business Infrastructure parent before enabling its child workspaces."},400,cors);
             seen.add(item.key);
             const message=String(item.message??"").trim();
             await env.DB.prepare("INSERT INTO feature_controls (feature_key,enabled,mode,message,updated_at,updated_by) VALUES (?,?,?,?,?,?) ON CONFLICT(feature_key) DO UPDATE SET enabled=excluded.enabled,mode=excluded.mode,message=excluded.message,updated_at=excluded.updated_at,updated_by=excluded.updated_by")

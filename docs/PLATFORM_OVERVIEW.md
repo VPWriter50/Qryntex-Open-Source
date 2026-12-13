@@ -9,17 +9,21 @@
 
 Qryntex Web3 is an early-stage project/product brand building a unified operating layer for Web3 users, developers, researchers and businesses. Its business product family is led by Qryntex DealFlow, supported by Qryntex Business Passport and Qryntex GrantFlow. This profile does not represent a verified incorporated legal entity. It brings wallet context, asset and protocol discovery, DeFi position inspection, permission controls, testnet transaction workflows, project intelligence, evidence-led research and developer utilities into one application.
 
-The product is organized around five operating suites:
+The product is organized around the business product family and supporting operating areas:
 
-1. **Trade & Earn** — wallet and portfolio context, Approval Guard, Uniswap V3 swap cockpit (Base Sepolia only), Uniswap V3 liquidity-position inspection, Aave position inspection and a Base Sepolia lending lab, stablecoin intelligence.
-2. **Launchpad** — project and capital discovery, opportunities, token/contract studio, deployment verification and developer tools. Token sales and public fundraising execution are not enabled.
-3. **Alpha & Data** — markets, Base ecosystem and network research, RWA discovery, directory, on-chain activity, token-holder analytics, watchlists, diligence, research, evidence graph and data quality.
-4. **Rewards & Quests** — user dashboard, learning checklist and Base Sepolia learning/testnet workflows. Learning points are local, self-attested and non-financial.
-5. **Identity & DAO** — wallet/account context, QRYN disclosures, use cases, platform information, admin console, user guide, FAQ and legal documents.
+1. **Business Infrastructure:** Qryntex DealFlow (primary business product), Qryntex Business Passport and Qryntex GrantFlow. Current local-first foundations connect counterparties, work, RFQs, orders, invoices, evidence and testnet settlement demonstrations.
+2. **DeFi & Digital Assets:** wallet and portfolio context, Approval Guard, supported Base Sepolia swap/lending experiments, read-only position inspection, stablecoin and RWA intelligence.
+3. **Intelligence & Research:** markets, networks, Base ecosystem, projects, capital, opportunities, directory, diligence, research, evidence graph, security research and data quality.
+4. **Build & Test:** Base Sepolia diagnostics, token/contract tools, developer utilities and business workflow test scenarios.
+5. **Account & Governance:** wallet/account context, QRYN disclosures, user dashboard, user guide, FAQ, privacy, terms and owner administration.
 
-Home is the entry point. The five suites are the product's information architecture; they do not imply that all 30 roadmap modules are live.
+The three business products share counterparties, linked records, evidence history and a testnet pilot path. Product names describe the intended grouping; they do not imply that every workflow is fully implemented, synchronized or independently verified. See [the product family specification](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md).
 
-## Multichain strategy\n\nQryntex is multichain-native by architecture and Base-first by execution. Base Sepolia (eip155:84532) is the only current write environment. Base Mainnet is read-only. Ethereum, Arbitrum One, OP Mainnet and Polygon PoS are staged research/data candidates; Solana and other non-EVM ecosystems require dedicated adapters. Registry entries do not imply full feature support.\n\n## Current capability register
+## Multichain strategy
+
+Qryntex is multichain-native by architecture and Base-first by execution. Base Sepolia (eip155:84532) is the only current write environment. Base Mainnet is read-only. Ethereum, Arbitrum One, OP Mainnet and Polygon PoS are staged research/data candidates; Solana and other non-EVM ecosystems require dedicated adapters. Registry entries do not imply full feature support.
+
+## Current capability register
 
 ### Wallet, portfolio and permissions
 - Global wallet connection requests account access only; it does not automatically switch networks or sign a message/transaction.

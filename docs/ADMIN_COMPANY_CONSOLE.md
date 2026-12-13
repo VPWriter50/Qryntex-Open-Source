@@ -21,7 +21,7 @@ The login interface is deliberately disabled when the frontend has no API base U
 - The owner wallet is configured in `ADMIN_WALLET_ADDRESSES` in `worker/wrangler.toml`.
 - The D1 database ID is still a placeholder.
 - A dedicated Qryntex Worker/D1 has not been provisioned and deployed.
-- Remote D1 migrations, including `0004_wallet_authentication.sql`, have not been applied.
+- Remote D1 migrations, including `0004_wallet_authentication.sql` and `0005_feature_controls.sql`, have not been applied.
 - The GitHub Actions repository variable `QRYNTEX_API_URL` has not been configured to point to a deployed Worker.
 
 A wallet address in source code is only an allowlist configuration. It cannot authenticate a user while the backend is unavailable. Connecting the wallet on the public site does not grant admin access.
@@ -44,7 +44,7 @@ This must be completed by the repository/cloud account owner using their own aut
    ```sh
    npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
    ```
-   Confirm migrations 0001 through 0004 are applied successfully. Do not skip or reorder them.
+   Confirm migrations 0001 through 0005 are applied successfully. Do not skip or reorder them.
 5. Deploy the Worker:
    ```sh
    npx wrangler@latest deploy
@@ -53,9 +53,9 @@ This must be completed by the repository/cloud account owner using their own aut
 7. In GitHub repository Settings → Secrets and variables → Actions → Variables, create/update the repository variable `QRYNTEX_API_URL` with the deployed Worker base URL (for example, `https://qryntex-intelligence-api.<your-subdomain>.workers.dev`). This URL is public configuration, not a secret.
 8. Re-run the Pages deployment workflow so `VITE_QRYNTEX_API_URL` is included in the frontend build.
 9. Open the Admin Console, connect the allowlisted owner wallet on Base Sepolia (84532), inspect the domain and message, and sign the one-time authentication message. This is a message signature, not a transaction.
-10. Confirm `/v1/admin/me` authorizes the owner and that content/settings/audit operations persist. Test logout and session revocation.
+10. Confirm `/v1/admin/me` authorizes the owner and that content, project identity, feature controls, submissions and audit operations persist. Test that disabled modules disappear from navigation, Business sub-workspaces respond to their individual controls, and Home remains available. Test logout and session revocation.
 
-## Authentication design
+## Feature and business control plane\n\nMigration `0005_feature_controls.sql` creates the `feature_controls` table and seeds the initial module matrix. The authenticated routes are:\n- `GET /v1/admin/feature-controls` — owner-only current control state.\n- `PUT /v1/admin/feature-controls` — validates known keys, booleans, mode values and message length; writes each change and records an audit event.\n- `GET /v1/site/feature-controls` — public read-only runtime configuration consumed by the frontend.\n\nThe control matrix includes major product modules and the individual Business Infrastructure tabs. `hidden` removes a module from public navigation; `maintenance` and `limited` keep it visible with an operator notice. Home cannot be disabled. Business child workspaces cannot be enabled while the parent Business Infrastructure module is disabled.\n\nThese are availability and messaging controls, not security entitlements. They do not grant wallet signing, contract execution, mainnet writes, token issuance, bridge execution, custody, lending, paid services or real-money settlement. Such actions remain hard-gated in code and require separate security/legal/operational review and explicit owner approval.\n\n## Authentication design
 
 - One-time, origin-bound EIP-191 challenge on Base Sepolia (84532).
 - Five-minute nonce expiry and single-use challenge.

@@ -14,7 +14,7 @@ Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multi
 ## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
 - [Feature Catalogue](docs/FEATURE_CATALOGUE.md)
-- [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)
+- [Real-World Business Use Cases](docs/REAL-WORLD-BUSINESS-USE-CASES.md)\n- [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)
 - [Complete Testnet Product Blueprint](docs/QRYNTEX_TESTNET_PRODUCT_BLUEPRINT.md)
 - [Testnet Pilot Launch Runbook](docs/TESTNET-PILOT-LAUNCH-RUNBOOK.md)
 - [IPFS Testnet Publication Runbook](docs/IPFS-TESTNET-PUBLICATION.md)

@@ -11,6 +11,14 @@ on:
           - "no"
           - "yes"
         default: "no"
+      backup_confirmed:
+        description: "Confirm that an export of the existing Qryntex D1 database has been created and verified"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
       health_check_url:
         description: "Optional exact HTTPS Worker /health URL to verify after deployment"
         required: false
@@ -25,7 +33,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ inputs.confirm_deploy == 'yes' }}
+    if: ${{ inputs.confirm_deploy == 'yes' && inputs.backup_confirmed == 'yes' }}
     runs-on: ubuntu-latest
     environment: qryntex-worker
     steps:

@@ -1,6 +1,6 @@
 # Qryntex — Decentralised Frontend Hosting Plan
 
-**Status:** IPFS build and manually gated publication pipeline implemented; no provider connected and no content published  
+**Status:** Pinata folder publisher and manually gated IPFS release pipeline implemented; Pinata account/gateway not configured and no content published  
 **Primary blockchain:** Base Sepolia (chain ID 84532)  
 **Cost policy:** ₹0 / $0 incremental until funding, within free quotas  
 **Release policy:** No automatic publication to IPFS or any third-party host
@@ -17,7 +17,7 @@
 
 The application uses Vite and React. The standard build keeps the existing GitHub Pages repository path. The dedicated `npm run build:ipfs` target sets Vite's base path to `./`, so generated JavaScript, CSS and bundled assets resolve relative to the published directory/CID rather than assuming a domain-root path.
 
-The GitHub Actions build workflow validates both targets and uploads the IPFS-compatible `dist` directory as a short-lived CI artifact (7 days). A separate manually triggered publication workflow can upload the reviewed `main` build to a configured Kubo-compatible IPFS HTTP API, request CIDv1 pinning, verify the result through a stable path-style HTTPS gateway, and preserve a release manifest. It cannot run from a feature branch or pull-request build. No provider is configured and no content has been published yet.
+The GitHub Actions build workflow validates both targets and uploads the IPFS-compatible `dist` directory as a short-lived CI artifact (7 days). A separate manually triggered publication workflow uploads the reviewed `main` build as a directory to Pinata's IPFS pinning API, requests CIDv1, verifies the result through a stable path-style HTTPS gateway, and preserves a release manifest. It cannot run from a feature branch or pull-request build. No provider is configured and no content has been published yet.
 
 ## 3. Provider evaluation (checked 13 December 2026)
 
@@ -44,23 +44,34 @@ Aleph Cloud supports React static sites and IPFS delivery, but its detailed host
 
 References: [Aleph Cloud web hosting](https://aleph.cloud/web-hosting/) and [hosting documentation](https://docs.aleph.cloud/devhub/deploying-and-hosting/web-hosting/).
 
-### Pinata — not yet evaluated
+### Pinata — preferred zero-cost initial pinning provider
 
-Keep Pinata as a possible pinning-only alternative. Do not select it until its current free pinning/storage/bandwidth quotas and retention behavior have been verified from official documentation.
+Pinata's official pricing page currently lists a $0 Free plan with 1 GB storage, 10 GB monthly bandwidth and one gateway. Its comparison table also lists 500 files and 10,000 monthly requests for the Free tier. This is sufficient for an initial static Qryntex testnet frontend if the built directory stays within quota. Quotas and terms can change; confirm the account dashboard before each release.
 
-**Provider decision:** no account is connected, no payment method is added, and no provider is selected for ongoing production availability by this build. If no provider offers genuinely persistent hosting within a verified free allowance, keep the IPFS artifact as a reproducible release candidate and use the existing free preview/fallback until funding.
+The publication workflow uses Pinata's official IPFS folder-upload endpoint (`POST https://api.pinata.cloud/pinning/pinFileToIPFS`) with a bearer JWT, multiple multipart file entries preserving relative paths, a CIDv1 option and release metadata. The API returns the directory CID. The workflow checks the configured dedicated HTTPS gateway for the Qryntex application shell. The API key should be narrowly scoped to `pinFileToIPFS` only.
+
+**Gateway requirement:** create one dedicated gateway under the free plan and set `IPFS_GATEWAY_URL` to its stable HTTPS origin only (scheme + host, no path, query or credentials). Do not use a CID-subdomain URL for browser API/wallet sessions because the origin changes with each CID. The gateway must serve public HTML and static assets.
+
+**Zero-cost rule:** no paid plan, payment method, overage, gateway upgrade or additional storage is authorized. If the free quota is exceeded, the publication workflow should fail and the previous CID should remain the known-good release.
+
+Official references:
+- [Pinata Free plan and quotas](https://pinata.cloud/pricing)
+- [Pinata IPFS folder/file upload API](https://github.com/PinataCloud/docs/blob/main/pinata-api-ipfs.yaml)
+- [Pinata API authentication and upload examples](https://github.com/PinataCloud/pinata/blob/main/ai-instructions)
+
+**Provider decision:** Pinata is the selected first provider for the zero-cost testnet pilot, subject to user-owned account setup and quota confirmation. No account is connected, no API key is configured and no content has been published yet.
 
 ## 4. Release and publication model
 
 1. GitHub CI tests the application and creates the IPFS-compatible build artifact.
 2. Review and merge the dependency stack; the publisher accepts only the reviewed `main` branch.
-3. Configure a Kubo-compatible HTTPS API endpoint and bearer token as protected GitHub Actions environment secrets, plus a stable HTTPS path-style gateway URL as a repository/environment variable. The provider must be confirmed to support multipart directory add, CIDv1 and pinning.
+3. Configure the protected GitHub Actions environment `qryntex-ipfs` with the `PINATA_JWT` secret (API key scoped only to `pinFileToIPFS`) and set `IPFS_GATEWAY_URL` to the stable dedicated Pinata HTTPS gateway origin.
 4. A release owner manually starts **Publish Qryntex 2.0 to IPFS** and explicitly selects `publish_confirmed=yes`.
-5. The workflow records the immutable CID, source commit, build timestamp, provider API host, gateway URL and gateway check in a 90-day release-manifest artifact.
+5. The workflow records the immutable CID, source commit, build timestamp, Pinata provider, gateway URL, gateway check, file count and reported pin size in a 90-day release-manifest artifact.
 6. Verify wallet, API and Base Sepolia interactions from the selected gateway origin. The existing Worker allowlist includes `https://ipfs.io` for the initial path-style gateway; a different provider origin must be added exactly before Worker deployment.
 7. Keep the previous known-good CID available for rollback. Mutable naming/IPNS remains out of scope until a free, recoverable update mechanism is verified.
 
-No provider credentials, API tokens, wallet secrets or private keys belong in the repository, frontend bundle, public CI logs or chat. Provider credentials, if eventually required, must be narrowly scoped and stored as repository/environment secrets only after explicit approval. The initial implementation intentionally has no provider upload action or secret requirement.
+No provider credentials, API tokens, wallet secrets or private keys belong in the repository, frontend bundle, public CI logs or chat. `PINATA_JWT` is stored only as a protected GitHub Actions environment secret. No provider account, API key or gateway is configured by this code change.
 
 ## 5. Build inspection and IPFS-specific acceptance checks
 

@@ -238,6 +238,8 @@ async function verifyWalletNonce(request, env, cors) {
   const challenge=await env.DB.prepare("SELECT * FROM wallet_auth_nonces WHERE id=? AND wallet_address=? AND origin=? AND chain_id=? AND consumed_at IS NULL AND expires_at>? LIMIT 1")
     .bind(challengeId,normalized,origin,WALLET_LOGIN_CHAIN_ID,now).first();
   if (!challenge) return json({error:"This sign-in challenge is invalid, expired, already used or bound to another wallet/origin."},401,cors);
+  const nonceMatch=challenge.message_text.match(/(?:^|\\n)Nonce: ([a-f0-9]{64})(?:\\n|$)/i);
+  if (!nonceMatch || await sha256Hex(nonceMatch[1])!==challenge.nonce_hash) return json({error:"The stored sign-in challenge failed its integrity check."},401,cors);
   const attempt=await env.DB.prepare("UPDATE wallet_auth_nonces SET attempts=attempts+1 WHERE id=? AND consumed_at IS NULL AND expires_at>? AND attempts<5 RETURNING attempts").bind(challengeId,now).first();
   if (!attempt) return json({error:"This sign-in challenge has reached its verification limit or expired. Request a new challenge."},429,cors);
   let recovered;

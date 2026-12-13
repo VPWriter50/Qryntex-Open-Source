@@ -1,65 +1,97 @@
 # Qryntex Platform Overview
 
 **Product:** Qryntex — Your Web3 command centre  
-**Vision:** One place to discover, understand, manage, build and verify across Web3.  
-**Release stage:** Early build / Base Sepolia testnet-first preview  
-**Last updated:** 13 December 2026
+**Positioning:** A Web3 operating platform to discover, manage, use, build, monitor and verify an on-chain world.  
+**Release stage:** Early build · Base Sepolia testnet-first · Base Mainnet read-only  
+**Updated:** 13 December 2026
 
-## Description
-Qryntex is a Base-first, multi-chain Web3 application bringing together discovery, wallet context, market and protocol intelligence, developer tools, research, evidence provenance and supported on-chain workflows. Its long-term ambition is to become a unified operating platform for Web3 users, developers, researchers and businesses.
+## Business and product description
 
-The product draws inspiration from the breadth of leading Web3 applications, but does not claim to be an exchange, bank, stablecoin issuer, lending protocol or high-performance trading venue. Those capabilities require distinct integrations, security controls, liquidity, operational capacity and regulatory review.
+Qryntex is building a unified operating layer for Web3 users, developers, researchers and businesses. It brings wallet context, asset and protocol discovery, DeFi position inspection, permission controls, testnet transaction workflows, project intelligence, evidence-led research and developer utilities into one application.
 
-## Vision and mission
-**Vision:** Make Web3 easier to discover, understand and use through one connected, transparent platform.  
-**Mission:** Build accessible tools and trustworthy information workflows across networks, while preserving user control, source provenance and clear safety boundaries.
+The product is organized around five operating suites:
 
-## Product divisions
-1. Wallet and identity — connect self-custodied wallets and inspect supported public balances/activity.
-2. Trade and markets — market discovery, pair and liquidity intelligence; future execution integrations.
-3. DeFi — protocol, lending, staking and yield research; future user-approved integrations.
-4. Stablecoins and payments — issuer, supply, distribution and payment infrastructure intelligence; future payment workflows.
-5. Explore — networks, projects, tokens, campaigns, grants, airdrops and ecosystems.
-6. Security and trust — preliminary contract, token and wallet research, verification and evidence provenance.
-7. Portfolio — watchlists, activity and future multi-chain aggregation.
-8. Developer tools — Base Sepolia diagnostics, contract inspection, event exploration and future APIs.
-9. Research and diligence — project profiles, capital context, evidence graphs and source-backed workspaces.
-10. Community and identity — future contribution profiles, governance and collaboration.
-11. Data and infrastructure — future cross-chain data, webhooks, APIs and monitoring.
-12. User education — guide, FAQs, product status and onboarding.
+1. **Trade & Earn** — wallet and portfolio context, Approval Guard, Uniswap V3 swap cockpit (Base Sepolia only), Uniswap V3 liquidity-position inspection, Aave position inspection and a Base Sepolia lending lab, stablecoin intelligence.
+2. **Launchpad** — project and capital discovery, opportunities, token/contract studio, deployment verification and developer tools. Token sales and public fundraising execution are not enabled.
+3. **Alpha & Data** — markets, Base ecosystem and network research, RWA discovery, directory, on-chain activity, token-holder analytics, watchlists, diligence, research, evidence graph and data quality.
+4. **Rewards & Quests** — user dashboard, learning checklist and Base Sepolia learning/testnet workflows. Learning points are local, self-attested and non-financial.
+5. **Identity & DAO** — wallet/account context, QRYN disclosures, use cases, platform information, admin console, user guide, FAQ and legal documents.
 
-These are product divisions and roadmap scope, not a claim that every capability is implemented.
+Home is the entry point. The five suites are the product's information architecture; they do not imply that all 30 roadmap modules are live.
 
-## Current capabilities and boundaries
-The application includes public market and protocol feeds, Base ecosystem and multi-chain research, stablecoin and RWA intelligence, project/capital and opportunity views, evidence graph, data-quality views, diligence and editorial directory workspaces, browser wallet connection, supported read-only Base balances, Base Sepolia testnet workflows, token contract tooling, on-chain activity, token distribution inspection and test-contract verification.
+## Current capability register
 
-Provider availability varies. Some workspaces use local storage. Cloudflare Worker + D1 schemas and protected ingestion are prepared in code, but public backend activation is pending. Public cloud accounts, synchronized user profiles and server-backed points are not active.
+### Wallet, portfolio and permissions
+- Global wallet connection requests account access only; it does not automatically switch networks or sign a message/transaction.
+- Read-only Base wallet snapshot currently covers native ETH balances on Base Mainnet and Base Sepolia plus transaction counts (nonce), with manual refresh. It is not a complete ERC-20/NFT portfolio or USD valuation.
+- Watchlists are browser-local and may be lost when site data is cleared.
+- Approval Guard manually inspects a selected ERC-20 token/spender allowance on Base Mainnet and Base Sepolia. Revocation is Base Sepolia-only and requires explicit wallet confirmation; it is not a complete wallet-wide scanner.
 
-## Architecture
-React + TypeScript frontend; public API/RPC/explorer adapters; browser wallet provider; chain-specific read/write guards; optional Cloudflare Worker + D1 backend (not activated for public accounts); Base Sepolia-only test contract workflows. The web app itself is not a smart contract and does not need to be deployed on-chain.
+### Trade and DeFi
+- Uniswap V3 swap cockpit: Base Sepolia only; ERC-20 exact-input flow; WETH default input; user-supplied output token; pool/router/quoter/token checks; QuoterV2 quote; fee-tier and slippage selection; exact allowance; transaction simulation and user-confirmed wallet submission. It requires an existing pool, liquidity, test tokens and test ETH. Real-wallet end-to-end operation has not been independently confirmed for every token/pool.
+- Uniswap V3 position inspector: read-only inspection of a user-supplied position NFT ID on Base Mainnet or Base Sepolia. Shows token pair, fee tier, tick range, current tick/range state, raw liquidity and stored owed-token amounts. Stored owed amounts may not include fees accrued since the last position update; no USD valuation or wallet-wide NFT discovery.
+- Aave V3 position inspector: read-only position view where supported.
+- Aave Base Sepolia lending lab: testnet experimentation only; wallet-confirmed testnet actions, dependent on supported contracts, assets and liquidity.
+- No mainnet swap, lending, borrowing, staking, bridge or other DeFi write service is enabled.
 
-## Network policy
-- Base Sepolia (84532): primary test environment; supported testnet actions require user confirmation.
-- Base Mainnet (8453): read-only intelligence first; mainnet writes disabled.
-- Other EVM chains: research/read-only where a specific adapter is integrated and validated.
-- Solana/non-EVM: separate adapters and feature-level validation required.
+### Intelligence, research and builders
+- Provider-fed market, protocol, network, stablecoin, RWA, project, capital and opportunity discovery.
+- Stablecoin value-chain research and issuer/reserve primary-source registry; issuer disclosures are not independent reserve verification.
+- Base Sepolia contract/token tools, on-chain activity, token distribution inspection and preliminary deployment checks.
+- Evidence graph, diligence, research directory, data-quality views and curated source links.
+- Provider coverage, timestamps, rate limits and completeness vary. No data feed is a guarantee of truth.
 
-## User points
-The dashboard prototype records four self-attested learning activities in local browser storage: guide (5), FAQ (2), wallet safety (5), testnet safety (5). Points are non-transferable, non-redeemable and have no monetary value. They are not QRYN, airdrop eligibility, governance rights or future rewards. Balances, transactions, trading volume and referrals do not earn points. Verified contribution scoring is not active.
+## Network and execution policy
+
+| Network | Current policy |
+|---|---|
+| Base Sepolia · 84532 | Primary engineering environment. Supported testnet writes require user wallet confirmation and test assets. |
+| Base Mainnet · 8453 | Read-only intelligence and position/allowance inspection. Mainnet writes are disabled. |
+| Other EVM networks | Research/read-only only where a specific adapter is integrated and validated. |
+| Solana and other non-EVM networks | Not execution-supported; separate adapters and feature-level validation required. |
+
+No transaction is signed or submitted by Qryntex on a user's behalf. The connected wallet is the signing authority. Never share a seed phrase, private key, password or authentication token.
+
+## Business model and commercial strategy
+
+Qryntex is not currently claiming paid plans, paying customers, revenue, enterprise contracts or active commercial services. The current build prioritizes free/public data sources and free-tier infrastructure; paid APIs and paid infrastructure are not required for the current preview.
+
+Potential business lines, subject to demand validation and operating capability:
+- **Research workspaces:** team diligence rooms, saved research, collaboration, source review, monitoring, alerts and exports.
+- **Data and developer services:** normalized entity/evidence datasets, APIs, event feeds, webhooks, contract intelligence and integration support.
+- **Institutional intelligence:** issuer and stablecoin monitoring, custom coverage, data-quality workflows and research reporting.
+- **Research and data services:** commissioned research, evidence packaging and curated datasets, with no implied audit or assurance.
+- **Workflow software:** advanced portfolio/permission monitoring and supported DeFi workflow tooling, only after security and operational readiness.
+
+A future commercial model should charge for demonstrable software, data and research value—not speculative token demand. Any subscription, API or institutional service must have clear scope, pricing, availability, privacy and support terms before being offered.
 
 ## QRYN status
-QRYN is a Base Sepolia test-token code profile with 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. No deployed contract address or on-chain supply is confirmed. No mainnet token, allocation, sale, listing, liquidity or yield programme is approved or promised. A future token may never launch.
+
+QRYN is a test-token code profile only: Qryntex Test Token, 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply on Base Sepolia. No deployed contract address or confirmed on-chain supply is established in this release. No mainnet token, allocation, sale, presale, listing, liquidity, APR, dividend, revenue share, buyback or appreciation promise is approved. A future token may never launch.
+
+## Backend and admin status
+
+The React + TypeScript application is publicly hosted through GitHub Pages. Cloudflare Worker + D1 code, migrations and wallet-auth routes are prepared in the repository, but the dedicated Cloudflare resources have not been provisioned/deployed and the Pages API URL is not configured. Consequently:
+- server-backed wallet sessions and admin login are not operational;
+- public submissions, content management, company settings and server audit persistence are not live;
+- public cloud accounts, cross-device sync and server-backed points are not active.
+
+The owner wallet address is configured in the Worker source allowlist, but that configuration alone cannot authenticate anyone while the Worker/D1 backend is offline.
+
+## User points
+
+The dashboard prototype records four self-attested learning actions in browser storage: guide (5), FAQ (2), wallet safety (5) and testnet safety (5), maximum 17. Points are non-transferable, non-redeemable, non-financial and not QRYN, airdrop eligibility, governance or future rewards. No points are earned for holdings, balances, transaction value, trading volume or referrals.
 
 ## What Qryntex is not
-Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor. Provider metrics are not independently verified facts. Automated checks are not audits. An evidence hash does not prove the underlying claim.
+
+Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor. Automated indicators are not audits. An evidence hash proves a commitment, not the truth of a claim. Testnet activity is not real adoption, TVL, liquidity, revenue or commercial traction.
 
 ## Documents
-- [User Guide](USER_GUIDE.md)
-- [FAQ](FAQ.md)
-- [Privacy Policy](PRIVACY_POLICY.md)
-- [Terms & Cautions](TERMS_AND_CAUTIONS.md)
-- [QRYN proposal](QRYN_TOKENOMICS_PROPOSAL.md)
-- [Points policy](USER_POINTS_POLICY.md)
-- [Testnet-to-mainnet policy](TESTNET_TO_MAINNET_RELEASE_POLICY.md)
+
+- [User Guide](USER_GUIDE.md) · [Feature Catalogue](FEATURE_CATALOGUE.md) · [FAQ](FAQ.md)
+- [Use Cases](FINANCIAL-USE-CASES.md) · [Business Model](COMMERCIAL-ENGINE.md)
+- [Privacy](PRIVACY_POLICY.md) · [Terms](TERMS_AND_CAUTIONS.md)
+- [QRYN Tokenomics](QRYN_TOKENOMICS_PROPOSAL.md) · [Points Policy](USER_POINTS_POLICY.md)
+- [30-module Roadmap](ECOSYSTEM_MODULES_ROADMAP.md) · [Admin Console Activation](ADMIN_COMPANY_CONSOLE.md)
 
 Contact: qryntexbusiness@gmail.com.

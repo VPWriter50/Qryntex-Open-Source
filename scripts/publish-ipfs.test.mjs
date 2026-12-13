@@ -6,6 +6,7 @@ test("requires HTTPS Kubo-compatible API endpoint", () => {
   assert.equal(normalizeApiEndpoint("https://provider.example/api/v0/"), "https://provider.example/api/v0");
   assert.throws(() => normalizeApiEndpoint("http://provider.example/api/v0"), /HTTPS/);
   assert.throws(() => normalizeApiEndpoint("https://provider.example/v1"), /Kubo-compatible/);
+  assert.throws(() => normalizeApiEndpoint("https://user:secret@provider.example/api/v0"), /credentials/);
 });
 
 test("accepts CIDv1 base32 roots and rejects malformed values", () => {

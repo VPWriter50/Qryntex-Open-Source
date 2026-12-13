@@ -1,1 +1,145 @@
-import{useEffect,useMemo,useState}from"react";import{Activity,Award,BookOpen,CheckCircle2,CircleAlert,ShieldCheck,Trash2}from"lucide-react";type E={key:string;label:string;points:number;at:string;kind:string};const KEY="qryntex.user-dashboard.v1";const tasks=[{key:"guide",label:"Read the Qryntex user guide",points:5,kind:"Learning"},{key:"faq",label:"Review the FAQs",points:2,kind:"Learning"},{key:"wallet",label:"Complete wallet safety learning",points:5,kind:"Safety"},{key:"testnet",label:"Understand testnet safety",points:5,kind:"Safety"}];export default function UserDashboard(){const[events,setEvents]=useState<E[]>(()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return[]}});const[warning,setWarning]=useState("");useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(events));setWarning("")}catch{setWarning("Browser storage is unavailable; progress may not persist.")}},[events]);const done=new Set(events.map(e=>e.key));const total=useMemo(()=>events.reduce((n,e)=>n+e.points,0),[events]);const reset=()=>{if(window.confirm("Clear this browser's Qryntex learning points?"))setEvents([])};return <div className="guide-stack"><section className="guide-hero"><div><span className="overline">YOUR QRYNTEX SPACE</span><h2>Your learning & activity dashboard.</h2><p>A personal overview of onboarding progress. This prototype stores learning points locally in this browser.</p></div><div className="guide-status"><span>LEARNING POINTS</span><b>{total}</b><span>COMPLETED TASKS</span><b>{events.length}/4</b></div></section><div className="metric-grid"><article className="metric-card"><Award/><span>Learning points</span><strong>{total}</strong><small>Non-transferable · no monetary value</small></article><article className="metric-card"><BookOpen/><span>Learning progress</span><strong>{events.filter(e=>e.kind==="Learning").length}/2</strong><small>Local checklist</small></article><article className="metric-card"><ShieldCheck/><span>Safety learning</span><strong>{events.filter(e=>e.kind==="Safety").length}/2</strong><small>Local checklist</small></article><article className="metric-card"><Activity/><span>On-chain activity</span><strong>Not scored</strong><small>No live points integration</small></article></div><section className="panel"><div className="panel-head"><div><span className="overline">ONBOARDING</span><h2>Complete your checklist</h2><p>Short educational activities to help you use Qryntex more safely.</p></div><CheckCircle2/></div><div className="dashboard-task-list">{tasks.map(t=><article className="dashboard-task" key={t.key}><div><b>{t.label}</b><p>{t.kind} · {t.points} points · one time</p></div><button className={done.has(t.key)?"secondary-button":"primary-button"} disabled={done.has(t.key)} onClick={()=>setEvents(old=>[...old,{key:t.key,label:t.label,points:t.points,at:new Date().toISOString(),kind:t.kind}])}>{done.has(t.key)?"Completed":"Mark complete"}</button></article>)}</div></section><section className="panel"><div className="panel-head"><div><span className="overline">POINT RULES</span><h2>What points mean</h2><p>These acknowledge onboarding, not financial activity.</p></div><Award/></div><ul className="guide-list"><li>Maximum 17 learning points in this prototype. Each task can be recorded once per browser profile.</li><li>Points are self-attested, non-transferable, non-redeemable and cannot be exchanged for QRYN.</li><li>They do not create airdrop eligibility, token allocation, governance rights or future rewards.</li><li>Wallet balance, token holdings, transaction value, trading volume and referrals do not earn points.</li><li>Research, community and on-chain contribution scoring are not active.</li><li>Points live in browser storage. Clearing site data or changing devices can remove them. No cloud-synced public profile is active.</li></ul>{events.length>0&&<><h3>Activity ledger</h3><div className="dashboard-ledger">{events.map(e=><article key={e.key}><CheckCircle2/><div><b>{e.label}</b><small>{e.kind} · {new Date(e.at).toLocaleString()}</small></div><strong>+{e.points}</strong></article>)}</div><button className="secondary-button" onClick={reset}><Trash2 size={14}/> Clear local history</button></>}{warning&&<p className="table-note">{warning}</p>}</section><div className="callout warning"><CircleAlert/><div><b>Not a rewards programme</b><span>This local learning-points prototype is not QRYN, money, an account-wide reputation score, an airdrop or a promise of future rewards.</span></div></div></div>}
+import { useEffect, useMemo, useState } from "react";
+import { Activity, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Clock3, Compass, Layers3, ShieldCheck, Sparkles, Wallet } from "lucide-react";
+import { getWalletConnection, onWalletChange, type WalletState } from "../lib/evidenceAnchor";
+
+type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain";
+type Event = { key: string; label: string; points: number; at: string; kind: "Learning" | "Safety" };
+type Props = { onNavigate: (page: Page) => void };
+const STORAGE_KEY = "qryntex.user-dashboard.v1";
+const tasks: { key: string; label: string; description: string; points: number; kind: Event["kind"]; target: Page; action: string }[] = [
+  { key: "guide", label: "Explore the Qryntex user guide", description: "Understand the platform, its sections and current capabilities.", points: 5, kind: "Learning", target: "userguide", action: "Open user guide" },
+  { key: "faq", label: "Review the frequently asked questions", description: "Learn about data sources, wallets, QRYN and product limitations.", points: 2, kind: "Learning", target: "faq", action: "Read FAQs" },
+  { key: "wallet", label: "Complete wallet safety learning", description: "Understand signatures, permissions and how to protect your wallet.", points: 5, kind: "Safety", target: "account", action: "Wallet safety" },
+  { key: "testnet", label: "Understand testnet safety", description: "Learn the difference between testnet assets and real funds.", points: 5, kind: "Safety", target: "testnet", action: "Explore testnet" }
+];
+const shortcuts: { title: string; description: string; target: Page; icon: typeof Activity; label: string }[] = [
+  { title: "Market intelligence", description: "Review provider-reported market context.", target: "markets", icon: Activity, label: "Explore markets" },
+  { title: "Project discovery", description: "Browse projects and their available evidence.", target: "projects", icon: Compass, label: "Discover projects" },
+  { title: "Opportunities", description: "Find campaigns, grants and testnet research leads.", target: "opportunities", icon: Sparkles, label: "View opportunities" },
+  { title: "Research & diligence", description: "Organize sources, questions and review notes.", target: "diligence", icon: BookOpen, label: "Open diligence" },
+  { title: "Base Sepolia studio", description: "Use supported testnet workflows only.", target: "testnet", icon: Layers3, label: "Open testnet" },
+  { title: "Token contract studio", description: "Inspect supported test-token operations.", target: "tokenstudio", icon: ShieldCheck, label: "Open token studio" }
+];
+function readEvents(): Event[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(raw)) return [];
+    const valid = new Map(tasks.map(task => [task.key, task]));
+    const seen = new Set<string>();
+    return raw.flatMap((item: unknown) => {
+      if (!item || typeof item !== "object") return [];
+      const value = item as Partial<Event>;
+      const task = typeof value.key === "string" ? valid.get(value.key) : undefined;
+      if (!task || seen.has(task.key)) return [];
+      seen.add(task.key);
+      return [{ key: task.key, label: task.label, points: task.points, kind: task.kind, at: typeof value.at === "string" && !Number.isNaN(Date.parse(value.at)) ? value.at : new Date(0).toISOString() }];
+    });
+  } catch { return []; }
+}
+export default function UserDashboard({ onNavigate }: Props) {
+  const [events, setEvents] = useState<Event[]>(readEvents);
+  const [wallet, setWallet] = useState<WalletState | null>(null);
+  const [walletChecked, setWalletChecked] = useState(false);
+  const [storageWarning, setStorageWarning] = useState("");
+  const [storageReady, setStorageReady] = useState(true);
+  const completed = useMemo(() => new Set(events.map(event => event.key)), [events]);
+  const points = events.reduce((sum, event) => sum + event.points, 0);
+  const learningDone = events.filter(event => event.kind === "Learning").length;
+  const safetyDone = events.filter(event => event.kind === "Safety").length;
+  const progress = Math.round((events.length / tasks.length) * 100);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+      setStorageReady(true);
+      setStorageWarning("");
+    } catch {
+      setStorageReady(false);
+      setStorageWarning("Browser storage is unavailable. Your checklist may not persist after leaving this page.");
+    }
+  }, [events]);
+
+  useEffect(() => {
+    let active = true;
+    const syncWallet = async () => {
+      try {
+        const current = await getWalletConnection();
+        if (active) setWallet(current);
+      } catch {
+        if (active) setWallet(null);
+      } finally {
+        if (active) setWalletChecked(true);
+      }
+    };
+    void syncWallet();
+    let unsubscribe = () => {};
+    try { unsubscribe = onWalletChange(() => void syncWallet()); } catch { /* No injected wallet provider. */ }
+    return () => { active = false; unsubscribe(); };
+  }, []);
+
+  const complete = (key: string) => {
+    const task = tasks.find(item => item.key === key);
+    if (!task) return;
+    setEvents(current => current.some(event => event.key === key) ? current : [...current, { key, label: task.label, points: task.points, kind: task.kind, at: new Date().toISOString() }]);
+  };
+  const reset = () => {
+    if (window.confirm("Clear this browser's Qryntex learning checklist and local activity history?")) setEvents([]);
+  };
+
+  return <div className="user-dashboard">
+    <section className="dashboard-welcome">
+      <div className="dashboard-welcome-copy">
+        <span className="overline"><Sparkles size={13}/> YOUR QRYNTEX WORKSPACE</span>
+        <h2>Good to have you here.</h2>
+        <p>Your personal starting point for exploring Web3 intelligence, research and supported testnet tools.</p>
+        <div className="dashboard-welcome-actions">
+          <button className="primary-button" onClick={() => onNavigate("userguide")}>Continue with the guide <ArrowUpRight size={14}/></button>
+          <button className="secondary-button" onClick={() => onNavigate("markets")}>Explore intelligence</button>
+        </div>
+      </div>
+      <div className="dashboard-score-card">
+        <span>LEARNING POINTS</span>
+        <strong>{points}<small> / 17</small></strong>
+        <div className="dashboard-progress"><i style={{ width: progress + "%" }}/></div>
+        <small>{events.length} of {tasks.length} learning steps completed</small>
+        <em>Local learning record · no monetary value</em>
+      </div>
+    </section>
+
+    <section className="dashboard-metrics">
+      <article className="dashboard-metric"><span><BookOpen size={16}/> LEARNING</span><strong>{learningDone}<small> / 2</small></strong><p>Guide and FAQ activities</p></article>
+      <article className="dashboard-metric"><span><ShieldCheck size={16}/> SAFETY</span><strong>{safetyDone}<small> / 2</small></strong><p>Wallet and testnet education</p></article>
+      <article className="dashboard-metric"><span><Wallet size={16}/> WALLET</span><strong className="dashboard-status-value">{!walletChecked ? "Checking" : wallet ? "Connected" : "Not connected"}</strong><p>{wallet ? wallet.address.slice(0, 6) + "…" + wallet.address.slice(-4) + " · Chain " + wallet.chainId : "Connect only when a workflow needs it"}</p></article>
+      <article className="dashboard-metric"><span><Activity size={16}/> ACCOUNT SYNC</span><strong className="dashboard-status-value">Local only</strong><p>Cloud profile and synced points are not active</p></article>
+    </section>
+
+    <section className="panel dashboard-panel">
+      <div className="panel-head"><div><span className="overline">YOUR NEXT STEPS</span><h2>Build your Qryntex foundation</h2><p>Short, optional activities that help you navigate the platform safely.</p></div><span className="dashboard-count">{events.length}/{tasks.length} DONE</span></div>
+      <div className="dashboard-checklist">{tasks.map((task, index) => {
+        const done = completed.has(task.key);
+        return <article className={"dashboard-checklist-item " + (done ? "is-complete" : "")} key={task.key}>
+          <div className="dashboard-task-index">{done ? <CheckCircle2 size={18}/> : String(index + 1).padStart(2, "0")}</div>
+          <div className="dashboard-task-copy"><b>{task.label}</b><p>{task.description}</p><span>{task.kind} · {task.points} points · once per browser profile</span></div>
+          <div className="dashboard-task-actions"><button className="secondary-button" onClick={() => onNavigate(task.target)}>{task.action} <ArrowUpRight size={13}/></button><button className={done ? "dashboard-complete-button" : "primary-button"} disabled={done} onClick={() => complete(task.key)}>{done ? "Completed" : "Mark complete"}</button></div>
+        </article>;
+      })}</div>
+      <div className="dashboard-policy-note"><CircleAlert size={16}/><span>Marking a task complete is self-attested. Points acknowledge learning only; they are not verified reputation, QRYN, airdrop eligibility or promised rewards.</span></div>
+    </section>
+
+    <section className="dashboard-section-heading"><div><span className="overline">EXPLORE QRYNTEX</span><h2>Pick up where you want to go</h2><p>Shortcuts into the platform's existing workspaces.</p></div></section>
+    <section className="dashboard-shortcuts">{shortcuts.map(item => <button className="dashboard-shortcut" key={item.target} onClick={() => onNavigate(item.target)}><span className="dashboard-shortcut-icon"><item.icon size={18}/></span><span><b>{item.title}</b><small>{item.description}</small><em>{item.label} <ArrowUpRight size={12}/></em></span></button>)}</section>
+
+    <section className="panel dashboard-panel">
+      <div className="panel-head"><div><span className="overline">RECENT ACTIVITY</span><h2>Your learning history</h2><p>Only checklist activity recorded in this browser is shown here.</p></div><Clock3 size={18}/></div>
+      {events.length ? <div className="dashboard-activity-list">{[...events].sort((a, b) => b.at.localeCompare(a.at)).map(event => <article key={event.key}><CheckCircle2 size={17}/><div><b>{event.label}</b><small>{event.kind} · {new Date(event.at).toLocaleString()}</small></div><strong>+{event.points}</strong></article>)}</div> : <div className="dashboard-empty"><Activity size={22}/><b>Your activity will appear here</b><p>Complete an onboarding step to create your first local activity entry.</p></div>}
+      <div className="dashboard-history-footer"><span>{storageReady ? "Browser storage available" : "Browser storage unavailable"} · {events.length} local records</span>{events.length > 0 && <button className="text-button" onClick={reset}>Clear local history</button>}</div>
+      {storageWarning && <p className="dashboard-storage-warning">{storageWarning}</p>}
+    </section>
+
+    <section className="dashboard-bottom-grid">
+      <article className="dashboard-info-card"><span className="overline"><ShieldCheck size={13}/> WALLET & SAFETY</span><h3>You stay in control.</h3><p>Qryntex does not ask for seed phrases or private keys. Wallet connection does not grant custody. Review every signature and transaction in your wallet.</p><button className="text-button" onClick={() => onNavigate("account")}>Review wallet access <ArrowUpRight size={13}/></button></article>
+      <article className="dashboard-info-card"><span className="overline"><Layers3 size={13}/> NETWORK STATUS</span><h3>Testnet first. Mainnet read-only.</h3><p>Supported writes are restricted to Base Sepolia. Mainnet write actions and production deployments remain disabled.</p><button className="text-button" onClick={() => onNavigate("testnet")}>Open Base Sepolia <ArrowUpRight size={13}/></button></article>
+    </section>
+    <p className="dashboard-disclaimer">Points are stored locally in this browser, are self-attested, non-transferable and non-redeemable, and have no monetary value. They do not represent QRYN, governance rights, airdrop eligibility or future rewards. Wallet balances, holdings, transaction values, trading volume and referrals do not earn points. Clearing browser data may erase this history.</p>
+  </div>;
+}

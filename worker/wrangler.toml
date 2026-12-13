@@ -2,16 +2,19 @@ name = "qryntex-intelligence-api"
 main = "src/index.mjs"
 compatibility_date = "2026-12-12"
 
-# Create a free D1 database first, then replace the placeholder with its ID.
-# From this directory:
-#   npx wrangler@latest d1 create qryntex-intelligence
+# Reuse the existing Qryntex D1 database only after confirming its ID and migration history.
+# The placeholder is injected by the manually gated Worker deployment workflow.
+# Never create a duplicate database or apply remote migrations before a verified backup.
+# The stable path-style IPFS gateway origin https://ipfs.io is allowlisted for browser API access.
+# If a different stable gateway is selected, add its exact HTTPS origin here before deployment.
+# From this directory, after review and explicit deployment approval:
+#   npx wrangler@latest d1 migrations list qryntex-intelligence --remote
 #   npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
-#   npx wrangler@latest secret put INGEST_TOKEN
 #   npx wrangler@latest deploy
 # Do not commit secrets or real account/database credentials here.
 
 [vars]
-ALLOWED_ORIGINS = "https://vpwriter50.github.io,http://localhost:5173"
+ALLOWED_ORIGINS = "https://vpwriter50.github.io,https://ipfs.io,http://localhost:5173"
 # Firebase project ID is public configuration, not a secret.
 FIREBASE_PROJECT_ID = "qryntex-767a7"
 # Owner wallet allowlist. This is a public address, not a signing secret.

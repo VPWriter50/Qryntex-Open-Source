@@ -4,7 +4,7 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 
 **Product promise:** One place to discover, manage, use, build, monitor and verify your on-chain world.
 
-**Five operating suites:** Trade & Earn · Launchpad · Alpha & Data · Rewards & Quests · Identity & DAO.
+**Operating model:** DeFi-native intelligence and execution · Business Infrastructure · Trade & Settlement · Research & Capital · Wallet & Security · Developer and Evidence tools.
 
 ## Project identity and product strategy
 - [Qryntex project identity, vision and operating profile](docs/COMPANY_PROJECT_PROFILE.md)
@@ -17,6 +17,9 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 - [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)
 - [Complete Testnet Product Blueprint](docs/QRYNTEX_TESTNET_PRODUCT_BLUEPRINT.md)
 - [Testnet Pilot Launch Runbook](docs/TESTNET-PILOT-LAUNCH-RUNBOOK.md)
+- [IPFS Testnet Publication Runbook](docs/IPFS-TESTNET-PUBLICATION.md)
+- [Decentralised Hosting Plan](docs/DECENTRALIZED-HOSTING.md)
+- [Manually gated IPFS publication workflow](.github/workflows/ipfs-publish.yml)
 - [Use Cases](docs/FINANCIAL-USE-CASES.md)
 - [Business Model](docs/COMMERCIAL-ENGINE.md)
 - [30-module roadmap](docs/ECOSYSTEM_MODULES_ROADMAP.md)
@@ -42,7 +45,7 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 - Manual ERC-20 token/spender allowance inspection; revocation is Base Sepolia-only and wallet-confirmed.
 - Uniswap V3 swap cockpit for Base Sepolia ERC-20 exact-input test swaps, with QuoterV2 quote, pool checks, exact allowance, simulation and wallet-confirmed execution.
 - Settlement Infrastructure pilot: fixed-token Base Sepolia milestone escrow with exact approvals, buyer-authorized release/refund, on-chain state inspection and a Base Sepolia-only deploy script. Experimental and not for real funds; no deployment is claimed.
-- Business Infrastructure workspace: local-first Work, Trade, RFQ/quotation, purchase-order, return/refund, invoice, expense, treasury, evidence and credit-simulation workflows. Only the separate milestone escrow is on-chain; the other business workflows are local prototypes or simulations.
+- Business Infrastructure workspace: local-first Work, Trade, RFQ/quotation, purchase-order, return/refund, invoice, expense, treasury, evidence and credit-simulation workflows. Workspace backup supports validated JSON export/import and merge. Only the separate milestone escrow is on-chain; the other business workflows are local prototypes or simulations.
 - Read-only Uniswap V3 liquidity position NFT inspection on Base Mainnet and Base Sepolia (manual position ID).
 - Aave V3 position inspection and Base Sepolia lending lab.
 - Markets, protocols, networks, stablecoin, RWA, projects, capital and opportunities intelligence.
@@ -63,10 +66,10 @@ Availability depends on provider health, network, contract support, test assets 
 QRYN is a Base Sepolia test-token code profile only: 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. No deployed contract address or confirmed on-chain supply is established. No mainnet token, sale, allocation, listing, liquidity, yield, buyback, revenue-share or appreciation promise is approved.
 
 ## Admin and backend status
-The owner-only Admin Console UI and Worker authentication/content routes are implemented in code. The dedicated Cloudflare Worker/D1 resources are not provisioned/deployed, migrations 0001–0004 are not applied remotely and the GitHub Actions variable `QRYNTEX_API_URL` is not configured. Admin login and persistence are therefore unavailable. Follow [the activation runbook](docs/ADMIN_COMPANY_CONSOLE.md). Do not share secrets or private keys.
+The existing Cloudflare Worker is live and its health endpoint has reported D1 connected. The deployed Worker does not yet expose the Qryntex 2.0 feature-control endpoint. The actual existing Worker-to-D1 binding and remote migration history still need verification; reuse the existing Qryntex database and do not create a duplicate. The new owner control plane remains unavailable until the reviewed Worker upgrade and required migrations are deployed. Follow [the activation runbook](docs/ADMIN_COMPANY_CONSOLE.md). Do not share secrets or private keys.
 
 ## Architecture and development
-React + TypeScript frontend; public API/RPC/explorer adapters; browser wallet provider; Base Sepolia-only write guards; optional Cloudflare Worker + D1 backend (not activated). The current build prioritizes free public data endpoints and free-tier infrastructure.
+GitHub is the master engineering control plane; GitHub Pages is the temporary preview; IPFS is the intended public frontend distribution; React is the application layer; the existing Cloudflare Worker and data infrastructure provide the API; Base Sepolia is the selected testnet execution layer. The IPFS publication workflow is implemented but requires a verified zero-cost-compatible Kubo API provider and manual approval. The API is not hosted on IPFS, and Base Sepolia does not host the website.
 
 ```sh
 npm install

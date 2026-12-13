@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowUpRight, Award, BookOpen, CheckCircle2, CircleAlert, Clock3, Compass, ExternalLink, Layers3, ShieldCheck, Sparkles, Wallet } from "lucide-react";
+import { Activity, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Clock3, Compass, Layers3, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import { getWalletConnection, onWalletChange, type WalletState } from "../lib/evidenceAnchor";
 
 type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain";

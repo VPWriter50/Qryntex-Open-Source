@@ -1,6 +1,6 @@
 # Qryntex — Decentralised Frontend Hosting Plan
 
-**Status:** Build foundation only; no external hosting provider connected  
+**Status:** IPFS build and manually gated publication pipeline implemented; no provider connected and no content published  
 **Primary blockchain:** Base Sepolia (chain ID 84532)  
 **Cost policy:** ₹0 / $0 incremental until funding, within free quotas  
 **Release policy:** No automatic publication to IPFS or any third-party host
@@ -17,7 +17,7 @@
 
 The application uses Vite and React. The standard build keeps the existing GitHub Pages repository path. The dedicated `npm run build:ipfs` target sets Vite's base path to `./`, so generated JavaScript, CSS and bundled assets resolve relative to the published directory/CID rather than assuming a domain-root path.
 
-The GitHub Actions build workflow validates both targets and uploads the IPFS-compatible `dist` directory as a short-lived CI artifact (7 days). This is a build artifact for inspection—not a persistent host, IPFS pin, public deployment or testnet launch.
+The GitHub Actions build workflow validates both targets and uploads the IPFS-compatible `dist` directory as a short-lived CI artifact (7 days). A separate manually triggered publication workflow can upload the reviewed `main` build to a configured Kubo-compatible IPFS HTTP API, request CIDv1 pinning, verify the result through a stable path-style HTTPS gateway, and preserve a release manifest. It cannot run from a feature branch or pull-request build. No provider is configured and no content has been published yet.
 
 ## 3. Provider evaluation (checked 13 December 2026)
 
@@ -53,12 +53,12 @@ Keep Pinata as a possible pinning-only alternative. Do not select it until its c
 ## 4. Release and publication model
 
 1. GitHub CI tests the application and creates the IPFS-compatible build artifact.
-2. Review the exact source commit and inspect the artifact.
-3. A release owner manually initiates publication to the selected IPFS provider.
-4. Record the resulting CID, source commit, build timestamp, provider and gateway URL in a release manifest.
-5. Confirm that the published CID serves the application correctly and that wallet/network checks still behave as expected.
-6. Publish a mutable name (such as IPNS or a provider-managed pointer) only if its free availability, update semantics and recovery path are verified. Otherwise distribute the immutable CID.
-7. Keep the previous known-good CID available for rollback.
+2. Review and merge the dependency stack; the publisher accepts only the reviewed `main` branch.
+3. Configure a Kubo-compatible HTTPS API endpoint and bearer token as protected GitHub Actions environment secrets, plus a stable HTTPS path-style gateway URL as a repository/environment variable. The provider must be confirmed to support multipart directory add, CIDv1 and pinning.
+4. A release owner manually starts **Publish Qryntex 2.0 to IPFS** and explicitly selects `publish_confirmed=yes`.
+5. The workflow records the immutable CID, source commit, build timestamp, provider API host, gateway URL and gateway check in a 90-day release-manifest artifact.
+6. Verify wallet, API and Base Sepolia interactions from the selected gateway origin. The existing Worker allowlist includes `https://ipfs.io` for the initial path-style gateway; a different provider origin must be added exactly before Worker deployment.
+7. Keep the previous known-good CID available for rollback. Mutable naming/IPNS remains out of scope until a free, recoverable update mechanism is verified.
 
 No provider credentials, API tokens, wallet secrets or private keys belong in the repository, frontend bundle, public CI logs or chat. Provider credentials, if eventually required, must be narrowly scoped and stored as repository/environment secrets only after explicit approval. The initial implementation intentionally has no provider upload action or secret requirement.
 

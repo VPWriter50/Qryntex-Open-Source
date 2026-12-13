@@ -1,57 +1,84 @@
 # Qryntex Admin & Company Console
 
-## What this adds
+**Status:** Frontend and Worker routes implemented in code · Cloudflare activation pending  
+**Updated:** 13 December 2026
 
-- A public editorial directory for published projects, fundraising, VCs, articles, airdrops, unlocks, grants, events and sources.
-- A public contribution form. Submissions enter a pending review queue and are never published automatically.
-- An owner/admin console for create, read, update, publish, archive and delete operations across those categories.
-- Company profile settings for the public name, tagline, website, business email, X, LinkedIn and Telegram.
-- A server-side audit log for administrator actions.
-- Public site footer links that use the configured company settings when the Worker API is connected, with official Qryntex links as safe defaults.
+## What the console is for
 
-## Authorization model
+The owner-only console is designed to manage:
+- Research/content records across projects, fundraising, investors, articles, airdrops, unlocks, grants, events and sources.
+- Public submissions and editorial review.
+- Company name, tagline, contact email and public channels.
+- Infrastructure/release status.
+- Server-recorded administrative audit events.
 
-The browser never contains an administrator password, passcode or allowlist. Admin sign-in uses the existing Firebase Email/Password identity. The Cloudflare Worker verifies the Firebase ID token and verified-email status on every admin request, then checks the token UID against the server-only `ADMIN_UIDS` allowlist.
+It is not a public user account, wallet dashboard, treasury or transaction console. Admin actions do not provide custody or mainnet transaction permissions.
 
-An ordinary verified account is not an administrator. A wallet address by itself is not proof of ownership of a Firebase identity, so the existing owner wallet address is not used as an authorization shortcut. Do not add a client-side password or a browser local-storage admin flag.
+## Why owner login is not working yet
 
-## Required activation (not performed by this code change)
+The login interface is deliberately disabled when the frontend has no API base URL. In the current repository state:
+- Worker routes and authentication code exist.
+- The owner wallet is configured in `ADMIN_WALLET_ADDRESSES` in `worker/wrangler.toml`.
+- The D1 database ID is still a placeholder.
+- A dedicated Qryntex Worker/D1 has not been provisioned and deployed.
+- Remote D1 migrations, including `0004_wallet_authentication.sql`, have not been applied.
+- The GitHub Actions repository variable `QRYNTEX_API_URL` has not been configured to point to a deployed Worker.
 
-The Worker and D1 database are not provisioned/deployed yet. Admin CRUD and persistent company settings will not work until the owner completes these steps:
+A wallet address in source code is only an allowlist configuration. It cannot authenticate a user while the backend is unavailable. Connecting the wallet on the public site does not grant admin access.
 
-1. In Cloudflare, create the free D1 database named `qryntex-intelligence` (or use the exact database name in `worker/wrangler.toml`) and copy its database ID into `database_id`.
-2. From the repository's `worker/` directory, run:
+## Activation checklist
+
+This must be completed by the repository/cloud account owner using their own authenticated Cloudflare and GitHub sessions. Never send account passwords, API tokens, private keys, seed phrases or recovery codes in chat.
+
+1. Open the repository and review `worker/wrangler.toml`. Confirm the D1 binding is named `DB`, database name is `qryntex-intelligence`, and the ID is still the placeholder.
+2. From the repository's `worker/` directory, authenticate Wrangler with the correct Cloudflare account:
    ```sh
    npx wrangler@latest login
+   ```
+3. Create a dedicated Qryntex D1 database:
+   ```sh
+   npx wrangler@latest d1 create qryntex-intelligence
+   ```
+   Copy the returned database ID into `database_id` in `worker/wrangler.toml`. Do not reuse NEXORA or any other project's database.
+4. Apply all migrations to the dedicated remote database:
+   ```sh
    npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
+   ```
+   Confirm migrations 0001 through 0004 are applied successfully. Do not skip or reorder them.
+5. Deploy the Worker:
+   ```sh
    npx wrangler@latest deploy
    ```
-   Applying migrations installs the existing intelligence schema and migration `0003_admin_company_console.sql`.
-3. In Firebase Authentication, open the owner's verified account and copy its Firebase UID. Do not share passwords or tokens.
-4. In the Cloudflare Worker settings, add the non-secret variable `ADMIN_UIDS` containing only the owner's Firebase UID. Multiple approved UIDs may be comma-separated, but do not add anyone without an explicit decision.
-5. In GitHub repository Settings → Secrets and variables → Actions → Variables, add `QRYNTEX_API_URL` with the deployed Worker URL. The existing `VITE_FIREBASE_API_KEY` variable remains the public Firebase web configuration.
-6. Rerun the GitHub Pages deployment workflow so the API URL is compiled into the site.
+6. Test the deployed Worker health endpoint and confirm D1 connectivity before exposing it to the frontend.
+7. In GitHub repository Settings → Secrets and variables → Actions → Variables, create/update the repository variable `QRYNTEX_API_URL` with the deployed Worker base URL (for example, `https://qryntex-intelligence-api.<your-subdomain>.workers.dev`). This URL is public configuration, not a secret.
+8. Re-run the Pages deployment workflow so `VITE_QRYNTEX_API_URL` is included in the frontend build.
+9. Open the Admin Console, connect the allowlisted owner wallet on Base Sepolia (84532), inspect the domain and message, and sign the one-time authentication message. This is a message signature, not a transaction.
+10. Confirm `/v1/admin/me` authorizes the owner and that content/settings/audit operations persist. Test logout and session revocation.
 
-The owner should sign in at the Admin & company page using the Firebase account whose UID is allowlisted. If the email is not verified, the Worker will refuse admin access.
+## Authentication design
 
-## API and data behavior
+- One-time, origin-bound EIP-191 challenge on Base Sepolia (84532).
+- Five-minute nonce expiry and single-use challenge.
+- Server-side signature recovery and owner wallet allowlist check.
+- D1-backed 12-hour opaque bearer session; only SHA-256 token hash stored in D1.
+- Server-side authorization checked for admin routes.
+- Logout revokes the session.
+- No private key or seed phrase is sent to Qryntex.
 
-- `GET /v1/content`: public, published records only.
-- `POST /v1/submissions`: public intake, pending status only.
-- `GET /v1/admin/me`: verifies that the current Firebase identity is on the admin allowlist.
-- `/v1/admin/records`: allowlisted admin CRUD.
-- `/v1/admin/submissions`: allowlisted review queue; approval creates a **draft**, not an automatically published record.
-- `/v1/admin/settings`: allowlisted company profile editing.
-- `/v1/admin/audit`: allowlisted audit history.
-- `GET /v1/site/settings`: public company footer configuration.
+The admin wallet allowlist is public configuration; it is not a secret. Never add private credentials to source code or repository variables.
 
-All admin routes require a verified Firebase ID token and server-side UID allowlist. Responses are no-store. The Worker validates content categories, HTTPS source URLs, field sizes and publication status. D1 is the persistence layer. Deletes are permanent and the UI asks for confirmation.
+## Operational safeguards
 
-## Important limitations
+- Use only a dedicated Qryntex D1 database.
+- Keep ingestion tokens and other secrets in Cloudflare Worker secrets, never in Vite variables or Git.
+- Do not enable public write endpoints or bypass admin checks.
+- Back up D1 and test restore procedures before relying on persistent editorial records.
+- Keep testnet/mainnet boundaries intact. The console does not enable mainnet writes.
+- Confirm every destructive content action and review the audit trail.
+- Treat user submissions as untrusted input; review before publication.
 
-- This is an editorial content CMS, not an admin console for arbitrary database SQL, Firebase user management, GitHub repository permissions or blockchain contract ownership.
-- Public submissions currently have validation but do not yet include a CAPTCHA/Turnstile integration or a dedicated abuse-monitoring dashboard. Monitor the queue and add anti-abuse controls before promoting public submissions widely.
-- The audit log is append-only through the application API, but D1 administrators with direct database access can alter it.
-- Admin identity is Firebase UID allowlisting. No wallet signature login, multisig, hardware-key enforcement or MFA is implemented in this release.
-- The Worker/D1 deployment, migration application and owner UID configuration are separate owner activation steps; a merged frontend does not mean these services are live.
-- No mainnet transaction signing, custody, token issuance or contract administration is added. Existing Base Sepolia testnet boundaries remain in force.
+## Current limitations
+
+Until activation is completed, the console cannot authenticate, read/write content, review submissions, persist company settings or retrieve server audit events. The public site may still display the console UI, but that is not evidence that its backend is operational.
+
+Contact: qryntexbusiness@gmail.com.

@@ -1,74 +1,49 @@
-# QRYN Utility & Tokenomics — Working Design (13 December 2026)
+# QRYN Utility & Tokenomics — Working Design
 
-## Status
+**Status:** Exploratory proposal only · Base Sepolia test profile · 13 December 2026
 
-**QRYN is a Base Sepolia test-token code profile, not a launched token or investment product.**
+## Current status
+
+**QRYN is not a live mainnet token or an investment product.** It is a code-level test-token profile.
 
 - Name: Qryntex Test Token
 - Symbol: QRYN
 - Decimals: 18
-- Initial test supply in contract source: 1,000,000
-- Maximum test supply in contract source: 10,000,000
-- Intended development network: Base Sepolia (chain ID 84532)
-- Mainnet token: not deployed, not authorized and not specified
-- Confirmed contract address / circulating supply / holders / market / liquidity / price: none recorded in this release
+- Initial test supply in source: 1,000,000
+- Maximum test supply in source: 10,000,000
+- Intended engineering network: Base Sepolia (84532)
+- Confirmed deployed address / on-chain supply / holders / price / market / liquidity: none recorded
+- Mainnet token, sale, allocation, listing or distribution: not approved
 
-The ERC-20 test contract, Base Sepolia-only deployment guard, encrypted-keystore deployment scripts and read-only verification script are present in the repository. This is code-level readiness only; it is not evidence of a deployed contract. No contract deployment transaction has been sent by this release. Deployment, source verification, role testing and receipt reconciliation must be completed before Qryntex describes QRYN as live on Base Sepolia.
+The contract and deployment tooling in the repository represent engineering readiness only. No deployment transaction or verified live token is claimed by this release.
 
-## Product and business model
+## Product context
 
-Qryntex is building the intelligence and workflow layer for Web3, with Base-first execution and multi-chain research coverage. Current product capabilities include:
+Qryntex is a Web3 operating platform organized into Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO. The current build includes wallet connection, partial read-only Base native balance context, manual allowance inspection, a Base Sepolia Uniswap V3 swap cockpit, Uniswap V3 position inspection, Aave position inspection and testnet lab, token/contract tooling, on-chain activity, token distribution inspection, markets, stablecoin/RWA/project intelligence, evidence-led research and developer workflows.
 
-- Global market, asset, protocol and chain intelligence from public data providers.
-- Base ecosystem and DeFi discovery, with mainnet metrics kept distinct from testnet engineering activity.
-- Stablecoin value-chain research covering reserves, issuer, distribution, applications, users and network value capture.
-- A primary-source issuer/reserve evidence registry for Circle, Tether, Paxos and Ethena, with issuer disclosures clearly distinguished from independent verification.
-- Project, fundraising, RWA and opportunity discovery.
-- Canonical entity, evidence and provenance graph foundations.
-- Base Sepolia wallet connection, faucet directory, user-confirmed test ETH transfers, ERC-20 test-token operations, read-only contract calls, event/block/transaction inspection and execution receipt UI.
-- Wallet-first sign-in implementation using Base Sepolia EIP-191 message verification, one-time nonces and revocable D1-backed sessions (Worker/D1 activation still pending).
-- A read-only QRYN contract verification script for Base Sepolia bytecode, metadata, cap, supply and owner checks; deployment scripts use a local encrypted Foundry keystore rather than raw private-key environment variables.
+The business is the software and services layer—not the token. Potential revenue models include research workspaces, data/API access, institutional monitoring, developer integrations and commissioned research. No paid plan, customer revenue or enterprise contract is claimed today.
 
-Potential business revenue lines, none currently claimed as active or generating revenue:
+## Potential utility (not active)
 
-1. Research workspaces: team collaboration, saved diligence, monitoring, alerts and exports.
-2. Data and API services: normalized entities, evidence records, historical datasets and event pipelines.
-3. Institutional intelligence: issuer monitoring, custom coverage, data-quality controls and research reporting.
-4. Developer services: integration support, contract intelligence and workflow automation.
-5. Commissioned research and data curation with explicit scope and no implied audit assurance.
+- Optional usage credits for higher-volume API access, historical data and exports.
+- Advanced research workflows, team collaboration, monitoring and alert automation.
+- Evidence packaging, timestamped snapshots and integrity commitments.
+- Developer event subscriptions and contract intelligence.
+- Contributor recognition after anti-abuse, eligibility, tax and legal design.
 
-The current build remains zero-cost and uses public/free data endpoints where available. No paid API dependency, paid subscription or customer revenue is claimed.
+All utility remains hypothetical. Public core intelligence and essential safety controls should not require token ownership.
 
-## Value-capture principles
+## Exclusions
 
-- Product revenue, if earned, belongs to the operating business under its eventual legal and commercial structure; QRYN does not represent equity, ownership or a claim on company revenue.
-- A future token, if legally and technically justified, may be considered for optional prepaid usage or access credits for selected high-volume product features.
-- Public core intelligence, essential safety information and basic user controls should not require token ownership.
-- Token utility must follow a working product, measurable recurring demand, transparent cost basis, user research and legal review.
-- Any token-based pricing must disclose alternatives, redemption scope, expiration, transferability, fees, operational dependencies and consumer risks before activation.
+No allocations, vesting, sale, presale, listing, liquidity arrangement, staking APR, lending yield, dividend, revenue share, buyback, guaranteed discount, passive income, redemption right, price floor or appreciation promise is defined or offered. No QRYN fundraising or distribution is authorized.
 
-## Potential future utility (not active)
+## Launch gates
 
-- Optional metering for higher-volume API calls, data exports and historical datasets.
-- Evidence packaging, timestamped snapshots and hash-commitment workflows. A hash proves a commitment, not the truth of a claim.
-- Team workspace usage, scheduled monitoring, alert rules and collaborative diligence.
-- Developer APIs, event subscriptions and contract-intelligence automation.
-- Contributor recognition only after anti-spam, eligibility, tax and legal controls are designed.
+- Confirm any Base Sepolia deployment with address, transaction, chain, verified source and runtime bytecode.
+- Test cap, transfers, allowances, mint/burn permissions, ownership and events.
+- Prove recurring product demand and explain why a token is better than conventional billing.
+- Complete threat model, independent audit and operational key/role controls.
+- Obtain jurisdiction-specific legal, tax, consumer, sanctions, privacy and regulatory advice.
+- Publish complete final tokenomics and receive separate explicit owner approval before any mainnet deployment or distribution.
 
-These are hypotheses, not enabled functions or commitments.
-
-## Explicit exclusions
-
-No allocation percentages, team/treasury/community split, vesting, sale, presale, listing, liquidity arrangement, staking APR, lending yield, dividends, revenue share, buyback, guaranteed discount, passive income, redemption right or price-appreciation promise is defined. No QRYN fundraising or distribution is authorized. No mainnet token contract is authorized.
-
-## Base testnet release gates
-
-1. Deploy only to Base Sepolia with a confirmed transaction and chain ID.
-2. Verify deployed bytecode and published source; record the address, deployment transaction, compiler settings and contract permissions.
-3. Test initial supply, cap enforcement, mint/burn controls, transfer/approve behavior, ownership and event emission.
-4. Test wallet changes, wrong-chain handling, rejected prompts, reverted transactions and receipt reconciliation.
-5. Complete independent smart-contract security review before any mainnet consideration.
-6. Complete jurisdiction-specific legal, tax, regulatory, privacy and consumer review.
-7. Publish final token design and receive separate explicit owner approval before any mainnet deployment or distribution.
-
-Testnet activity has no intended monetary value and must never be presented as real adoption, TVL, liquidity, revenue or commercial traction.
+Testnet activity is not real adoption, TVL, liquidity, revenue or token demand. A mainnet token may never launch.

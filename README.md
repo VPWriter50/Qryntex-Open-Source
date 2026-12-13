@@ -1,17 +1,20 @@
 # Qryntex — Your Web3 Command Centre
 
-Qryntex is a Base-first, multi-chain Web3 application bringing together discovery, wallet context, market and protocol intelligence, developer tools, research, evidence provenance and supported on-chain workflows.
+Qryntex is a Base-first Web3 operating platform with multi-chain research coverage. It connects wallet context, token permissions, DeFi workflows, market and protocol intelligence, project discovery, developer tools and evidence-led research.
 
-**Vision:** One place to discover, manage, use, build, monitor and verify your on-chain world.
+**Product promise:** One place to discover, manage, use, build, monitor and verify your on-chain world.
 
-**Navigation:** Home plus five operating suites — Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO. The 30-module roadmap distinguishes existing foundations from planned and legally/security-gated capabilities.
+**Five operating suites:** Trade & Earn · Launchpad · Alpha & Data · Rewards & Quests · Identity & DAO.
 
 ## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
-- [Complete feature catalogue — every navigation section and its current status](docs/FEATURE_CATALOGUE.md)
-- [30-module Web3 operating platform roadmap and token utility policy](docs/ECOSYSTEM_MODULES_ROADMAP.md)
-- [Frequently Asked Questions](docs/FAQ.md)
-- [Platform overview and architecture](docs/PLATFORM_OVERVIEW.md)
+- [Feature Catalogue](docs/FEATURE_CATALOGUE.md)
+- [Use Cases](docs/FINANCIAL-USE-CASES.md)
+- [Business Model](docs/COMMERCIAL-ENGINE.md)
+- [30-module roadmap](docs/ECOSYSTEM_MODULES_ROADMAP.md)
+- [Platform Overview](docs/PLATFORM_OVERVIEW.md)
+- [Admin Console Activation Runbook](docs/ADMIN_COMPANY_CONSOLE.md)
+- [FAQ](docs/FAQ.md)
 - [Privacy Policy](docs/PRIVACY_POLICY.md)
 - [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)
 - [QRYN utility and tokenomics proposal](docs/QRYN_TOKENOMICS_PROPOSAL.md)
@@ -19,36 +22,40 @@ Qryntex is a Base-first, multi-chain Web3 application bringing together discover
 - [Testnet-to-mainnet release policy](docs/TESTNET_TO_MAINNET_RELEASE_POLICY.md)
 
 ## Current product
-- Public market, DeFi, stablecoin, RWA, project, capital and Base ecosystem discovery using attributed public data.
-- Base Sepolia read-only RPC tools and testnet wallet workflows.
-- Browser wallet connection and supported read-only Base native balances.
-- Token contract test studio, on-chain activity, token distribution inspection and test-contract verification.
-- Native DeFi workflows: Aave V3 position inspection and Base Sepolia lending actions, Uniswap V3 liquidity position NFT inspection on Base/Base Sepolia, and a Base Sepolia-only Uniswap V3 exact-input swap cockpit.
-- Research, diligence, evidence graph, opportunity directory and provider data-quality workspaces.
-- Local user dashboard prototype with learning points; no server-synchronized public account system is active.
+- Global wallet connection and partial read-only Base Mainnet/Base Sepolia native ETH and transaction-count snapshot.
+- Manual ERC-20 token/spender allowance inspection; revocation is Base Sepolia-only and wallet-confirmed.
+- Uniswap V3 swap cockpit for Base Sepolia ERC-20 exact-input test swaps, with QuoterV2 quote, pool checks, exact allowance, simulation and wallet-confirmed execution.
+- Read-only Uniswap V3 liquidity position NFT inspection on Base Mainnet and Base Sepolia (manual position ID).
+- Aave V3 position inspection and Base Sepolia lending lab.
+- Markets, protocols, networks, stablecoin, RWA, projects, capital and opportunities intelligence.
+- Token/contract test studio, on-chain activity, test-token distribution inspection, preliminary verification, research, diligence, evidence graph, data quality and developer utilities.
+- Local dashboard/watchlists/learning points. No public cloud accounts or synchronized points.
 
-Feature availability depends on provider health, network support and integration status. Read the User Guide for per-feature limitations.
+Availability depends on provider health, network, contract support, test assets and liquidity. The User Guide and Feature Catalogue state the exact limitations. The Uniswap swap has not been independently end-to-end validated for every wallet/token/pool combination.
 
-## Networks and safety
-- Base Sepolia (84532) is the primary test environment for supported testnet actions.
-- Base Mainnet is read-only by policy; mainnet writes and deployments are disabled.
-- Other chains are supported only where specific data adapters are integrated and validated.
-- Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor.
-- Testnet assets have no intended monetary value.
+## Network and safety policy
+- Base Sepolia (84532) is the primary test environment for supported writes. All writes require explicit wallet confirmation.
+- Base Mainnet (8453) is read-only. Mainnet swaps, lending, borrowing, staking, bridges, token issuance and other writes are disabled.
+- Other EVM networks are research/read-only only where a specific adapter is integrated and validated.
+- Testnet assets have no intended monetary value and are not adoption, TVL, revenue or liquidity.
 - Never share seed phrases, private keys, passwords or authentication tokens.
+- Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor.
 
 ## QRYN
-QRYN is a Base Sepolia test-token code profile only. No deployed contract address, confirmed on-chain supply or mainnet token is established. No sale, listing, allocation, yield or appreciation promise is made.
+QRYN is a Base Sepolia test-token code profile only: 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. No deployed contract address or confirmed on-chain supply is established. No mainnet token, sale, allocation, listing, liquidity, yield, buyback, revenue-share or appreciation promise is approved.
 
-## Architecture status
-The web application is a React + TypeScript frontend. Public APIs, RPC endpoints and explorers provide data. Cloudflare Worker + D1 schemas and protected ingestion are prepared in code, but public backend provisioning/activation is pending. Public cloud profiles, synchronized points and persistent user accounts are not active.
+## Admin and backend status
+The owner-only Admin Console UI and Worker authentication/content routes are implemented in code. The dedicated Cloudflare Worker/D1 resources are not provisioned/deployed, migrations 0001–0004 are not applied remotely and the GitHub Actions variable `QRYNTEX_API_URL` is not configured. Admin login and persistence are therefore unavailable. Follow [the activation runbook](docs/ADMIN_COMPANY_CONSOLE.md). Do not share secrets or private keys.
 
-## Local development
+## Architecture and development
+React + TypeScript frontend; public API/RPC/explorer adapters; browser wallet provider; Base Sepolia-only write guards; optional Cloudflare Worker + D1 backend (not activated). The current build prioritizes free public data endpoints and free-tier infrastructure.
+
 ```sh
 npm install
 npm run dev
 ```
-Smart-contract tests (Foundry):
+
+Foundry tests:
 ```sh
 forge test -vvv
 ```

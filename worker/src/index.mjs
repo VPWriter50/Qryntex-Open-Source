@@ -256,7 +256,7 @@ async function verifyWalletNonce(request, env, cors) {
   return json({authenticated:true,accessToken,tokenType:"Bearer",expiresAt,user:{address:normalized,chainId:WALLET_LOGIN_CHAIN_ID}},200,{...cors,"cache-control":"no-store"});
 }
 
-const DEFAULT_SITE_SETTINGS = { companyName:"Qryntex", tagline:"Multi-Chain Crypto Intelligence", email:"qryntexbusiness@gmail.com", x:"https://x.com/QryntexHQ", linkedin:"https://www.linkedin.com/company/qryntex", telegram:"https://t.me/qryntex", website:"https://vpwriter50.github.io/Qryntex-Open-Source/" };
+const DEFAULT_SITE_SETTINGS = { companyName:"Qryntex", tagline:"DeFi-native intelligence and on-chain infrastructure · Multichain by architecture, Base-first by execution", description:"Qryntex is an early-stage DeFi-native Web3 intelligence and infrastructure project connecting on-chain research, wallet safety, testnet DeFi workflows, business operations and evidence-led data.", operatorStatus:"Independent early-stage project. No incorporated legal entity is represented by this profile.", email:"qryntexbusiness@gmail.com", x:"https://x.com/QryntexHQ", linkedin:"https://www.linkedin.com/company/qryntex", telegram:"https://t.me/qryntex", website:"https://vpwriter50.github.io/Qryntex-Open-Source/" };
 function parseJson(value, fallback = {}) { try { return value == null ? fallback : JSON.parse(value); } catch { return fallback; } }
 function slugValue(value) { return String(value || "").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80); }
 async function adminIdentity(request, env) {
@@ -420,11 +420,11 @@ export default {
         }
         if(request.method==="PUT" && url.pathname==="/v1/admin/settings") {
           let input; try { input=await readJsonBody(request,20_000); } catch(e) { return json({error:e.message},400,cors); }
-          const allowed=["companyName","tagline","email","x","linkedin","telegram","website"];
+          const allowed=["companyName","tagline","description","operatorStatus","email","x","linkedin","telegram","website"];
           const settings={};
           for(const key of allowed) {
             const value=String(input[key]??DEFAULT_SITE_SETTINGS[key]).trim();
-            if(value.length>500) return json({error:"A company setting is too long."},400,cors);
+            if(value.length>1200) return json({error:"A project identity setting is too long."},400,cors);
             if(["x","linkedin","telegram","website"].includes(key) && value && !/^https:\/\/[^ ]+/i.test(value)) return json({error:key+" must be an HTTPS URL."},400,cors);
             if(key==="email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return json({error:"Enter a valid contact email."},400,cors);
             settings[key]=value;

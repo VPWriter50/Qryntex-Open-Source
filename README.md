@@ -1,6 +1,6 @@
-# Qryntex — Your Web3 Command Centre
+# Qryntex Web3 — Intelligence for the Onchain Economy
 
-Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with multichain-native architecture and Base-first execution. It connects on-chain research, wallet-permission visibility, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
+Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multichain-native architecture and Base-first execution. It connects on-chain research, wallet-permission visibility, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
 
 **Product promise:** One place to discover, manage, use, build, monitor and verify your on-chain world.
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Activity, ArrowDownUp, BarChart3, Building2, CircleAlert, Database, ExternalLink, Gauge, Globe2, Layers3, Search, ShieldCheck, Wallet, Workflow } from "lucide-react";
 import type { Stablecoin } from "../services/intelligence";
+import IssuerEvidenceRegistry from "./IssuerEvidenceRegistry";
 
 type StablecoinFeed = {
   data: Stablecoin[];
@@ -83,6 +84,8 @@ export default function StablecoinIntelligence({ f }: { f: StablecoinFeed }) {
       </article>)}</div>
       <div className="stablecoin-equation">More supply → stronger distribution → more usage → more financial activity → value captured across multiple layers</div>
     </section>
+
+    <IssuerEvidenceRegistry/>
 
     <div className="stablecoin-split">
       <section className="panel"><div className="panel-head"><div><h2>Supply concentration</h2><p>Concentration across the assets returned by the current provider feed.</p></div></div>

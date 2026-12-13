@@ -1,7 +1,7 @@
 # Qryntex Feature Catalogue
 
-**Product:** Qryntex — Your Web3 command centre  
-**Release stage:** Qryntex 2.0 · Early build / Base Sepolia testnet-first · multichain-native architecture  
+**Product:** Qryntex Web3 — Intelligence for the Onchain Economy  
+**Release stage:** Early build / Base Sepolia testnet-first · multichain-native architecture  
 **Updated:** 13 December 2026
 
 This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. The app navigation is organized as Home plus five operating suites: Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO. The integrated on-chain business and DeFi infrastructure expansion is documented in [ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md](ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md). The 30-module long-range architecture is documented separately. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
@@ -17,7 +17,7 @@ This catalogue maps the current application navigation to its purpose, a sensibl
 See [ECOSYSTEM_MODULES_ROADMAP.md](ECOSYSTEM_MODULES_ROADMAP.md) for all 30 researched modules, build phases, token policy and risk gates.
 
 
-## Qryntex 2.0 release additions (13 December 2026)
+## Qryntex Web3 release additions (13 December 2026)
 
 - **Multichain-native architecture:** canonical CAIP-2 EVM network registry; Base Sepolia is the only current write-enabled network; Base Mainnet is read-only; Ethereum, Arbitrum One, OP Mainnet and Polygon PoS are research/data candidates. Solana and other non-EVM networks require dedicated adapters.
 - **Article-style User Guide:** searchable guide library opens detailed articles for onboarding, product map, network policy, wallet safety, DeFi, Business Infrastructure, intelligence, evidence/security, tokenomics, points, privacy/terms and administration.

@@ -48,11 +48,10 @@ jobs:
           npm run build:ipfs
           npm run verify:ipfs
           npm run smoke:ipfs
-      - name: Upload and pin reviewed build to configured IPFS service
+      - name: Upload and pin reviewed build to Pinata
         id: publish
         env:
-          IPFS_API_URL: ${{ secrets.IPFS_API_URL }}
-          IPFS_API_TOKEN: ${{ secrets.IPFS_API_TOKEN }}
+          PINATA_JWT: ${{ secrets.PINATA_JWT }}
           IPFS_GATEWAY_URL: ${{ vars.IPFS_GATEWAY_URL }}
           GITHUB_SHA: ${{ github.sha }}
         run: node scripts/publish-ipfs.mjs

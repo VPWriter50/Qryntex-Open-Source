@@ -42,6 +42,12 @@ export BASE_SEPOLIA_RPC_URL="https://sepolia.base.org"
 4. Run the deployment script, explicitly targeting Base Sepolia:
 
 ```sh
+# Simulate first; this command does not broadcast.
+forge script contracts/script/DeployEvidenceAnchor.s.sol:DeployEvidenceAnchor \
+  --rpc-url "$BASE_SEPOLIA_RPC_URL" \
+  --account "$FOUNDRY_ACCOUNT" --sender "$DEPLOYER_ADDRESS" -vvvv
+
+# Broadcast only after reviewing the simulation and sender.
 forge script contracts/script/DeployEvidenceAnchor.s.sol:DeployEvidenceAnchor \
   --rpc-url "$BASE_SEPOLIA_RPC_URL" \
   --account "$FOUNDRY_ACCOUNT" --sender "$DEPLOYER_ADDRESS" --broadcast -vvvv
@@ -94,9 +100,15 @@ export DEPLOYER_ADDRESS="$(cast wallet address --account "$FOUNDRY_ACCOUNT")"
 # export TOKEN_INITIAL_SUPPLY=1000000
 # export TOKEN_MAX_SUPPLY=10000000
 
+# Simulate first; this command does not broadcast.
 forge script contracts/script/DeployQryntexTestToken.s.sol:DeployQryntexTestToken \
-  --rpc-url "$BASE_SEPOLIA_RPC_URL" \
-  --broadcast -vvvv
+  --rpc-url "$BASE_SEPOLIA_RPC_URL" --account "$FOUNDRY_ACCOUNT" \
+  --sender "$DEPLOYER_ADDRESS" -vvvv
+
+# Broadcast only after reviewing the simulation and sender.
+forge script contracts/script/DeployQryntexTestToken.s.sol:DeployQryntexTestToken \
+  --rpc-url "$BASE_SEPOLIA_RPC_URL" --account "$FOUNDRY_ACCOUNT" \
+  --sender "$DEPLOYER_ADDRESS" --broadcast -vvvv
 ```
 
 The script checks the chain ID, validates the initial supply against the cap, and checks that converting whole-token supply values to 18-decimal base units cannot overflow. Foundry reads the encrypted local keystore; never paste private keys, keystore passwords or seed phrases into ChatGPT, GitHub issues, source files or logs.

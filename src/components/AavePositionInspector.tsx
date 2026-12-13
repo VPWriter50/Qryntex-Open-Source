@@ -47,7 +47,8 @@ export default function AavePositionInspector(){
    if(!current)throw new Error("Connect a wallet before inspecting your Aave positions.");
    if(current.chainId!==8453)throw new Error("Switch the connected wallet to Base Mainnet (8453). No transaction will be sent.");
    const chainId=await client.getChainId();if(chainId!==8453)throw new Error("The public RPC did not confirm Base Mainnet. Results were not loaded.");
-   const [poolCode,dataCode]=await Promise.all([client.getCode({address:BASE_POOL}),client.getCode({address:BASE_DATA_PROVIDER})]);
+   const blockNumber=await client.getBlockNumber();
+   const [poolCode,dataCode]=await Promise.all([client.getCode({address:BASE_POOL,blockNumber}),client.getCode({address:BASE_DATA_PROVIDER,blockNumber})]);
    if(!poolCode||poolCode==="0x"||!dataCode||dataCode==="0x")throw new Error("Aave contract bytecode verification failed on Base Mainnet.");
    const user=current.address as `0x${string}`;
    const reserves=await client.readContract({address:BASE_DATA_PROVIDER,abi:dataProviderAbi,functionName:"getAllReservesTokens",blockNumber});
@@ -71,7 +72,6 @@ export default function AavePositionInspector(){
    const account=await client.readContract({address:BASE_POOL,abi:poolAbi,functionName:"getUserAccountData",args:[user],blockNumber});
    const debtActive=account[1]>0n;
    const healthFactor=debtActive?Number(formatUnits(account[5],18)).toFixed(4):null;
-   const blockNumber=await client.getBlockNumber();
    setSnapshot({positions,healthFactor,debtActive,checkedAt:new Date().toISOString(),blockNumber,reserveCount:reserves.length,failedCount});
    setNotice(failedCount? "Aave returned partial reserve data. Failed reserve reads are disclosed and not treated as zero balances.":"Aave reserve balances and account health data were read directly from Base Mainnet.");
   }catch(e){setError(e instanceof Error?e.message:"Aave position data could not be loaded.")}finally{setBusy(false)}

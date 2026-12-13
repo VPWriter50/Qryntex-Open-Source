@@ -86,7 +86,7 @@ export default function BaseSepoliaUniswapSwapCockpit(){
   return{tokenIn:input,tokenOut:output,symbolIn,symbolOut,decimalsIn,decimalsOut,amountIn,amountOut,minimumOut,balance,allowance,fee,slippageBps:slippage,pool,gasEstimate,blockNumber,quotedAt:new Date().toISOString()};
  };
  const getQuote=async()=>{setBusy(true);setError("");setNotice("");setTx(null);setQuote(null);try{const next=await readQuote();setQuote(next);setNotice("Quote simulated by the official Uniswap V3 QuoterV2 on Base Sepolia. No transaction was sent.")}catch(e){setError(e instanceof Error?e.message:"A Uniswap quote could not be loaded.")}finally{setBusy(false)}};
- const signAndWait=async(request:Parameters<ReturnType<typeof createWalletClient>["writeContract"]>[0],label:string)=>{
+ const signAndWait=async(request:unknown,label:string)=>{
   const current=await getWalletConnection();
   if(!current||current.chainId!==CHAIN_ID||!wallet||current.address.toLowerCase()!==wallet.address.toLowerCase())throw new Error("Wallet account or network changed. Reconnect and review again; no transaction was submitted.");
   if(await client.getChainId()!==CHAIN_ID)throw new Error("Public RPC network mismatch. No transaction was submitted.");
@@ -107,11 +107,14 @@ export default function BaseSepoliaUniswapSwapCockpit(){
    const current=await getWalletConnection();if(!current||current.chainId!==CHAIN_ID||current.address.toLowerCase()!==wallet?.address.toLowerCase())throw new Error("Connect the same wallet on Base Sepolia before approving.");
    const latest=await client.readContract({address:quote.tokenIn,abi:tokenAbi,functionName:"allowance",args:[current.address as Address,ROUTER]});
    if(latest>=quote.amountIn){setQuote({...quote,allowance:latest});setNotice("The existing allowance already covers this exact input amount. No approval transaction was sent.");return;}
-   if(!window.confirm("Approve exactly "+format(quote.amountIn,quote.decimalsIn)+" "+quote.symbolIn+" for the official Uniswap V3 Base Sepolia router? This does not execute a swap. Continue to your wallet for final review."))return;
-   const simulation=await client.simulateContract({address:quote.tokenIn,abi:tokenAbi,functionName:"approve",args:[ROUTER,quote.amountIn],account:current.address as Address});
-   await signAndWait(simulation.request,"Exact token approval");
+   const approvalAmount=latest>0n?0n:quote.amountIn;
+   const approvalLabel=latest>0n?"Allowance reset":"Exact token approval";
+   const confirmation=latest>0n?"Reset the existing partial allowance for "+quote.symbolIn+" to zero before setting the exact amount? This does not execute a swap.":"Approve exactly "+format(quote.amountIn,quote.decimalsIn)+" "+quote.symbolIn+" for the official Uniswap V3 Base Sepolia router? This does not execute a swap.";
+   if(!window.confirm(confirmation+" Continue to your wallet for final review?"))return;
+   const simulation=await client.simulateContract({address:quote.tokenIn,abi:tokenAbi,functionName:"approve",args:[ROUTER,approvalAmount],account:current.address as Address});
+   await signAndWait(simulation.request,approvalLabel);
    const updated=await client.readContract({address:quote.tokenIn,abi:tokenAbi,functionName:"allowance",args:[current.address as Address,ROUTER]});
-   setQuote({...quote,allowance:updated});setNotice(updated>=quote.amountIn?"Exact approval confirmed. Review a fresh quote before swapping.":"Approval receipt confirmed, but allowance is below the requested amount.");
+   setQuote({...quote,allowance:updated});setNotice(latest>0n?"Partial allowance reset confirmed. Click approve again to set the exact swap amount.":updated>=quote.amountIn?"Exact approval confirmed. Review a fresh quote before swapping.":"Approval receipt confirmed, but allowance is below the requested amount.");
   }catch(e){setError(e instanceof Error?e.message:"Token approval failed or was rejected.")}finally{setBusy(false)}
  };
  const swap=async()=>{
@@ -148,7 +151,7 @@ export default function BaseSepoliaUniswapSwapCockpit(){
    <div className="inspection-head"><div><span className="overline">QUOTER V2 · BLOCK {quote.blockNumber.toString()}</span><h3>{format(quote.amountIn,quote.decimalsIn)} {quote.symbolIn} → {format(quote.amountOut,quote.decimalsOut)} {quote.symbolOut}</h3></div><span className={"source-status "+(allowanceReady?"live":"pending")}><i/>{allowanceReady?"ALLOWANCE READY":"APPROVAL NEEDED"}</span></div>
    <div className="approval-metrics"><div><small>ESTIMATED OUTPUT</small><b>{format(quote.amountOut,quote.decimalsOut)} {quote.symbolOut}</b></div><div><small>MINIMUM RECEIVED</small><b>{format(quote.minimumOut,quote.decimalsOut)} {quote.symbolOut}</b></div><div><small>QUOTER GAS ESTIMATE</small><b>{quote.gasEstimate.toString()}</b></div></div>
    <div className="detail-list"><div><span>Input wallet balance</span><b>{format(quote.balance,quote.decimalsIn)} {quote.symbolIn}</b></div><div><span>Router allowance</span><b>{format(quote.allowance,quote.decimalsIn)} {quote.symbolIn}</b></div><div><span>Pool fee</span><b>{(quote.fee/10000).toFixed(2)}%</b></div><div><span>Slippage tolerance</span><b>{(quote.slippageBps/100).toFixed(2)}%</b></div><div><span>Pool contract</span><b className="mono">{quote.pool}</b></div><div><span>Quote time</span><b>{new Date(quote.quotedAt).toLocaleTimeString()}</b></div></div>
-   <div className="guide-actions">{!allowanceReady?<button className="secondary-button" onClick={()=>void approve()} disabled={busy}><ShieldCheck size={14}/>{busy?"Approving…":"Approve exact amount"}</button>:<button className="primary-button" onClick={()=>void swap()} disabled={busy}><Zap size={14}/>{busy?"Simulating & submitting…":"Review & swap on Base Sepolia"}</button>}<a className="inline-link" href={EXPLORER+"/address/"+ROUTER} target="_blank" rel="noreferrer">Uniswap router <ExternalLink size={13}/></a></div>
+   <div className="guide-actions">{!allowanceReady?<button className="secondary-button" onClick={()=>void approve()} disabled={busy}><ShieldCheck size={14}/>{busy?"Approving…":quote.allowance>0n&&quote.allowance<quote.amountIn?"Reset partial allowance":"Approve exact amount"}</button>:<button className="primary-button" onClick={()=>void swap()} disabled={busy}><Zap size={14}/>{busy?"Simulating & submitting…":"Review & swap on Base Sepolia"}</button>}<a className="inline-link" href={EXPLORER+"/address/"+ROUTER} target="_blank" rel="noreferrer">Uniswap router <ExternalLink size={13}/></a></div>
    <p className="panel-source">The quote is a snapshot, not a guaranteed execution price. A fresh quote and transaction simulation are performed before the swap. The router receives only the exact approved input amount. No unlimited approval is requested.</p>
   </div>}
   {tx&&<div className="safety-strip"><CheckCircle2 size={14}/>{tx.message} <a href={EXPLORER+"/tx/"+tx.hash} target="_blank" rel="noreferrer">View transaction <ExternalLink size={12}/></a></div>}

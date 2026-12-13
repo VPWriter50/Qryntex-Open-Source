@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPublicClient, createWalletClient, custom, defineChain, formatUnits, http, parseUnits, type Address, type Hash } from "viem";
-import { AlertTriangle, ArrowUpRight, CheckCircle2, ExternalLink, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ExternalLink, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
 import { connectBaseSepoliaWallet, getWalletConnection, getEvmProvider, onWalletChange, type WalletState } from "../lib/evidenceAnchor";
 
 const POOL="0x8bAB6d1b75f19e9eD9fCe8b9BD338844fF79aE27";
@@ -99,7 +99,7 @@ export default function AaveTestnetLab(){
   if(!beforeSend||beforeSend.chainId!==84532||beforeSend.address.toLowerCase()!==account.toLowerCase())throw new Error("Wallet changed during transaction preflight. No transaction was submitted.");
   const walletClient=createWalletClient({chain,transport:custom(getEvmProvider() as never)});
   const hash=await walletClient.writeContract(simulation.request as never) as Hash;
-  setTxs(current=>[{hash,label,status:"pending"},...current].slice(0,5));
+  setTxs(current=>[{hash,label,status:"pending" as const},...current].slice(0,5));
   const receipt=await publicClient.waitForTransactionReceipt({hash,timeout:120000});
   if(receipt.status!=="success"){setTxs(current=>current.map(tx=>tx.hash===hash?{...tx,status:"failed"}:tx));throw new Error(label+" transaction reverted on Base Sepolia.")}
   setTxs(current=>current.map(tx=>tx.hash===hash?{...tx,status:"confirmed"}:tx));

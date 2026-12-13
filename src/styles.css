@@ -908,3 +908,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .market-sparkline.rising{color:#42c99a}
 .market-sparkline.falling{color:#f07886}
 .market-sparkline-empty{color:#70829e;font:10px "DM Mono",monospace}
+
+/* Qryntex Settlement Infrastructure · Base Sepolia testnet pilot */
+.settlement-hero{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:28px 30px;margin-bottom:20px;border:1px solid rgba(74,139,235,.24);border-radius:18px;background:radial-gradient(circle at 85% 25%,rgba(65,104,220,.22),transparent 34%),linear-gradient(120deg,rgba(13,28,52,.96),rgba(14,21,39,.96));overflow:hidden}
+.settlement-hero h2{margin:8px 0;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;color:var(--text)}
+.settlement-hero p{max-width:650px;margin:0;color:var(--muted);line-height:1.65}
+.settlement-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.settlement-pills span{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid rgba(109,157,232,.24);border-radius:999px;color:#a9c6f6;font:10px "DM Mono",monospace;letter-spacing:.04em}
+.settlement-orbit{position:relative;display:grid;place-items:center;flex:0 0 120px;height:120px;border:1px solid rgba(95,150,245,.35);border-radius:50%;background:radial-gradient(circle,rgba(72,119,227,.2),transparent 65%)}
+.settlement-orbit:before,.settlement-orbit:after,.settlement-orbit div{content:"";position:absolute;inset:12px;border:1px solid rgba(101,158,244,.28);border-radius:50%}
+.settlement-orbit:after{inset:26px;border-style:dashed}
+.settlement-orbit div{inset:0;border-color:transparent;border-top-color:#68a5ff;transform:rotate(38deg)}
+.settlement-orbit b{font-size:38px;color:#dbe9ff;text-shadow:0 0 24px rgba(91,151,255,.65)}
+.settlement-address-grid,.settlement-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.settlement-address-grid label,.settlement-form label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:12px}
+.settlement-address-grid input,.settlement-form input,.settlement-form textarea,.settlement-lookup input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);font:12px "DM Mono",monospace;outline:none}
+.settlement-address-grid input:focus,.settlement-form input:focus,.settlement-form textarea:focus,.settlement-lookup input:focus{border-color:#6097ed;box-shadow:0 0 0 3px rgba(76,137,229,.12)}
+.settlement-form textarea{font-family:inherit;line-height:1.55;resize:vertical}
+.settlement-wide{grid-column:1/-1}
+.settlement-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.settlement-actions a{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;text-decoration:none}
+.settlement-actions a:hover{color:var(--text)}
+.settlement-form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;padding-top:6px}
+.settlement-form-foot>span{flex:1 1 260px;color:var(--muted);font-size:11px;line-height:1.55}
+.settlement-form-foot button,.settlement-actions button,.settlement-lookup button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border:1px solid rgba(94,147,238,.35);border-radius:9px;background:linear-gradient(135deg,#2864c5,#5543a8);color:white;font-size:11px;font-weight:650;cursor:pointer}
+.settlement-form-foot button:disabled,.settlement-actions button:disabled,.settlement-lookup button:disabled{opacity:.45;cursor:not-allowed}
+.settlement-form-foot .secondary-button,.settlement-actions .secondary-button{background:var(--surface-2);border-color:var(--border);color:var(--text)}
+.settlement-lookup{display:flex;gap:10px;margin-top:14px}
+.settlement-lookup input{flex:1}
+.settlement-record{margin-top:16px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.settlement-record-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.settlement-activity{display:flex;flex-direction:column;gap:0}
+.settlement-activity>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.settlement-activity>div:last-child{border-bottom:0}
+.settlement-activity>div>div{display:flex;flex-direction:column;gap:4px}
+.settlement-activity small{color:var(--muted);font-size:10px}
+.settlement-activity a{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font:10px "DM Mono",monospace;text-decoration:none}
+.settlement-activity a:hover{color:var(--text)}
+@media(max-width:720px){.settlement-hero{padding:22px;align-items:flex-start}.settlement-orbit{flex-basis:84px;height:84px}.settlement-orbit b{font-size:28px}.settlement-address-grid,.settlement-form{grid-template-columns:1fr}.settlement-wide,.settlement-form-foot{grid-column:1}.settlement-lookup{flex-direction:column}.settlement-activity>div{grid-template-columns:1fr auto}.settlement-activity a{grid-column:1/-1}}

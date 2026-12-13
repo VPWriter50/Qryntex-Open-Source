@@ -9,12 +9,15 @@ A small Cloudflare Worker + D1 service for persistent, provenance-preserving Qry
 - Stores immutable snapshot rows in D1; keeps the latest 120 snapshots.
 - Exposes read-only endpoints for health, recent snapshots and the latest graph.
 - Provides a separate optional bearer-protected ingestion endpoint for trusted server-side jobs.
+- Verifies Base Sepolia wallet ownership with one-time, origin-bound EIP-191 message signatures.
+- Issues opaque 12-hour bearer sessions; stores only SHA-256 token hashes in D1 and supports server-side revocation.
+- Enforces five-minute nonce expiry, single-use challenges, atomic five-attempt limits and per-wallet challenge rate limits.
 - Rejects unlinked claims, unlinked entities, non-HTTPS evidence URLs, duplicate identities and oversized batches.
 - Keeps all evidence unverified; no reserve, safety, audit or truth claim is inferred.
 
 ## Network scope and environment separation
 
-Every archived evidence record carries an explicit source scope: `global`, `multi-chain-mainnet`, `base-mainnet`, or `base-sepolia`. CoinGecko market observations are global; DefiLlama protocol and stablecoin observations are multi-chain mainnet data. Provider-reported chain names are stored as provider-scoped network identities with a `mainnet` environment label unless a native chain identifier is known. They are not assigned invented EVM chain IDs. The evidence `network_scope` column is added by migration `0002_evidence_network_scope.sql`; apply all migrations in order. Base Sepolia RPC diagnostics are not mixed into these scheduled mainnet/global snapshots.
+Every archived evidence record carries an explicit source scope: `global`, `multi-chain-mainnet`, `base-mainnet`, or `base-sepolia`. CoinGecko market observations are global; DefiLlama protocol and stablecoin observations are multi-chain mainnet data. Provider-reported chain names are stored as provider-scoped network identities with a `mainnet` environment label unless a native chain identifier is known. They are not assigned invented EVM chain IDs. The evidence `network_scope` column is added by migration `0002_evidence_network_scope.sql`; wallet authentication tables are added by migration `0004_wallet_authentication.sql`. Apply all migrations in order. Base Sepolia RPC diagnostics are not mixed into these scheduled mainnet/global snapshots.
 
 ## Free-tier operating envelope
 
@@ -54,6 +57,19 @@ npx wrangler@latest deploy
 
 After the Worker is deployed, add a **GitHub Actions repository variable** named `QRYNTEX_API_URL` containing its public base URL (for example, `https://qryntex-intelligence-api.<your-subdomain>.workers.dev`). This is a public endpoint URL, not a secret. The Pages deployment workflow injects it as `VITE_QRYNTEX_API_URL`; leave it unset until the API is reachable. Then rerun the Pages deployment workflow so the Intelligence Engine can show the persistent archive status.
 
+### Wallet authentication activation
+
+Wallet login is implemented in the Worker but remains unavailable until the owner provisions the Worker and applies migration `0004_wallet_authentication.sql` to the dedicated Qryntex D1 database. It does not use Firebase public signup.
+
+- `POST /v1/auth/nonce` — issues a five-minute, one-use challenge bound to the configured browser origin, wallet address and Base Sepolia chain ID 84532.
+- `POST /v1/auth/verify` — recovers the signer from the exact EIP-191 message, atomically consumes the challenge and issues a 12-hour opaque bearer session.
+- `GET /v1/auth/me` — validates the session against D1 and the original browser origin.
+- `POST /v1/auth/logout` — revokes the server-side session.
+
+The session token is returned once and held in browser memory only; it is never written to localStorage. D1 stores only its SHA-256 hash. Nonces expire after five minutes, are single-use and allow at most five signature-verification attempts. A wallet session does not grant administrator rights; the owner console continues to use its separate verified identity and server-side UID allowlist.
+
+After deploying the Worker and applying all D1 migrations, add the Worker base URL as the GitHub Actions repository variable `QRYNTEX_API_URL` and rerun the Pages deployment. Until that activation is complete, the UI must show that the backend is not connected rather than claiming login succeeded.
+
 The first scheduled capture runs at the next six-hour UTC boundary. A manual trusted ingestion can be submitted to \`POST /v1/ingest\` with \`Authorization: Bearer <server-side-token>\` and a \`{ "graph": ..., "sourceStatus": ... }\` JSON body. The API does not expose a public write endpoint.
 
 ## Endpoints
@@ -79,7 +95,7 @@ npm run build
 - Public provider endpoints may rate-limit, change schema or return partial data. A failed source is recorded; if every source fails, no empty snapshot is written.
 - CoinGecko public API access is rate-limited and has no uptime guarantee.
 - This is a scheduled market/protocol snapshotter, not a full chain indexer, wallet transaction indexer, AI research engine or verification service.
-- No wallet addresses, personal data, private keys or secrets are collected.
+- Wallet authentication stores the public wallet address, short-lived challenge metadata and hashed session tokens in D1. It never collects private keys or seed phrases. Session tokens remain in browser memory only.
 - No mainnet writes, transactions, signing, custody or contract deployment are performed.
 - Retention is capped at 120 snapshots. Review D1 storage and daily row usage before increasing frequency or coverage.
 - Cloudflare resources are not created by GitHub commits. Database creation and deployment require the account owner to run the commands above.

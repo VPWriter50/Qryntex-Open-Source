@@ -701,3 +701,70 @@ html[data-theme="light"] .callout span{color:#334155}
 :root[data-theme="light"] .uniswap-swap-form label small{color:#667992}
 :root[data-theme="light"] .uniswap-swap-quote{background:#f7f9fc;border-color:#dbe3ef}
 @media(max-width:760px){.uniswap-swap-row{grid-template-columns:1fr}.uniswap-swap-form>.refresh-button{width:100%;justify-content:center}.uniswap-swap-quote .guide-actions{flex-direction:column;align-items:stretch}.uniswap-swap-quote .guide-actions button{justify-content:center}.uniswap-swap-quote .guide-actions a{margin-left:0}}
+
+
+/* Document scrolling reliability: keep long feature pages reachable. */
+html,
+body,
+#root {
+  min-height: 100%;
+  height: auto;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  align-items: stretch;
+  overflow: visible;
+}
+
+.main-area {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+
+.content {
+  height: auto;
+  overflow: visible;
+}
+
+/* The navigation gets its own scroll area without trapping page scroll. */
+.sidebar {
+  align-self: flex-start;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    position: fixed;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

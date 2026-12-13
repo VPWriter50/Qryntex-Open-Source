@@ -1,0 +1,65 @@
+name: Publish Qryntex 2.0 to IPFS
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_confirmed:
+        description: "Explicitly authorize publishing the reviewed main-branch build to the configured IPFS pinning service"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qryntex-ipfs-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ inputs.publish_confirmed == 'yes' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: qryntex-ipfs
+    steps:
+      - name: Check out reviewed main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Worker and IPFS publisher tests
+        run: |
+          npm run test:worker
+          node --test scripts/publish-ipfs.test.mjs
+      - name: Build immutable IPFS application
+        env:
+          VITE_QRYNTEX_API_URL: ${{ vars.QRYNTEX_API_URL }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+        run: |
+          npm run build:ipfs
+          npm run verify:ipfs
+          npm run smoke:ipfs
+      - name: Upload and pin reviewed build to configured IPFS service
+        id: publish
+        env:
+          IPFS_API_URL: ${{ secrets.IPFS_API_URL }}
+          IPFS_API_TOKEN: ${{ secrets.IPFS_API_TOKEN }}
+          IPFS_GATEWAY_URL: ${{ vars.IPFS_GATEWAY_URL }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: node scripts/publish-ipfs.mjs
+      - name: Preserve CID release manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: qryntex-ipfs-release-${{ steps.publish.outputs.cid }}
+          path: release/qryntex-ipfs-release.json
+          if-no-files-found: error
+          retention-days: 90

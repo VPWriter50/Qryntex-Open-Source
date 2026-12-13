@@ -87,3 +87,21 @@ test("wallet login locks a challenge after five invalid signatures",async()=>{
  const locked=await worker.fetch(request("/v1/auth/verify",{challengeId:challenge.challengeId,address:account.address,signature:validSignature}),env);
  assert.equal(locked.status,429);
 });
+
+
+test("only the server-allowlisted Base Sepolia wallet can access the admin console",async()=>{
+ const DB=new AuthMemoryDB(),env={ALLOWED_ORIGINS:origin,ADMIN_WALLET_ADDRESSES:account.address.toLowerCase(),DB};
+ const challengeResponse=await worker.fetch(request("/v1/auth/nonce",{address:account.address,chainId:84532}),env);
+ const challenge=await challengeResponse.json();
+ const signature=await account.signMessage({message:challenge.message});
+ const verifyResponse=await worker.fetch(request("/v1/auth/verify",{challengeId:challenge.challengeId,address:account.address,signature}),env);
+ const session=await verifyResponse.json();
+ const adminRequest=new Request("https://qryntex-worker.example/v1/admin/me",{headers:{origin,authorization:"Bearer "+session.accessToken}});
+ const authorized=await worker.fetch(adminRequest,env);
+ assert.equal(authorized.status,200);
+ const identity=await authorized.json();
+ assert.equal(identity.admin,true);
+ assert.equal(identity.user.walletAddress,account.address.toLowerCase());
+ const denied=await worker.fetch(adminRequest,{...env,ADMIN_WALLET_ADDRESSES:"0x0000000000000000000000000000000000000001"});
+ assert.equal(denied.status,403);
+});

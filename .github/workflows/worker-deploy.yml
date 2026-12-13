@@ -1,0 +1,110 @@
+name: Deploy Qryntex Worker and D1 migrations
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Explicitly confirm applying remote D1 migrations and deploying the Qryntex Worker"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+      health_check_url:
+        description: "Optional exact HTTPS Worker /health URL to verify after deployment"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qryntex-worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ inputs.confirm_deploy == 'yes' }}
+    runs-on: ubuntu-latest
+    environment: qryntex-worker
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Worker security and schema tests
+        run: npm run test:worker
+
+      - name: Build frontend before Worker release
+        run: npm run build
+
+      - name: Validate Cloudflare configuration and inject D1 ID
+        working-directory: worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          QRYNTEX_D1_DATABASE_ID: ${{ vars.QRYNTEX_D1_DATABASE_ID }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing GitHub Actions secret CLOUDFLARE_ACCOUNT_ID}"
+          : "${QRYNTEX_D1_DATABASE_ID:?Missing GitHub Actions variable QRYNTEX_D1_DATABASE_ID}"
+          if ! [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]; then
+            echo "CLOUDFLARE_ACCOUNT_ID must be a 32-character hexadecimal Cloudflare account ID."
+            exit 1
+          fi
+          if ! [[ "$QRYNTEX_D1_DATABASE_ID" =~ ^[a-fA-F0-9-]{36}$ ]]; then
+            echo "QRYNTEX_D1_DATABASE_ID must be the UUID returned for the dedicated Qryntex D1 database."
+            exit 1
+          fi
+          if grep -q 'REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID' wrangler.toml; then
+            sed -i "s/REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID/$QRYNTEX_D1_DATABASE_ID/" wrangler.toml
+          else
+            echo "Expected D1 placeholder was not found; refusing to overwrite an unexpected configuration."
+            exit 1
+          fi
+          sed -i "1i account_id = \"$CLOUDFLARE_ACCOUNT_ID\"" wrangler.toml
+          grep -q "database_id = \"$QRYNTEX_D1_DATABASE_ID\"" wrangler.toml
+
+      - name: Apply all D1 migrations to the dedicated remote database
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Missing GitHub Actions secret CLOUDFLARE_API_TOKEN}"
+          npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
+
+      - name: Deploy Qryntex Worker
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler@latest deploy
+
+      - name: Optional Worker health check
+        if: ${{ inputs.health_check_url != '' }}
+        env:
+          HEALTH_CHECK_URL: ${{ inputs.health_check_url }}
+        run: |
+          set -euo pipefail
+          case "$HEALTH_CHECK_URL" in
+            https://*) ;;
+            *) echo "Health check URL must use HTTPS."; exit 1 ;;
+          esac
+          case "$HEALTH_CHECK_URL" in
+            */health) ;;
+            *) echo "Provide the exact Worker URL ending in /health."; exit 1 ;;
+          esac
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 "$HEALTH_CHECK_URL"
+
+      - name: Publish activation reminder
+        run: |
+          echo "Worker deployment completed. Set GitHub Actions repository variable QRYNTEX_API_URL to the deployed Worker base URL, then manually run the existing Deploy Qryntex preview workflow to activate the frontend connection."
+    

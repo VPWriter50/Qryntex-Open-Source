@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 export function normalizeApiEndpoint(value) {
   const url = new URL(value);
   if (url.protocol !== "https:") throw new Error("IPFS_API_URL must use HTTPS.");
+  if (url.username || url.password) throw new Error("Do not put API credentials in IPFS_API_URL; use the GitHub secret.");
   if (!url.pathname.replace(/\/+$/, "").endsWith("/api/v0")) {
     throw new Error("IPFS_API_URL must point to a Kubo-compatible /api/v0 endpoint.");
   }
@@ -69,7 +70,7 @@ async function main() {
     signal: AbortSignal.timeout(180_000)
   });
   const responseText = await response.text();
-  if (!response.ok) throw new Error("IPFS upload failed with HTTP " + response.status + ": " + responseText.slice(0, 500));
+  if (!response.ok) throw new Error("IPFS upload failed with HTTP " + response.status + ". Check the provider endpoint, API compatibility, token permissions and quota without exposing the secret.");
   const records = responseText.trim().split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
   const rootRecord = records.at(-1);
   const cid = rootRecord?.Hash || rootRecord?.Cid?.["/"];

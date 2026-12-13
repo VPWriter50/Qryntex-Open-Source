@@ -30,12 +30,13 @@ The CI suite currently covers successful anchoring, zero evidence hash, zero sou
 ## Testnet deployment (manual, wallet-owner controlled)
 
 1. Install Foundry and obtain Base Sepolia test ETH from a faucet you trust.
-2. Create a dedicated test-only wallet. Do not use a wallet holding real assets.
-3. Set the testnet RPC and test-only key in your local shell; do not put either secret in source control:
+2. Create or import a dedicated test-only signer into Foundry encrypted local keystore. Do not use a wallet holding real assets. The command prompts locally; never paste a private key into chat, source control, a CI variable or a terminal command line:
 
 ```sh
+cast wallet import qryntex-base-sepolia --interactive
+export FOUNDRY_ACCOUNT="qryntex-base-sepolia"
+export DEPLOYER_ADDRESS="$(cast wallet address --account "$FOUNDRY_ACCOUNT")"
 export BASE_SEPOLIA_RPC_URL="https://sepolia.base.org"
-export DEPLOYER_PRIVATE_KEY="0x<TESTNET-ONLY-PRIVATE-KEY>"
 ```
 
 4. Run the deployment script, explicitly targeting Base Sepolia:
@@ -43,10 +44,10 @@ export DEPLOYER_PRIVATE_KEY="0x<TESTNET-ONLY-PRIVATE-KEY>"
 ```sh
 forge script contracts/script/DeployEvidenceAnchor.s.sol:DeployEvidenceAnchor \
   --rpc-url "$BASE_SEPOLIA_RPC_URL" \
-  --broadcast -vvvv
+  --account "$FOUNDRY_ACCOUNT" --sender "$DEPLOYER_ADDRESS" --broadcast -vvvv
 ```
 
-The script checks `block.chainid == 84532` before reading the key or broadcasting. Review the deployed address and transaction receipt in the Base Sepolia explorer. Keep the deployment address and transaction hash in your own release record.
+The script hard-reverts unless `block.chainid == 84532`. Foundry uses the encrypted local keystore and prompts for its password; the script does not read a raw private-key environment variable. Review the deployed address and transaction receipt in the Base Sepolia explorer.
 
 ## Browser wallet integration
 
@@ -81,11 +82,12 @@ The default test profile is:
 | Initial supply | 1,000,000 QRYN |
 | Maximum supply | 10,000,000 QRYN |
 
-Only `DEPLOYER_PRIVATE_KEY` is mandatory. The remaining settings can be overridden locally if you intentionally need a separate test instance:
+Use the encrypted Foundry account created above. The remaining settings can be overridden locally if you intentionally need a separate test instance:
 
 ```sh
 export BASE_SEPOLIA_RPC_URL="https://sepolia.base.org"
-export DEPLOYER_PRIVATE_KEY="0x<TESTNET-ONLY-PRIVATE-KEY>"
+export FOUNDRY_ACCOUNT="qryntex-base-sepolia"
+export DEPLOYER_ADDRESS="$(cast wallet address --account "$FOUNDRY_ACCOUNT")"
 # Optional overrides:
 # export TOKEN_NAME="Qryntex Test Token"
 # export TOKEN_SYMBOL="QRYN"
@@ -97,10 +99,27 @@ forge script contracts/script/DeployQryntexTestToken.s.sol:DeployQryntexTestToke
   --broadcast -vvvv
 ```
 
-The script checks the chain ID before reading the key, requires a non-zero key, validates the initial supply against the cap, and checks that converting whole-token supply values to 18-decimal base units cannot overflow. Keep the private key in your local shell environment only; never paste it into ChatGPT, GitHub issues, source files or logs.
+The script checks the chain ID, validates the initial supply against the cap, and checks that converting whole-token supply values to 18-decimal base units cannot overflow. Foundry reads the encrypted local keystore; never paste private keys, keystore passwords or seed phrases into ChatGPT, GitHub issues, source files or logs.
 
 **Deployment remains a deliberate manual action.** Qryntex has not deployed QRYN by merging this code. Use a dedicated disposable test wallet and obtain test ETH from a faucet you independently trust. A QRYN Base Sepolia token is a valueless test asset only; it has no promised redemption, market, liquidity, governance rights or investment utility. Do not sell it, market it as an investment or imply it is a mainnet token.
 
+
+
+## Read-only QRYN deployment verification
+
+After a testnet deployment, run the read-only verifier from the repository root:
+
+```sh
+export BASE_SEPOLIA_RPC_URL="https://sepolia.base.org"
+export QRYN_CONTRACT_ADDRESS="0x<DEPLOYED_TESTNET_ADDRESS>"
+bash contracts/script/verify-base-sepolia.sh
+```
+
+It checks the RPC chain ID, non-empty deployed bytecode, token name/symbol/decimals, configured 10,000,000 QRYN cap, reported supply not exceeding the cap, and non-zero owner. It sends no transaction and does not establish source verification, contract safety, ownership quality or an independent audit.
+
+## Wallet authentication
+
+The Qryntex Worker includes Base Sepolia EIP-191 wallet login. It requests a five-minute origin-bound nonce, verifies the exact signed message server-side, consumes the challenge once, and issues a 12-hour revocable bearer session whose hash is stored in D1. The browser keeps the raw token in memory only. Login requires the Cloudflare Worker to be deployed and D1 migration `0004_wallet_authentication.sql` applied. Wallet login does not grant admin privileges. See `worker/README.md` for activation and endpoints.
 
 ## Token Distribution Intelligence
 

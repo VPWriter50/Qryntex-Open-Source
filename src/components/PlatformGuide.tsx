@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, CircleAlert, ExternalLink, FileCheck2, Fingerprint, Globe2, LockKeyhole, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowUpRight, BookOpen, CircleAlert, FileCheck2, Fingerprint, Globe2, LockKeyhole, ShieldCheck, Wallet } from "lucide-react";
 
 type Navigate=(page:string)=>void;
 const links:[string,string,string][]=[

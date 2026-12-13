@@ -87,3 +87,8 @@ Qryntex is not currently an ERP, accounting system, tax filing platform, customs
 ## Product success measures
 
 Measure workflow completion and reliability: time to create and reconcile an order, invoice ageing visibility, missing-document resolution, milestone acceptance time, export/restore success, repeat use by an independent operator and willingness to pilot. Do not use testnet balances, transaction counts or simulated credit values as commercial traction.
+
+
+## Product grouping
+
+The use cases in this document are grouped into the flagship Qryntex business family: **DealFlow** (primary transaction workflow), **Business Passport** (shared trust and evidence layer) and **GrantFlow** (funding accountability). See [the complete product specification and 23-use-case mapping](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md) and [testnet pilot campaign rules](TESTNET-BUSINESS-PILOT-CAMPAIGN.md).

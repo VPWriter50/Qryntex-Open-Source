@@ -1,41 +1,68 @@
-# Qryntex 2.0 — Commercial Strategy & Revenue Engine
+# Qryntex Business Model & Commercial Engine
+
+**Updated:** 13 December 2026  
+**Status:** Strategy proposal · no current paid plans or revenue claimed.
 
 ## Positioning
-The evidence and opportunity intelligence workspace for Web3. Compete on connected research workflows, source transparency, Base ecosystem depth and decision usefulness—not on claiming the largest raw dataset.
 
-## Revenue streams to validate
-1. Pro subscriptions: advanced project screening, watchlists, alerts, comparisons, diligence templates, exports and historical views.
-2. Fund/team workspaces: shared deal pipeline, portfolio monitoring, notes, role-based access, collaboration and evidence audit trail.
-3. Ecosystem intelligence contracts: chain/foundation dashboards, project mapping, grant/deployment coverage, ecosystem reports and outcome measurement.
-4. Research products: commissioned diligence, sector maps, ecosystem reports, tokenomics reviews and competitor intelligence.
-5. API/data access: normalized entity/event APIs, webhooks and custom datasets only where source licenses permit redistribution.
-6. Developer/security tooling: team workbench, contract/event monitoring, reproducible findings and integrations.
-7. Clearly disclosed sponsorship: strict separation from rankings, verification and risk methodology.
+Qryntex is a Web3 operating platform: a connected interface for wallet context, permissions, DeFi workflows, market and protocol discovery, project intelligence, developer tools and source-backed research. The product is Base-first, multi-chain for research and Base Sepolia-first for supported transaction experiments.
 
-## Best initial wedge
-Start with Base ecosystem + project and capital intelligence. Funds and ecosystem teams need to know which projects exist, what they build, who backs them, where they deploy, what evidence supports claims and how the ecosystem changes. Expand to multi-chain workflows after repeat usage.
+The commercial proposition is software, data and research utility—not a speculative token. The near-term priority is product usefulness, user trust, workflow reliability and measurable recurring demand.
 
-## Differentiation moat
-- Canonical entity graph connecting projects, protocols, contracts, tokens, investors, rounds, grants, events and claims.
-- Evidence graph with source references, timestamps, conflicts, reviewer decisions and change history.
-- High-signal Base coverage with testnet developer tools and separate mainnet intelligence.
-- Reusable analyst workflows and institutional exports.
-- Transparent methodology and a reputation for never fabricating missing facts.
+## Product foundation today
+
+- Global wallet connection and read-only Base native ETH/nonce snapshot.
+- Manual ERC-20 allowance inspector; Base Sepolia-only revocation.
+- Base Sepolia Uniswap V3 exact-input swap cockpit with quote, pool checks, exact allowance and wallet-confirmed execution.
+- Uniswap V3 liquidity-position NFT inspector on Base Mainnet/Base Sepolia.
+- Aave position inspection and Base Sepolia lending lab.
+- Markets, protocol, stablecoin, RWA, project, capital, network and opportunity intelligence.
+- Research directory, diligence, evidence graph, data-quality and developer/testnet tools.
+- User dashboard and local learning acknowledgements.
+
+Coverage and availability vary by provider and network. This is an early build, not a complete wallet, exchange or chain indexer.
+
+## Potential revenue streams (not active)
+
+### 1. Research workspaces
+Team seats, shared diligence rooms, saved evidence, collaboration, alert rules, monitoring and exports. Charge for workflow depth and team controls, not for access to essential safety information.
+
+### 2. Data and developer products
+Normalized entity/evidence datasets, historical exports, API usage, event subscriptions, webhooks and integration support. Publish schemas, provenance, rate limits, freshness and service-level scope.
+
+### 3. Institutional intelligence
+Issuer and stablecoin monitoring, custom research coverage, data-quality workflows, source archives and recurring reporting. Clearly distinguish issuer disclosures, provider observations and independently verified facts.
+
+### 4. Commissioned research and curation
+Research reports, structured datasets, source verification and evidence packaging. Scope must state methodology, limits, reviewer responsibility and whether any independent assurance is actually performed. Qryntex does not claim to audit smart contracts.
+
+### 5. Workflow software
+Advanced permission monitoring, supported position views and safer DeFi operations. Any transaction-related paid feature requires separate security, legal and operational review; no mainnet execution is implied.
+
+## Customer segments
+
+- Individual self-custody users who need wallet/permission context.
+- DeFi users and liquidity providers who inspect supported positions and testnet workflows.
+- Developers and protocol teams needing testnet diagnostics and contract/event research.
+- Research analysts, funds and ecosystem teams needing source-backed diligence.
+- Stablecoin/RWA teams needing issuer and value-chain monitoring.
 
 ## Go-to-market sequence
-1. Publish a useful free Base ecosystem directory and developer lab.
-2. Release a recurring, cited Base ecosystem intelligence brief.
-3. Recruit 10–15 design partners across funds, founders, ecosystem teams and developers.
-4. Run concierge research pilots; measure time saved and repeat usage before expensive automation.
-5. Convert repeated jobs into Pro/team features; pursue ecosystem contracts and research retainers.
-6. Launch API only after source rights, stability, monitoring and unit economics are clear.
 
-## Validation experiments
-- Compare project-screening time and evidence quality with and without Qryntex.
-- Deliver a Base ecosystem map and identify which decisions it changes.
-- Seek paid pilot intent or deposits before bespoke enterprise work.
-- Test package concepts with actual budget owners.
-- Track weekly repeat usage and retention by workflow.
+1. Free public discovery and safety tools create initial trust and utility.
+2. Guided first-use journeys connect wallet context to permissions, positions and testnet experimentation.
+3. Saved research, watchlists and recurring monitoring build retention.
+4. Team workspaces and exports validate willingness to pay.
+5. APIs, institutional monitoring and commissioned research expand only after reliability, support and data quality are demonstrated.
 
-## Unit economics and guardrails
-Model provider costs, storage, compute, support, analyst hours, payment fees and compliance before pricing. Free APIs and public RPC are bootstrap sources, not guaranteed production infrastructure. Never resell provider data without checking license terms. No pay-to-rank, pay-to-verify or paid removal of negative evidence. Revenue and customer demand remain hypotheses until evidenced.
+## Pricing principles
+
+No price or paid tier is being offered in this preview. Before monetization, define service scope, billing, refunds, support, uptime, rate limits, privacy, data licensing, taxes and jurisdictional obligations. Maintain a free path for core public intelligence and essential safety controls. Do not require QRYN ownership.
+
+## QRYN separation
+
+QRYN is a test-token code profile only. It has no confirmed deployed address or on-chain supply; no mainnet token, allocation, sale, listing, liquidity, yield, buyback or revenue share is approved. Any future optional utility must be justified against ordinary subscription or payment models and separately approved after legal and security review.
+
+## Operating constraints
+
+The current build prioritizes free public APIs and free-tier infrastructure. No paid API, paid subscription, customer revenue or enterprise contract is claimed. Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor.

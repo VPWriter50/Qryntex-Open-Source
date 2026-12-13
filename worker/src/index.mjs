@@ -446,7 +446,7 @@ export default {
           const seen=new Set(),now=new Date().toISOString(),saved=[];
           for(const item of input.controls) {
             if(!item||!allowed.has(item.key)||seen.has(item.key)||typeof item.enabled!=="boolean"||!["normal","limited","maintenance","hidden"].includes(item.mode)||typeof (item.message??"")!=="string"||(item.message??"").length>300) return json({error:"A feature control contains an unsupported key or invalid value."},400,cors);
-            if(item.key==="home"&&!item.enabled) return json({error:"The Home workspace cannot be disabled."},400,cors);
+            if(item.key==="home"&&(!item.enabled||item.mode==="hidden")) return json({error:"The Home workspace cannot be disabled or hidden."},400,cors);
             if(item.key.startsWith("business.")&&item.enabled&&!input.controls.some(x=>x&&x.key==="business"&&x.enabled&&x.mode!=="hidden")) return json({error:"Enable the Business Infrastructure parent before enabling its child workspaces."},400,cors);
             seen.add(item.key);
             const message=String(item.message??"").trim();

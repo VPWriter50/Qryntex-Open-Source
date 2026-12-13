@@ -14,7 +14,7 @@ class AuthMemoryDB {
       bind(...values){args=values;return this},
       async first(){
         if(sql.includes("SELECT COUNT(*) AS total FROM wallet_auth_nonces"))return{total:[...db.nonces.values()].filter(x=>x.wallet_address===args[0]&&x.created_at>args[1]).length};
-        if(sql.includes("SELECT * FROM wallet_auth_nonces"))return db.nonces.get(args[0])||null;
+        if(sql.includes("SELECT * FROM wallet_auth_nonces")){const row=db.nonces.get(args[0]);return row&&row.wallet_address===args[1]&&row.origin===args[2]&&row.chain_id===args[3]&&!row.consumed_at&&row.expires_at>args[4]?row:null;}
         if(sql.includes("UPDATE wallet_auth_nonces SET attempts")){const row=db.nonces.get(args[0]);if(!row||row.consumed_at||row.expires_at<=args[1]||row.attempts>=5)return null;row.attempts++;return{attempts:row.attempts};}
         if(sql.includes("UPDATE wallet_auth_nonces SET consumed_at")){const row=db.nonces.get(args[1]);if(!row||row.consumed_at||row.expires_at<=args[2])return null;row.consumed_at=args[0];return{id:row.id};}
         if(sql.includes("SELECT id,wallet_address,origin,chain_id,expires_at FROM wallet_auth_sessions"))return[...db.sessions.values()].find(x=>x.token_hash===args[0]&&!x.revoked_at&&x.expires_at>args[1])||null;

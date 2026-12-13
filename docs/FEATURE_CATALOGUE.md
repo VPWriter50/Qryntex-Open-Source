@@ -1,0 +1,108 @@
+# Qryntex Feature Catalogue
+
+**Product:** Qryntex — Your Web3 command centre  
+**Release stage:** Early build / Base Sepolia testnet-first preview  
+**Updated:** 13 December 2026
+
+This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
+
+## How to read status
+
+- **Available · provider-dependent:** the interface and data workflow exist; source availability, freshness and coverage vary.
+- **Available · read-only:** the page inspects public data or wallet context without sending a transaction.
+- **Testnet-only:** supported writes are restricted to Base Sepolia and require explicit wallet confirmation.
+- **Local prototype:** records are stored in this browser and may be lost when site data is cleared.
+- **Preview / limited:** the interface exists but some data, persistence, automation or operational controls are incomplete.
+- **Not enabled:** do not assume a native execution or commercial service exists.
+
+## Home
+
+| Navigation item | Purpose and how to use it | Current status and boundary |
+|---|---|---|
+| Home | Start here. Review the platform overview and choose a workflow from Explore, Onchain or Intelligence. Refresh to request current provider data. | Available · provider-dependent. A data source may be unavailable or delayed; a successful page load is not a guarantee of complete market coverage. |
+| User guide | Learn the product, its audience, architecture, feature boundaries, network policy, QRYN status and safe first-use steps. | Available. Documentation is explanatory, not a guarantee that every roadmap capability is live. |
+| My dashboard | Open the onboarding checklist, mark learning activities complete and review the local activity ledger. | Local prototype. Up to 17 self-attested learning points; no server identity or cross-device synchronization. |
+| FAQs | Search answers about wallets, supported networks, QRYN, points, data, privacy and product limitations. | Available. Check the linked policy documents for the latest formal terms. |
+
+## Explore
+
+| Navigation item | Purpose and how to use it | Current status and boundary |
+|---|---|---|
+| Markets | Compare provider-reported assets and market observations. Check source, timestamp, units and provider status before drawing conclusions. | Available · provider-dependent. Not an executable quote, order book, brokerage or trading recommendation. |
+| Swap & liquidity | Explore available trading pairs, venue and liquidity context. Use it for discovery and research, not order placement. | Discovery/intelligence only. Native Qryntex swap execution is not enabled. |
+| Base ecosystem | Review Base network context, protocols and ecosystem signals. Follow original sources for project-specific claims. | Available · provider-dependent. Metrics and ecosystem lists are incomplete snapshots, not proof of adoption or project endorsement. |
+| Networks | Compare supported network context and inspect which data is available. Treat each network-feature combination separately. | Read-only research where an adapter exists and has been validated. A listed chain does not imply wallet writes or full feature parity. |
+| DeFi | Research protocols, DEXs, lending venues and reported yield observations. Check methodology, source and timestamp. | Intelligence only. Qryntex does not currently execute lending, borrowing, staking or yield strategies. Reported APY is not guaranteed return. |
+| Stablecoins | Study stablecoin issuers, supply, chain distribution, reserve disclosures and payment infrastructure. Open primary issuer and filing sources. | Research/registry workflows. No issuance, redemption, custody or payment processing. Supply does not prove payment usage, liquidity or reserve quality. |
+| Real-world assets | Discover tokenized asset projects, issuers and available evidence. Check legal issuer disclosures and underlying asset details. | Research/discovery. Listing is not endorsement, proof of ownership, legal enforceability or investment suitability. |
+| Projects | Review project profiles and available ecosystem, token and evidence context. Follow linked sources and distinguish facts from claims. | Preview · source coverage varies. Inclusion does not verify a project's legitimacy or quality. |
+| Capital & investors | Explore available fundraising and investor context for research and diligence. Confirm rounds and participants against original disclosures. | Preview · data may be incomplete or unverified. Not an offer, solicitation, valuation or investment recommendation. |
+| Opportunities | Discover grants, campaigns, testnets, quests and other opportunities. Verify eligibility, deadlines and instructions on the official project site. | Discovery only. No guaranteed eligibility, allocation, reward or airdrop. Beware impersonation and malicious links. |
+| Directory | Browse curated research and directory records. Check publication context and source links before reuse. | Preview. Backend submission and moderation persistence depend on Worker/D1 activation and are not currently live. |
+
+## Onchain
+
+| Navigation item | Purpose and how to use it | Current status and boundary |
+|---|---|---|
+| Base Sepolia | Connect a compatible wallet, inspect testnet network context and use supported test workflows. Obtain test ETH from a faucet and inspect every wallet confirmation. | Testnet-only. Chain ID 84532. Test assets have no intended monetary value. Wallet writes require user confirmation. |
+| Token studio | Use supported ERC-20 test-contract workflows such as inspection and selected token operations. Verify chain, contract, recipient, amount and permissions before confirming. | Testnet-only. No mainnet writes or production token issuance. |
+| Activity | Inspect supported Base Sepolia transaction and event context. Use the explorer link to verify the transaction independently. | Read-only indexer view. Indexers can lag or omit data; not a complete multi-chain transaction history. |
+| Token holders | Review indexed test-token holder and transfer context. Check block/explorer references and data freshness. | Read-only testnet analytics. No testnet valuation, real adoption or monetary ownership claim. |
+| Contract verification | Compare the observed test contract against expected network, bytecode and token metadata checks. Open the explorer and inspect the underlying result. | Preliminary verification only. It is not an audit, formal verification or guarantee of safety; no deployed QRYN address is confirmed. |
+| Developer tools | Inspect supported network diagnostics, contract calls, logs and developer workflows. Confirm chain and ABI inputs. | Preview / limited. Not a general production RPC service or complete SDK/API offering. |
+
+## Intelligence
+
+| Navigation item | Purpose and how to use it | Current status and boundary |
+|---|---|---|
+| Portfolio | Connect a wallet when needed and inspect supported public address and balance context. Check the selected address and network. | Read-only wallet context for supported assets/networks. Not custody, accounting, tax reporting or complete asset aggregation. |
+| Watchlist | Save assets and revisit selected observations or thresholds. Review local persistence limitations. | Local prototype. Browser storage may be cleared; no cloud synchronization or cross-device profile. |
+| Diligence | Organize project questions, evidence, sources and review notes. Record what is verified, claimed or still unknown. | Workspace preview. Do not treat a saved note or evidence link as independent verification. |
+| Research | Review research-oriented views and supporting source context. Follow primary sources and note missing evidence. | Preview · provider/source coverage varies. Research content is not investment advice. |
+| Evidence graph | Explore relationships between entities, sources and claims. Follow each edge to the underlying evidence and check its date and scope. | Available · data-dependent. A graph relationship or content hash does not establish that a claim is true. |
+| Security centre | Review preliminary wallet, token or contract indicators where supported. Use results as prompts for further investigation. | Preliminary indicators only. Not an audit, exploit guarantee, security certification or personalized security service. |
+| Data quality | Review provider availability and data-quality context. Compare timestamps, missing fields and source coverage before using an observation. | Available · provider-dependent. Health indicators describe the observed feed, not the truth of every underlying record. |
+
+## Account
+
+| Navigation item | Purpose and how to use it | Current status and boundary |
+|---|---|---|
+| Wallet & account | Connect or inspect a supported wallet session and review account-related controls. Use only a trusted wallet provider. | Wallet connection exists in supported flows. Server-backed public account login is not active while Worker/D1 provisioning is pending. |
+| QRYN token | Read the test-token profile and the proposed, conditional utility discussion. Review the token exclusions and launch gates. | Test-token profile/proposal only. No confirmed deployed address, mainnet token, sale, allocation, listing, liquidity or yield programme. |
+| Use cases | Understand how different Web3 user groups may use the platform and which workflows are available. | Explanatory view. Use cases do not imply that every workflow is implemented. |
+| About Qryntex | Read the platform description, mission, vision, product map, roadmap, potential business model and cautions. | Explanatory view. Commercial models and roadmap items are proposals, not active services or revenue. |
+| Admin console | Review the administrative/editorial workspace where exposed in the preview. | Preview only. Public backend persistence and production administrative workflows are not active until separately provisioned, tested and enabled. |
+| Privacy | Read the current privacy disclosure and understand local storage, wallet connection and third-party data boundaries. | Policy draft for an early build; obtain qualified legal review before commercial launch. |
+| Terms | Read the terms, disclaimers and risk cautions before using the preview. | Operational draft; not a substitute for jurisdiction-specific legal advice or a completed commercial legal review. |
+
+## Safe first-use workflow
+
+1. Browse Home, the User Guide and FAQs without connecting a wallet.
+2. Open a page and check its source links, timestamps, units and provider status.
+3. Connect a self-custody wallet only when the workflow requires it. Confirm the address and network in the wallet itself.
+4. For supported writes, use Base Sepolia (84532), obtain faucet test ETH and review the full transaction in the wallet before signing.
+5. Verify transaction outcomes independently in the Base Sepolia explorer.
+6. Do not use mainnet funds or assume testnet assets have monetary value.
+7. Never share a recovery phrase, private key, password, API key or authentication token with Qryntex or anyone claiming to support it.
+
+## Platform-wide boundaries
+
+- Base Mainnet writes remain disabled. Mainnet is read-only by policy.
+- Native Qryntex swaps, lending, borrowing, staking, bridge execution, token issuance and stablecoin redemption are not enabled as live services.
+- Testnet actions and test data must not be represented as real adoption, TVL, revenue, liquidity or monetary value.
+- Public APIs, RPC providers and indexers can be rate-limited, stale, incomplete or unavailable.
+- Automated checks are not independent security audits. An evidence hash does not prove the underlying claim.
+- Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor.
+- Cloudflare Worker + D1 public backend activation is pending. Public cloud accounts, server-synced profiles, submissions and points are not active.
+- User dashboard points are local, self-attested learning acknowledgements only. They are not QRYN, money, airdrop eligibility, governance rights or promised future rewards.
+
+## Related documents
+
+- [User Guide](USER_GUIDE.md)
+- [FAQ](FAQ.md)
+- [Platform Overview](PLATFORM_OVERVIEW.md)
+- [User Points Policy](USER_POINTS_POLICY.md)
+- [Privacy Policy](PRIVACY_POLICY.md)
+- [Terms & Cautions](TERMS_AND_CAUTIONS.md)
+- [QRYN Tokenomics Proposal](QRYN_TOKENOMICS_PROPOSAL.md)
+- [Testnet-to-Mainnet Release Policy](TESTNET_TO_MAINNET_RELEASE_POLICY.md)

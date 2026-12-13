@@ -533,3 +533,14 @@ html[data-theme="light"] .callout span{color:#334155}
 :root[data-theme="light"] .dashboard-balance-card>strong{color:#17243a}
 :root[data-theme="light"] .dashboard-balance-card>small{color:#52647d}
 @media(max-width:560px){.dashboard-balance-grid{grid-template-columns:1fr}.dashboard-balance-card>strong{font-size:22px}}
+
+.dashboard-watchlist{display:grid;gap:0}
+.dashboard-watchlist-row{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line,#26384d)}
+.dashboard-watchlist-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.dashboard-watchlist-identity img{width:30px;height:30px;border-radius:50%}
+.dashboard-watchlist-identity span{display:grid;gap:3px;min-width:0}
+.dashboard-watchlist-identity b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dashboard-watchlist-identity small{font-size:10px;color:var(--muted,#91a3b9)}
+.dashboard-watchlist-row>strong{font:600 12px "JetBrains Mono",monospace;white-space:nowrap}
+.dashboard-watchlist-row>.positive,.dashboard-watchlist-row>.negative{text-align:right;font:600 11px "JetBrains Mono",monospace}
+@media(max-width:560px){.dashboard-watchlist-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.dashboard-watchlist-row>.positive,.dashboard-watchlist-row>.negative{grid-column:2}}

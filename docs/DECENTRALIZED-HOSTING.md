@@ -59,7 +59,7 @@ Official references:
 - [Pinata IPFS folder/file upload API](https://github.com/PinataCloud/docs/blob/main/pinata-api-ipfs.yaml)
 - [Pinata API authentication and upload examples](https://github.com/PinataCloud/pinata/blob/main/ai-instructions)
 
-**Provider decision:** Pinata is the selected first provider for the zero-cost testnet pilot, subject to user-owned account setup and quota confirmation. No account is connected, no API key is configured and no content has been published yet.
+**Provider decision reaffirmed (13 December 2026):** Pinata remains the selected first provider for the zero-cost testnet pilot because the repository already contains a tested, manually gated Pinata folder publisher and release workflow. 4EVERLAND remains a trial/evaluation candidate, not the selected provider; do not switch the workflow until a dedicated HTML-capable hosting origin, stable origin behaviour, account quotas and any activation/on-chain costs have been verified. No provider account is connected, no API key is configured and no content has been published yet.
 
 ## 4. Release and publication model
 

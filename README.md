@@ -23,6 +23,7 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 - [Platform Overview](docs/PLATFORM_OVERVIEW.md)
 - [Admin Console Activation Runbook](docs/ADMIN_COMPANY_CONSOLE.md)
 - [Admin Feature Control Matrix](docs/ADMIN_FEATURE_CONTROL_MATRIX.md)
+- [Guarded Worker Deployment Workflow](.github/workflows/worker-deploy.yml)
 - [FAQ](docs/FAQ.md)
 - [Privacy Policy](docs/PRIVACY_POLICY.md)
 - [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)

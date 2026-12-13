@@ -71,7 +71,7 @@ Testnet contract inspection, test token utilities, on-chain activity and develop
 
 ## Current maturity
 
-Qryntex 2.0 is an early build. Provider coverage is variable; several workflows are experimental or local-only; the dedicated Cloudflare Worker/D1 admin backend is coded but not provisioned/deployed. Passing CI is not production readiness. No mainnet deployment or token launch is claimed.
+Qryntex Web3 is an early build. Provider coverage is variable; several workflows are experimental or local-only; the dedicated Cloudflare Worker/D1 admin backend is coded but not provisioned/deployed. Passing CI is not production readiness. No mainnet deployment or token launch is claimed.
 
 ## What Qryntex is not
 

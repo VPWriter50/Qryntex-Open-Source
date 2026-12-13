@@ -1,72 +1,105 @@
 # Qryntex User Guide
 
 **Product:** Qryntex — Your Web3 command centre  
-**Release:** Early build / Base Sepolia testnet-first preview  
+**Release:** Early build · Base Sepolia testnet-first  
 **Updated:** 13 December 2026
 
-## What is Qryntex?
-Qryntex is a Base-first, multi-chain Web3 application bringing together discovery, wallet context, market and protocol intelligence, developer tools, research, evidence provenance and supported on-chain workflows. Its vision is one place to discover, understand, manage, build and verify across Web3.
+## 1. What is Qryntex?
 
-## Who is it for?
-- New Web3 users learning networks, wallets and safety.
-- Wallet users inspecting public balances, activity and token permissions.
-- Traders and DeFi researchers discovering markets, pairs and protocols.
-- Stablecoin and RWA researchers studying issuers, supply and disclosures.
-- Developers testing contracts and inspecting Base Sepolia data.
-- Research and diligence teams organizing projects and source-backed evidence.
+Qryntex is a Web3 operating platform for discovering, managing, using, building, monitoring and verifying an on-chain world. It brings together wallet context, markets, DeFi tools, token permissions, project discovery, stablecoin/RWA intelligence, developer utilities and evidence-led research.
 
-## How to start
-1. Browse public sections without connecting a wallet.
-2. Choose a workflow from Home, Explore, Onchain or Intelligence.
-3. Check provider, timestamp, source link and data-quality context.
-4. Connect a compatible self-custody wallet only when needed.
-5. For supported testnet actions use Base Sepolia (chain ID 84532), faucet test ETH and inspect every wallet confirmation.
-6. Read the FAQ, Terms, Privacy and QRYN disclosures.
+The application is organized into five suites: Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO. A suite is a navigation group, not a promise that every roadmap module is live.
 
-Never share recovery phrases, private keys, passwords or authentication tokens.
+## 2. Start safely
 
-## Feature guide
-| Section | Purpose and use | Current boundary |
+1. Open Home and browse without connecting a wallet.
+2. Choose a suite and open the relevant workflow.
+3. Check source, timestamp, network, provider status and limitations.
+4. Connect a self-custody wallet only when a feature requires it.
+5. For supported writes, use Base Sepolia (chain ID 84532), obtain test ETH and test tokens from trusted project faucets, and inspect every wallet prompt.
+6. Verify transaction details and receipts independently in the relevant block explorer.
+
+Never share a recovery phrase, private key, wallet password or authentication token. Qryntex does not need them.
+
+## 3. Five operating suites
+
+| Suite | What you can do now | Important boundary |
 |---|---|---|
-| Home | Navigate and choose a workflow | Early dApp home |
-| Markets | Compare provider-reported asset observations | Not executable quotes |
-| Swap & liquidity | Discover pairs, venues and liquidity context | Native swap execution not enabled |
-| Networks / Base ecosystem | Explore network and ecosystem coverage | Coverage varies by adapter |
-| DeFi | Research protocols, lending, DEX and yield observations | No lending, borrowing or staking execution |
-| Stablecoins | Research issuers, supply, distribution and payment infrastructure | No issuance or redemption |
-| RWA / Projects / Capital | Research projects, tokenized assets and fundraising context | Inclusion is not endorsement |
-| Opportunities / Directory | Find campaigns, grants, testnets and research | Eligibility not guaranteed |
-| Wallet / Portfolio | Inspect public wallet identity and supported balances | Non-custodial; cloud sync inactive |
-| Watchlist | Save assets and revisit supported thresholds | Browser-local storage |
-| Base Sepolia Studio | Test supported wallet workflows | Testnet only; user confirms writes |
-| Token & Contract Studio | Inspect and operate supported test ERC-20 workflow | Base Sepolia test tooling only |
-| On-chain Activity | Inspect transactions, transfers and logs | Read-only Base Sepolia indexer |
-| Token Distribution | Inspect test-token holder and transfer context | No testnet valuation |
-| Security / Verification | Review preliminary indicators | Not an audit |
-| Developer / Evidence Graph | Inspect chain data and source-linked claims | Backend persistence pending activation |
-| Research / Diligence / Data Quality | Organize sources and monitor data quality | Some history is browser-local |
-| Account / Dashboard | Wallet access preview and learning points | Public cloud account sync inactive |
-| QRYN | Read test-token profile and exclusions | No confirmed deployment or mainnet token |
+| Trade & Earn | Connect wallet, inspect supported Base native balances, manually inspect ERC-20 allowances, inspect Uniswap V3 positions, inspect Aave positions, use the Base Sepolia Uniswap V3 swap cockpit and Aave testnet lab. | Portfolio coverage is partial. Swaps/lending lab are testnet-only. Mainnet writes, staking and bridge execution are disabled. |
+| Launchpad | Research projects, capital, grants and opportunities; inspect/test supported token contracts; review preliminary contract checks. | No IDO, token sale, fundraising custody, vesting portal or permissionless production launch service. |
+| Alpha & Data | Explore markets, protocols, networks, Base ecosystem, stablecoins, RWA, projects, capital, activity, token-holder data, watchlists, diligence, research and evidence. | Provider-fed, incomplete and rate-limited. Not a complete chain indexer or investment recommendation. |
+| Rewards & Quests | Use the dashboard, learning checklist and Base Sepolia learning/testnet workflows. | Learning points are local and self-attested; no QRYN airdrop or reward commitment. |
+| Identity & DAO | Read QRYN disclosures, account/wallet information, use cases, guide, FAQ, privacy/terms and admin status. | Public cloud accounts and admin backend are not active until Worker/D1 activation. Governance, smart accounts and domains are roadmap items. |
 
-## Architecture
-- React + TypeScript browser application.
-- Feature modules for markets, discovery, wallet context, research, security and developer tools.
-- Public API, RPC, explorer and protocol-data adapters.
-- Browser wallet provider; users control keys and confirm supported transactions.
-- Base Sepolia testnet write boundary; Base Mainnet read-only by policy.
-- Cloudflare Worker + D1 schema and protected ingestion prepared in code, but public backend activation is pending.
-- Smart-contract test tooling; the website itself is not a smart contract.
+## 4. Wallet, portfolio and permissions
 
-## Networks
-Base Sepolia (84532) is the primary test environment. Base Mainnet is read-only by policy. Other EVM networks are research/read-only only where an adapter is integrated and validated. Solana and other non-EVM networks need separate adapters and tests.
+### Global wallet connection
+The global Connect Wallet control requests account access from the wallet provider. It does not sign a message, send a transaction or automatically switch networks. Review the selected account and chain before using a feature.
 
-## QRYN
-QRYN is a test-token code profile: 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply on Base Sepolia. No deployed contract address or on-chain supply is confirmed. No mainnet token, allocation, sale, listing, liquidity, staking APR, dividend, revenue share, buyback or appreciation promise is approved. QRYN is not equity or a claim on revenue; a future token may never launch.
+### Portfolio snapshot
+The current dashboard can read native ETH balances on Base Mainnet and Base Sepolia, plus the wallet transaction count/nonce. Refresh manually. This is not a complete ERC-20 or NFT portfolio, accounting statement, tax report or USD valuation. No missing asset should be assumed to have a zero balance.
 
-## User dashboard points
-The local prototype awards guide reading (5), FAQ review (2), wallet safety learning (5) and testnet safety learning (5), each once per browser profile. Maximum 17. Points are self-attested, non-transferable, non-redeemable and have no monetary value. They are not QRYN, airdrop eligibility, governance rights or future rewards. Wallet balances, holdings, transaction values, trading volume and referrals do not earn points. Community and on-chain contribution scoring are not active. Clearing browser data may remove points.
+### Approval Guard
+Enter or select a token and spender to inspect the ERC-20 allowance for the connected address on supported Base networks. Check the token contract, spender, chain and exact allowance. The tool is a manual inspector, not a wallet-wide approval scanner. Revocation is available only on Base Sepolia and requires a wallet-confirmed transaction. Mainnet revocation/writes are disabled.
 
-## Transparency
-Public APIs and indexers can be stale, incomplete or unavailable. TVL, supply, holders and fundraising records do not prove adoption, solvency, safety or revenue. Automated checks are not audits. Evidence hashes do not prove underlying claims. Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor.
+### Watchlist
+Watchlist entries are stored in the current browser. They are not synchronized to a cloud account and can be lost if browser storage is cleared or you change devices.
 
-See [FAQ](FAQ.md), [Privacy](PRIVACY_POLICY.md), [Terms](TERMS_AND_CAUTIONS.md), [QRYN proposal](QRYN_TOKENOMICS_PROPOSAL.md), and [points policy](USER_POINTS_POLICY.md). Contact qryntexbusiness@gmail.com.
+## 5. Trade & DeFi workflows
+
+### Uniswap V3 swap cockpit — Base Sepolia only
+1. Connect a wallet and switch to Base Sepolia (84532) yourself if needed.
+2. Select the supported WETH input and enter the output ERC-20 contract address.
+3. Review token metadata, balances, pool existence, fee tier and quote.
+4. Compare the available fee tiers and select a slippage tolerance.
+5. Review the minimum output, exact approval amount, spender/router and transaction simulation.
+6. Approve only the exact amount requested; if a non-zero allowance must be reset, the interface may require a separate reset-to-zero transaction.
+7. Re-quote and review the swap, recipient, deadline and minimum output before confirming in your wallet.
+8. Wait for the receipt and verify the transaction in the Base Sepolia explorer.
+
+This requires an existing pool, liquidity, supported ERC-20 tokens and testnet gas. Qryntex does not supply faucet assets or guarantee that a route/quote will remain available. Public RPCs may rate-limit. The cockpit does not enable Base Mainnet swaps or native ETH input swaps. Real-wallet end-to-end behavior is not independently verified for every token/pool; start with small test amounts only.
+
+### Uniswap V3 liquidity position inspector
+Enter a position NFT ID manually on Base Mainnet or Base Sepolia. The inspector reads ownership, position parameters, token pair, fee tier, pool state, current tick and stored owed-token values. It does not discover every NFT in the wallet or calculate USD value. Stored owed amounts may not include all fees accrued since the position was last updated. The inspector is read-only.
+
+### Aave
+The Aave position inspector reads supported position information. The Aave Base Sepolia lab is for testnet experimentation and requires supported assets/contracts, available test liquidity and wallet confirmation. It is not a live lending service or a promise of yield. No Base Mainnet supply/borrow/repay/withdraw transaction is enabled by this release.
+
+## 6. Launchpad, intelligence and builder tools
+
+- **Projects, capital and opportunities:** discovery and research only; verify all eligibility, deadlines and claims at original sources.
+- **Token & Contract Studio:** supported ERC-20 test-contract workflows; Base Sepolia only for writes.
+- **Contract verification:** preliminary chain, bytecode and metadata checks; not an audit or safety certification.
+- **On-chain activity and token distribution:** read-only indexed Base Sepolia records; indexers can lag or omit events.
+- **Stablecoin intelligence:** issuer, supply, chain distribution, payment use and value-chain research. Issuer disclosures are not independent reserve verification.
+- **Evidence graph and diligence:** organize source-linked entities, claims and evidence. A link, hash or graph edge does not prove truth.
+- **Developer tools:** supported diagnostics and contract/event inspection; not a general production RPC or complete SDK.
+
+## 7. Networks and execution
+
+- Base Sepolia (84532): primary test environment; supported testnet writes require wallet confirmation.
+- Base Mainnet (8453): read-only intelligence and selected inspection only; mainnet writes disabled.
+- Other EVM networks: research/read-only where an adapter is integrated and validated.
+- Solana and other non-EVM chains: no execution support without separate adapters and validation.
+
+Testnet assets have no intended monetary value and must never be described as real adoption, TVL, revenue, liquidity or user traction.
+
+## 8. Admin Console and account status
+
+The Admin Console is an owner-only editorial/company management interface. It is designed for content records, submission review, company profile, infrastructure status and audit history. It is not a public account dashboard.
+
+**Why owner login may currently fail:** the owner wallet allowlist is configured in the Worker source, but the dedicated Cloudflare Worker and D1 database have not been provisioned/deployed, migration 0004 has not been applied remotely, and the GitHub Pages variable `QRYNTEX_API_URL` is not configured. Until those steps are complete, the API is unavailable and the console correctly blocks sign-in.
+
+Activation instructions: [Admin & Company Console](ADMIN_COMPANY_CONSOLE.md) and [Worker README](../worker/README.md). The owner signs an authentication message on Base Sepolia; this is not a transaction. Never share a private key or seed phrase. Do not attempt to bypass the server allowlist.
+
+## 9. QRYN and dashboard points
+
+QRYN is a test-token code profile only: 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply on Base Sepolia. No deployed contract address or confirmed on-chain supply is established. No mainnet token, allocation, sale, listing, liquidity, yield, revenue share, buyback or appreciation promise is approved.
+
+Dashboard points: guide 5, FAQ 2, wallet safety 5 and testnet safety 5, maximum 17. These are local, self-attested learning acknowledgements, not QRYN, transferable assets, airdrop eligibility, governance or future rewards.
+
+## 10. Data, privacy and legal boundaries
+
+Public APIs, RPCs, explorers and indexers may be stale, incomplete, rate-limited or unavailable. Provider observations do not prove adoption, solvency, reserve quality, safety or revenue. Wallet addresses and on-chain activity are public data; browser-local workspaces may be visible to other users of the same device/profile. Cloud-synced public accounts and admin persistence are not active.
+
+Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor. Nothing is financial, legal, tax or investment advice. Review [Privacy](PRIVACY_POLICY.md), [Terms](TERMS_AND_CAUTIONS.md), [FAQ](FAQ.md), [QRYN Tokenomics](QRYN_TOKENOMICS_PROPOSAL.md) and [Feature Catalogue](FEATURE_CATALOGUE.md). Contact qryntexbusiness@gmail.com.

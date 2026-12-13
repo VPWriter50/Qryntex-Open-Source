@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, ArrowUpRight, BookOpen, ExternalLink, HeartHandshake, Mail, ShieldCheck, Share2, Users } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, BookOpen, ExternalLink, HeartHandshake, Mail, ShieldCheck, Users } from "lucide-react";
 import { getFeatureLegalContext, getQryntexJurisdictionOptions } from "./RegulatoryIntelligence";
 
 const SITE = "https://qryntex-crypto-intelligence-957499588273.asia-southeast1.run.app/";

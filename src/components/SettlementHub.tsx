@@ -20,8 +20,8 @@ export default function SettlementHub(){
  const [wallet,setWallet]=useState<WalletState|null>(null),[escrowAddress,setEscrowAddress]=useState(""),[tokenAddress,setTokenAddress]=useState("");
  const [orderReference,setOrderReference]=useState("QRYN-ORDER-001"),[seller,setSeller]=useState(""),[amount,setAmount]=useState("10"),[terms,setTerms]=useState("Milestone 1: delivery accepted by buyer");
  const [lookupId,setLookupId]=useState(""),[record,setRecord]=useState<RecordState|null>(null),[tokenSymbol,setTokenSymbol]=useState("TEST"),[decimals,setDecimals]=useState(6),[balance,setBalance]=useState<bigint|null>(null),[allowance,setAllowance]=useState<bigint|null>(null);
- const [activity,setActivity]=useState<Activity[]>([]),[busy,setBusy]=useState(""),[error,setError]=useState(""),[notice,setNotice]=useState("");
- const ready=useMemo(()=>Boolean(wallet?.chainId===84532&&isAddress(escrowAddress)&&isAddress(tokenAddress)),[wallet,escrowAddress,tokenAddress]);
+ const [activity,setActivity]=useState<Activity[]>([]),[verified,setVerified]=useState(false),[busy,setBusy]=useState(""),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const ready=useMemo(()=>Boolean(verified&&wallet?.chainId===84532&&isAddress(escrowAddress)&&isAddress(tokenAddress)),[wallet,escrowAddress,tokenAddress]);
  const refreshWallet=useCallback(async()=>{try{setWallet(await getWalletConnection())}catch{setWallet(null)}},[]);
  useEffect(()=>{void refreshWallet()},[refreshWallet]);
  const connect=async()=>{setBusy("connect");setError("");setNotice("");try{const current=await connectBaseSepoliaWallet();setWallet(current);setNotice("Wallet connected on Base Sepolia. No transaction has been sent.")}catch(e){setError(e instanceof Error?e.message:"Wallet connection failed.")}finally{setBusy("")}};
@@ -41,9 +41,9 @@ export default function SettlementHub(){
    ]);
    if(!escrowCode||escrowCode==="0x"||!tokenCode||tokenCode==="0x")throw new Error("No contract bytecode found at one or both addresses on Base Sepolia.");
    if(getAddress(configured)!==token)throw new Error("Escrow immutable payment token does not match the entered token address.");
-   setTokenSymbol(symbol);setDecimals(Number(tokenDecimals));setBalance(tokenBalance);setAllowance(currentAllowance);
+   setTokenSymbol(symbol);setDecimals(Number(tokenDecimals));setBalance(tokenBalance);setAllowance(currentAllowance);setVerified(true);
    setNotice("Both contracts verified on Base Sepolia. Token configuration matches the escrow.");
-  }catch(e){setError(e instanceof Error?e.message:"Contract verification failed.");setBalance(null);setAllowance(null)}finally{setBusy("")}
+  }catch(e){setError(e instanceof Error?e.message:"Contract verification failed.");setBalance(null);setAllowance(null);setVerified(false)}finally{setBusy("")}
  };
  const approve=async()=>{
   setBusy("approve");setError("");setNotice("");
@@ -110,7 +110,7 @@ export default function SettlementHub(){
   <section className="settlement-hero"><div><span className="overline">QRYNTEX · PROGRAMMABLE FINANCE</span><h2>Settlement infrastructure</h2><p>Business orders, milestone escrow and token settlement — connected to Base Sepolia for controlled product validation.</p><div className="settlement-pills"><span><LockKeyhole size={13}/> Non-custodial</span><span>BASE SEPOLIA · 84532</span><span>TEST ASSETS ONLY</span></div></div><div className="settlement-orbit"><div/><div/><b>Q</b></div></section>
   <section className="panel"><div className="panel-head"><div><h2><Wallet size={17}/> Testnet wallet</h2><p>Uses the existing Qryntex wallet connection. No recovery phrases or private keys are requested.</p></div><button type="button" onClick={()=>void connect()} disabled={Boolean(busy)}>{busy==="connect"?"Connecting…":wallet?"Reconnect wallet":"Connect wallet"}</button></div>
    <div className="detail-list"><div><span>Network</span><b>{wallet?.chainId===84532?"Base Sepolia · 84532":wallet?"Wrong network · "+wallet.chainId:"Not connected"}</b></div><div><span>Wallet</span><b className="mono">{wallet?.address??"—"}</b></div><div><span>Payment token</span><b>{tokenSymbol} · {decimals} decimals</b></div><div><span>Test-token balance</span><b>{balance===null?"Verify contracts to read":display(balance)+" "+tokenSymbol}</b></div><div><span>Escrow allowance</span><b>{allowance===null?"Not checked":display(allowance)+" "+tokenSymbol}</b></div></div>
-   <div className="settlement-address-grid"><label>Escrow contract address<input value={escrowAddress} onChange={e=>setEscrowAddress(e.target.value)} placeholder="Deployed Base Sepolia escrow address" spellCheck={false}/></label><label>Test payment token address<input value={tokenAddress} onChange={e=>setTokenAddress(e.target.value)} placeholder="Base Sepolia test ERC-20 address" spellCheck={false}/></label></div>
+   <div className="settlement-address-grid"><label>Escrow contract address<input value={escrowAddress} onChange={e=>{setEscrowAddress(e.target.value);setVerified(false);setRecord(null)}} placeholder="Deployed Base Sepolia escrow address" spellCheck={false}/></label><label>Test payment token address<input value={tokenAddress} onChange={e=>{setTokenAddress(e.target.value);setVerified(false);setRecord(null)}} placeholder="Base Sepolia test ERC-20 address" spellCheck={false}/></label></div>
    <div className="settlement-actions"><button type="button" onClick={()=>void verify()} disabled={Boolean(busy)||!wallet}>{busy==="verify"?"Verifying…":"Verify contracts & balance"}</button><a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noreferrer">Get test ETH <ExternalLink size={13}/></a><a href="https://faucet.circle.com/" target="_blank" rel="noreferrer">Get test USDC <ExternalLink size={13}/></a></div>
    {error&&<div className="callout warning"><CircleAlert size={16}/><div><b>Action needs attention</b><span>{error}</span></div></div>}{notice&&<div className="safety-strip"><CheckCircle2 size={15}/>{notice}</div>}
   </section>

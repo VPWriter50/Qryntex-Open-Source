@@ -6,7 +6,12 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 
 **Five operating suites:** Trade & Earn · Launchpad · Alpha & Data · Rewards & Quests · Identity & DAO.
 
-## Project identity and product strategy\n- [Qryntex project identity, vision and operating profile](docs/COMPANY_PROJECT_PROFILE.md)\n- Multichain-native architecture; Base Sepolia (eip155:84532) is the only current write environment. Base Mainnet is read-only; additional networks expand by validated adapter and feature.\n- Qryntex is an early-stage project/product brand; this repository does not represent a verified incorporated legal entity.\n\n## Start here
+## Project identity and product strategy
+- [Qryntex project identity, vision and operating profile](docs/COMPANY_PROJECT_PROFILE.md)
+- Multichain-native architecture; Base Sepolia (eip155:84532) is the only current write environment. Base Mainnet is read-only; additional networks expand by validated adapter and feature.
+- Qryntex is an early-stage project/product brand; this repository does not represent a verified incorporated legal entity.
+
+## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
 - [Feature Catalogue](docs/FEATURE_CATALOGUE.md)
 - [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)
@@ -16,7 +21,8 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 - [Business Model](docs/COMMERCIAL-ENGINE.md)
 - [30-module roadmap](docs/ECOSYSTEM_MODULES_ROADMAP.md)
 - [Platform Overview](docs/PLATFORM_OVERVIEW.md)
-- [Admin Console Activation Runbook](docs/ADMIN_COMPANY_CONSOLE.md)\n- [Admin Feature Control Matrix](docs/ADMIN_FEATURE_CONTROL_MATRIX.md)
+- [Admin Console Activation Runbook](docs/ADMIN_COMPANY_CONSOLE.md)
+- [Admin Feature Control Matrix](docs/ADMIN_FEATURE_CONTROL_MATRIX.md)
 - [FAQ](docs/FAQ.md)
 - [Privacy Policy](docs/PRIVACY_POLICY.md)
 - [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)

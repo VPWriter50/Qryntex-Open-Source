@@ -407,3 +407,33 @@ html[data-theme="light"] .callout span{color:#334155}
 :root[data-theme="light"] .admin-overview-grid article,:root[data-theme="light"] .admin-infra-card{background:#fff;border-color:#dce5f0}:root[data-theme="light"] .admin-overview-grid b{color:#17243a}:root[data-theme="light"] .admin-infra-card p{color:#52647d}:root[data-theme="light"] .wallet-access-address{background:#f4f7fb;border-color:#dce5f0}
 @media(max-width:850px){.admin-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-infra-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.admin-overview-grid{grid-template-columns:1fr 1fr}.legal-sections article{grid-template-columns:30px minmax(0,1fr)}}
+
+
+/* Qryntex dApp-first product hierarchy */
+.dapp-shell{background:radial-gradient(ellipse at 70% -12%,#163e70 0%,#0b1424 36%,#070b12 78%)}
+.dapp-shell .sidebar{width:268px;background:rgba(5,12,23,.96);border-right:1px solid #1d3555;padding:22px 14px 16px}
+.dapp-shell .brand-symbol{background:linear-gradient(145deg,#2563eb,#38bdf8);color:#fff;border-radius:11px;box-shadow:0 0 28px #2563eb55}
+.dapp-shell .brand-word{letter-spacing:-.8px}.dapp-shell .brand-word small{color:#6889b9}
+.dapp-shell .workspace{background:linear-gradient(120deg,#10294a,#0c1b30);border:1px solid #28518a;border-radius:10px;padding:13px}
+.dapp-shell .workspace b{font-size:13px;color:#edf5ff}.dapp-shell .workspace small{color:#8da9d0}
+.dapp-shell .nav-group{margin-bottom:13px}.dapp-shell .nav-caption{font-size:9px;color:#5e83b8;letter-spacing:1.5px;padding-left:12px}
+.dapp-shell .nav-item{padding:10px 11px;border-radius:8px;font-size:11px;color:#9aacc5}
+.dapp-shell .nav-item svg{color:#7794bd}.dapp-shell .nav-item:hover{background:#102542;color:#eaf3ff}
+.dapp-shell .nav-item.active{background:linear-gradient(100deg,#174a9c66,#102b4c);border:1px solid #3979d866;color:#fff;box-shadow:inset 2px 0 #3b82f6}
+.dapp-shell .nav-item.active svg{color:#70aaff}
+.dapp-shell .network-mini{background:#0d1c30;border-color:#24466e}.dapp-shell .network-mini>span:last-child{background:#172f50;color:#8dbdff}
+.dapp-shell .topbar{background:rgba(7,15,28,.88);border-color:#1b2e49}
+.dapp-shell .topbar-left b{color:#dceaff}.dapp-shell .refresh-button{background:#2563eb;border-radius:8px}
+.dapp-shell .content{max-width:1600px;padding-top:29px}
+.dapp-shell .page-intro{margin-bottom:24px}.dapp-shell .page-intro h1{font-size:clamp(29px,3.5vw,42px);letter-spacing:-1.7px}
+.dapp-shell .hero-banner{position:relative;min-height:230px;padding:30px 34px;border:1px solid #28548a;border-radius:15px;background:radial-gradient(ellipse at 80% 20%,#1e5caa66,transparent 44%),linear-gradient(115deg,#102a4c 0%,#0b192d 64%,#101b30 100%);box-shadow:0 18px 55px #02061755}
+.dapp-shell .hero-copy h2{font-size:clamp(30px,4vw,46px);letter-spacing:-1.8px}.dapp-shell .hero-copy h2 em{color:#82b5ff}
+.dapp-shell .hero-copy p{font-size:12px;max-width:560px;color:#a9bedb}
+.dapp-shell .hero-kicker{color:#8db9ff}.dapp-shell .hero-tags span{border-color:#365f91;background:#16345a;color:#b8d4ff}
+.dapp-shell .hero-orbit{opacity:.85}.dapp-shell .orbit-core{background:linear-gradient(145deg,#2563eb,#0f2d59);box-shadow:0 0 55px #2563eb55;border-color:#72a8ff}
+.dapp-shell .metric{background:linear-gradient(145deg,#101f34,#0b1524);border-color:#203a5d;border-radius:12px}
+.dapp-shell .panel{background:linear-gradient(145deg,#0f1c2e,#0a1422);border-color:#203653;border-radius:12px}
+.dapp-shell .quick-card,.dapp-shell .feature-card{background:#0e1b2d;border-color:#203653;border-radius:11px}
+.dapp-shell .environment-chip{background:#102a4b;border-color:#2c5c98;color:#a7cbff;border-radius:6px}
+.dapp-shell .app-footer{border-color:#1c2d45}
+@media(max-width:760px){.dapp-shell .sidebar{width:282px}.dapp-shell .content{padding-top:22px}.dapp-shell .hero-banner{padding:22px 18px;min-height:0}.dapp-shell .hero-orbit{display:none}}

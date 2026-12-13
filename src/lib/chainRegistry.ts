@@ -134,7 +134,7 @@ export function getEvmChainById(chainId: number): ChainRegistryEntry | undefined
 }
 
 export function getChainsByCapability(capability: ChainCapability): readonly ChainRegistryEntry[] {
-  return CHAIN_REGISTRY.filter((chain) => chain.capabilities.includes(capability));
+  return CHAIN_REGISTRY.filter((chain) => (chain.capabilities as readonly ChainCapability[]).includes(capability));
 }
 
 export function canWriteOnChain(caip2: string): boolean {

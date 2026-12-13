@@ -4,9 +4,9 @@
 **Release stage:** Early build / Base Sepolia testnet-first preview  
 **Updated:** 13 December 2026
 
-This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
+This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. The app navigation is organized as Home plus five operating suites: Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO. The 30-module long-range architecture is documented separately. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
 
-## How to read status
+## Five operating suites\n\n- **Trade & Earn:** Swap & liquidity, DeFi, portfolio, Approval Guard, stablecoin utility.\n- **Launchpad:** Projects, capital, opportunities, Token Studio, contract verification and developer tools.\n- **Alpha & Data:** Markets, ecosystem, networks, RWA, directory, diligence, research, evidence graph, security research, data quality, on-chain activity, token analytics and watchlists.\n- **Rewards & Quests:** My dashboard and Base Sepolia learning/testnet workflows. Learning points remain local, self-attested and non-redeemable; no QRYN airdrop is promised.\n- **Identity & DAO:** Wallet account, QRYN information, use cases, platform information, admin, user guide, FAQs and legal documents.\n\nSee [ECOSYSTEM_MODULES_ROADMAP.md](ECOSYSTEM_MODULES_ROADMAP.md) for all 30 researched modules, build phases, token policy and risk gates.\n\n## How to read status
 
 - **Available · provider-dependent:** the interface and data workflow exist; source availability, freshness and coverage vary.
 - **Available · read-only:** the page inspects public data or wallet context without sending a transaction.

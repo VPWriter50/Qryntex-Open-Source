@@ -351,7 +351,7 @@ export default {
         const auth = await adminIdentity(request, env);
         if (auth.error) return json({ error:auth.error },auth.status,cors);
         const actor=auth.identity.uid;
-        if(request.method==="GET" && url.pathname==="/v1/admin/me") return json({authenticated:true,admin:true,user:{uid:actor,email:auth.identity.email,emailVerified:auth.identity.emailVerified}},200,{...cors,"cache-control":"no-store"});
+        if(request.method==="GET" && url.pathname==="/v1/admin/me") return json({authenticated:true,admin:true,user:{uid:actor,email:auth.identity.email??null,emailVerified:auth.identity.emailVerified??false,walletAddress:auth.identity.walletAddress??null,authType:auth.identity.authType??"firebase",chainId:auth.identity.chainId??null}},200,{...cors,"cache-control":"no-store"});
         if (request.method==="GET" && url.pathname==="/v1/admin/records") {
           const category=url.searchParams.get("category");
           const result=category && ADMIN_CATEGORIES.has(category)

@@ -19,7 +19,7 @@ const poolAbi = [{type:"function",name:"getUserAccountData",stateMutability:"vie
  {name:"totalCollateralBase",type:"uint256"},{name:"totalDebtBase",type:"uint256"},{name:"availableBorrowsBase",type:"uint256"},{name:"currentLiquidationThreshold",type:"uint256"},{name:"ltv",type:"uint256"},{name:"healthFactor",type:"uint256"}
 ]}] as const;
 const erc20Abi = [{type:"function",name:"decimals",stateMutability:"view",inputs:[],outputs:[{name:"",type:"uint8"}]}] as const;
-type Position = {symbol:string;asset:string;decimals:number;supply:bigint;stableDebt:bigint;variableDebt:bigint;collateral:boolean};
+type Position = {symbol:string;asset:`0x${string}`;decimals:number;supply:bigint;stableDebt:bigint;variableDebt:bigint;collateral:boolean};
 type Snapshot = {positions:Position[];healthFactor:string|null;debtActive:boolean;checkedAt:string;blockNumber:bigint;reserveCount:number;failedCount:number};
 export default function AavePositionInspector(){
  const [wallet,setWallet]=useState<WalletState|null>(null);
@@ -27,10 +27,9 @@ export default function AavePositionInspector(){
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState("");
  const [notice,setNotice]=useState("");
- const [walletChecked,setWalletChecked]=useState(false);
  useEffect(()=>{
   let active=true;
-  const sync=async()=>{try{const current=await getWalletConnection();if(active)setWallet(current)}catch{if(active)setWallet(null)}finally{if(active)setWalletChecked(true)}};
+  const sync=async()=>{try{const current=await getWalletConnection();if(active)setWallet(current)}catch{if(active)setWallet(null)}};
   void sync();let stop=()=>{};
   try{stop=onWalletChange(()=>{void sync();if(active)setSnapshot(null)})}catch{/* Wallet is optional until the user connects. */}
   return()=>{active=false;stop()};

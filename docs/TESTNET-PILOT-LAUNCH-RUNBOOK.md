@@ -2,7 +2,7 @@
 
 **Release type:** Public testnet pilot / early-access product preview  
 **Primary execution network:** Base Sepolia (chain ID 84532)  
-**Application hosting:** Existing GitHub Pages deployment workflow  
+**Application hosting:** IPFS public frontend; GitHub Pages remains a temporary preview  
 **Cost policy:** Zero-cost-first; use existing repository, hosting, public testnet RPC and faucets  
 **Production boundary:** No mainnet writes, real-value settlement, paid infrastructure or automatic contract deployment
 
@@ -48,8 +48,12 @@ The current work is stacked. Preserve the review order:
 2. PR #53 — Base Sepolia settlement infrastructure foundation.
 3. PR #54 — integrated testnet product suite.
 4. PR #55 — Regulatory Intelligence workspace.
+5. PR #56 — IPFS-compatible static build foundation.
+6. PR #57 — multichain-native foundation.
+7. PR #58 — Qryntex 2.0 product and owner control plane.
+8. PR #59 — manually gated IPFS testnet publication pipeline.
 
-Review and merge each only after its own code review and CI gates pass, then rebase/refresh the next dependent PR if GitHub requires it. Do not merge PR #55 ahead of its dependencies. A successful build is not approval to merge or deploy.
+Review and merge each only after its own code review and CI gates pass, then rebase/refresh the next dependent PR if GitHub requires it. Do not merge PR #55 ahead of its dependencies. A successful build is not approval to merge, publish to IPFS, deploy a Worker or broadcast a contract.
 
 PR #55 currently adds the DeFi-native Regulatory Intelligence research layer; it does not deploy contracts or change production chain state.
 

@@ -6,7 +6,8 @@ type WalletSession={token:string;address:string;expiresAt:string};
 type ApiError={error?:string};
 const apiBase=(import.meta.env.VITE_QRYNTEX_API_URL||"").replace(/\/$/,"");
 async function apiRequest<T>(path:string,init:RequestInit={}):Promise<T>{
- const response=await fetch(apiBase+path,{...init,headers:{"content-type":"application/json",...(init.headers||{})},cache:"no-store",signal:AbortSignal.timeout(12000)});
+ const headers=new Headers(init.headers);headers.set("content-type","application/json");
+ const response=await fetch(apiBase+path,{...init,headers,cache:"no-store",signal:AbortSignal.timeout(12000)});
  const payload=await response.json().catch(()=>({})) as T&ApiError;
  if(!response.ok)throw new Error(payload.error||"Qryntex authentication service returned HTTP "+response.status);
  return payload;

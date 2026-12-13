@@ -64,7 +64,8 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
   const [storageWarning, setStorageWarning] = useState("");
   const [storageReady, setStorageReady] = useState(true);
   const completed = useMemo(() => new Set(events.map(event => event.key)), [events]);
-  const points = events.reduce((sum, event) => sum + event.points, 0);\n  const maxPoints = tasks.reduce((sum, task) => sum + task.points, 0);\n  const campaignPoints = events.filter(event => event.kind === "Campaign").reduce((sum, event) => sum + event.points, 0);
+  const points = events.reduce((sum, event) => sum + event.points, 0);
+  const maxPoints = tasks.reduce((sum, task) => sum + task.points, 0);\n  const campaignPoints = events.filter(event => event.kind === "Campaign").reduce((sum, event) => sum + event.points, 0);
   const learningDone = events.filter(event => event.kind === "Learning").length;
   const safetyDone = events.filter(event => event.kind === "Safety").length;
   const progress = Math.round((events.length / tasks.length) * 100);

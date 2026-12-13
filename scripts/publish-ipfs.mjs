@@ -2,16 +2,12 @@ import { readdir, readFile, stat, mkdir, writeFile, appendFile } from "node:fs/p
 import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export function normalizeApiEndpoint(value) {
+export function normalizeGatewayUrl(value) {
   const url = new URL(value);
-  if (url.protocol !== "https:") throw new Error("IPFS_API_URL must use HTTPS.");
-  if (url.username || url.password) throw new Error("Do not put API credentials in IPFS_API_URL; use the GitHub secret.");
-  if (!url.pathname.replace(/\/+$/, "").endsWith("/api/v0")) {
-    throw new Error("IPFS_API_URL must point to a Kubo-compatible /api/v0 endpoint.");
-  }
-  url.search = "";
-  url.hash = "";
-  return url.toString().replace(/\/+$/, "");
+  if (url.protocol !== "https:") throw new Error("IPFS_GATEWAY_URL must use HTTPS.");
+  if (url.username || url.password) throw new Error("Do not put gateway credentials in the URL.");
+  if (url.pathname !== "/" || url.search || url.hash) throw new Error("IPFS_GATEWAY_URL must be a stable gateway origin without a path, query or fragment.");
+  return url.origin;
 }
 
 export function isCidV1(value) {
@@ -19,10 +15,7 @@ export function isCidV1(value) {
 }
 
 export function buildGatewayUrl(gateway, cid) {
-  const base = new URL(gateway);
-  if (base.protocol !== "https:") throw new Error("IPFS_GATEWAY_URL must use HTTPS.");
-  if (base.username || base.password) throw new Error("Do not put gateway credentials in the URL.");
-  return new URL("/ipfs/" + cid + "/", base.origin).toString();
+  return normalizeGatewayUrl(gateway) + "/ipfs/" + cid + "/";
 }
 
 async function collectFiles(root, directory = root) {
@@ -39,11 +32,11 @@ async function collectFiles(root, directory = root) {
 }
 
 async function main() {
-  const apiBase = normalizeApiEndpoint(process.env.IPFS_API_URL || "");
-  const token = process.env.IPFS_API_TOKEN || "";
+  const token = process.env.PINATA_JWT || "";
   const gateway = process.env.IPFS_GATEWAY_URL || "";
-  if (!token) throw new Error("Missing IPFS_API_TOKEN secret.");
-  if (!gateway) throw new Error("Missing IPFS_GATEWAY_URL repository variable.");
+  if (!token) throw new Error("Missing PINATA_JWT GitHub Actions environment secret.");
+  if (!gateway) throw new Error("Missing IPFS_GATEWAY_URL GitHub Actions variable.");
+  const gatewayOrigin = normalizeGatewayUrl(gateway);
   const root = join(process.cwd(), "dist");
   const indexPath = join(root, "index.html");
   if (!(await stat(indexPath).catch(() => null))?.isFile()) throw new Error("dist/index.html is missing. Run the IPFS build first.");
@@ -56,27 +49,28 @@ async function main() {
     const path = relative(root, file).split(sep).join("/");
     form.append("file", new Blob([bytes]), path);
   }
+  form.append("pinataMetadata", JSON.stringify({
+    name: "Qryntex 2.0 public testnet frontend",
+    keyvalues: {
+      product: "Qryntex 2.0",
+      releaseType: "public-testnet-frontend",
+      sourceCommit: process.env.GITHUB_SHA || "local"
+    }
+  }));
+  form.append("pinataOptions", JSON.stringify({ cidVersion: 1 }));
 
-  const endpoint = new URL(apiBase + "/add");
-  endpoint.searchParams.set("wrap-with-directory", "true");
-  endpoint.searchParams.set("pin", "true");
-  endpoint.searchParams.set("cid-version", "1");
-  endpoint.searchParams.set("raw-leaves", "true");
-  endpoint.searchParams.set("progress", "false");
-  const response = await fetch(endpoint, {
+  const response = await fetch("https://api.pinata.cloud/pinning/pinFileToIPFS", {
     method: "POST",
     headers: { authorization: "Bearer " + token },
     body: form,
     signal: AbortSignal.timeout(180_000)
   });
-  const responseText = await response.text();
-  if (!response.ok) throw new Error("IPFS upload failed with HTTP " + response.status + ". Check the provider endpoint, API compatibility, token permissions and quota without exposing the secret.");
-  const records = responseText.trim().split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
-  const rootRecord = records.at(-1);
-  const cid = rootRecord?.Hash || rootRecord?.Cid?.["/"];
-  if (!isCidV1(cid)) throw new Error("The IPFS API did not return a valid CIDv1 root directory hash.");
+  if (!response.ok) throw new Error("Pinata upload failed with HTTP " + response.status + ". Check API-key permissions, account quota and folder-upload support without exposing the secret.");
+  const result = await response.json();
+  const cid = result?.IpfsHash;
+  if (!isCidV1(cid)) throw new Error("Pinata did not return a valid CIDv1 directory hash.");
 
-  const gatewayUrl = buildGatewayUrl(gateway, cid);
+  const gatewayUrl = buildGatewayUrl(gatewayOrigin, cid);
   let gatewayStatus = "not-checked";
   try {
     const check = await fetch(gatewayUrl, { redirect: "follow", signal: AbortSignal.timeout(45_000) });
@@ -90,33 +84,37 @@ async function main() {
   const manifest = {
     product: "Qryntex 2.0",
     releaseType: "public-testnet-frontend",
+    provider: "Pinata",
     sourceCommit: process.env.GITHUB_SHA || "local",
     cid,
     gatewayUrl,
+    gatewayOrigin,
     gatewayStatus,
-    providerApiHost: new URL(apiBase).host,
+    pinSizeBytes: Number.isFinite(result.PinSize) ? result.PinSize : null,
     files: files.length,
-    publishedAt: new Date().toISOString(),
+    publishedAt: result.Timestamp || new Date().toISOString(),
     networkExecution: "Base Sepolia (84532)",
-    notes: "Immutable IPFS frontend publication. API services remain on the existing Cloudflare Worker. This does not deploy or modify smart contracts."
+    notes: "Immutable IPFS frontend publication. The existing Cloudflare Worker remains the API service layer. This does not deploy or modify smart contracts."
   };
   await mkdir("release", { recursive: true });
   await writeFile("release/qryntex-ipfs-release.json", JSON.stringify(manifest, null, 2) + "\n");
   if (process.env.GITHUB_STEP_SUMMARY) {
     await appendFile(process.env.GITHUB_STEP_SUMMARY,
       "## Qryntex 2.0 IPFS publication\n\n" +
+      "- Provider: Pinata\n" +
       "- CID: " + cid + "\n" +
       "- Gateway: " + gatewayUrl + "\n" +
       "- Gateway check: " + gatewayStatus + "\n" +
       "- Source commit: " + manifest.sourceCommit + "\n" +
       "- Files: " + files.length + "\n" +
+      "- Pin size: " + (manifest.pinSizeBytes ?? "not reported") + " bytes\n" +
       "- Published: " + manifest.publishedAt + "\n\n" +
       "This publication does not deploy contracts or alter the Cloudflare Worker.\n");
   }
   if (process.env.GITHUB_OUTPUT) {
     await appendFile(process.env.GITHUB_OUTPUT, "cid=" + cid + "\ngateway_url=" + gatewayUrl + "\n");
   }
-  process.stdout.write("Pinned Qryntex IPFS release: " + cid + "\nGateway: " + gatewayUrl + "\nFiles: " + files.length + "\n");
+  process.stdout.write("Pinned Qryntex IPFS release with Pinata: " + cid + "\nGateway: " + gatewayUrl + "\nFiles: " + files.length + "\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

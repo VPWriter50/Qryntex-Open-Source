@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, ArrowUpRight, BookOpen, CheckCircle2, ClipboardCheck, Download, ExternalLink, FileSearch, Globe2, Landmark, LockKeyhole, Search, ShieldCheck } from "lucide-react";
+import { AlertTriangle, BookOpen, ClipboardCheck, Download, ExternalLink, FileSearch, Globe2, Landmark, LockKeyhole, Search, ShieldCheck } from "lucide-react";
 
 type Source={name:string;url:string;scope:string};
 type Jurisdiction={id:string;name:string;region:string;regulators:string[];frameworks:string[];topics:string[];sources:Source[];questions:string[]};
@@ -32,7 +32,7 @@ export default function RegulatoryIntelligence(){
  const [query,setQuery]=useState("");
  const [tab,setTab]=useState<"profile"|"feature-map"|"questions">("profile");
  const [reviews,setReviews]=useState<Reviews>(loadReviews);
- const [featureFilter,setFeatureFilter]=useState("All features");
+ const featureFilter="All features";
  const active=jurisdictions.find(x=>x.id===selected)||jurisdictions[0];
  const review=reviews[selected]||emptyReview;
  const visible=useMemo(()=>jurisdictions.filter(x=>(x.name+" "+x.region+" "+x.regulators.join(" ")).toLowerCase().includes(query.toLowerCase())),[query]);

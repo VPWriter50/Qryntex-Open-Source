@@ -18,7 +18,7 @@ async function assertActiveWallet(wallet:WalletState){const provider=getEvmProvi
 
 export default function SettlementHub(){
  const [wallet,setWallet]=useState<WalletState|null>(null),[escrowAddress,setEscrowAddress]=useState(""),[tokenAddress,setTokenAddress]=useState("");
- const [orderReference,setOrderReference]=useState("QRYN-ORDER-001"),[seller,setSeller]=useState(""),[amount,setAmount]=useState("10"),[terms,setTerms]=useState("Milestone 1: delivery accepted by buyer");
+ const [orderReference,setOrderReference]=useState(()=>{try{return localStorage.getItem("qryntex.settlement.order-reference")||"QRYN-ORDER-001"}catch{return "QRYN-ORDER-001"}}),[seller,setSeller]=useState(""),[amount,setAmount]=useState("10"),[terms,setTerms]=useState("Milestone 1: delivery accepted by buyer");
  const [lookupId,setLookupId]=useState(""),[record,setRecord]=useState<RecordState|null>(null),[tokenSymbol,setTokenSymbol]=useState("TEST"),[decimals,setDecimals]=useState(6),[balance,setBalance]=useState<bigint|null>(null),[allowance,setAllowance]=useState<bigint|null>(null);
  const [activity,setActivity]=useState<Activity[]>([]),[verified,setVerified]=useState(false),[busy,setBusy]=useState(""),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const ready=useMemo(()=>Boolean(verified&&wallet?.chainId===84532&&isAddress(escrowAddress)&&isAddress(tokenAddress)),[wallet,escrowAddress,tokenAddress]);

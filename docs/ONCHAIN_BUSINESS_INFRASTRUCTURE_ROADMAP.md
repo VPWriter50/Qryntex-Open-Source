@@ -2,7 +2,7 @@
 
 **Product direction:** additive expansion of Qryntex 2.0 as a DeFi and on-chain infrastructure platform.  
 **Initial environment:** zero-cost development and Base Sepolia testnet validation.  
-**Current implementation branch:** Settlement Infrastructure pilot (PR #53, stacked on pilot visualization PR #52).  
+**Current implementation branch:** integrated testnet product suite (stacked on PR #53 and the pilot visualization foundation).  
 **Mainnet status:** no new mainnet write capability is authorized or enabled by this roadmap.
 
 ## 1. Product architecture
@@ -24,13 +24,13 @@ The initial chain is Base. Cross-chain functionality is a later adapter, not an 
 | Capability | Product role | First zero-cost/testnet slice | Status |
 |---|---|---|---|
 | Programmable payments & milestone escrow | Settlement layer for business and protocol workflows | Fixed test ERC-20 escrow; exact approval; buyer release/refund; chain-read state | **Implementation in PR #53; no deployment yet** |
-| Business operations | Connect counterparties and commercial workflows to settlement | Local business profiles, order references, invoice metadata, milestone records and evidence hashes | Planned after escrow validation |
-| Trade & supply-chain settlement | Link purchase orders, suppliers and delivery milestones to programmable settlement | Simulated buyer/supplier order, milestone status and testnet escrow | Planned |
-| Treasury & liquidity | Give organisations a risk-aware view of on-chain assets and protocol exposure | Read-only Base Sepolia wallet/token balances, transaction history and policy simulation | Planned; monitoring before automation |
+| Business operations | Connect counterparties and commercial workflows to settlement | Local-first counterparty register, work obligations, invoice records and evidence notes | Implemented as browser-only prototype in the testnet product suite; no backend sync |
+| Trade & supply-chain settlement | Link purchase orders, suppliers and delivery milestones to programmable settlement | Local purchase orders, supplier/destination records, shipment stages and document checklist | Implemented as browser-only planning prototype; no customs, tax or carrier integration |
+| Treasury & liquidity | Give organisations a risk-aware view of on-chain assets and protocol exposure | Read-only Base Sepolia native ETH balance and control-principle workflow | Limited prototype; no token portfolio, bank, ERP or treasury automation |
 | Transaction protection & DeFi risk | Reuse Qryntex security, approval and evidence capabilities before execution | Transaction preflight, allowance checks, contract metadata and risk explanations | Existing Qryntex capabilities are the foundation; additive integrations planned |
-| Recurring & streaming payments | Enable scheduled or continuous testnet payments | Test-only schedule model and capped stream contract after escrow review | Planned |
-| On-chain identity & reputation | Reusable business/developer trust signals | Non-sensitive credential hashes and verifiable test credentials | Planned; privacy-first |
-| DeFi credit & collateral | Lending/financing primitives and risk analytics | Local simulation and testnet collateral/repayment proof only | Later-stage research; no real lending |
+| Recurring & streaming payments | Enable scheduled or continuous testnet payments | Local schedule planner with amount, frequency and duration | Simulation only; no recurring or streaming contract deployed |
+| On-chain identity & reputation | Reusable business/developer trust signals | Local operator-entered milestone and invoice evidence events | Local notes only; no credential issuance or independent verification |
+| DeFi credit & collateral | Lending/financing primitives and risk analytics | Editable collateral ratio and amortizing repayment calculator | Mathematical simulation only; no oracle, lending pool, underwriting or financing |
 
 ## 3. Shared technical principles
 

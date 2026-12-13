@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Clock3, Compass, Layers3, ShieldCheck, Sparkles, Wallet } from "lucide-react";
-import { getWalletConnection, onWalletChange, type WalletState } from "../lib/evidenceAnchor";
+import { getWalletConnection, onWalletChange, readBaseWalletBalances, type WalletState, type BaseWalletBalances } from "../lib/evidenceAnchor";
 
 type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain";
 type Event = { key: string; label: string; points: number; at: string; kind: "Learning" | "Safety" };
@@ -40,6 +40,10 @@ export default function UserDashboard({ onNavigate }: Props) {
   const [events, setEvents] = useState<Event[]>(readEvents);
   const [wallet, setWallet] = useState<WalletState | null>(null);
   const [walletChecked, setWalletChecked] = useState(false);
+  const [balances, setBalances] = useState<BaseWalletBalances | null>(null);
+  const [balanceLoading, setBalanceLoading] = useState(false);
+  const [balanceError, setBalanceError] = useState("");
+  const [balanceUpdated, setBalanceUpdated] = useState<string | null>(null);
   const [storageWarning, setStorageWarning] = useState("");
   const [storageReady, setStorageReady] = useState(true);
   const completed = useMemo(() => new Set(events.map(event => event.key)), [events]);
@@ -58,6 +62,34 @@ export default function UserDashboard({ onNavigate }: Props) {
       setStorageWarning("Browser storage is unavailable. Your checklist may not persist after leaving this page.");
     }
   }, [events]);
+
+  useEffect(() => {
+    let active = true;
+    if (!wallet?.address) {
+      setBalances(null);
+      setBalanceError("");
+      setBalanceUpdated(null);
+      setBalanceLoading(false);
+      return () => { active = false; };
+    }
+    setBalanceLoading(true);
+    setBalanceError("");
+    readBaseWalletBalances(wallet.address)
+      .then(result => {
+        if (active) {
+          setBalances(result);
+          setBalanceUpdated(new Date().toISOString());
+        }
+      })
+      .catch(error => {
+        if (active) {
+          setBalances(null);
+          setBalanceError(error instanceof Error ? error.message : "Public Base RPC data could not be loaded.");
+        }
+      })
+      .finally(() => { if (active) setBalanceLoading(false); });
+    return () => { active = false; };
+  }, [wallet?.address]);
 
   useEffect(() => {
     let active = true;
@@ -111,6 +143,18 @@ export default function UserDashboard({ onNavigate }: Props) {
       <article className="dashboard-metric"><span><ShieldCheck size={16}/> SAFETY</span><strong>{safetyDone}<small> / 2</small></strong><p>Wallet and testnet education</p></article>
       <article className="dashboard-metric"><span><Wallet size={16}/> WALLET</span><strong className="dashboard-status-value">{!walletChecked ? "Checking" : wallet ? "Connected" : "Not connected"}</strong><p>{wallet ? wallet.address.slice(0, 6) + "…" + wallet.address.slice(-4) + " · Chain " + wallet.chainId : "Connect only when a workflow needs it"}</p></article>
       <article className="dashboard-metric"><span><Activity size={16}/> ACCOUNT SYNC</span><strong className="dashboard-status-value">Local only</strong><p>Cloud profile and synced points are not active</p></article>
+    </section>
+
+    <section className="panel dashboard-panel dashboard-wallet-snapshot">
+      <div className="panel-head"><div><span className="overline">READ-ONLY WALLET SNAPSHOT</span><h2>Base network overview</h2><p>Native ETH balances and account transaction counts from public Base RPC endpoints. No tokens, NFTs, prices or portfolio valuation are inferred.</p></div><Wallet size={18}/></div>
+      {!wallet ? <div className="dashboard-empty"><Wallet size={22}/><b>Connect a wallet to view its public snapshot</b><p>Qryntex checks existing wallet permission only. This dashboard does not request a connection or sign messages.</p></div> :
+        <div className="dashboard-balance-grid">
+          <article className="dashboard-balance-card"><span>BASE MAINNET · 8453</span><strong>{balanceLoading ? "Loading…" : balances ? balances.mainnet.balanceEth + " ETH" : "Unavailable"}</strong><small>{balances ? "Account transaction count (nonce): " + balances.mainnet.transactionCount : "Mainnet read-only · no write actions"}</small></article>
+          <article className="dashboard-balance-card"><span>BASE SEPOLIA · 84532</span><strong>{balanceLoading ? "Loading…" : balances ? balances.sepolia.balanceEth + " ETH" : "Unavailable"}</strong><small>{balances ? "Account transaction count (nonce): " + balances.sepolia.transactionCount : "Testnet ETH has no intended monetary value"}</small></article>
+        </div>}
+      {balanceError && <div className="dashboard-storage-warning">{balanceError} Public RPC providers may be unavailable or rate-limited.</div>}
+      <div className="dashboard-history-footer"><span>{balanceUpdated ? "Last checked " + new Date(balanceUpdated).toLocaleString() + " · Public RPC observations" : "Balances load only when a wallet is already connected"}</span>{wallet && <button className="text-button" disabled={balanceLoading} onClick={() => { const address = wallet.address; setBalanceLoading(true); setBalanceError(""); readBaseWalletBalances(address).then(result => { setBalances(result); setBalanceUpdated(new Date().toISOString()); }).catch(error => setBalanceError(error instanceof Error ? error.message : "Public RPC data could not be loaded.")).finally(() => setBalanceLoading(false)); }}> {balanceLoading ? "Refreshing…" : "Refresh snapshot"} </button>}</div>
+      <p className="table-note">Data source: public Base RPC endpoints (mainnet.base.org and sepolia.base.org). Balances are native ETH only; they exclude ERC-20 tokens, NFTs, bridged positions and other networks. Transaction count is the account nonce, not a complete activity history. RPC observations can be delayed or unavailable.</p>
     </section>
 
     <section className="panel dashboard-panel">

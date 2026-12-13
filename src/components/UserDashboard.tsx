@@ -149,7 +149,7 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
         </div>
       </div>
       <div className="dashboard-score-card">
-        <span>TESTNET PILOT POINTS</span>
+        <span>TOTAL PREVIEW POINTS</span>
         <strong>{points}<small> / {maxPoints}</small></strong>
         <div className="dashboard-progress"><i style={{ width: progress + "%" }}/></div>
         <small>{events.length} of {tasks.length} learning and pilot activities completed</small>

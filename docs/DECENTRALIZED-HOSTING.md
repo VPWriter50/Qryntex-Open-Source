@@ -68,7 +68,7 @@ Official references:
 3. Configure the protected GitHub Actions environment `qryntex-ipfs` with the `PINATA_JWT` secret (API key scoped only to `pinFileToIPFS`) and set `IPFS_GATEWAY_URL` to the stable dedicated Pinata HTTPS gateway origin.
 4. A release owner manually starts **Publish Qryntex 2.0 to IPFS** and explicitly selects `publish_confirmed=yes`.
 5. The workflow records the immutable CID, source commit, build timestamp, Pinata provider, gateway URL, gateway check, file count and reported pin size in a 90-day release-manifest artifact.
-6. Verify wallet, API and Base Sepolia interactions from the selected gateway origin. The existing Worker allowlist includes `https://ipfs.io` for the initial path-style gateway; a different provider origin must be added exactly before Worker deployment.
+6. Verify wallet, API and Base Sepolia interactions from the selected gateway origin. The guarded Worker deployment workflow derives and validates the exact stable origin from `IPFS_GATEWAY_URL`, then injects it alongside the GitHub Pages preview origin. No wildcard CORS is used.
 7. Keep the previous known-good CID available for rollback. Mutable naming/IPNS remains out of scope until a free, recoverable update mechanism is verified.
 
 No provider credentials, API tokens, wallet secrets or private keys belong in the repository, frontend bundle, public CI logs or chat. `PINATA_JWT` is stored only as a protected GitHub Actions environment secret. No provider account, API key or gateway is configured by this code change.

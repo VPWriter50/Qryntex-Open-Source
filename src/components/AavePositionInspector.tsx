@@ -50,14 +50,14 @@ export default function AavePositionInspector(){
    const [poolCode,dataCode]=await Promise.all([client.getCode({address:BASE_POOL}),client.getCode({address:BASE_DATA_PROVIDER})]);
    if(!poolCode||poolCode==="0x"||!dataCode||dataCode==="0x")throw new Error("Aave contract bytecode verification failed on Base Mainnet.");
    const user=current.address as `0x${string}`;
-   const reserves=await client.readContract({address:BASE_DATA_PROVIDER,abi:dataProviderAbi,functionName:"getAllReservesTokens"});
+   const reserves=await client.readContract({address:BASE_DATA_PROVIDER,abi:dataProviderAbi,functionName:"getAllReservesTokens",blockNumber});
    const positions:Position[]=[];let failedCount=0;
    for(let i=0;i<reserves.length;i+=5){
     const chunk=await Promise.all(reserves.slice(i,i+5).map(async reserve=>{
      try{
       const [data,decimalsRaw]=await Promise.all([
-       client.readContract({address:BASE_DATA_PROVIDER,abi:dataProviderAbi,functionName:"getUserReserveData",args:[reserve.tokenAddress,user]}),
-       client.readContract({address:reserve.tokenAddress,abi:erc20Abi,functionName:"decimals"})
+       client.readContract({address:BASE_DATA_PROVIDER,abi:dataProviderAbi,functionName:"getUserReserveData",args:[reserve.tokenAddress,user],blockNumber}),
+       client.readContract({address:reserve.tokenAddress,abi:erc20Abi,functionName:"decimals",blockNumber})
       ]);
       const [supply,stableDebt,variableDebt,,,,,,collateral]=data;
       const decimals=Number(decimalsRaw);
@@ -68,7 +68,7 @@ export default function AavePositionInspector(){
     }));
     positions.push(...chunk.filter((x):x is Position=>x!==null));
    }
-   const account=await client.readContract({address:BASE_POOL,abi:poolAbi,functionName:"getUserAccountData",args:[user]});
+   const account=await client.readContract({address:BASE_POOL,abi:poolAbi,functionName:"getUserAccountData",args:[user],blockNumber});
    const debtActive=account[1]>0n;
    const healthFactor=debtActive?Number(formatUnits(account[5],18)).toFixed(4):null;
    const blockNumber=await client.getBlockNumber();

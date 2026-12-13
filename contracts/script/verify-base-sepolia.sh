@@ -41,7 +41,7 @@ if [[ "$CAP" != "$EXPECTED_CAP" ]]; then
   echo "Unexpected maxSupply: expected $EXPECTED_CAP base units, received $CAP." >&2
   exit 6
 fi
-if (( SUPPLY > CAP )); then
+if ! python3 -c 'import sys; raise SystemExit(0 if int(sys.argv[1]) <= int(sys.argv[2]) else 1)' "$SUPPLY" "$CAP"; then
   echo "Reported totalSupply exceeds maxSupply." >&2
   exit 7
 fi

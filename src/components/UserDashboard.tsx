@@ -3,7 +3,7 @@ import { Activity, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Clock3, Co
 import { getWalletConnection, onWalletChange, readBaseWalletBalances, type WalletState, type BaseWalletBalances } from "../lib/evidenceAnchor";
 import type { MarketAsset } from "../services/intelligence";
 
-type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain" | "watchlist";
+type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain" | "watchlist" | "approvals" | "wallet" | "defi" | "security" | "developer";
 type Event = { key: string; label: string; points: number; at: string; kind: "Learning" | "Safety" };
 type Props = { onNavigate: (page: Page) => void; assets: MarketAsset[] };
 const STORAGE_KEY = "qryntex.user-dashboard.v1";
@@ -14,12 +14,14 @@ const tasks: { key: string; label: string; description: string; points: number; 
   { key: "testnet", label: "Understand testnet safety", description: "Learn the difference between testnet assets and real funds.", points: 5, kind: "Safety", target: "testnet", action: "Explore testnet" }
 ];
 const shortcuts: { title: string; description: string; target: Page; icon: typeof Activity; label: string }[] = [
-  { title: "Market intelligence", description: "Review provider-reported market context.", target: "markets", icon: Activity, label: "Explore markets" },
-  { title: "Project discovery", description: "Browse projects and their available evidence.", target: "projects", icon: Compass, label: "Discover projects" },
-  { title: "Opportunities", description: "Find campaigns, grants and testnet research leads.", target: "opportunities", icon: Sparkles, label: "View opportunities" },
-  { title: "Research & diligence", description: "Organize sources, questions and review notes.", target: "diligence", icon: BookOpen, label: "Open diligence" },
-  { title: "Base Sepolia studio", description: "Use supported testnet workflows only.", target: "testnet", icon: Layers3, label: "Open testnet" },
-  { title: "Token contract studio", description: "Inspect supported test-token operations.", target: "tokenstudio", icon: ShieldCheck, label: "Open token studio" }
+  { title: "Portfolio & wallet", description: "Inspect your connected wallet and Base native balances.", target: "wallet", icon: Wallet, label: "Open portfolio" },
+  { title: "Approval Guard", description: "Inspect ERC-20 spending permissions and testnet revocation.", target: "approvals", icon: ShieldCheck, label: "Manage approvals" },
+  { title: "DeFi workspace", description: "Explore Base protocols, liquidity and reported yield markets.", target: "defi", icon: Layers3, label: "Open DeFi" },
+  { title: "Onchain activity", description: "Inspect supported transactions and contract events.", target: "onchain", icon: Activity, label: "View activity" },
+  { title: "Token & contract studio", description: "Build and inspect supported Base Sepolia test contracts.", target: "tokenstudio", icon: ShieldCheck, label: "Open studio" },
+  { title: "Developer tools", description: "Use Base Sepolia diagnostics and developer utilities.", target: "developer", icon: Compass, label: "Open tools" },
+  { title: "Security centre", description: "Review available contract and token risk investigation tools.", target: "security", icon: ShieldCheck, label: "Open security" },
+  { title: "Market watchlist", description: "Track selected assets and local price thresholds.", target: "watchlist", icon: Activity, label: "Manage watchlist" }
 ];
 function readEvents(): Event[] {
   try {
@@ -132,10 +134,10 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
       <div className="dashboard-welcome-copy">
         <span className="overline"><Sparkles size={13}/> YOUR QRYNTEX WORKSPACE</span>
         <h2>Good to have you here.</h2>
-        <p>Your personal starting point for exploring Web3 intelligence, research and supported testnet tools.</p>
+        <p>Discover, manage, use, build, monitor and verify your onchain world from one place.</p>
         <div className="dashboard-welcome-actions">
-          <button className="primary-button" onClick={() => onNavigate("userguide")}>Continue with the guide <ArrowUpRight size={14}/></button>
-          <button className="secondary-button" onClick={() => onNavigate("markets")}>Explore intelligence</button>
+          <button className="primary-button" onClick={() => onNavigate("wallet")}>Open wallet workspace <ArrowUpRight size={14}/></button>
+          <button className="secondary-button" onClick={() => onNavigate("approvals")}>Inspect approvals</button>
         </div>
       </div>
       <div className="dashboard-score-card">
@@ -144,6 +146,16 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
         <div className="dashboard-progress"><i style={{ width: progress + "%" }}/></div>
         <small>{events.length} of {tasks.length} learning steps completed</small>
         <em>Local learning record · no monetary value</em>
+      </div>
+    </section>
+
+    <section className="dashboard-operator-launchpad">
+      <div className="dashboard-section-heading"><div><span className="overline">OPERATE YOUR ONCHAIN WORLD</span><h2>What do you want to do?</h2><p>Launch a real Qryntex workflow instead of stopping at market observations.</p></div></div>
+      <div className="dashboard-operator-grid">
+        <button onClick={() => onNavigate("wallet")}><span><Wallet size={19}/></span><b>Manage wallet</b><small>Account and Base balances</small><em>Open workspace <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("approvals")}><span><ShieldCheck size={19}/></span><b>Review permissions</b><small>ERC-20 allowances and testnet revoke</small><em>Open Approval Guard <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("defi")}><span><Layers3 size={19}/></span><b>Use DeFi intelligence</b><small>Protocols, DEX liquidity and yield markets</small><em>Open DeFi <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("onchain")}><span><Activity size={19}/></span><b>Verify activity</b><small>Transactions and contract events</small><em>Inspect onchain <ArrowUpRight size={12}/></em></button>
       </div>
     </section>
 
@@ -188,7 +200,7 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
       <div className="dashboard-policy-note"><CircleAlert size={16}/><span>Marking a task complete is self-attested. Points acknowledge learning only; they are not verified reputation, QRYN, airdrop eligibility or promised rewards.</span></div>
     </section>
 
-    <section className="dashboard-section-heading"><div><span className="overline">EXPLORE QRYNTEX</span><h2>Pick up where you want to go</h2><p>Shortcuts into the platform's existing workspaces.</p></div></section>
+    <section className="dashboard-section-heading"><div><span className="overline">BUILD & DISCOVER</span><h2>More operating tools</h2><p>Continue into contract, developer, security and discovery workflows.</p></div></section>
     <section className="dashboard-shortcuts">{shortcuts.map(item => <button className="dashboard-shortcut" key={item.target} onClick={() => onNavigate(item.target)}><span className="dashboard-shortcut-icon"><item.icon size={18}/></span><span><b>{item.title}</b><small>{item.description}</small><em>{item.label} <ArrowUpRight size={12}/></em></span></button>)}</section>
 
     <section className="panel dashboard-panel">

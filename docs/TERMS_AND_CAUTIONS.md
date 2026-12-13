@@ -61,3 +61,10 @@ Public cloud accounts and cross-device sync are not active. Owner/admin authenti
 
 ## 16. Changes and contact
 Terms may be updated as product capabilities and jurisdictions change. Contact qryntexbusiness@gmail.com. These preview terms do not replace jurisdiction-specific legal advice or mandatory consumer rights.
+
+
+## 17. DealFlow, Business Passport and GrantFlow limitations
+The flagship business products are being developed as testnet-first workflow software. Current browser-local records are prototypes, not a production ERP, accounting, invoicing, procurement, customs, banking, payment, identity verification or grant disbursement service. User-entered data and review labels are not independently verified. Testnet receipts, simulated escrow, grant milestones and settlement events do not transfer real value or establish legal performance.
+
+## 18. Testnet business pilot points
+Pilot points shown in the dashboard are local, self-attested acknowledgements. They are not QRYN, token allocations, airdrop eligibility, governance rights, discounts, money or a promise of future rewards. No conversion or reward is promised. The local checklist is not a public server-verified campaign or leaderboard. Users must not create unnecessary transactions or multiple identities to manipulate points.

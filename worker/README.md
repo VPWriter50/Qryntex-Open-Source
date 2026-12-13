@@ -1,6 +1,6 @@
 # Qryntex Intelligence API
 
-A small Cloudflare Worker + D1 service for persistent, provenance-preserving Qryntex snapshots. It is deliberately separate from the existing NEXORA Supabase project and from both Qryntex pilot repositories.
+A Cloudflare Worker + D1 service for persistent, provenance-preserving Qryntex snapshots. It is deliberately separate from the existing NEXORA Supabase project. The currently deployed Worker is `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev`; its health endpoint has been verified as healthy with D1 connected. The repository branch now contains a newer Qryntex 2.0 wallet-authentication and feature-control implementation that still needs to be deployed to that existing Worker.
 
 ## What it does
 

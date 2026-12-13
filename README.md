@@ -10,6 +10,7 @@ Qryntex is a Base-first Web3 operating platform with multi-chain research covera
 - [Complete User Guide](docs/USER_GUIDE.md)
 - [Feature Catalogue](docs/FEATURE_CATALOGUE.md)
 - [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)
+- [Complete Testnet Product Blueprint](docs/QRYNTEX_TESTNET_PRODUCT_BLUEPRINT.md)
 - [Use Cases](docs/FINANCIAL-USE-CASES.md)
 - [Business Model](docs/COMMERCIAL-ENGINE.md)
 - [30-module roadmap](docs/ECOSYSTEM_MODULES_ROADMAP.md)

@@ -15,15 +15,15 @@ Qryntex is an early-stage project/product brand. This guide does not represent t
 
 ## 2. Product operating model
 
-The application is organized into five suites:
+The application has two connected product pillars and supporting operating areas:
 
-- **Trade & Earn:** wallet context, approvals, DeFi research, supported testnet swaps/lending experiments and settlement prototypes.
-- **Launchpad:** project/capital discovery, opportunity research, token and contract test tooling, developer utilities.
-- **Alpha & Data:** markets, networks, Base ecosystem, stablecoins, RWA, research, diligence, evidence graph, security research and data quality.
-- **Rewards & Quests:** learning checklist, local dashboard and testnet learning workflows.
-- **Identity & DAO:** wallet/account context, QRYN disclosures, About, guide, FAQ, legal documents and owner admin.
+- **Business Infrastructure:** Qryntex DealFlow (primary business product), Qryntex Business Passport and Qryntex GrantFlow. These products share counterparties, business records, evidence and a testnet pilot experience.
+- **DeFi & Digital Assets:** markets, protocols, wallet context, approvals, supported Base Sepolia DeFi experiments, stablecoin and RWA intelligence.
+- **Intelligence & Research:** networks, ecosystem data, projects, capital, opportunities, diligence, evidence graph, security research and data quality.
+- **Build & Test:** Base Sepolia diagnostics, contract and token test tools, developer utilities and testnet scenario validation.
+- **Account & Governance:** wallet/account context, QRYN disclosures, user guide, FAQs, privacy, terms and owner administration.
 
-Suite names are navigation groups, not guarantees of a financial service or live capability.
+These are navigation and product groupings, not guarantees that every service, integration or transaction path is live.
 
 ### Qryntex infrastructure and release model
 

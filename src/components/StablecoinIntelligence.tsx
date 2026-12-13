@@ -87,7 +87,7 @@ export default function StablecoinIntelligence({ f }: { f: StablecoinFeed }) {
     <div className="stablecoin-split">
       <section className="panel"><div className="panel-head"><div><h2>Supply concentration</h2><p>Concentration across the assets returned by the current provider feed.</p></div></div>
         <div className="stablecoin-concentration"><strong>{topFiveShare == null ? "—" : topFiveShare.toFixed(1) + "%"}</strong><span>Top five assets' share of returned pegged circulation</span></div>
-        <div className="stablecoin-bars">{topFive.map((item, index) => <div className="stablecoin-bar-row" key={item.id}><div><b>{item.symbol.toUpperCase()}</b><span>{money(item.circulating?.peggedUSD)}</span></div><div className="stablecoin-bar-track"><i style={{ width: total > 0 ? ((item.circulating?.peggedUSD ?? 0) / total * 100) + "%" : "0%" }}/></div></div>)}</div>
+        <div className="stablecoin-bars">{topFive.map(item => <div className="stablecoin-bar-row" key={item.id}><div><b>{item.symbol.toUpperCase()}</b><span>{money(item.circulating?.peggedUSD)}</span></div><div className="stablecoin-bar-track"><i style={{ width: total > 0 ? ((item.circulating?.peggedUSD ?? 0) / total * 100) + "%" : "0%" }}/></div></div>)}</div>
         <p className="panel-source">This is asset-level supply concentration, not issuer-level concentration. Pegged circulation is provider-reported and may be incomplete or revised.</p>
       </section>
       <section className="panel"><div className="panel-head"><div><h2>What we still need to measure</h2><p>Metrics that distinguish economic activity from token supply.</p></div></div>

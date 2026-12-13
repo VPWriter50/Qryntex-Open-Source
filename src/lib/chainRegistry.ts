@@ -122,11 +122,15 @@ export const CHAIN_REGISTRY = [
   },
 ] as const satisfies readonly ChainRegistryEntry[];
 
-const byCaip2 = new Map(CHAIN_REGISTRY.map((chain) => [chain.caip2, chain]));
-const byEvmChainId = new Map(CHAIN_REGISTRY.map((chain) => [chain.chainId, chain]));
+const byCaip2 = new Map<string, ChainRegistryEntry>(
+  CHAIN_REGISTRY.map((chain): [string, ChainRegistryEntry] => [chain.caip2, chain]),
+);
+const byEvmChainId = new Map<number, ChainRegistryEntry>(
+  CHAIN_REGISTRY.map((chain): [number, ChainRegistryEntry] => [chain.chainId, chain]),
+);
 
 export function getChainByCaip2(caip2: string): ChainRegistryEntry | undefined {
-  return byCaip2.get(caip2 as (typeof CHAIN_REGISTRY)[number]["caip2"]);
+  return byCaip2.get(caip2);
 }
 
 export function getEvmChainById(chainId: number): ChainRegistryEntry | undefined {

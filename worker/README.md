@@ -13,11 +13,11 @@ A small Cloudflare Worker + D1 service for persistent, provenance-preserving Qry
 - Issues opaque 12-hour bearer sessions; stores only SHA-256 token hashes in D1 and supports server-side revocation.
 - Enforces five-minute nonce expiry, single-use challenges, atomic five-attempt limits and per-wallet challenge rate limits.
 - Rejects unlinked claims, unlinked entities, non-HTTPS evidence URLs, duplicate identities and oversized batches.
-- Keeps all evidence unverified; no reserve, safety, audit or truth claim is inferred.
+- Keeps all evidence unverified; no reserve, safety, audit or truth claim is inferred.\n- Provides owner-authenticated feature-control APIs and a public read-only runtime configuration endpoint for module visibility and operating notices. Admin control changes are audit logged.
 
 ## Network scope and environment separation
 
-Every archived evidence record carries an explicit source scope: `global`, `multi-chain-mainnet`, `base-mainnet`, or `base-sepolia`. CoinGecko market observations are global; DefiLlama protocol and stablecoin observations are multi-chain mainnet data. Provider-reported chain names are stored as provider-scoped network identities with a `mainnet` environment label unless a native chain identifier is known. They are not assigned invented EVM chain IDs. The evidence `network_scope` column is added by migration `0002_evidence_network_scope.sql`; wallet authentication tables are added by migration `0004_wallet_authentication.sql`. Apply all migrations in order. Base Sepolia RPC diagnostics are not mixed into these scheduled mainnet/global snapshots.
+Every archived evidence record carries an explicit source scope: `global`, `multi-chain-mainnet`, `base-mainnet`, or `base-sepolia`. CoinGecko market observations are global; DefiLlama protocol and stablecoin observations are multi-chain mainnet data. Provider-reported chain names are stored as provider-scoped network identities with a `mainnet` environment label unless a native chain identifier is known. They are not assigned invented EVM chain IDs. The evidence `network_scope` column is added by migration `0002_evidence_network_scope.sql`; wallet authentication tables are added by migration `0004_wallet_authentication.sql`; owner-managed feature-control settings are added by migration `0005_feature_controls.sql`. Apply all migrations in order. Base Sepolia RPC diagnostics are not mixed into these scheduled mainnet/global snapshots.
 
 ## Free-tier operating envelope
 

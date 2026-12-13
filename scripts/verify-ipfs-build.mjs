@@ -16,7 +16,7 @@ const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((match) => match[
 if (refs.length === 0) fail("no script or stylesheet references found");
 
 for (const ref of refs) {
-  if (/^https?:\\/\\//i.test(ref)) continue;
+  if (/^https?:\/\//i.test(ref)) continue;
   if (ref.startsWith("/")) fail(`root-relative HTML asset is not IPFS-safe: ${ref}`);
   const resolved = path.resolve(root, ref);
   if (!resolved.startsWith(root + path.sep)) fail(`asset path escapes dist: ${ref}`);

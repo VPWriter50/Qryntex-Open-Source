@@ -44,15 +44,8 @@ This must be completed by the repository/cloud account owner using their own aut
    ```
    Copy the returned database ID into `database_id` in `worker/wrangler.toml`. Do not reuse NEXORA or any other project's database.
 4. Add the dedicated database ID as the GitHub Actions repository variable `QRYNTEX_D1_DATABASE_ID`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub Actions repository secrets. The token should have only the account permissions needed for Worker deployment and D1 migrations. Never paste these values into chat or source code.
-5. Apply all migrations to the dedicated remote database:
-   ```sh
-   npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
-   ```
-   Confirm migrations 0001 through 0005 are applied successfully. Do not skip or reorder them.
-6. Deploy the Worker:
-   ```sh
-   npx wrangler@latest deploy
-   ```
+5. Open GitHub Actions → **Deploy Qryntex Worker and D1 migrations**, select this branch, set `confirm_deploy` to `yes`, and optionally provide the exact Worker `/health` URL. The workflow runs Worker tests and the frontend build, applies migrations 0001–0005 to the dedicated remote database, then deploys the Worker. Do not run this workflow until the database ID and Cloudflare credentials have been configured.
+6. Alternatively, the owner may run the two Wrangler commands locally from `worker/`: `npx wrangler@latest d1 migrations apply qryntex-intelligence --remote` followed by `npx wrangler@latest deploy`. Confirm migrations 0001 through 0005 are applied successfully. Do not skip or reorder them.
 7. Test the deployed Worker health endpoint and confirm D1 connectivity before exposing it to the frontend.
 8. In GitHub repository Settings → Secrets and variables → Actions → Variables, create/update the repository variable `QRYNTEX_API_URL` with the deployed Worker base URL (for example, `https://qryntex-intelligence-api.<your-subdomain>.workers.dev`). This URL is public configuration, not a secret.
 9. Re-run the Pages deployment workflow so `VITE_QRYNTEX_API_URL` is included in the frontend build.
@@ -70,7 +63,7 @@ The control matrix includes major product modules and the individual Business In
 
 These are availability and messaging controls, not security entitlements. They do not grant wallet signing, contract execution, mainnet writes, token issuance, bridge execution, custody, lending, paid services or real-money settlement. Such actions remain hard-gated in code and require separate security/legal/operational review and explicit owner approval.
 
-See [Admin Feature Control Matrix](ADMIN_FEATURE_CONTROL_MATRIX.md) for the complete module list, control modes, business sub-workspace controls, API behavior and hard safety boundaries.
+The guarded deployment workflow does not create the D1 database; database creation remains a deliberate owner action. See [Admin Feature Control Matrix](ADMIN_FEATURE_CONTROL_MATRIX.md) for the complete module list, control modes, business sub-workspace controls, API behavior and hard safety boundaries.
 
 ## Authentication design
 

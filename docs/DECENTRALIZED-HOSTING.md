@@ -27,10 +27,15 @@ Official hosting documentation supports GitHub-connected deployment, IPFS pinnin
 
 **Zero-cost rule:** the 7-day trial may be evaluated only if signup requires no payment method or paid transaction. Do not activate Standard, complete on-chain identity registration, stake, top up, or enable pay-as-you-go until all steps and any network fees are known and separately approved. Set spend/overage protections if offered. Treat the trial as a temporary proof-of-hosting, not a durable free production commitment.
 
+**Gateway compatibility warning:** 4EVERLAND's documentation says its shared public gateway at `ipfs.4everland.io` currently does not support HTML content, so do not use that URL as the Qryntex website entry point. Its Hosting product documentation says deployments receive two free domains (`name.4everland.app` and `name-4everlandorg.4everland.app`) and can also be accessed through IPFS gateway + CID. A dedicated gateway can use a stable provider subdomain with a path-style CID URL. For Qryntex, prefer a stable Hosting-assigned or dedicated-gateway origin only after confirming it remains unchanged across redeployments; that exact origin can then be considered for the Worker's allowlist.
+
 Official references:
 - [4EVERLAND hosting](https://www.4everland.org/hosting/)
 - [4EVERLAND pricing](https://www.4everland.org/price/)
 - [Detailed pricing model](https://docs.4everland.org/get-started/billing-and-pricing/pricing-model)
+- [4EVERLAND site deployment and assigned domains](https://docs.4everland.org/hositng/guides/site-deployment)
+- [4EVERLAND gateway URL formats and HTML limitation](https://docs.4everland.org/gateways)
+- [4EVERLAND dedicated gateways](https://docs.4everland.org/gateways/dedicated-gateways)
 - [Registration and account-tier details](https://docs.4everland.org/get-started/quick-start-guide/registration)
 
 ### Aleph Cloud — secondary evaluation only

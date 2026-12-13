@@ -91,6 +91,9 @@ export default function AaveTestnetLab(){
   try{await refresh(wallet.address);setNotice("Aave reserve, wallet balance and position data refreshed from Base Sepolia.")}catch(e){setError(e instanceof Error?e.message:"Could not refresh the Aave testnet position.")}finally{setBusy(false)}
  };
  const send=async(label:string,address:Address,abi:typeof poolAbi|typeof tokenAbi,functionName:string,args:readonly unknown[],account:Address)=>{
+  const activeWallet=await getWalletConnection();
+  if(!activeWallet||activeWallet.chainId!==84532||activeWallet.address.toLowerCase()!==account.toLowerCase())throw new Error("Wallet changed away from Base Sepolia or the active account changed. No transaction was submitted.");
+  if(await publicClient.getChainId()!==84532)throw new Error("Public RPC network mismatch. No transaction was submitted.");
   const simulation=await publicClient.simulateContract({address,abi:abi as never,functionName:functionName as never,args:args as never,account});
   const walletClient=createWalletClient({chain,transport:custom(getEvmProvider() as never)});
   const hash=await walletClient.writeContract(simulation.request as never) as Hash;

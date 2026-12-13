@@ -435,6 +435,28 @@ export default {
           await auditAdmin(env.DB,actor,"update","site_settings","company_profile",{keys:allowed});
           return json({saved:true,settings},200,cors);
         }
+        if(request.method==="GET" && url.pathname==="/v1/admin/feature-controls") {
+          const result=await env.DB.prepare("SELECT feature_key AS key,enabled,mode,message,updated_at AS updatedAt,updated_by AS updatedBy FROM feature_controls ORDER BY feature_key").all();
+          return json({controls:result.results||[]},200,{...cors,"cache-control":"no-store"});
+        }
+        if(request.method==="PUT" && url.pathname==="/v1/admin/feature-controls") {
+          let input; try { input=await readJsonBody(request,30_000); } catch(e) { return json({error:e.message},400,cors); }
+          const allowed=new Set(["home","markets","trade","settlement","business","ecosystem","multichain","defi","stablecoins","rwa","projects","capital","opportunities","directory","testnet","tokenstudio","approvals","onchain","tokenanalytics","qrynlifecycle","developer","wallet","watchlist","diligence","research","engine","security","quality","account","tokenutility","usecases","about","userguide","faq","regulatory","business.work","business.trade","business.payments","business.treasury","business.trust","business.credit"]);
+          if(!Array.isArray(input.controls)||input.controls.length>60) return json({error:"Controls must be an array with at most 60 entries."},400,cors);
+          const seen=new Set(),now=new Date().toISOString(),saved=[];
+          for(const item of input.controls) {
+            if(!item||!allowed.has(item.key)||seen.has(item.key)||typeof item.enabled!=="boolean"||!["normal","limited","maintenance","hidden"].includes(item.mode)||typeof (item.message??"")!=="string"||(item.message??"").length>300) return json({error:"A feature control contains an unsupported key or invalid value."},400,cors);
+            if(item.key==="home"&&!item.enabled) return json({error:"The Home workspace cannot be disabled."},400,cors);
+            if(item.key.startsWith("business.")&&!input.controls.some(x=>x.key==="business"&&x.enabled)) return json({error:"Enable the Business Infrastructure parent before enabling its child workspaces."},400,cors);
+            seen.add(item.key);
+            const message=String(item.message??"").trim();
+            await env.DB.prepare("INSERT INTO feature_controls (feature_key,enabled,mode,message,updated_at,updated_by) VALUES (?,?,?,?,?,?) ON CONFLICT(feature_key) DO UPDATE SET enabled=excluded.enabled,mode=excluded.mode,message=excluded.message,updated_at=excluded.updated_at,updated_by=excluded.updated_by")
+              .bind(item.key,item.enabled?1:0,item.mode,message,now,actor).run();
+            saved.push({key:item.key,enabled:item.enabled,mode:item.mode,message,updatedAt:now,updatedBy:actor});
+          }
+          await auditAdmin(env.DB,actor,"update","feature_controls","feature_matrix",{keys:saved.map(x=>x.key),count:saved.length});
+          return json({saved:true,controls:saved},200,{...cors,"cache-control":"no-store"});
+        }
         if(request.method==="GET" && url.pathname==="/v1/admin/audit") {
           const result=await env.DB.prepare("SELECT id,actor_uid AS actor,action,resource_type AS resourceType,resource_id AS resourceId,details_json AS detailsJson,created_at AS createdAt FROM admin_audit_log ORDER BY created_at DESC LIMIT 200").all();
           return json({events:(result.results||[]).map(row=>({...row,details:parseJson(row.detailsJson),detailsJson:undefined}))},200,{...cors,"cache-control":"no-store"});
@@ -463,6 +485,10 @@ export default {
         const settings={...DEFAULT_SITE_SETTINGS};
         for(const row of result.results||[]) settings[row.setting_key]=parseJson(row.value_json);
         return json({settings},200,{...cors,"cache-control":"public, max-age=60, stale-while-revalidate=300"});
+      }
+      if(request.method==="GET" && url.pathname==="/v1/site/feature-controls") {
+        const result=await env.DB.prepare("SELECT feature_key AS key,enabled,mode,message,updated_at AS updatedAt FROM feature_controls ORDER BY feature_key").all();
+        return json({controls:(result.results||[]).map(item=>({...item,enabled:Boolean(item.enabled)}))},200,{...cors,"cache-control":"public, max-age=30, stale-while-revalidate=60"});
       }
       if (request.method === "GET" && url.pathname === "/health") {
         await env.DB.prepare("SELECT 1 AS ok").first();

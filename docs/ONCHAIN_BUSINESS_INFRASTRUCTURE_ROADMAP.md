@@ -1,4 +1,4 @@
-# Qryntex Web3 — Business Infrastructure Roadmap
+# Qryntex Web3 — DealFlow, Business Passport & GrantFlow Roadmap
 
 **Product direction:** additive expansion of Qryntex Web3 as a DeFi, digital-asset intelligence and real-world business infrastructure platform.  
 **Initial environment:** zero-cost development and Base Sepolia testnet validation.  
@@ -100,3 +100,14 @@ No mainnet payment, escrow, custody, stablecoin acceptance, lending, yield or cr
 5. Explicit product-owner authorization for that exact mainnet feature.
 
 **Guiding principle:** build broadly as integrated Qryntex capabilities, prove one useful workflow on testnet, earn external traction, seek financial support, and move to real-world mainnet operations only after feature-specific readiness gates.
+
+
+## Flagship product alignment
+
+The business roadmap is now grouped under three connected products:
+
+1. **Qryntex DealFlow (first major business product):** RFQ, supplier comparison, purchase order, project obligations, delivery/acceptance, invoices, reconciliation, treasury planning and settlement evidence.
+2. **Qryntex Business Passport:** reusable business profiles, capability and credential metadata, issuer/expiry tracking and evidence references.
+3. **Qryntex GrantFlow:** grant programmes, applications, budgets, reviews, milestones, deliverables and testnet release simulation.
+
+The 23 real-world use cases are mapped in [the product family specification](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md). All scenarios are to be exercised in the testnet product using synthetic data. Base Sepolia transactions are used only where a deployed, verified and supported test contract exists. The user dashboard campaign is local/self-attested until server-side persistence, anti-sybil and privacy controls are separately approved and deployed.

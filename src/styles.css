@@ -600,3 +600,22 @@ html[data-theme="light"] .callout span{color:#334155}
 :root[data-theme="light"] .aave-summary small{color:#52647d}
 :root[data-theme="light"] .aave-summary span{color:#52647d}
 @media(max-width:700px){.aave-summary{grid-template-columns:1fr}.aave-controls{align-items:flex-start;flex-direction:column}}
+
+/* Aave Base Sepolia testnet lending lab */
+.aave-testnet-lab{border-color:#3a5c7d}
+.aave-lab-form{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin:15px 0}
+.aave-lab-form label{font-size:10px;color:#9aabc4;font-weight:700}
+.aave-lab-form select,.aave-lab-form input{width:100%;padding:11px 12px;border:1px solid #2b405d;border-radius:7px;background:#0a1423;color:#eaf0fb;font-size:11px}
+.aave-lab-form input{font-family:"JetBrains Mono",monospace}
+.aave-lab-actions{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.aave-lab-actions button{display:flex;align-items:center;gap:7px}
+.aave-lab-transactions{display:grid;gap:0;margin:14px 0;padding:13px;border:1px solid #2b405d;border-radius:8px;background:#0b1728}
+.aave-lab-transactions>b{font-size:11px;margin-bottom:8px}
+.aave-lab-transactions>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #ffffff12}
+.aave-lab-transactions>div>span{font-size:10px}
+.aave-lab-transactions>div>b{font:8px "DM Mono",monospace}
+.aave-lab-transactions>div>a{display:inline-flex;align-items:center;gap:4px;font-size:9px;color:#91b2ff}
+:root[data-theme="light"] .aave-testnet-lab{border-color:#cbd9ec}
+:root[data-theme="light"] .aave-lab-form select,:root[data-theme="light"] .aave-lab-form input{background:#fff;color:#17243a;border-color:#d1dbea}
+:root[data-theme="light"] .aave-lab-transactions{background:#f7f9fc;border-color:#dbe3ef}
+@media(max-width:650px){.aave-lab-form{grid-template-columns:1fr}.aave-lab-actions{grid-column:1}.aave-lab-actions button{width:100%;justify-content:center}.aave-lab-transactions>div{grid-template-columns:1fr auto}.aave-lab-transactions>div>a{grid-column:1/-1}}

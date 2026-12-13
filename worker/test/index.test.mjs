@@ -169,6 +169,7 @@ test("frontend, D1 migration and Worker API share the complete feature-control k
   assert.deepEqual(migrationKeys, frontendKeys);
   assert.deepEqual(apiKeys, frontendKeys);
   assert.match(app, /page==="overview"\?"home":page/);
+  assert.match(app, /x\.id==="overview"\?"home":x\.id/);
 });
 
 test("Business child workspaces cannot be enabled when the parent is disabled or hidden", async () => {

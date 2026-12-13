@@ -2,11 +2,14 @@
 
 Qryntex is a Base-first, multi-chain Web3 application bringing together discovery, wallet context, market and protocol intelligence, developer tools, research, evidence provenance and supported on-chain workflows.
 
-**Vision:** One place to discover, understand, manage, build and verify across Web3.
+**Vision:** One place to discover, manage, use, build, monitor and verify your on-chain world.
+
+**Navigation:** Home plus five operating suites — Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO. The 30-module roadmap distinguishes existing foundations from planned and legally/security-gated capabilities.
 
 ## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
 - [Complete feature catalogue — every navigation section and its current status](docs/FEATURE_CATALOGUE.md)
+- [30-module Web3 operating platform roadmap and token utility policy](docs/ECOSYSTEM_MODULES_ROADMAP.md)
 - [Frequently Asked Questions](docs/FAQ.md)
 - [Platform overview and architecture](docs/PLATFORM_OVERVIEW.md)
 - [Privacy Policy](docs/PRIVACY_POLICY.md)

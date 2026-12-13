@@ -181,3 +181,11 @@ test("server refuses attempts to disable or hide the Home workspace", async () =
   const source = await readFile(new URL("../src/index.mjs", import.meta.url), "utf8");
   assert.match(source, /item\.key==="home"&&\(!item\.enabled\|\|item\.mode==="hidden"\)/);
 });
+
+test("manual Worker deployment requires both explicit deploy and verified-backup confirmations", async () => {
+  const workflow = await readFile(new URL("../../.github/workflows/worker-deploy.yml", import.meta.url), "utf8");
+  assert.match(workflow, /inputs\.confirm_deploy == 'yes' && inputs\.backup_confirmed == 'yes'/);
+  assert.match(workflow, /backup_confirmed:/);
+  assert.match(workflow, /d1 migrations apply qryntex-intelligence --remote/);
+  assert.match(workflow, /wrangler@latest deploy/);
+});

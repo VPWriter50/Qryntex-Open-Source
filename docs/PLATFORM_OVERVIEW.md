@@ -1,13 +1,13 @@
-# Qryntex Platform Overview
+# Qryntex Web3 Platform Overview
 
-**Product:** Qryntex — Your Web3 command centre  
+**Product:** Qryntex Web3 — Intelligence for the Onchain Economy  
 **Positioning:** DeFi-native Web3 intelligence and infrastructure · multichain-native architecture · Base-first execution.  
 **Release stage:** Early build · Base Sepolia testnet-first · Base Mainnet read-only  
-**Updated:** 13 December 2026 · Qryntex 2.0 multichain-native / Base-first
+**Updated:** 13 December 2026 · Qryntex Web3 · DealFlow / Business Passport / GrantFlow
 
 ## Business and product description
 
-Qryntex is an early-stage project/product brand building a unified operating layer for Web3 users, developers, researchers and businesses. This profile does not represent a verified incorporated legal entity. It brings wallet context, asset and protocol discovery, DeFi position inspection, permission controls, testnet transaction workflows, project intelligence, evidence-led research and developer utilities into one application.
+Qryntex Web3 is an early-stage project/product brand building a unified operating layer for Web3 users, developers, researchers and businesses. Its business product family is led by Qryntex DealFlow, supported by Qryntex Business Passport and Qryntex GrantFlow. This profile does not represent a verified incorporated legal entity. It brings wallet context, asset and protocol discovery, DeFi position inspection, permission controls, testnet transaction workflows, project intelligence, evidence-led research and developer utilities into one application.
 
 The product is organized around five operating suites:
 
@@ -95,3 +95,12 @@ Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, i
 - [30-module Roadmap](ECOSYSTEM_MODULES_ROADMAP.md) · [Admin Console Activation](ADMIN_COMPANY_CONSOLE.md)
 
 Contact: qryntexbusiness@gmail.com.
+
+
+## Flagship business product family
+
+- **Qryntex DealFlow:** primary business product for procurement, RFQ/quote comparison, orders, delivery, invoices, receivables/payables and settlement evidence.
+- **Qryntex Business Passport:** reusable business profile, capability and credential metadata, issuer/expiry lifecycle and evidence records.
+- **Qryntex GrantFlow:** grant programme, application, budget, reviewer, milestone, deliverable and accountability workflow.
+
+The current Business Infrastructure workspace is the first local-first foundation. The three product names describe the target grouping and roadmap; they do not imply every workflow is fully implemented or server-synchronized. See [the product specification](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md) and [testnet campaign rules](TESTNET-BUSINESS-PILOT-CAMPAIGN.md).

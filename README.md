@@ -23,6 +23,7 @@ Qryntex is a Base-first, multi-chain Web3 application bringing together discover
 - Base Sepolia read-only RPC tools and testnet wallet workflows.
 - Browser wallet connection and supported read-only Base native balances.
 - Token contract test studio, on-chain activity, token distribution inspection and test-contract verification.
+- Native DeFi inspection: Aave V3 positions, Base Sepolia lending actions, and read-only Uniswap V3 liquidity position NFT inspection on Base/Base Sepolia.
 - Research, diligence, evidence graph, opportunity directory and provider data-quality workspaces.
 - Local user dashboard prototype with learning points; no server-synchronized public account system is active.
 

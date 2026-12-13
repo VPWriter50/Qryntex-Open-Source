@@ -30,6 +30,16 @@ Make complex Web3 activity more understandable, auditable and usable by combinin
 
 ## Product architecture
 
+### Business products
+
+- **Qryntex DealFlow:** the primary product for supplier procurement, orders, projects, delivery, invoices, reconciliation and evidence.
+- **Qryntex Business Passport:** reusable business profiles, capabilities, credential metadata and verifiable evidence references.
+- **Qryntex GrantFlow:** grant applications, programme budgets, reviewer decisions, milestones and accountability.
+
+These are the product grouping and development direction. Current business records remain local prototypes unless explicitly identified otherwise. See the [product family specification](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md).
+
+
+
 ### Trade & DeFi
 Wallet context, manual token allowance inspection, supported Base Sepolia swap and lending experiments, read-only position inspection, and experimental testnet settlement.
 

@@ -158,13 +158,13 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
     </section>
 
     <section className="dashboard-operator-launchpad">
-      <div className="dashboard-section-heading"><div><span className="overline">FIVE OPERATING SUITES</span><h2>What do you want to do?</h2><p>Choose one of five operating suites. Each suite groups related workflows without crowding the main navigation.</p></div></div>
+      <div className="dashboard-section-heading"><div><span className="overline">QRYNTEX OPERATING AREAS</span><h2>What do you want to do?</h2><p>Choose one of five operating suites. Each suite groups related workflows without crowding the main navigation.</p></div></div>
       <div className="dashboard-operator-grid dashboard-suite-grid">
-        <button onClick={() => onNavigate("wallet")}><span><Wallet size={19}/></span><b>Trade & Earn</b><small>Wallet, DeFi, swaps and permissions</small><em>Open suite <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("projects")}><span><Layers3 size={19}/></span><b>Launchpad</b><small>Projects, builders and launch workflows</small><em>Open suite <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("markets")}><span><Activity size={19}/></span><b>Alpha & Data</b><small>Markets, research and onchain intelligence</small><em>Open suite <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("testnet")}><span><Sparkles size={19}/></span><b>Rewards & Quests</b><small>Learning and Base Sepolia testnet tasks</small><em>Open suite <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("account")}><span><ShieldCheck size={19}/></span><b>Identity & DAO</b><small>Wallet access, governance and account controls</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("wallet")}><span><Wallet size={19}/></span><b>DeFi & Digital Assets</b><small>Wallet, DeFi, swaps and permissions</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("projects")}><span><Layers3 size={19}/></span><b>Projects & Capital</b><small>Projects, investors and launch intelligence</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("markets")}><span><Activity size={19}/></span><b>Intelligence & Research</b><small>Markets, research and onchain evidence</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("testnet")}><span><Sparkles size={19}/></span><b>Build & Test</b><small>Base Sepolia, contracts and developer workflows</small><em>Open suite <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("account")}><span><ShieldCheck size={19}/></span><b>Account & Governance</b><small>Wallet access, policy and account controls</small><em>Open suite <ArrowUpRight size={12}/></em></button>
       </div>
     </section>
 

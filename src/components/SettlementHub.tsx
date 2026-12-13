@@ -82,7 +82,7 @@ export default function SettlementHub(){
    const hash=await walletClient(wallet).writeContract({address:getAddress(escrowAddress),abi:ESCROW_ABI,functionName:"createEscrow",args:[id,getAddress(seller),value,orderHash(terms)]});
    setActivity(items=>[{hash,action:"CREATE ESCROW",orderId:id,state:"pending" as const},...items].slice(0,10));
    await publicClient.waitForTransactionReceipt({hash});
-   setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed"}:item));
+   setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed" as const}:item));
    setLookupId(orderReference);await lookup(orderReference,false);
    setNotice("Milestone funds locked in the Base Sepolia escrow contract.");
    const [nextBalance,nextAllowance]=await Promise.all([
@@ -100,8 +100,8 @@ export default function SettlementHub(){
    const id=orderHash(lookupId);
    await assertActiveWallet(wallet);
    const hash=await walletClient(wallet).writeContract({address:getAddress(escrowAddress),abi:ESCROW_ABI,functionName:action,args:[id]});
-   setActivity(items=>[{hash,action:action.toUpperCase(),orderId:id,state:"pending"},...items].slice(0,10));
-   await publicClient.waitForTransactionReceipt({hash});setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed"}:item));
+   setActivity(items=>[{hash,action:action.toUpperCase(),orderId:id,state:"pending" as const},...items].slice(0,10));
+   await publicClient.waitForTransactionReceipt({hash});setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed" as const}:item));
    await lookup(lookupId,false);setNotice(action==="release"?"Milestone released to the seller on Base Sepolia.":"Open milestone refunded to the buyer on Base Sepolia.");
   }catch(e){setError(e instanceof Error?e.message:"Escrow settlement failed or was rejected.")}finally{setBusy("")}
  };

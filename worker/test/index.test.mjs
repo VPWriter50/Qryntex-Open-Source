@@ -128,3 +128,27 @@ test("admin session endpoint does not reveal an admin session without the UID al
   });
   assert.equal(response.status, 503);
 });
+
+
+test("public feature-control endpoint returns runtime module states without exposing admin mutations", async () => {
+  const rows = [{ key: "business", enabled: 1, mode: "limited", message: "Local-first preview." }, { key: "business.work", enabled: 0, mode: "hidden", message: "Temporarily disabled." }];
+  const response = await worker.fetch(new Request("https://api.example/v1/site/feature-controls", { headers: { origin: "https://vpwriter50.github.io" } }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    DB: { prepare: (sql) => ({ all: async () => ({ results: rows }) }) }
+  });
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.controls[0].enabled, true);
+  assert.equal(data.controls[1].enabled, false);
+  assert.match(response.headers.get("cache-control"), /max-age=30/);
+});
+
+test("feature-control admin route remains closed without owner authentication", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/admin/feature-controls", { headers: { origin: "https://vpwriter50.github.io" } }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    FIREBASE_PROJECT_ID: "qryntex-test-project",
+    DB: { prepare: () => { throw new Error("Database must not be reached before admin authorization."); } }
+  });
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /not configured/);
+});

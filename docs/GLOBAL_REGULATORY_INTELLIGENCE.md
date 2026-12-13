@@ -42,23 +42,49 @@ This is a research seed dataset, not a live legal update feed. Public regulator 
 
 Each profile supplies an initial authority directory, framework/topic checklist and counsel questions. The exact scope may depend on the operator, establishment, user, counterparties, asset, custody/control model, transaction flow, marketing and local nexus.
 
-## Product activity perimeter
+## DeFi-native product activity perimeter
 
-Assess at least these Qryntex activities separately:
+Qryntex is DeFi-native. Regulatory Intelligence must classify the actual protocol primitive, user journey and operator role—not flatten the product into a generic compliance checklist. Assess these separately:
 
-- Market/protocol intelligence and research.
-- Wallet connection and read-only public data.
-- Transaction preparation, signing, routing and execution.
-- Token creation, deployment, offer, distribution and promotion.
-- Crypto exchange, transfer, custody, key control and administration.
-- Stablecoin and fiat payment processing.
-- Escrow and milestone settlement.
-- Credit, lending, yield and treasury.
-- Business, trade, invoice and procurement workflows.
-- KYC/KYB, AML, sanctions and transaction monitoring.
+- DEX interfaces, swaps, AMMs, aggregators and transaction routing.
+- Liquidity pools, LP positions, liquidity incentives and market-making functions.
+- Lending, borrowing, collateral management and money markets.
+- Yield vaults, staking, restaking and reward distribution.
+- Stablecoins, collateral assets, reserves, redemption and depeg mechanisms.
+- Bridges, cross-chain messaging, wrapped assets and transfer routing.
+- Oracles, price feeds, data providers and protocol dependencies.
+- DAO governance, proposals, voting, treasury execution and delegated control.
+- Token issuance, deployment, distribution, incentives and promotion.
+- Wallet connection, signing, simulation, transaction construction and execution.
+- Custody, key control, smart-contract administration and upgrade authority.
+- RWA tokenisation, tokenised funds and on-chain securities exposures.
+- Protocol analytics: TVL, liquidity, fees, volume, risk and evidence provenance.
+- Escrow, settlement and business payment integrations.
+- KYC/KYB, AML, sanctions, travel-rule and monitoring touchpoints.
 - Personal data, analytics, evidence and on-chain references.
 
-Do not infer that a whole product is regulated or unregulated from its label. Map the exact activity and legal entity.
+For each feature, distinguish the protocol, front end, developer, operator, administrator, intermediary, issuer, validator, custodian and user roles. Map the exact asset, transaction flow, fees, discretion, control, territorial nexus and legal entity. A DeFi label, non-custodial design, smart contract or decentralised governance model is not by itself a legal classification or exemption.
+
+
+## India — verified official-source starter records (checked 13 December 2026)
+
+These records are a focused first pass for India. They do not settle whether any Qryntex module is a VDA service, payment system, securities activity or otherwise regulated; that depends on the precise role and flow.
+
+| Source / instrument | Pinpoint and status | Qryntex relevance | Verification |
+|---|---|---|---|
+| Prevention of Money-laundering Act, 2002, read with Department of Revenue notification F. No. P-12011/12/2022-ES Cell-DOR (7 March 2023) | PMLA section 2(1)(sa)(vi) activity notification; official FIU-IND registration circular reproduces five notified activity classes: fiat/VDA exchange, VDA/VDA exchange, VDA transfer, safekeeping/administration or control instruments, and financial services related to an issuer's offer/sale. | Screen swaps/DEX or routing, transfer, custody/key-control, and issuer/token launch or distribution roles. Do not assume protocol analytics or a non-custodial UI automatically meets or avoids the definition. | FIU-IND registration circular dated 4 July 2023; checked against the official PDF. Exact current PMLA text and later amendments still require counsel verification. |
+| FIU-IND, AML/CFT/CPF Guidelines for Reporting Entities Providing Services Related to Virtual Digital Assets (updated 8 January 2026) | Consolidated operational guidance for reporting entities under PMLA, PML Rules and related laws; includes CDD/KYC, ongoing due diligence, transaction monitoring, suspicious transaction reporting and record-keeping. | Relevant only after the operator/activity is classified as a covered reporting entity; use as a control checklist, not as proof that Qryntex is one. | Official FIU-IND PDF and downloads page checked 13 December 2026. |
+| FIU-IND, 3rd revision of Circular for Registration of VDA Service Providers as Reporting Entity (15 September 2025) | Current registration-process source listed by FIU-IND downloads page at time of review. | If covered, registration workflow, principal officer/designated director, ownership and operational details require a separate entity-readiness workstream. | Official FIU-IND downloads page checked 13 December 2026; retrieve and verify complete circular before implementation. |
+| RBI, Master Direction on Regulation of Payment Aggregators (15 September 2025; updated 11 November 2026) | Applies to bank and non-bank entities undertaking payment aggregator business; includes authorisation, merchant due diligence, escrow, governance, security and cross-border PA provisions. | Screen fiat payment collection, merchant settlement, escrow-account or cross-border payment integrations. A smart-contract escrow demo is not automatically a PA, but the real operating flow must be analysed. | RBI official master direction page checked 13 December 2026. |
+
+Official primary sources:
+- FIU-IND, 4 July 2023 VDA service-provider registration circular: https://fiuindia.gov.in/pdfs/downloads/VDASP04072023.pdf
+- FIU-IND downloads index (lists 8 January 2026 AML/CFT/CPF Guidelines and 15 September 2025 third-revision registration circular): https://fiuindia.gov.in/files/downloads/downloads.html
+- FIU-IND, AML/CFT/CPF Guidelines updated 8 January 2026: https://fiuindia.gov.in/pdfs/downloads/VDA08012026.pdf
+- RBI, Master Direction on Regulation of Payment Aggregators (updated 11 November 2026): https://rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?Id=12896
+- RBI press release on the 2025 PA Directions: https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=61218
+
+**Important:** The five PMLA activity classes above are statutory activity categories reproduced in FIU-IND guidance; this is not a conclusion that every DEX, DAO, bridge, interface, analytics provider or Qryntex feature is a VDA service provider. The facts, control, business model, and legal interpretation matter. Record contrary or uncertain views rather than force a yes/no answer.
 
 ## Evidence standard for future records
 

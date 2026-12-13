@@ -656,3 +656,7 @@ html[data-theme="light"] .callout span{color:#334155}
 :root[data-theme="light"] .wallet-top-button{background:#eef4ff;color:#23446e;border-color:#c5d5ed}
 :root[data-theme="light"] .wallet-top-button.connected{background:#eaf8f2;color:#17654e;border-color:#b6dfcf}
 @media(max-width:700px){.wallet-top-button{min-height:34px;padding:0 9px;font-size:9px}.wallet-top-button small{display:none}}
+
+.dashboard-suite-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1050px){.dashboard-suite-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.dashboard-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

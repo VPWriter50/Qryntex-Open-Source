@@ -75,19 +75,36 @@ The app uses state-driven in-app page navigation rather than a pathname-based Re
 - [ ] The CID, source commit and release manifest are recorded.
 - [ ] A previous known-good CID is retained for rollback.
 
-## 6. Important limits
+## 6. Wallet authentication and API-origin release gate
+
+A source inspection of the existing Worker found that `allowedOrigin()` defaults to the exact origins `https://vpwriter50.github.io` and `http://localhost:5173`. The checked-in `worker/wrangler.toml` also lists those origins in `ALLOWED_ORIGINS`. Wallet nonce creation and verification reject unlisted browser origins, and wallet sessions are bound to the exact origin that requested the challenge.
+
+Consequently, an IPFS gateway deployment is **not yet wallet-auth/API-ready**, even though its static assets build correctly. A CID-subdomain gateway may also change origin between releases, depending on the provider's URL mode.
+
+Before public IPFS release:
+- [ ] Choose a gateway URL whose browser origin and update behavior are understood.
+- [ ] Inspect the deployed Worker's effective `ALLOWED_ORIGINS` configuration; the checked-in Wrangler file is not proof of the deployed value.
+- [ ] If required, add only the exact approved stable origin through a separately reviewed Worker change and explicit deployment approval.
+- [ ] Keep exact-origin checks; never use wildcard CORS for wallet-authenticated endpoints.
+- [ ] Test nonce creation, signature verification, session validation, logout, CORS preflight and account/network changes from the final gateway origin.
+- [ ] Confirm wallet provider behavior and origin-specific session separation after each release.
+
+No Worker source, deployed Worker environment, D1 schema or wallet-auth policy is changed by this IPFS build PR. Until this gate is completed, describe IPFS as a static frontend hosting proof, not a fully operational authenticated Qryntex deployment.
+
+## 7. Important limits
 
 IPFS content is immutable: changing the application produces a new CID. A gateway or mutable naming layer is needed for a stable human-facing entry point. IPFS does not guarantee that content remains available forever; persistence depends on pinning or provider availability. A provider's free plan can change or impose rate, storage, bandwidth or account restrictions.
 
 IPFS also does not make Qryntex's Worker, RPC providers, market-data APIs, wallet providers or other external dependencies decentralised. The application must continue to show source outages and rate limits rather than silently inventing data.
 
-## 7. Current status
+## 8. Current status
 
 - [x] Dedicated relative-path IPFS build target added.
 - [x] CI configured to build and retain a temporary IPFS artifact for review.
 - [x] CI run #700 passed, including Worker tests, standard build, IPFS build and artifact upload.
 - [x] CI run #707 passed, including the automated IPFS asset-integrity verifier.
 - [ ] Gateway-path browser QA.
+- [ ] Wallet-auth/API exact-origin release gate completed.
 - [x] Initial official provider terms reviewed; 4EVERLAND trial is time-limited and Standard activation has on-chain identity requirements; Aleph hosting depends on credits.
 - [ ] Confirm provider-specific free allocation and persistence at account signup.
 - [ ] Manual provider trial and CID verification.

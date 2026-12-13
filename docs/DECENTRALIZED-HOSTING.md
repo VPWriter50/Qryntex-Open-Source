@@ -19,59 +19,54 @@ The application uses Vite and React. The standard build keeps the existing GitHu
 
 The GitHub Actions build workflow validates both targets and uploads the IPFS-compatible `dist` directory as a short-lived CI artifact (7 days). A separate manually triggered publication workflow uploads the reviewed `main` build as a directory to Pinata's IPFS pinning API, requests CIDv1, verifies the result through a stable path-style HTTPS gateway, and preserves a release manifest. It cannot run from a feature branch or pull-request build. No provider is configured and no content has been published yet.
 
-## 3. Provider evaluation (checked 13 December 2026)
+## 3. Provider decision — zero-cost-first
 
-### 4EVERLAND — first trial candidate, not yet approved for long-term hosting
+### 4EVERLAND Hosting — primary Web3 frontend host (approved for isolated trial)
 
-Official hosting documentation supports GitHub-connected deployment, IPFS pinning, a gateway URL and immutable content hashes. Its public pricing page currently advertises free monthly resources (250 build minutes, 100 GB bandwidth and a variable 6–25 GB IPFS-storage range). The detailed account documentation is more restrictive: a 7-day Trial includes 1 GB IPFS storage and 1 GB bandwidth; the Standard tier requires on-chain identity registration and account activation. The documentation and marketing page do not present identical quota detail, so the exact account-specific allowance must be checked in the dashboard before use.
+4EVERLAND Hosting is the preferred frontend-hosting candidate because it provides GitHub-connected static-site builds, IPFS deployment, immutable CIDs and Hosting-assigned HTTPS domains. The app's dedicated `npm run build:ipfs` target already emits relative asset paths, so the same build can be tested without changing the application or its API.
 
-**Zero-cost rule:** the 7-day trial may be evaluated only if signup requires no payment method or paid transaction. Do not activate Standard, complete on-chain identity registration, stake, top up, or enable pay-as-you-go until all steps and any network fees are known and separately approved. Set spend/overage protections if offered. Treat the trial as a temporary proof-of-hosting, not a durable free production commitment.
+**Only the no-payment Trial tier is permitted for the first proof-of-hosting.** The current official documentation describes the Trial as free for 7 days, with 1 GB IPFS storage, 50 build minutes and 1 GB bandwidth. It also says Hosting is enabled on Trial and that deployments receive free `*.4everland.app` domains. Trial availability expires automatically. The Standard tier may advertise monthly free resources, but activation requires on-chain identity registration; it is therefore excluded from this strictly $0/₹0 build unless activation can be completed without gas or other cost and is separately approved. Do not activate Standard, connect a wallet for registration, sign a transaction, stake, top up, enable pay-as-you-go or incur an overage.
 
-**Gateway compatibility warning:** 4EVERLAND's documentation says its shared public gateway at `ipfs.4everland.io` currently does not support HTML content, so do not use that URL as the Qryntex website entry point. Its Hosting product documentation says deployments receive two free domains (`name.4everland.app` and `name-4everlandorg.4everland.app`) and can also be accessed through IPFS gateway + CID. A dedicated gateway can use a stable provider subdomain with a path-style CID URL. For Qryntex, prefer a stable Hosting-assigned or dedicated-gateway origin only after confirming it remains unchanged across redeployments; that exact origin can then be considered for the Worker's allowlist.
+**Deployment rule:** first deploy only a reviewed feature-branch build to an isolated 4EVERLAND test project. Do not connect the production `main` branch or enable automatic production deployment. Check the account dashboard's actual free quota before starting; stop if a payment method, paid credit, wallet transaction or charge authorization is requested. The 7-day Trial is a temporary compatibility test, not a claim of permanent free hosting.
 
-Official references:
-- [4EVERLAND hosting](https://www.4everland.org/hosting/)
-- [4EVERLAND pricing](https://www.4everland.org/price/)
-- [Detailed pricing model](https://docs.4everland.org/get-started/billing-and-pricing/pricing-model)
-- [4EVERLAND site deployment and assigned domains](https://docs.4everland.org/hositng/guides/site-deployment)
-- [4EVERLAND gateway URL formats and HTML limitation](https://docs.4everland.org/gateways)
-- [4EVERLAND dedicated gateways](https://docs.4everland.org/gateways/dedicated-gateways)
-- [Registration and account-tier details](https://docs.4everland.org/get-started/quick-start-guide/registration)
-
-### Aleph Cloud — secondary evaluation only
-
-Aleph Cloud supports React static sites and IPFS delivery, but its detailed hosting documentation describes credit consumption and automatic garbage collection when credits run out. Its marketing page mentions a free tier, while the operational documentation makes clear that continued hosting depends on available credits. Do not assume indefinite zero-cost persistence without checking the console's exact free allocation and resource estimate.
-
-References: [Aleph Cloud web hosting](https://aleph.cloud/web-hosting/) and [hosting documentation](https://docs.aleph.cloud/devhub/deploying-and-hosting/web-hosting/).
-
-### Pinata — preferred zero-cost initial pinning provider
-
-Pinata's official pricing page currently lists a $0 Free plan with 1 GB storage, 10 GB monthly bandwidth and one gateway. Its comparison table also lists 500 files and 10,000 monthly requests for the Free tier. This is sufficient for an initial static Qryntex testnet frontend if the built directory stays within quota. Quotas and terms can change; confirm the account dashboard before each release.
-
-The publication workflow uses Pinata's official IPFS folder-upload endpoint (`POST https://api.pinata.cloud/pinning/pinFileToIPFS`) with a bearer JWT, multiple multipart file entries preserving relative paths, a CIDv1 option and release metadata. The API returns the directory CID. The workflow checks the configured dedicated HTTPS gateway for the Qryntex application shell. The API key should be narrowly scoped to `pinFileToIPFS` only.
-
-**Gateway requirement:** create one dedicated gateway under the free plan and set `IPFS_GATEWAY_URL` to its stable HTTPS origin only (scheme + host, no path, query or credentials). Do not use a CID-subdomain URL for browser API/wallet sessions because the origin changes with each CID. The gateway must serve public HTML and static assets.
-
-**Zero-cost rule:** no paid plan, payment method, overage, gateway upgrade or additional storage is authorized. If the free quota is exceeded, the publication workflow should fail and the previous CID should remain the known-good release.
+**Important gateway distinction:** 4EVERLAND's shared public IPFS gateway documentation says it does not currently serve HTML. Therefore the Qryntex website must be tested through the Hosting-assigned `*.4everland.app` domain, not assumed to work through `ipfs.4everland.io`. Record the CID and separately test the assigned domain, asset loading, refresh, in-app navigation, API calls and wallet behavior. Do not add a 4EVERLAND origin to the Worker's allowlist until the exact stable origin has been approved in a separate reviewed change.
 
 Official references:
-- [Pinata Free plan and quotas](https://pinata.cloud/pricing)
-- [Pinata IPFS folder/file upload API](https://github.com/PinataCloud/docs/blob/main/pinata-api-ipfs.yaml)
-- [Pinata API authentication and upload examples](https://github.com/PinataCloud/pinata/blob/main/ai-instructions)
+- [4EVERLAND Hosting](https://www.4everland.org/hosting/)
+- [Hosting deployment and assigned domains](https://docs.4everland.org/hositng/guides/site-deployment)
+- [Trial and Standard registration requirements](https://docs.4everland.org/get-started/quick-start-guide/registration)
+- [Detailed free resource limits and overage pricing](https://docs.4everland.org/get-started/billing-and-pricing/pricing-model)
+- [Public IPFS gateway HTML limitation](https://docs.4everland.org/gateways)
 
-**Provider decision reaffirmed (13 December 2026):** Pinata remains the selected first provider for the zero-cost testnet pilot because the repository already contains a tested, manually gated Pinata folder publisher and release workflow. 4EVERLAND remains a trial/evaluation candidate, not the selected provider; do not switch the workflow until a dedicated HTML-capable hosting origin, stable origin behaviour, account quotas and any activation/on-chain costs have been verified. No provider account is connected, no API key is configured and no content has been published yet.
+### Pinata — optional secondary IPFS pinning / recovery layer
 
-## 4. Release and publication model
+Pinata is no longer the primary frontend-hosting decision. Retain the existing Pinata folder publisher as dormant, manually gated infrastructure that may be used later as an optional second pin/recovery copy if its account's $0 quota is sufficient. Its official pricing page currently lists a Free plan with 1 GB storage, 10 GB monthly bandwidth and one gateway; verify current account quotas before any use.
 
-1. GitHub CI tests the application and creates the IPFS-compatible build artifact.
-2. Review and merge the dependency stack; the publisher accepts only the reviewed `main` branch.
-3. Configure the protected GitHub Actions environment `qryntex-ipfs` with the `PINATA_JWT` secret (API key scoped only to `pinFileToIPFS`). Set the repository-level Actions variable `IPFS_GATEWAY_URL` to the stable dedicated Pinata HTTPS gateway origin and `QRYNTEX_API_URL` to the existing Worker base URL.
-4. A release owner manually starts **Publish Qryntex 2.0 to IPFS** and explicitly selects `publish_confirmed=yes`.
-5. The workflow records the immutable CID, source commit, build timestamp, Pinata provider, gateway URL, gateway check, file count and reported pin size in a 90-day release-manifest artifact.
-6. Verify wallet, API and Base Sepolia interactions from the selected gateway origin. The guarded Worker deployment workflow derives and validates the exact stable origin from `IPFS_GATEWAY_URL`, then injects it alongside the GitHub Pages preview origin. No wildcard CORS is used.
-7. Keep the previous known-good CID available for rollback. Mutable naming/IPNS remains out of scope until a free, recoverable update mechanism is verified.
+No Pinata account, gateway, API token or secret is required for the 4EVERLAND Hosting trial. Do not configure `PINATA_JWT`, publish to Pinata or enable the publication workflow as part of this build. If a secondary pin is ever approved, it must be an explicit separate operation with a reviewed CID and no paid upgrade or overage.
 
-No provider credentials, API tokens, wallet secrets or private keys belong in the repository, frontend bundle, public CI logs or chat. `PINATA_JWT` is stored only as a protected GitHub Actions environment secret. No provider account, API key or gateway is configured by this code change.
+Official reference: [Pinata pricing](https://pinata.cloud/pricing).
+
+### Zero-cost enforcement
+
+- No paid plan, paid credits, payment method, top-up, on-chain activation, gas fee, pay-as-you-go resource, or overage.
+- Use only resources visibly included in the free Trial allowance; stop before quota exhaustion.
+- Never switch or delete the existing Cloudflare Pages deployment, existing Worker/API or current production hosting.
+- Never publish a public release, merge the draft PR, deploy a contract, migrate D1, or alter production CORS as part of a hosting compatibility test.
+- Keep the existing Pinata publisher code and credentials (if any) untouched; the test does not require secrets.
+
+## 4. Isolated hosting trial and release model
+
+1. GitHub CI builds and verifies both the normal app and the IPFS-compatible static artifact from the feature branch.
+2. Review the artifact and confirm its size is within the 4EVERLAND Trial's displayed free quota before deploying.
+3. The owner may authorize a separate 4EVERLAND test project using GitHub OAuth. Select only `feat/qryntex-premium-home-and-navigation`; do not connect `main). Use the repository's IPFS build command `npm run build:ipfs` and output directory `dist`.
+4. Keep deployment manual. Do not enable auto-deploy for production, add secrets, or configure API credentials. If the dashboard requires payment, a paid credit, on-chain identity registration or a wallet transaction, stop without proceeding.
+5. Record the deployment CID and the assigned Hosting domain. Test the assigned domain, not the generic public IPFS gateway, for HTML.
+6. Verify root page, all JS/CSS/images/fonts, browser refresh, in-app navigation, responsive layout, Worker API connectivity, and absence of browser-console errors. Test wallet connection only as a non-signing compatibility check; do not sign or transact.
+7. Confirm that no 4EVERLAND quota has exceeded the Trial allocation. Capture the dashboard's remaining build minutes, storage and bandwidth.
+8. Keep the deployment isolated and temporary. Do not change Worker `ALLOWED_ORIGINS`, publish a production CID, or replace the existing website.
+9. Pinata may be evaluated later as an optional secondary copy, only after separate explicit approval and free-quota verification.
+
+The existing Pinata publication workflow remains disabled unless a release owner manually starts it on `main` with `publish_confirmed=yes`; it is not part of this trial. The 4EVERLAND trial does not need the Pinata secret or gateway variable.
 
 ## 5. Build inspection and IPFS-specific acceptance checks
 
@@ -127,4 +122,4 @@ IPFS also does not make Qryntex's Worker, RPC providers, market-data APIs, walle
 - [ ] Public IPFS publication.
 - [ ] Base Sepolia contract deployment and end-to-end QA remain separate, manual steps.
 
-No IPFS content has been published, no provider account has been connected, no contract has been deployed and no public testnet launch is claimed by this document.
+No 4EVERLAND or Pinata account has been connected by this build update, no IPFS content has been published, no contract has been deployed and no public testnet launch is claimed by this document.

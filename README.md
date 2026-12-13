@@ -16,7 +16,7 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 - [Business Model](docs/COMMERCIAL-ENGINE.md)
 - [30-module roadmap](docs/ECOSYSTEM_MODULES_ROADMAP.md)
 - [Platform Overview](docs/PLATFORM_OVERVIEW.md)
-- [Admin Console Activation Runbook](docs/ADMIN_COMPANY_CONSOLE.md)
+- [Admin Console Activation Runbook](docs/ADMIN_COMPANY_CONSOLE.md)\n- [Admin Feature Control Matrix](docs/ADMIN_FEATURE_CONTROL_MATRIX.md)
 - [FAQ](docs/FAQ.md)
 - [Privacy Policy](docs/PRIVACY_POLICY.md)
 - [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)

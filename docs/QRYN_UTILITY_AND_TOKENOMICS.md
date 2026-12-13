@@ -13,7 +13,7 @@
 - Mainnet token: not deployed, not authorized and not specified
 - Confirmed contract address / circulating supply / holders / market / liquidity / price: none recorded in this release
 
-The ERC-20 test contract and Base Sepolia-only deployment guard are present in the repository. This is code-level readiness only; it is not evidence of a deployed contract. Deployment, source verification, role testing and receipt reconciliation must be completed before Qryntex describes QRYN as live on Base Sepolia.
+The ERC-20 test contract, Base Sepolia-only deployment guard, encrypted-keystore deployment scripts and read-only verification script are present in the repository. This is code-level readiness only; it is not evidence of a deployed contract. No contract deployment transaction has been sent by this release. Deployment, source verification, role testing and receipt reconciliation must be completed before Qryntex describes QRYN as live on Base Sepolia.
 
 ## Product and business model
 
@@ -26,6 +26,8 @@ Qryntex is building the intelligence and workflow layer for Web3, with Base-firs
 - Project, fundraising, RWA and opportunity discovery.
 - Canonical entity, evidence and provenance graph foundations.
 - Base Sepolia wallet connection, faucet directory, user-confirmed test ETH transfers, ERC-20 test-token operations, read-only contract calls, event/block/transaction inspection and execution receipt UI.
+- Wallet-first sign-in implementation using Base Sepolia EIP-191 message verification, one-time nonces and revocable D1-backed sessions (Worker/D1 activation still pending).
+- A read-only QRYN contract verification script for Base Sepolia bytecode, metadata, cap, supply and owner checks; deployment scripts use a local encrypted Foundry keystore rather than raw private-key environment variables.
 
 Potential business revenue lines, none currently claimed as active or generating revenue:
 

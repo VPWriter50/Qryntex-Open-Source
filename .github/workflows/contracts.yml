@@ -27,3 +27,5 @@ jobs:
         uses: foundry-rs/foundry-toolchain@v1
       - name: Run contract tests
         run: forge build && forge test -vvv
+      - name: Validate read-only deployment verifier syntax
+        run: bash -n contracts/script/verify-base-sepolia.sh

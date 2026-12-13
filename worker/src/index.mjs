@@ -1,4 +1,5 @@
 import { verifyFirebaseIdToken } from "./firebaseAuth.mjs";
+import { buildWalletLoginMessage, isWalletAddress, randomHex, recoverWalletSigner, sha256Hex, WALLET_LOGIN_CHAIN_ID, WALLET_NONCE_TTL_MS, WALLET_SESSION_TTL_MS } from "./walletAuth.mjs";
 const MAX_BODY_BYTES = 1_000_000;
 const LIMITS = { entities: 1_000, evidence: 250, claims: 2_500, relationships: 3_000 };
 
@@ -189,6 +190,72 @@ async function captureAndStore(env) {
 
 
 const ADMIN_CATEGORIES = new Set(["projects","fundraising","vcs","articles","airdrops","unlocks","grants","events","sources"]);
+
+const walletOrigin = request => request.headers.get("origin") || "";
+function walletBearer(request) {
+  const value = request.headers.get("authorization") || "";
+  return value.startsWith("Bearer ") ? value.slice(7).trim() : "";
+}
+async function walletSession(request, env) {
+  if (!env.DB) return { error:"Wallet authentication storage is unavailable.", status:503 };
+  const origin=walletOrigin(request),token=walletBearer(request);
+  if (!origin || !allowedOrigin(origin,env.ALLOWED_ORIGINS)) return { error:"The request origin is not allowed.", status:403 };
+  if (!/^[a-f0-9]{64}$/i.test(token)) return { error:"A valid wallet session is required.", status:401 };
+  const tokenHash=await sha256Hex(token),now=new Date().toISOString();
+  const session=await env.DB.prepare("SELECT id,wallet_address,origin,chain_id,expires_at FROM wallet_auth_sessions WHERE token_hash=? AND revoked_at IS NULL AND expires_at>? LIMIT 1").bind(tokenHash,now).first();
+  if (!session || session.origin!==origin || session.chain_id!==WALLET_LOGIN_CHAIN_ID) return { error:"Wallet session is invalid, expired or bound to another origin.", status:401 };
+  await env.DB.prepare("UPDATE wallet_auth_sessions SET last_seen_at=? WHERE id=? AND revoked_at IS NULL").bind(now,session.id).run();
+  return { session };
+}
+async function createWalletNonce(request, env, cors) {
+  if (!env.DB) return json({error:"Wallet authentication storage is not provisioned. Apply D1 migration 0004 first."},503,cors);
+  const origin=walletOrigin(request);
+  if (!origin || !allowedOrigin(origin,env.ALLOWED_ORIGINS)) return json({error:"A configured browser origin is required."},403,cors);
+  let input; try { input=await readJsonBody(request,4_000); } catch(error) { return json({error:error.message},400,cors); }
+  const address=String(input?.address||"");
+  if (!isWalletAddress(address)) return json({error:"Enter a valid EVM wallet address."},400,cors);
+  if (Number(input?.chainId)!==WALLET_LOGIN_CHAIN_ID) return json({error:"Wallet login is currently restricted to Base Sepolia (84532)."},400,cors);
+  const normalized=address.toLowerCase(),now=new Date(),issuedAt=now.toISOString(),expiresAt=new Date(now.getTime()+WALLET_NONCE_TTL_MS).toISOString();
+  const cutoff=new Date(now.getTime()-15*60*1000).toISOString();
+  const recent=await env.DB.prepare("SELECT COUNT(*) AS total FROM wallet_auth_nonces WHERE wallet_address=? AND created_at>?").bind(normalized,cutoff).first();
+  if (Number(recent?.total||0)>=8) return json({error:"Too many sign-in challenges for this wallet. Wait 15 minutes and try again."},429,cors);
+  const nonce=randomHex(32),nonceHash=await sha256Hex(nonce),id=crypto.randomUUID();
+  const message=buildWalletLoginMessage({address,origin,nonce,issuedAt,expiresAt});
+  await env.DB.prepare("INSERT INTO wallet_auth_nonces (id,wallet_address,nonce_hash,message_text,origin,chain_id,issued_at,expires_at,created_at) VALUES (?,?,?,?,?,?,?,?,?)")
+    .bind(id,normalized,nonceHash,message,origin,WALLET_LOGIN_CHAIN_ID,issuedAt,expiresAt,issuedAt).run();
+  await env.DB.prepare("DELETE FROM wallet_auth_nonces WHERE expires_at<? OR created_at<?").bind(issuedAt,cutoff).run();
+  await env.DB.prepare("DELETE FROM wallet_auth_sessions WHERE expires_at<? OR revoked_at IS NOT NULL").bind(issuedAt).run();
+  return json({challengeId:id,message,expiresAt,chainId:WALLET_LOGIN_CHAIN_ID},200,{...cors,"cache-control":"no-store"});
+}
+async function verifyWalletNonce(request, env, cors) {
+  if (!env.DB) return json({error:"Wallet authentication storage is not provisioned. Apply D1 migration 0004 first."},503,cors);
+  const origin=walletOrigin(request);
+  if (!origin || !allowedOrigin(origin,env.ALLOWED_ORIGINS)) return json({error:"A configured browser origin is required."},403,cors);
+  let input; try { input=await readJsonBody(request,6_000); } catch(error) { return json({error:error.message},400,cors); }
+  const challengeId=String(input?.challengeId||""),address=String(input?.address||""),signature=String(input?.signature||"");
+  if (!/^[a-f0-9-]{36}$/i.test(challengeId) || !isWalletAddress(address)) return json({error:"The wallet challenge or address is invalid."},400,cors);
+  const now=new Date().toISOString(),normalized=address.toLowerCase();
+  const challenge=await env.DB.prepare("SELECT * FROM wallet_auth_nonces WHERE id=? AND wallet_address=? AND origin=? AND chain_id=? AND consumed_at IS NULL AND expires_at>? LIMIT 1")
+    .bind(challengeId,normalized,origin,WALLET_LOGIN_CHAIN_ID,now).first();
+  if (!challenge) return json({error:"This sign-in challenge is invalid, expired, already used or bound to another wallet/origin."},401,cors);
+  const nonceMatch=challenge.message_text.match(/(?:^|\n)Nonce: ([a-f0-9]{64})(?:\n|$)/i);
+  if (!nonceMatch || await sha256Hex(nonceMatch[1])!==challenge.nonce_hash) return json({error:"The stored sign-in challenge failed its integrity check."},401,cors);
+  const attempt=await env.DB.prepare("UPDATE wallet_auth_nonces SET attempts=attempts+1 WHERE id=? AND consumed_at IS NULL AND expires_at>? AND attempts<5 RETURNING attempts").bind(challengeId,now).first();
+  if (!attempt) return json({error:"This sign-in challenge has reached its verification limit or expired. Request a new challenge."},429,cors);
+  let recovered;
+  try { recovered=await recoverWalletSigner(challenge.message_text,signature); }
+  catch { return json({error:"Wallet signature verification failed. Sign the exact Qryntex login message."},401,cors); }
+  if (recovered!==normalized) return json({error:"The signature does not match the challenged wallet address."},401,cors);
+  const consumed=await env.DB.prepare("UPDATE wallet_auth_nonces SET consumed_at=? WHERE id=? AND consumed_at IS NULL AND expires_at>? RETURNING id")
+    .bind(now,challengeId,now).first();
+  if (!consumed) return json({error:"This sign-in challenge was already consumed or expired. Request a new one."},409,cors);
+  const accessToken=randomHex(32),tokenHash=await sha256Hex(accessToken),sessionId=crypto.randomUUID();
+  const expiresAt=new Date(Date.now()+WALLET_SESSION_TTL_MS).toISOString();
+  await env.DB.prepare("INSERT INTO wallet_auth_sessions (id,wallet_address,token_hash,origin,chain_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?,?,?,?)")
+    .bind(sessionId,normalized,tokenHash,origin,WALLET_LOGIN_CHAIN_ID,now,expiresAt,now).run();
+  return json({authenticated:true,accessToken,tokenType:"Bearer",expiresAt,user:{address:normalized,chainId:WALLET_LOGIN_CHAIN_ID}},200,{...cors,"cache-control":"no-store"});
+}
+
 const DEFAULT_SITE_SETTINGS = { companyName:"Qryntex", tagline:"Multi-Chain Crypto Intelligence", email:"qryntexbusiness@gmail.com", x:"https://x.com/QryntexHQ", linkedin:"https://www.linkedin.com/company/qryntex", telegram:"https://t.me/qryntex", website:"https://vpwriter50.github.io/Qryntex-Open-Source/" };
 function parseJson(value, fallback = {}) { try { return value == null ? fallback : JSON.parse(value); } catch { return fallback; } }
 function slugValue(value) { return String(value || "").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80); }
@@ -239,6 +306,20 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
     try {
+      if (url.pathname==="/v1/auth/nonce" && request.method==="POST") return await createWalletNonce(request,env,cors);
+      if (url.pathname==="/v1/auth/verify" && request.method==="POST") return await verifyWalletNonce(request,env,cors);
+      if (url.pathname==="/v1/auth/me" && request.method==="GET") {
+        const auth=await walletSession(request,env);
+        if(auth.error) return json({error:auth.error},auth.status,{...cors,"cache-control":"no-store"});
+        return json({authenticated:true,user:{address:auth.session.wallet_address,chainId:auth.session.chain_id},expiresAt:auth.session.expires_at},200,{...cors,"cache-control":"no-store"});
+      }
+      if (url.pathname==="/v1/auth/logout" && request.method==="POST") {
+        const auth=await walletSession(request,env);
+        if(auth.error) return json({error:auth.error},auth.status,{...cors,"cache-control":"no-store"});
+        const now=new Date().toISOString();
+        await env.DB.prepare("UPDATE wallet_auth_sessions SET revoked_at=? WHERE id=? AND revoked_at IS NULL").bind(now,auth.session.id).run();
+        return json({loggedOut:true},200,{...cors,"cache-control":"no-store"});
+      }
       if (request.method === "GET" && url.pathname === "/v1/me") {
         if (!env.FIREBASE_PROJECT_ID || env.FIREBASE_PROJECT_ID.startsWith("REPLACE_")) return json({ error: "Email identity verification is not configured." }, 503, cors);
         const authorization = request.headers.get("authorization") || "";

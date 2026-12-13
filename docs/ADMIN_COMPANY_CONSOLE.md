@@ -8,7 +8,10 @@
 The owner-only console is designed to manage:
 - Research/content records across projects, fundraising, investors, articles, airdrops, unlocks, grants, events and sources.
 - Public submissions and editorial review.
-- Company name, tagline, contact email and public channels.
+- Public project identity: name, tagline, detailed description, operating/legal-status notice, contact email and public channels. The profile must not imply an unverified incorporated legal entity.
+- Per-module availability and operating modes: normal, limited, maintenance or hidden.
+- Business Infrastructure parent and individual Work, Trade, Payments, Treasury, Trust & Identity and Credit Lab controls.
+- User-facing operational notices, infrastructure/release status and server-recorded audit events.
 - Infrastructure/release status.
 - Server-recorded administrative audit events.
 
@@ -19,7 +22,7 @@ It is not a public user account, wallet dashboard, treasury or transaction conso
 The login interface is deliberately disabled when the frontend has no API base URL. In the current repository state:
 - Worker routes and authentication code exist.
 - The owner wallet is configured in `ADMIN_WALLET_ADDRESSES` in `worker/wrangler.toml`.
-- The D1 database ID is still a placeholder.
+- The D1 database ID is still a placeholder. The guarded deployment workflow is available, but it will refuse to run unless the owner supplies the database ID and Cloudflare credentials.
 - A dedicated Qryntex Worker/D1 has not been provisioned and deployed.
 - Remote D1 migrations, including `0004_wallet_authentication.sql` and `0005_feature_controls.sql`, have not been applied.
 - The GitHub Actions repository variable `QRYNTEX_API_URL` has not been configured to point to a deployed Worker.
@@ -40,20 +43,21 @@ This must be completed by the repository/cloud account owner using their own aut
    npx wrangler@latest d1 create qryntex-intelligence
    ```
    Copy the returned database ID into `database_id` in `worker/wrangler.toml`. Do not reuse NEXORA or any other project's database.
-4. Apply all migrations to the dedicated remote database:
+4. Add the dedicated database ID as the GitHub Actions repository variable `QRYNTEX_D1_DATABASE_ID`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub Actions repository secrets. The token should have only the account permissions needed for Worker deployment and D1 migrations. Never paste these values into chat or source code.
+5. Apply all migrations to the dedicated remote database:
    ```sh
    npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
    ```
    Confirm migrations 0001 through 0005 are applied successfully. Do not skip or reorder them.
-5. Deploy the Worker:
+6. Deploy the Worker:
    ```sh
    npx wrangler@latest deploy
    ```
-6. Test the deployed Worker health endpoint and confirm D1 connectivity before exposing it to the frontend.
-7. In GitHub repository Settings → Secrets and variables → Actions → Variables, create/update the repository variable `QRYNTEX_API_URL` with the deployed Worker base URL (for example, `https://qryntex-intelligence-api.<your-subdomain>.workers.dev`). This URL is public configuration, not a secret.
-8. Re-run the Pages deployment workflow so `VITE_QRYNTEX_API_URL` is included in the frontend build.
-9. Open the Admin Console, connect the allowlisted owner wallet on Base Sepolia (84532), inspect the domain and message, and sign the one-time authentication message. This is a message signature, not a transaction.
-10. Confirm `/v1/admin/me` authorizes the owner and that content, project identity, feature controls, submissions and audit operations persist. Test that disabled modules disappear from navigation, Business sub-workspaces respond to their individual controls, and Home remains available. Test logout and session revocation.
+7. Test the deployed Worker health endpoint and confirm D1 connectivity before exposing it to the frontend.
+8. In GitHub repository Settings → Secrets and variables → Actions → Variables, create/update the repository variable `QRYNTEX_API_URL` with the deployed Worker base URL (for example, `https://qryntex-intelligence-api.<your-subdomain>.workers.dev`). This URL is public configuration, not a secret.
+9. Re-run the Pages deployment workflow so `VITE_QRYNTEX_API_URL` is included in the frontend build.
+10. Open the Admin Console, connect the allowlisted owner wallet on Base Sepolia (84532), inspect the domain and message, and sign the one-time authentication message. This is a message signature, not a transaction.
+11. Confirm `/v1/admin/me` authorizes the owner and that content, project identity, feature controls, submissions and audit operations persist. Test that disabled modules disappear from navigation, Business sub-workspaces respond to their individual controls, and Home remains available. Test logout and session revocation.
 
 ## Feature and business control plane
 

@@ -189,6 +189,12 @@ test("manual Worker deployment requires both explicit deploy and verified-backup
   const workflow = await readFile(new URL("../../.github/workflows/worker-deploy.yml", import.meta.url), "utf8");
   assert.match(workflow, /inputs\.confirm_deploy == 'yes' && inputs\.backup_confirmed == 'yes'/);
   assert.match(workflow, /backup_confirmed:/);
+  assert.match(workflow, /d1 list --json/);
+  assert.match(workflow, /d1 migrations list qryntex-intelligence --remote/);
+  assert.match(workflow, /d1 export qryntex-intelligence --remote/);
+  assert.match(workflow, /openssl enc -aes-256-cbc -pbkdf2/);
+  assert.match(workflow, /upload-artifact@v4/);
+  assert.match(workflow, /ALLOWED_ORIGINS/);
   assert.match(workflow, /d1 migrations apply qryntex-intelligence --remote/);
   assert.match(workflow, /wrangler@latest deploy/);
 });

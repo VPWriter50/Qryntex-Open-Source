@@ -902,3 +902,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .chain-tvl-legend-item strong{font:600 10px "JetBrains Mono",monospace;color:#e8eefb}
 .chain-tvl-legend-item small{grid-column:2/4;color:#7486a2;font:9px "DM Mono",monospace}
 @media(max-width:640px){.chain-tvl-legend{grid-template-columns:1fr}.chain-tvl-panel .panel-head{align-items:flex-start;flex-direction:column}}
+
+/* Pilot-preserved seven-day market trend sparklines */
+.market-sparkline{display:block;overflow:visible}
+.market-sparkline.rising{color:#42c99a}
+.market-sparkline.falling{color:#f07886}
+.market-sparkline-empty{color:#70829e;font:10px "DM Mono",monospace}

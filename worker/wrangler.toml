@@ -14,7 +14,7 @@ compatibility_date = "2026-12-12"
 # Do not commit secrets or real account/database credentials here.
 
 [vars]
-ALLOWED_ORIGINS = "https://vpwriter50.github.io,https://ipfs.io,http://localhost:5173"
+ALLOWED_ORIGINS = "https://vpwriter50.github.io,http://localhost:5173"
 # Firebase project ID is public configuration, not a secret.
 FIREBASE_PROJECT_ID = "qryntex-767a7"
 # Owner wallet allowlist. This is a public address, not a signing secret.

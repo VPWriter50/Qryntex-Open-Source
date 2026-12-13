@@ -676,3 +676,28 @@ html[data-theme="light"] .callout span{color:#334155}
 :root[data-theme="light"] .uniswap-position-controls input,:root[data-theme="light"] .uniswap-position-controls select{background:#fff;color:#17243a;border-color:#d1dbea}
 :root[data-theme="light"] .uniswap-position-result{background:#f7f9fc;border-color:#dbe3ef}
 @media(max-width:760px){.uniswap-position-controls{grid-template-columns:1fr}.uniswap-position-controls button{width:100%;justify-content:center}}
+
+/* Base Sepolia Uniswap V3 swap cockpit */
+.uniswap-swap-cockpit{border-color:#3d5f89;margin:0 0 18px}
+.uniswap-swap-form{display:grid;gap:13px;margin:16px 0}
+.uniswap-swap-form>label{display:grid;gap:6px;color:#9aabc4;font-size:10px;font-weight:700}
+.uniswap-swap-form input,.uniswap-swap-form select{width:100%;min-width:0;padding:11px 12px;border:1px solid #2b405d;border-radius:7px;background:#0a1423;color:#eaf0fb;font-size:11px}
+.uniswap-swap-form input{font-family:"DM Mono",monospace}
+.uniswap-swap-form label small{font-size:9px;color:#8195b1;font-weight:400}
+.uniswap-swap-direction{display:grid;place-items:center;width:30px;height:30px;margin:-5px auto;border:1px solid #2d496c;border-radius:50%;background:#142a47;color:#91b8f5}
+.uniswap-swap-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.uniswap-swap-row label{display:grid;gap:6px;color:#9aabc4;font-size:10px;font-weight:700}
+.uniswap-swap-form>.refresh-button{justify-self:start}
+.uniswap-swap-quote{margin-top:14px;padding:14px;border:1px solid #2d496c;border-radius:9px;background:#0b1728}
+.uniswap-swap-quote .detail-list{margin-top:12px}
+.uniswap-swap-quote .detail-list>div{gap:16px}
+.uniswap-swap-quote .detail-list b{overflow-wrap:anywhere;text-align:right}
+.uniswap-swap-quote .guide-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.uniswap-swap-quote .guide-actions button{display:flex;align-items:center;gap:7px}
+.uniswap-swap-quote .guide-actions a{margin-left:auto}
+:root[data-theme="light"] .uniswap-swap-cockpit{border-color:#cbd9ec}
+:root[data-theme="light"] .uniswap-swap-form>label,:root[data-theme="light"] .uniswap-swap-row label{color:#52647d}
+:root[data-theme="light"] .uniswap-swap-form input,:root[data-theme="light"] .uniswap-swap-form select{background:#fff;color:#17243a;border-color:#d1dbea}
+:root[data-theme="light"] .uniswap-swap-form label small{color:#667992}
+:root[data-theme="light"] .uniswap-swap-quote{background:#f7f9fc;border-color:#dbe3ef}
+@media(max-width:760px){.uniswap-swap-row{grid-template-columns:1fr}.uniswap-swap-form>.refresh-button{width:100%;justify-content:center}.uniswap-swap-quote .guide-actions{flex-direction:column;align-items:stretch}.uniswap-swap-quote .guide-actions button{justify-content:center}.uniswap-swap-quote .guide-actions a{margin-left:0}}

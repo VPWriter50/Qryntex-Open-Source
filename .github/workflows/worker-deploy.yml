@@ -12,7 +12,7 @@ on:
           - "yes"
         default: "no"
       backup_confirmed:
-        description: "Confirm that an export of the existing Qryntex D1 database has been created and verified"
+        description: "Confirm the existing Qryntex D1 has been identified and an off-platform recovery copy is retained"
         required: true
         type: choice
         options:
@@ -55,23 +55,40 @@ jobs:
       - name: Build frontend before Worker release
         run: npm run build
 
-      - name: Validate Cloudflare configuration and inject D1 ID
+      - name: Validate existing Qryntex D1 identity and inject exact IPFS gateway origin
         working-directory: worker
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           QRYNTEX_D1_DATABASE_ID: ${{ vars.QRYNTEX_D1_DATABASE_ID }}
+          IPFS_GATEWAY_URL: ${{ vars.IPFS_GATEWAY_URL }}
         run: |
           set -euo pipefail
           : "${CLOUDFLARE_ACCOUNT_ID:?Missing GitHub Actions secret CLOUDFLARE_ACCOUNT_ID}"
+          : "${CLOUDFLARE_API_TOKEN:?Missing GitHub Actions secret CLOUDFLARE_API_TOKEN}"
           : "${QRYNTEX_D1_DATABASE_ID:?Missing GitHub Actions variable QRYNTEX_D1_DATABASE_ID}"
+          : "${IPFS_GATEWAY_URL:?Missing GitHub Actions variable IPFS_GATEWAY_URL}"
           if ! [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]; then
             echo "CLOUDFLARE_ACCOUNT_ID must be a 32-character hexadecimal Cloudflare account ID."
             exit 1
           fi
           if ! [[ "$QRYNTEX_D1_DATABASE_ID" =~ ^[a-fA-F0-9-]{36}$ ]]; then
-            echo "QRYNTEX_D1_DATABASE_ID must be the UUID returned for the dedicated Qryntex D1 database."
+            echo "QRYNTEX_D1_DATABASE_ID must be the UUID of the existing Qryntex D1 database."
             exit 1
           fi
+          GATEWAY_ORIGIN="$(node -e 'const u = new URL(process.argv[1]); if (u.protocol !== "https:" || u.username || u.password || u.pathname !== "/" || u.search || u.hash) process.exit(1); process.stdout.write(u.origin);' "$IPFS_GATEWAY_URL")"
+          npx wrangler@latest d1 list --json > /tmp/qryntex-d1-list.json
+          node -e '
+            const fs = require("node:fs");
+            const parsed = JSON.parse(fs.readFileSync("/tmp/qryntex-d1-list.json", "utf8"));
+            const rows = Array.isArray(parsed) ? parsed : (parsed.result || parsed.databases || []);
+            const match = rows.find(db => (db.uuid || db.id || db.database_id) === process.env.QRYNTEX_D1_DATABASE_ID && db.name === "qryntex-intelligence");
+            if (!match) {
+              process.stderr.write("Configured D1 ID does not match an existing database named qryntex-intelligence. Refusing to migrate or create resources.\n");
+              process.exit(1);
+            }
+            process.stdout.write("Verified existing Qryntex D1 database name and UUID.\n");
+          '
           if grep -q 'REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID' wrangler.toml; then
             sed -i "s/REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID/$QRYNTEX_D1_DATABASE_ID/" wrangler.toml
           else
@@ -79,9 +96,43 @@ jobs:
             exit 1
           fi
           sed -i "1i account_id = \"$CLOUDFLARE_ACCOUNT_ID\"" wrangler.toml
+          sed -i "s|^ALLOWED_ORIGINS = .*|ALLOWED_ORIGINS = \"https://vpwriter50.github.io,$GATEWAY_ORIGIN\"|" wrangler.toml
           grep -q "database_id = \"$QRYNTEX_D1_DATABASE_ID\"" wrangler.toml
+          grep -q "ALLOWED_ORIGINS = \"https://vpwriter50.github.io,$GATEWAY_ORIGIN\"" wrangler.toml
 
-      - name: Apply all D1 migrations to the dedicated remote database
+      - name: Inspect remote migration history and export existing D1
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          QRYNTEX_D1_BACKUP_PASSPHRASE: ${{ secrets.QRYNTEX_D1_BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Missing GitHub Actions secret CLOUDFLARE_API_TOKEN}"
+          : "${QRYNTEX_D1_BACKUP_PASSPHRASE:?Missing GitHub Actions secret QRYNTEX_D1_BACKUP_PASSPHRASE}"
+          if [ "${#QRYNTEX_D1_BACKUP_PASSPHRASE}" -lt 32 ]; then
+            echo "QRYNTEX_D1_BACKUP_PASSPHRASE must contain at least 32 characters."
+            exit 1
+          fi
+          npx wrangler@latest d1 migrations list qryntex-intelligence --remote
+          npx wrangler@latest d1 export qryntex-intelligence --remote --output=./qryntex-d1-pre-migration.sql
+          test -s ./qryntex-d1-pre-migration.sql
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in ./qryntex-d1-pre-migration.sql -out ./qryntex-d1-pre-migration.sql.enc -pass env:QRYNTEX_D1_BACKUP_PASSPHRASE
+          test -s ./qryntex-d1-pre-migration.sql.enc
+          sha256sum ./qryntex-d1-pre-migration.sql.enc > ./qryntex-d1-pre-migration.sql.enc.sha256
+          rm -f ./qryntex-d1-pre-migration.sql
+          echo "Encrypted pre-migration export created and checksum recorded."
+
+      - name: Preserve encrypted pre-migration D1 backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: qryntex-d1-encrypted-pre-migration-${{ github.run_id }}
+          path: |
+            worker/qryntex-d1-pre-migration.sql.enc
+            worker/qryntex-d1-pre-migration.sql.enc.sha256
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Apply all D1 migrations to the verified existing database
         working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -115,4 +166,3 @@ jobs:
       - name: Publish activation reminder
         run: |
           echo "Worker deployment completed. Set GitHub Actions repository variable QRYNTEX_API_URL to the deployed Worker base URL, then manually run the existing Deploy Qryntex preview workflow to activate the frontend connection."
-    

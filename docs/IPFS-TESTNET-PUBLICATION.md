@@ -18,9 +18,9 @@ The workflow:
 1. Checks out the exact reviewed `main` source.
 2. Runs Worker security/schema tests and IPFS publisher tests.
 3. Builds the relative-path IPFS frontend and verifies its assets and CID-path behavior.
-4. Uploads the directory to a Kubo-compatible IPFS HTTP API with CIDv1 and pinning enabled.
+4. Uploads the static directory to Pinata's IPFS API using a protected JWT, multipart relative paths and CIDv1.
 5. Checks the resulting immutable CID through the configured path-style HTTPS gateway.
-6. Saves a release manifest containing the CID, source commit, gateway URL, timestamp and file count as a 90-day GitHub Actions artifact.
+6. Saves a release manifest containing the CID, source commit, Pinata provider, gateway URL, timestamp, file count and reported pin size as a 90-day GitHub Actions artifact.
 
 It does not update IPNS, a mutable DNS pointer, GitHub Pages, Cloudflare Worker, D1, or any contract. The previous CID remains the rollback reference. Re-publishing creates a new immutable CID.
 
@@ -29,27 +29,29 @@ It does not update IPNS, a mutable DNS pointer, GitHub Pages, Cloudflare Worker,
 Create a protected GitHub Actions environment named `qryntex-ipfs` and configure:
 
 **Environment secrets**
-- `IPFS_API_URL`: HTTPS URL ending in `/api/v0` for a Kubo-compatible IPFS HTTP API. This endpoint must support multipart `add`, CIDv1 and pinning.
-- `IPFS_API_TOKEN`: bearer token for that API. Never commit or paste it into source.
+- `PINATA_JWT`: a Pinata API JWT with only the `pinFileToIPFS` permission. Never commit or paste it into source, frontend code or chat.
 
-**Repository or environment variable**
-- `IPFS_GATEWAY_URL`: stable HTTPS path-style gateway origin, initially `https://ipfs.io` if that gateway is reachable and serves HTML for the published CID. The workflow constructs `/ipfs/<CID>/`.
+**Repository Actions variables**
+- `IPFS_GATEWAY_URL`: stable dedicated Pinata HTTPS gateway origin, for example `https://your-gateway.mypinata.cloud`. Enter only scheme and host; the workflow constructs `/ipfs/<CID>/`. This repository variable is shared by both the IPFS publisher and Worker deployment workflow.
+- `QRYNTEX_API_URL`: the existing Cloudflare Worker base URL, used by the IPFS frontend build.
 
-Use only a provider whose current free quota, pin persistence, API compatibility, gateway HTML support, identity requirements and overage policy have been checked in its own dashboard and official terms. This pipeline does not select a vendor or assume permanent free hosting. Do not add a payment method, stake, pay for a plan or accept a paid transaction without a separate decision.
+Pinata's official pricing currently lists a $0 Free plan with 1 GB storage, 10 GB monthly bandwidth and one gateway; its table also lists 500 files and 10,000 requests. Verify the live account quotas before publishing. No paid plan, payment method, overage or additional storage is authorized. See https://pinata.cloud/pricing.
 
 ## Worker origin and browser access
 
-The Worker uses an exact origin allowlist, not wildcard CORS. The default configuration includes the stable path-style `https://ipfs.io` gateway origin for public IPFS access, alongside the existing GitHub Pages preview and localhost. If another gateway or a provider-assigned stable domain is selected, add that exact HTTPS origin to `ALLOWED_ORIGINS` before deploying the Worker upgrade. CID-subdomain gateways create changing origins and should not be used until a stable origin or explicit origin strategy is configured.
+The Worker uses an exact origin allowlist, not wildcard CORS. The guarded Worker deployment workflow validates `IPFS_GATEWAY_URL` and injects only its exact HTTPS origin alongside the GitHub Pages preview origin. Do not use CID-subdomain gateways for wallet-authenticated browser sessions. CID-subdomain gateways create changing origins and should not be used until a stable origin or explicit origin strategy is configured.
 
 Wallet-authenticated sessions remain bound to the exact browser origin and Base Sepolia chain ID. CORS is not an authorization boundary; owner routes still require the server-side wallet allowlist and a valid signed challenge. Never use wildcard CORS as a shortcut.
 
 ## Release checklist
 
-- [ ] PR stack reviewed and merged in dependency order; publication source is the reviewed `main` branch.
-- [ ] IPFS API endpoint and free quota verified; no paid activation or payment method required.
-- [ ] API token stored only as a GitHub Actions environment secret.
+- [x] Initial product stack PRs #52–#59 merged in dependency order; publication source is the reviewed `main` branch.
+- [ ] Pinata Free plan and current account quotas verified; no paid activation or payment method required.
+- [ ] `PINATA_JWT` stored only as a `qryntex-ipfs` environment secret.
+- [ ] Repository variable `IPFS_GATEWAY_URL` set to the stable dedicated gateway origin.
+- [ ] Repository variable `QRYNTEX_API_URL` points to the existing Worker base URL.
 - [ ] Stable gateway serves HTML and its origin is configured in Worker allowlist.
-- [ ] Existing Worker/D1 identity and migration history verified; backup completed before any Worker migration.
+- [ ] Existing Worker/D1 identity and migration history verified; independent recovery copy retained and encrypted pre-migration artifact generated before any Worker migration.
 - [ ] Base Sepolia contract addresses are deployed separately, independently verified and explicitly configured in the app.
 - [ ] Wallet connect, read-only API, testnet actions and admin-origin behavior are tested from the chosen gateway.
 - [ ] Operator explicitly selects `publish_confirmed=yes`.
@@ -61,4 +63,4 @@ An IPFS publication is immutable. Rollback means distributing the previous known
 
 ## Cost and safety
 
-The publication workflow is disabled by default and requires an explicit manual confirmation on `main`. It performs no upload during pull-request CI. If no provider offers a verified free quota with pin persistence, do not publish; retain the reproducible CI artifact and continue the preview phase until a zero-cost provider is available.
+The publication workflow is disabled by default and requires an explicit manual confirmation on `main`. It performs no upload during pull-request CI. If Pinata's verified free quota is unavailable or exceeded, do not publish; retain the reproducible CI artifact and continue the preview phase.

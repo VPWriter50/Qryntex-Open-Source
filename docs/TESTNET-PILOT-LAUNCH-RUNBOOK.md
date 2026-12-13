@@ -10,7 +10,7 @@
 
 Qryntex has two separate layers:
 
-1. **The application layer** is the React/Vite web application. The existing GitHub Actions workflow builds the app and deploys the `dist` artifact to GitHub Pages when a commit reaches `main`.
+1. **The application layer** is the React/Vite web application. GitHub Actions builds the standard preview and the relative-path IPFS release artifact. The temporary GitHub Pages preview is deployed from `main`; the intended public testnet frontend is a separately published IPFS CID.
 2. **The blockchain execution layer** is Base Sepolia. Wallet-connected actions that are explicitly supported use chain ID 84532, test ETH and test ERC-20 assets. A website deployment does not deploy a smart contract; contract deployment is a separate, manual, wallet-owner-controlled operation.
 
 The testnet product is therefore a usable web application connected to a public test blockchain—not a new blockchain, private chain or claim that all product modules are on-chain.
@@ -42,30 +42,21 @@ These are stored in browser localStorage or current-session state as described b
 
 ## 3. Release sequence
 
-The current work is stacked. Preserve the review order:
+The initial release stack PRs #52–#59 has been merged into `main` in dependency order. The final merge commit is `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`. The exact main-branch build verification run #841 and temporary GitHub Pages deployment run #107 passed. PR merges and preview deployment do not publish the frontend to IPFS, upgrade the Worker/D1 database or deploy contracts.
 
-1. PR #52 — pilot visualization foundation.
-2. PR #53 — Base Sepolia settlement infrastructure foundation.
-3. PR #54 — integrated testnet product suite.
-4. PR #55 — Regulatory Intelligence workspace.
-5. PR #56 — IPFS-compatible static build foundation.
-6. PR #57 — multichain-native foundation.
-7. PR #58 — Qryntex 2.0 product and owner control plane.
-8. PR #59 — manually gated IPFS testnet publication pipeline.
-
-Review and merge each only after its own code review and CI gates pass, then rebase/refresh the next dependent PR if GitHub requires it. Do not merge PR #55 ahead of its dependencies. A successful build is not approval to merge, publish to IPFS, deploy a Worker or broadcast a contract.
-
-PR #55 currently adds the DeFi-native Regulatory Intelligence research layer; it does not deploy contracts or change production chain state.
+A follow-up PR #60 prepares Pinata free-tier folder publication and adds stronger Worker/D1 safeguards. It must pass its own CI and merge before the Pinata publication workflow is used. A successful build is not approval to publish to IPFS, deploy a Worker or broadcast a contract.
 
 ## 4. Pre-launch acceptance checklist
 
 ### Application and CI
-- [ ] All four PRs reviewed in dependency order; no unresolved blocking review comments.
+- [x] Initial product stack PRs #52–#59 merged into `main` in dependency order.
+- [ ] Follow-up provider and Worker safety PR reviewed and merged.
 - [ ] Latest GitHub Actions build passes Worker tests, TypeScript and Vite production build.
 - [ ] Contract workflow passes `forge build` and `forge test -vvv` for the contract changes.
 - [ ] No secrets, private keys, seed phrases, personal data or confidential documents in source, logs or browser research notes.
 - [ ] Existing app shell, wallet boundaries, API configuration and mainnet read-only behavior remain intact.
-- [ ] GitHub Pages deployment workflow and repository Pages environment are confirmed; deployment is triggered only from `main`.
+- [x] GitHub Pages temporary preview workflow and deployment confirmed on the merged main commit.
+- [ ] Pinata account, gateway and narrowly scoped API key configured; IPFS CID publication verified.
 
 ### Testnet contracts and configuration
 - [ ] Confirm the wallet network is Base Sepolia (84532) before each write.
@@ -101,12 +92,14 @@ PR #55 currently adds the DeFi-native Regulatory Intelligence research layer; it
 3. Review the exact merged commit and release diff.
 4. Merge the stacked PRs in order only after explicit product-owner approval.
 
-### B. Publish the web application
-1. Merge the approved release commit to `main`.
-2. The existing `.github/workflows/deploy.yml` workflow builds the static app and deploys the `dist` artifact to GitHub Pages.
-3. Confirm the deployment workflow succeeded and open the published app.
-4. Verify the app loads, the correct build is live, the API configuration is correct, and no mainnet write path is exposed.
-5. This publishes the web application only. It does not deploy any smart contract.
+### B. Publish the web application to IPFS
+1. Keep GitHub Pages as the temporary preview only.
+2. Create/verify a Pinata account on the $0 Free plan; confirm the current storage, bandwidth, file and request quotas in the dashboard.
+3. Create one dedicated public gateway and configure its stable HTTPS origin as `IPFS_GATEWAY_URL`.
+4. Create a narrowly scoped Pinata API key with only `pinFileToIPFS`; store its JWT as the protected GitHub Actions environment secret `PINATA_JWT` in `qryntex-ipfs`.
+5. Run the manually gated **Publish Qryntex 2.0 to IPFS** workflow from `main`, selecting `publish_confirmed=yes` only after reviewing the exact source commit and quota.
+6. Confirm the release manifest, CID, gateway check and static asset loading. Keep the previous known-good CID.
+7. This publishes the frontend only. It does not upgrade the Worker or deploy any smart contract.
 
 ### C. Deploy test contracts (separate manual action)
 1. Follow `docs/BASE-SEPOLIA-BUILD.md` and `docs/SETTLEMENT_INFRASTRUCTURE_TESTNET.md`.
@@ -145,8 +138,10 @@ Mainnet writes remain out of scope until all applicable gates are met and separa
 
 ## 8. Current launch status
 
-- Application feature work: PR #55 draft; not merged.
-- CI: latest run must be checked against the latest commit before release.
-- GitHub Pages: existing deployment workflow publishes from `main`; no preview-branch deployment is configured here.
-- Base Sepolia contracts: manual deployment procedures exist; this runbook does not claim deployment or supply contract addresses.
-- Public pilot: not launched by this document.
+- Initial Qryntex 2.0 product stack: PRs #52–#59 merged into `main`.
+- Main build: run #841 passed on merge commit `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`.
+- Temporary GitHub Pages preview: run #107 passed; preview URL is `https://vpwriter50.github.io/Qryntex-Open-Source/`.
+- Pinata publisher and hardened Worker deployment safeguards: follow-up PR #60 in progress; no Pinata account, gateway or key is configured.
+- Existing Cloudflare Worker: healthy, but Qryntex 2.0 feature-control routes are not yet active. Existing D1 binding and migration history must be verified before upgrade.
+- Base Sepolia contracts: manual deployment procedures exist; this runbook does not claim contract deployment or supply verified addresses.
+- Public IPFS testnet launch: not yet published.

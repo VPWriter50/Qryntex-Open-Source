@@ -1,16 +1,16 @@
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, readFile, stat, mkdir, writeFile, appendFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export function normalizeApiEndpoint(value) {
   const url = new URL(value);
   if (url.protocol !== "https:") throw new Error("IPFS_API_URL must use HTTPS.");
-  if (!url.pathname.replace(/\\/+$/, "").endsWith("/api/v0")) {
+  if (!url.pathname.replace(/\/+$/, "").endsWith("/api/v0")) {
     throw new Error("IPFS_API_URL must point to a Kubo-compatible /api/v0 endpoint.");
   }
   url.search = "";
   url.hash = "";
-  return url.toString().replace(/\\/+$/, "");
+  return url.toString().replace(/\/+$/, "");
 }
 
 export function isCidV1(value) {
@@ -21,7 +21,7 @@ export function buildGatewayUrl(gateway, cid) {
   const base = new URL(gateway);
   if (base.protocol !== "https:") throw new Error("IPFS_GATEWAY_URL must use HTTPS.");
   if (base.username || base.password) throw new Error("Do not put gateway credentials in the URL.");
-  return new URL(`/ipfs/${cid}/`, base.origin).toString();
+  return new URL("/ipfs/" + cid + "/", base.origin).toString();
 }
 
 async function collectFiles(root, directory = root) {
@@ -30,7 +30,7 @@ async function collectFiles(root, directory = root) {
   for (const entry of entries) {
     if (entry.name === ".DS_Store") continue;
     const absolute = join(directory, entry.name);
-    if (entry.isSymbolicLink()) throw new Error(`Refusing to publish a symbolic link: ${relative(root, absolute)}`);
+    if (entry.isSymbolicLink()) throw new Error("Refusing to publish a symbolic link: " + relative(root, absolute));
     if (entry.isDirectory()) files.push(...await collectFiles(root, absolute));
     else if (entry.isFile()) files.push(absolute);
   }
@@ -56,7 +56,7 @@ async function main() {
     form.append("file", new Blob([bytes]), path);
   }
 
-  const endpoint = new URL(`${apiBase}/add`);
+  const endpoint = new URL(apiBase + "/add");
   endpoint.searchParams.set("wrap-with-directory", "true");
   endpoint.searchParams.set("pin", "true");
   endpoint.searchParams.set("cid-version", "1");
@@ -64,13 +64,13 @@ async function main() {
   endpoint.searchParams.set("progress", "false");
   const response = await fetch(endpoint, {
     method: "POST",
-    headers: { authorization: `Bearer ${token}` },
+    headers: { authorization: "Bearer " + token },
     body: form,
     signal: AbortSignal.timeout(180_000)
   });
   const responseText = await response.text();
-  if (!response.ok) throw new Error(`IPFS upload failed with HTTP ${response.status}: ${responseText.slice(0, 500)}`);
-  const records = responseText.trim().split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line));
+  if (!response.ok) throw new Error("IPFS upload failed with HTTP " + response.status + ": " + responseText.slice(0, 500));
+  const records = responseText.trim().split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
   const rootRecord = records.at(-1);
   const cid = rootRecord?.Hash || rootRecord?.Cid?.["/"];
   if (!isCidV1(cid)) throw new Error("The IPFS API did not return a valid CIDv1 root directory hash.");
@@ -80,10 +80,10 @@ async function main() {
   try {
     const check = await fetch(gatewayUrl, { redirect: "follow", signal: AbortSignal.timeout(45_000) });
     const html = await check.text();
-    if (!check.ok || !html.includes('id="root"')) throw new Error(`Gateway returned HTTP ${check.status} or did not serve the Qryntex application shell.`);
-    gatewayStatus = `HTTP ${check.status}`;
+    if (!check.ok || !html.includes('id="root"')) throw new Error("Gateway returned HTTP " + check.status + " or did not serve the Qryntex application shell.");
+    gatewayStatus = "HTTP " + check.status;
   } catch (error) {
-    throw new Error(`The content was uploaded and pinned as ${cid}, but gateway verification failed: ${error instanceof Error ? error.message : String(error)}. Keep the CID for recovery; do not republish blindly.`);
+    throw new Error("The content was uploaded and pinned as " + cid + ", but gateway verification failed: " + (error instanceof Error ? error.message : String(error)) + ". Keep the CID for recovery; do not republish blindly.");
   }
 
   const manifest = {
@@ -99,23 +99,28 @@ async function main() {
     networkExecution: "Base Sepolia (84532)",
     notes: "Immutable IPFS frontend publication. API services remain on the existing Cloudflare Worker. This does not deploy or modify smart contracts."
   };
-  const { mkdir, writeFile } = await import("node:fs/promises");
   await mkdir("release", { recursive: true });
-  await writeFile("release/qryntex-ipfs-release.json", JSON.stringify(manifest, null, 2) + "\\n");
+  await writeFile("release/qryntex-ipfs-release.json", JSON.stringify(manifest, null, 2) + "\n");
   if (process.env.GITHUB_STEP_SUMMARY) {
-    const { appendFile } = await import("node:fs/promises");
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, `## Qryntex 2.0 IPFS publication\\n\\n- **CID:** \`${cid}\`\\n- **Gateway:** ${gatewayUrl}\\n- **Gateway check:** ${gatewayStatus}\\n- **Source commit:** \`${manifest.sourceCommit}\`\\n- **Files:** ${files.length}\\n- **Published:** ${manifest.publishedAt}\\n\\nThis publication does not deploy contracts or alter the Cloudflare Worker.\\n`);
+    await appendFile(process.env.GITHUB_STEP_SUMMARY,
+      "## Qryntex 2.0 IPFS publication\n\n" +
+      "- CID: " + cid + "\n" +
+      "- Gateway: " + gatewayUrl + "\n" +
+      "- Gateway check: " + gatewayStatus + "\n" +
+      "- Source commit: " + manifest.sourceCommit + "\n" +
+      "- Files: " + files.length + "\n" +
+      "- Published: " + manifest.publishedAt + "\n\n" +
+      "This publication does not deploy contracts or alter the Cloudflare Worker.\n");
   }
   if (process.env.GITHUB_OUTPUT) {
-    const { appendFile } = await import("node:fs/promises");
-    await appendFile(process.env.GITHUB_OUTPUT, `cid=${cid}\\ngateway_url=${gatewayUrl}\\n`);
+    await appendFile(process.env.GITHUB_OUTPUT, "cid=" + cid + "\ngateway_url=" + gatewayUrl + "\n");
   }
-  process.stdout.write(`Pinned Qryntex IPFS release: ${cid}\\nGateway: ${gatewayUrl}\\nFiles: ${files.length}\\n`);
+  process.stdout.write("Pinned Qryntex IPFS release: " + cid + "\nGateway: " + gatewayUrl + "\nFiles: " + files.length + "\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch(error => {
-    process.stderr.write(`IPFS publication stopped: ${error instanceof Error ? error.message : String(error)}\\n`);
+    process.stderr.write("IPFS publication stopped: " + (error instanceof Error ? error.message : String(error)) + "\n");
     process.exitCode = 1;
   });
 }

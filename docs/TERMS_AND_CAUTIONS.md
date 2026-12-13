@@ -1,4 +1,4 @@
-# Qryntex 2.0 Terms, Disclaimers & Cautions
+# Qryntex Web3 Terms, Disclaimers & Cautions
 
 **Updated:** 13 December 2026  
 **Status:** Early-build operational draft · qualified legal review required before commercial use.

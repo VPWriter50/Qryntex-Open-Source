@@ -1,84 +1,114 @@
 # Qryntex — Decentralised Frontend Hosting Plan
 
-**Status:** Pinata folder publisher and manually gated IPFS release pipeline implemented; Pinata account/gateway not configured and no content published  
+**Decision:** Cloudflare Pages is the preferred primary static frontend host; IPFS is an optional decentralised distribution channel; Pinata is an optional secondary pin/recovery provider.  
+**Status:** Decision based on current published free-tier terms and repository architecture. No new Pages project has been connected, no hosting account has been changed, and no IPFS content has been published.  
 **Primary blockchain:** Base Sepolia (chain ID 84532)  
-**Cost policy:** ₹0 / $0 incremental until funding, within free quotas  
-**Release policy:** No automatic publication to IPFS or any third-party host
+**Cost policy:** ₹0 / $0 incremental. No gas, payment method, paid credit, top-up, overage or paid plan.  
+**Release policy:** No automatic production publication. All external hosting and IPFS release actions remain separately gated.
 
-## 1. Roles are deliberately separate
+## 1. Provider assessment and decision
 
-- **GitHub is the engineering control plane:** source of truth, branches, pull requests, reviews, CI, release history and reproducible build inputs. It is not the product's blockchain or permanent hosting identity.
-- **GitHub Pages is a temporary development preview:** useful while building and reviewing the product. It is not the intended long-term Web3-native distribution layer.
-- **IPFS is the first decentralised frontend distribution candidate:** the production build can be uploaded as immutable static content and addressed by its content identifier (CID).
-- **Base Sepolia is the blockchain execution environment:** it hosts deployed test contracts and records test transactions. It does not host the React website.
-- **The existing Qryntex Worker/API remains a conventional service:** IPFS hosting does not decentralise this API, and that is acceptable for the initial zero-cost pilot.
+The decision is based on recurring free capacity, compatibility with the existing GitHub workflow, static React/Vite delivery, preview isolation, operational continuity and the prohibition on gas or paid activation.
 
-## 2. Build compatibility
+| Candidate | Role fit | Zero-cost assessment | Decision |
+|---|---|---|---|
+| **Cloudflare Pages** | Git-connected static frontend hosting, branch/PR previews, stable `pages.dev` origin; same provider family as the existing Worker/API | Free plan documents 500 builds/month, 20-minute build timeout, 20,000 files/site and 25 MiB/file. Static asset requests are free and unlimited. | **Preferred primary frontend host**, subject to an isolated branch-preview and API-origin test. |
+| **GitHub Pages** | Existing temporary preview and fallback static host | Already used by the repository; GitHub documents a 1 GB published-site limit and a soft 100 GB/month bandwidth limit. | Keep as the current preview/fallback; do not remove or replace it during this evaluation. |
+| **IPFS + Pinata** | Immutable content-addressed distribution and independent pin/recovery copy; not a Git-based frontend build host by itself | Pinata currently lists a $0 tier with 1 GB storage, 500 files, 10 GB monthly bandwidth, 10,000 requests and one gateway. | Optional decentralised distribution / secondary pin, only within the account's verified free quota. |
+| **4EVERLAND Hosting** | Git-connected hosting with IPFS deployment and an assigned HTTPS domain | Official docs describe an unconditional 7-day Trial (1 GB IPFS, 50 build minutes, 1 GB bandwidth). The recurring Standard free allowance requires on-chain identity registration/account activation; overages are billable. | **Not selected as primary**: the Trial is temporary and Standard activation conflicts with the strict no-gas/no-charge rule. Reconsider only if terms change and account activation is verifiably free. |
+| **Fleek** | Previously a Web3 hosting option | IPFS documentation records that Fleek hosting was discontinued on 31 January 2026. | Excluded. |
 
-The application uses Vite and React. The standard build keeps the existing GitHub Pages repository path. The dedicated `npm run build:ipfs` target sets Vite's base path to `./`, so generated JavaScript, CSS and bundled assets resolve relative to the published directory/CID rather than assuming a domain-root path.
+### Why Cloudflare Pages wins
 
-The GitHub Actions build workflow validates both targets and uploads the IPFS-compatible `dist` directory as a short-lived CI artifact (7 days). A separate manually triggered publication workflow uploads the reviewed `main` build as a directory to Pinata's IPFS pinning API, requests CIDv1, verifies the result through a stable path-style HTTPS gateway, and preserves a release manifest. It cannot run from a feature branch or pull-request build. No provider is configured and no content has been published yet.
-
-## 3. Provider decision — zero-cost-first
-
-### 4EVERLAND Hosting — primary Web3 frontend host (approved for isolated trial)
-
-4EVERLAND Hosting is the preferred frontend-hosting candidate because it provides GitHub-connected static-site builds, IPFS deployment, immutable CIDs and Hosting-assigned HTTPS domains. The app's dedicated `npm run build:ipfs` target already emits relative asset paths, so the same build can be tested without changing the application or its API.
-
-**Only the no-payment Trial tier is permitted for the first proof-of-hosting.** The current official documentation describes the Trial as free for 7 days, with 1 GB IPFS storage, 50 build minutes and 1 GB bandwidth. It also says Hosting is enabled on Trial and that deployments receive free `*.4everland.app` domains. Trial availability expires automatically. The Standard tier may advertise monthly free resources, but activation requires on-chain identity registration; it is therefore excluded from this strictly $0/₹0 build unless activation can be completed without gas or other cost and is separately approved. Do not activate Standard, connect a wallet for registration, sign a transaction, stake, top up, enable pay-as-you-go or incur an overage.
-
-**Deployment rule:** first deploy only a reviewed feature-branch build to an isolated 4EVERLAND test project. Do not connect the production `main` branch or enable automatic production deployment. Check the account dashboard's actual free quota before starting; stop if a payment method, paid credit, wallet transaction or charge authorization is requested. The 7-day Trial is a temporary compatibility test, not a claim of permanent free hosting.
-
-**Important gateway distinction:** 4EVERLAND's shared public IPFS gateway documentation says it does not currently serve HTML. Therefore the Qryntex website must be tested through the Hosting-assigned `*.4everland.app` domain, not assumed to work through `ipfs.4everland.io`. Record the CID and separately test the assigned domain, asset loading, refresh, in-app navigation, API calls and wallet behavior. Do not add a 4EVERLAND origin to the Worker's allowlist until the exact stable origin has been approved in a separate reviewed change.
+- It offers a recurring free static-hosting tier rather than a 7-day trial.
+- GitHub integration builds on pushes and can create preview deployments for pull requests and non-production branches without updating the production deployment.
+- Static asset delivery is free and unlimited under the documented Pages pricing model. Build and file limits remain applicable.
+- It fits the current React/Vite application and keeps the frontend close to the existing Cloudflare Worker/API infrastructure.
+- It does not require on-chain identity registration, a wallet transaction or an IPFS pinning purchase.
 
 Official references:
-- [4EVERLAND Hosting](https://www.4everland.org/hosting/)
-- [Hosting deployment and assigned domains](https://docs.4everland.org/hositng/guides/site-deployment)
-- [Trial and Standard registration requirements](https://docs.4everland.org/get-started/quick-start-guide/registration)
-- [Detailed free resource limits and overage pricing](https://docs.4everland.org/get-started/billing-and-pricing/pricing-model)
-- [Public IPFS gateway HTML limitation](https://docs.4everland.org/gateways)
+- [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/)
+- [Cloudflare Pages preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
+- [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
+- [Cloudflare Pages static asset pricing](https://developers.cloudflare.com/pages/functions/pricing/)
+- [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+- [Pinata pricing](https://pinata.cloud/pricing)
+- [4EVERLAND pricing model](https://docs.4everland.org/get-started/billing-and-pricing/pricing-model)
+- [4EVERLAND account registration requirements](https://docs.4everland.org/get-started/quick-start-guide/registration)
+- [IPFS documentation: Fleek hosting discontinued](https://docs.ipfs.tech/case-studies/fleek/)
 
-### Pinata — optional secondary IPFS pinning / recovery layer
+## 2. Roles are deliberately separate
 
-Pinata is no longer the primary frontend-hosting decision. Retain the existing Pinata folder publisher as dormant, manually gated infrastructure that may be used later as an optional second pin/recovery copy if its account's $0 quota is sufficient. Its official pricing page currently lists a Free plan with 1 GB storage, 10 GB monthly bandwidth and one gateway; verify current account quotas before any use.
+- **GitHub is the engineering control plane:** source of truth, branches, pull requests, reviews, CI, release history and reproducible build inputs.
+- **Cloudflare Pages is the preferred primary static frontend host:** deploy only an isolated feature-branch preview first. The production branch must not be connected or deployed as part of this evaluation.
+- **GitHub Pages remains the existing temporary preview/fallback:** keep it available until a new host has passed all checks.
+- **IPFS is the optional decentralised distribution layer:** a reviewed static build can be packaged as a content-addressed release and pinned by one or more providers. IPFS is not the API host.
+- **Pinata is optional pinning/recovery infrastructure:** retain the existing publisher code as dormant and manually gated. Do not assume a Pinata gateway is a GitHub-connected build platform.
+- **The existing Qryntex Worker/API remains a conventional service:** IPFS hosting does not decentralise this API, and that is acceptable for the initial zero-cost pilot.
+- **Base Sepolia is the blockchain execution environment:** it hosts test contracts and records test transactions. It does not host the React website.
 
-No Pinata account, gateway, API token or secret is required for the 4EVERLAND Hosting trial. Do not configure `PINATA_JWT`, publish to Pinata or enable the publication workflow as part of this build. If a secondary pin is ever approved, it must be an explicit separate operation with a reviewed CID and no paid upgrade or overage.
+## 3. Build compatibility
 
-Official reference: [Pinata pricing](https://pinata.cloud/pricing).
+The application uses Vite and React. The standard `npm run build` target keeps the existing GitHub Pages repository path. The dedicated `npm run build:ipfs` target sets Vite's base path to `./`, so generated JavaScript, CSS and bundled assets resolve relative to the published directory/CID.
 
-### Zero-cost enforcement
+For a Cloudflare Pages branch preview, use the relative-path build:
+- Build command: `npm run build:ipfs`
+- Build output directory: `dist`
+- Production branch: do not select or deploy `main` during the isolated evaluation.
+- Preview branch: only `feat/qryntex-premium-home-and-navigation` (or a later explicitly approved feature branch).
+- Keep environment variables limited to existing public configuration. Never place secrets in Vite variables or frontend bundles.
 
-- No paid plan, paid credits, payment method, top-up, on-chain activation, gas fee, pay-as-you-go resource, or overage.
-- Use only resources visibly included in the free Trial allowance; stop before quota exhaustion.
-- Never switch or delete the existing Cloudflare Pages deployment, existing Worker/API or current production hosting.
-- Never publish a public release, merge the draft PR, deploy a contract, migrate D1, or alter production CORS as part of a hosting compatibility test.
-- Keep the existing Pinata publisher code and credentials (if any) untouched; the test does not require secrets.
+The GitHub Actions build workflow validates both standard and IPFS targets, checks relative assets and dynamic imports, smoke-tests assets under a CID path, and uploads the IPFS-compatible `dist` directory as a short-lived CI artifact (7 days).
 
-## 4. Isolated hosting trial and release model
+A separate manually triggered IPFS publication workflow uploads the reviewed `main` build to Pinata. It requires explicit confirmation and a configured user-owned secret. It is not part of a Cloudflare Pages preview and must remain dormant.
 
-1. GitHub CI builds and verifies both the normal app and the IPFS-compatible static artifact from the feature branch.
-2. Review the artifact and confirm its size is within the 4EVERLAND Trial's displayed free quota before deploying.
-3. The owner may authorize a separate 4EVERLAND test project using GitHub OAuth. Select only `feat/qryntex-premium-home-and-navigation`; do not connect `main). Use the repository's IPFS build command `npm run build:ipfs` and output directory `dist`.
-4. Keep deployment manual. Do not enable auto-deploy for production, add secrets, or configure API credentials. If the dashboard requires payment, a paid credit, on-chain identity registration or a wallet transaction, stop without proceeding.
-5. Record the deployment CID and the assigned Hosting domain. Test the assigned domain, not the generic public IPFS gateway, for HTML.
-6. Verify root page, all JS/CSS/images/fonts, browser refresh, in-app navigation, responsive layout, Worker API connectivity, and absence of browser-console errors. Test wallet connection only as a non-signing compatibility check; do not sign or transact.
-7. Confirm that no 4EVERLAND quota has exceeded the Trial allocation. Capture the dashboard's remaining build minutes, storage and bandwidth.
-8. Keep the deployment isolated and temporary. Do not change Worker `ALLOWED_ORIGINS`, publish a production CID, or replace the existing website.
-9. Pinata may be evaluated later as an optional secondary copy, only after separate explicit approval and free-quota verification.
+## 4. Cloudflare Pages isolated evaluation
 
-The existing Pinata publication workflow remains disabled unless a release owner manually starts it on `main` with `publish_confirmed=yes`; it is not part of this trial. The 4EVERLAND trial does not need the Pinata secret or gateway variable.
+1. First review the CI artifact and confirm its contents and size. No hosting provider is needed to run CI.
+2. If the owner elects to connect the account, create a separate Cloudflare Pages project for the Qryntex feature branch. Authorize only the required GitHub repository; do not grant broader access than necessary.
+3. Configure the production branch so that no production deployment can occur during the evaluation. Restrict preview builds to the feature branch.
+4. Use `npm run build:ipfs` and `dist`. Keep deployment previews separate from the existing live site and Worker.
+5. Use only the free plan. Stop if Cloudflare asks for a paid upgrade, payment method, paid credit or other charge.
+6. Record the branch preview URL and build commit. Verify root page, JS/CSS/images/fonts, responsive layout, refresh, in-app navigation, browser-console errors and expected API behavior.
+7. Check the exact preview origin against the Worker allowlist before testing authenticated API routes. Do not broaden CORS or use wildcards.
+8. Do not change Worker `ALLOWED_ORIGINS`, deploy the Worker, migrate D1, replace the current website or alter production settings as part of this evaluation.
+9. Keep GitHub Pages available as the fallback. Do not make Cloudflare Pages the production host until a separate release review and explicit owner approval.
 
-## 5. Build inspection and IPFS-specific acceptance checks
+### Known API-origin gate
 
-The first CI artifact (run #700) completed both standard and IPFS builds successfully. A follow-up CI run #707 passed the same builds plus the new automated `npm run verify:ipfs` check, which rejects root-relative asset paths and verifies that local HTML assets and dynamic-import targets exist inside `dist`. The run #707 artifact contains `index.html`, one main JavaScript bundle, one CSS bundle and the dynamically imported `ccip` chunk. The HTML references JavaScript and CSS through `./assets/...`, and the dynamic chunk uses a relative import. The run #707 artifact SHA-256 is `1cf7db4f4b2b68e76566aee82d51d8179d25b9e8a53b6392b5be05e1764ada69`.
+The checked-in `worker/wrangler.toml` currently lists `https://vpwriter50.github.io` and `http://localhost:5173` in `ALLOWED_ORIGINS`. A new `pages.dev` preview origin is not automatically authorized. The deployed Worker's effective configuration must be verified separately; checked-in configuration is not proof of deployed state.
 
-The app uses state-driven in-app page navigation rather than a pathname-based React Router, which avoids a server-side SPA rewrite requirement for its current navigation model. This static inspection is not a substitute for a live gateway/browser test.
+Therefore, a Cloudflare Pages preview can be used to validate static hosting and asset delivery, but authenticated API and wallet-session flows must be treated as blocked until the exact stable preview origin has passed a separate reviewed Worker configuration and deployment gate. Do not change production CORS during this build task.
+
+## 5. IPFS and Pinata secondary distribution
+
+The IPFS build is already compatible with relative asset paths. IPFS documentation supports a GitHub Actions workflow that can create a CAR file and report a CID before a pinning provider is selected; pinning is optional for the initial build artifact inspection.
+
+Pinata remains an optional secondary pin/recovery layer:
+- Current public pricing lists Free at $0 with 1 GB storage, 500 files, 10 GB monthly bandwidth, 10,000 requests and one gateway. Verify the account dashboard before relying on those quotas.
+- The current publisher workflow remains manually gated and requires `publish_confirmed=yes` on `main`, a configured `PINATA_JWT`, and a stable gateway URL.
+- Do not configure credentials, publish, or trigger that workflow as part of a hosting preview.
+- If a secondary pin is approved later, use the exact reviewed CID and confirm that storage, bandwidth, requests and file count remain within free quota.
+
+4EVERLAND is not required for this architecture. Do not create an account, connect a wallet, activate Standard, sign a transaction, top up, enable pay-as-you-go or consume the temporary Trial merely to keep it as a fallback.
+
+## 6. Zero-cost enforcement
+
+- No paid plan, paid credits, payment method, top-up, on-chain activation, gas fee, pay-as-you-go resource or overage.
+- Use only resources visibly included in the free quota; stop before quota exhaustion.
+- Never switch or delete the existing GitHub Pages deployment, existing Worker/API or current production hosting during this task.
+- Never publish a public IPFS release, merge the draft PR, deploy a contract, migrate D1, or alter production CORS as part of a hosting compatibility test.
+- Keep the existing Pinata publisher code and credentials (if any) untouched; the Cloudflare Pages test does not require IPFS secrets.
+- Do not assume that a free plan is unlimited: monitor build minutes, storage, request limits and any provider-specific fair-use restrictions.
+
+## 7. IPFS-specific acceptance checks
 
 - [x] Build output uses relative JavaScript, CSS and dynamic-chunk references.
+- [x] CI verifies local HTML assets and dynamic-import targets exist inside `dist`.
+- [x] CI smoke-tests assets under an IPFS CID path.
 - [ ] Built asset URLs load through a real IPFS gateway path containing the CID.
 - [ ] Refresh and in-app navigation work through a real IPFS gateway.
 - [ ] Fonts, icons, images and all static assets load.
-- [ ] Browser wallet injection and user-approved wallet signing work from the chosen gateway origin.
 - [ ] API requests use the existing configured HTTPS Worker/API endpoint and required CORS policy.
 - [ ] No API key, private key, seed phrase or secret is embedded in the frontend bundle.
 - [ ] Browser-local data is described accurately: localStorage is scoped to the gateway origin/browser profile and is not automatically portable between gateways or devices.
@@ -86,40 +116,39 @@ The app uses state-driven in-app page navigation rather than a pathname-based Re
 - [ ] The CID, source commit and release manifest are recorded.
 - [ ] A previous known-good CID is retained for rollback.
 
-## 6. Wallet authentication and API-origin release gate
+## 8. Wallet authentication and API-origin release gate
 
-A source inspection of the existing Worker found that `allowedOrigin()` defaults to the exact origins `https://vpwriter50.github.io` and `http://localhost:5173`. The checked-in `worker/wrangler.toml` also lists those origins in `ALLOWED_ORIGINS`. Wallet nonce creation and verification reject unlisted browser origins, and wallet sessions are bound to the exact origin that requested the challenge.
+Wallet nonce creation and verification enforce exact browser-origin checks. A CID-subdomain gateway or a new Pages preview can change the browser origin.
 
-Consequently, an IPFS gateway deployment is **not yet wallet-auth/API-ready**, even though its static assets build correctly. A CID-subdomain gateway may also change origin between releases, depending on the provider's URL mode.
-
-Before public IPFS release:
-- [ ] Choose a gateway URL whose browser origin and update behavior are understood.
-- [ ] Inspect the deployed Worker's effective `ALLOWED_ORIGINS` configuration; the checked-in Wrangler file is not proof of the deployed value.
+Before public IPFS release or enabling wallet-auth/API use from a new host:
+- [ ] Choose a stable URL whose browser origin and update behavior are understood.
+- [ ] Inspect the deployed Worker's effective `ALLOWED_ORIGINS` configuration.
 - [ ] If required, add only the exact approved stable origin through a separately reviewed Worker change and explicit deployment approval.
 - [ ] Keep exact-origin checks; never use wildcard CORS for wallet-authenticated endpoints.
-- [ ] Test nonce creation, signature verification, session validation, logout, CORS preflight and account/network changes from the final gateway origin.
+- [ ] Test nonce creation, signature verification, session validation, logout, CORS preflight and account/network changes from the final origin.
 - [ ] Confirm wallet provider behavior and origin-specific session separation after each release.
 
-No Worker source, deployed Worker environment, D1 schema or wallet-auth policy is changed by this IPFS build PR. Until this gate is completed, describe IPFS as a static frontend hosting proof, not a fully operational authenticated Qryntex deployment.
+No Worker source, deployed Worker environment, D1 schema or wallet-auth policy is changed by the frontend hosting evaluation. Until this gate is completed, describe a host deployment as a static frontend preview, not a fully operational authenticated Qryntex deployment.
 
-## 7. Important limits
+## 9. Important limits
 
 IPFS content is immutable: changing the application produces a new CID. A gateway or mutable naming layer is needed for a stable human-facing entry point. IPFS does not guarantee that content remains available forever; persistence depends on pinning or provider availability. A provider's free plan can change or impose rate, storage, bandwidth or account restrictions.
 
 IPFS also does not make Qryntex's Worker, RPC providers, market-data APIs, wallet providers or other external dependencies decentralised. The application must continue to show source outages and rate limits rather than silently inventing data.
 
-## 8. Current status
+## 10. Current status
 
 - [x] Dedicated relative-path IPFS build target added.
 - [x] CI configured to build and retain a temporary IPFS artifact for review.
-- [x] CI run #700 passed, including Worker tests, standard build, IPFS build and artifact upload.
-- [x] CI run #707 passed, including the automated IPFS asset-integrity verifier.
+- [x] Latest observed PR build verification passed Worker API tests, IPFS publisher tests, TypeScript/production build, IPFS build, relative asset verification, CID-path smoke test and artifact upload.
+- [x] Provider assessment completed: Cloudflare Pages preferred primary static host; IPFS/Pinata optional; 4EVERLAND not selected under strict no-gas/no-charge requirements; Fleek excluded because hosting was discontinued.
+- [ ] Cloudflare Pages feature-branch preview connected and deployed.
+- [ ] Cloudflare Pages static-hosting browser QA.
+- [ ] Worker/API exact-origin release gate completed.
 - [ ] Gateway-path browser QA.
 - [ ] Wallet-auth/API exact-origin release gate completed.
-- [x] Initial official provider terms reviewed; 4EVERLAND trial is time-limited and Standard activation has on-chain identity requirements; Aleph hosting depends on credits.
-- [ ] Confirm provider-specific free allocation and persistence at account signup.
-- [ ] Manual provider trial and CID verification.
+- [ ] Optional Pinata account free quota verified.
 - [ ] Public IPFS publication.
 - [ ] Base Sepolia contract deployment and end-to-end QA remain separate, manual steps.
 
-No 4EVERLAND or Pinata account has been connected by this build update, no IPFS content has been published, no contract has been deployed and no public testnet launch is claimed by this document.
+No new Pages project has been connected, no Cloudflare production setting has been changed, no 4EVERLAND or Pinata account has been connected by this update, no IPFS content has been published, no contract has been deployed and no public testnet launch is claimed by this document.

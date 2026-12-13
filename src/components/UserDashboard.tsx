@@ -3,15 +3,21 @@ import { Activity, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Clock3, Co
 import { getWalletConnection, onWalletChange, readBaseWalletBalances, type WalletState, type BaseWalletBalances } from "../lib/evidenceAnchor";
 import type { MarketAsset } from "../services/intelligence";
 
-type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain" | "watchlist" | "approvals" | "wallet" | "defi" | "security" | "developer";
-type Event = { key: string; label: string; points: number; at: string; kind: "Learning" | "Safety" };
+type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain" | "watchlist" | "approvals" | "wallet" | "defi" | "security" | "developer" | "business" | "settlement";
+type Event = { key: string; label: string; points: number; at: string; kind: "Learning" | "Safety" | "Campaign" };
 type Props = { onNavigate: (page: Page) => void; assets: MarketAsset[] };
 const STORAGE_KEY = "qryntex.user-dashboard.v1";
 const tasks: { key: string; label: string; description: string; points: number; kind: Event["kind"]; target: Page; action: string }[] = [
   { key: "guide", label: "Explore the Qryntex user guide", description: "Understand the platform, its sections and current capabilities.", points: 5, kind: "Learning", target: "userguide", action: "Open user guide" },
   { key: "faq", label: "Review the frequently asked questions", description: "Learn about data sources, wallets, QRYN and product limitations.", points: 2, kind: "Learning", target: "faq", action: "Read FAQs" },
   { key: "wallet", label: "Complete wallet safety learning", description: "Understand signatures, permissions and how to protect your wallet.", points: 5, kind: "Safety", target: "account", action: "Wallet safety" },
-  { key: "testnet", label: "Understand testnet safety", description: "Learn the difference between testnet assets and real funds.", points: 5, kind: "Safety", target: "testnet", action: "Explore testnet" }
+  { key: "testnet", label: "Understand testnet safety", description: "Learn the difference between testnet assets and real funds.", points: 5, kind: "Safety", target: "testnet", action: "Explore testnet" },
+  { key: "dealflow-rfq", label: "Run a DealFlow procurement scenario", description: "Create a sample RFQ, compare supplier quotes and record a purchase decision in the local business workspace.", points: 15, kind: "Campaign", target: "business", action: "Open DealFlow" },
+  { key: "dealflow-invoice", label: "Complete an invoice lifecycle scenario", description: "Create a sample invoice, inspect due status and reconcile a simulated partial payment. No real payment is made.", points: 15, kind: "Campaign", target: "business", action: "Open DealFlow" },
+  { key: "passport-evidence", label: "Build a Business Passport evidence pack", description: "Create a sample business profile and organise non-sensitive capability evidence. Operator review is not independent verification.", points: 10, kind: "Campaign", target: "business", action: "Open Business Passport" },
+  { key: "grantflow-milestone", label: "Complete a GrantFlow milestone simulation", description: "Create a sample grant plan, add milestones and record a simulated reviewer decision.", points: 15, kind: "Campaign", target: "business", action: "Open GrantFlow" },
+  { key: "testnet-business", label: "Explore a Base Sepolia business settlement test", description: "Inspect the testnet settlement workflow and contract configuration. Only sign a transaction if the supported test contract is deployed, verified and you explicitly choose to proceed.", points: 15, kind: "Campaign", target: "settlement", action: "Open testnet settlement" },
+  { key: "dealflow-delivery", label: "Record a delivery and acceptance scenario", description: "Connect a sample order to delivery evidence and buyer acceptance in the business workspace.", points: 10, kind: "Campaign", target: "business", action: "Open DealFlow" }
 ];
 const shortcuts: { title: string; description: string; target: Page; icon: typeof Activity; label: string }[] = [
   { title: "Portfolio & wallet", description: "Inspect your connected wallet and Base native balances.", target: "wallet", icon: Wallet, label: "Open portfolio" },
@@ -58,7 +64,7 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
   const [storageWarning, setStorageWarning] = useState("");
   const [storageReady, setStorageReady] = useState(true);
   const completed = useMemo(() => new Set(events.map(event => event.key)), [events]);
-  const points = events.reduce((sum, event) => sum + event.points, 0);
+  const points = events.reduce((sum, event) => sum + event.points, 0);\n  const maxPoints = tasks.reduce((sum, task) => sum + task.points, 0);\n  const campaignPoints = events.filter(event => event.kind === "Campaign").reduce((sum, event) => sum + event.points, 0);
   const learningDone = events.filter(event => event.kind === "Learning").length;
   const safetyDone = events.filter(event => event.kind === "Safety").length;
   const progress = Math.round((events.length / tasks.length) * 100);
@@ -160,6 +166,15 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
       </div>
     </section>
 
+    <section className="dashboard-operator-launchpad dashboard-business-products">
+      <div className="dashboard-section-heading"><div><span className="overline">THE BUSINESS PRODUCT SUITE</span><h2>Three products. One connected operating layer.</h2><p>Start with real-world workflows; use Base Sepolia only where verifiable on-chain events add value.</p></div></div>
+      <div className="dashboard-operator-grid dashboard-suite-grid">
+        <button onClick={() => onNavigate("business")}><span><Layers3 size={19}/></span><b>Qryntex DealFlow</b><small>RFQs, suppliers, orders, invoices, delivery and settlement history</small><em>Open product <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("business")}><span><ShieldCheck size={19}/></span><b>Qryntex Business Passport</b><small>Business profiles, capability records, credentials and evidence lifecycle</small><em>Open product <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("business")}><span><Sparkles size={19}/></span><b>Qryntex GrantFlow</b><small>Applications, funding milestones, deliverables, reviews and release simulations</small><em>Open product <ArrowUpRight size={12}/></em></button>
+      </div>
+    </section>
+
     <section className="dashboard-metrics">
       <article className="dashboard-metric"><span><BookOpen size={16}/> LEARNING</span><strong>{learningDone}<small> / 2</small></strong><p>Guide and FAQ activities</p></article>
       <article className="dashboard-metric"><span><ShieldCheck size={16}/> SAFETY</span><strong>{safetyDone}<small> / 2</small></strong><p>Wallet and testnet education</p></article>
@@ -189,16 +204,16 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
     </section>
 
     <section className="panel dashboard-panel">
-      <div className="panel-head"><div><span className="overline">YOUR NEXT STEPS</span><h2>Build your Qryntex foundation</h2><p>Short, optional activities that help you navigate the platform safely.</p></div><span className="dashboard-count">{events.length}/{tasks.length} DONE</span></div>
+      <div className="panel-head"><div><span className="overline">TESTNET PILOT CAMPAIGN</span><h2>Explore. Execute. Verify.</h2><p>Complete realistic DealFlow, Business Passport and GrantFlow scenarios. Campaign points are local preview acknowledgements, not token rewards.</p></div><span className="dashboard-count">{events.length}/{tasks.length} DONE · {campaignPoints} CAMPAIGN PTS</span></div>
       <div className="dashboard-checklist">{tasks.map((task, index) => {
         const done = completed.has(task.key);
         return <article className={"dashboard-checklist-item " + (done ? "is-complete" : "")} key={task.key}>
           <div className="dashboard-task-index">{done ? <CheckCircle2 size={18}/> : String(index + 1).padStart(2, "0")}</div>
-          <div className="dashboard-task-copy"><b>{task.label}</b><p>{task.description}</p><span>{task.kind} · {task.points} points · once per browser profile</span></div>
+          <div className="dashboard-task-copy"><b>{task.label}</b><p>{task.description}</p><span>{task.kind} · {task.points} preview points · once per browser profile</span></div>
           <div className="dashboard-task-actions"><button className="secondary-button" onClick={() => onNavigate(task.target)}>{task.action} <ArrowUpRight size={13}/></button><button className={done ? "dashboard-complete-button" : "primary-button"} disabled={done} onClick={() => complete(task.key)}>{done ? "Completed" : "Mark complete"}</button></div>
         </article>;
       })}</div>
-      <div className="dashboard-policy-note"><CircleAlert size={16}/><span>Marking a task complete is self-attested. Points acknowledge learning only; they are not verified reputation, QRYN, airdrop eligibility or promised rewards.</span></div>
+      <div className="dashboard-policy-note"><CircleAlert size={16}/><span>Campaign completions are self-attested and stored in this browser. They are not server-verified activity, QRYN, airdrop eligibility, governance rights or promised rewards.</span></div>
     </section>
 
     <section className="dashboard-section-heading"><div><span className="overline">BUILD & DISCOVER</span><h2>More operating tools</h2><p>Continue into contract, developer, security and discovery workflows.</p></div></section>
@@ -215,6 +230,6 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
       <article className="dashboard-info-card"><span className="overline"><ShieldCheck size={13}/> WALLET & SAFETY</span><h3>You stay in control.</h3><p>Qryntex does not ask for seed phrases or private keys. Wallet connection does not grant custody. Review every signature and transaction in your wallet.</p><button className="text-button" onClick={() => onNavigate("account")}>Review wallet access <ArrowUpRight size={13}/></button></article>
       <article className="dashboard-info-card"><span className="overline"><Layers3 size={13}/> NETWORK STATUS</span><h3>Testnet first. Mainnet read-only.</h3><p>Supported writes are restricted to Base Sepolia. Mainnet write actions and production deployments remain disabled.</p><button className="text-button" onClick={() => onNavigate("testnet")}>Open Base Sepolia <ArrowUpRight size={13}/></button></article>
     </section>
-    <p className="dashboard-disclaimer">Points are stored locally in this browser, are self-attested, non-transferable and non-redeemable, and have no monetary value. They do not represent QRYN, governance rights, airdrop eligibility or future rewards. Wallet balances, holdings, transaction values, trading volume and referrals do not earn points. Clearing browser data may erase this history.</p>
+    <p className="dashboard-disclaimer">Preview campaign and learning points are stored locally in this browser, self-attested, non-transferable, non-redeemable and have no monetary value. They do not represent QRYN, governance rights, airdrop eligibility or future rewards. Wallet balances, holdings, transaction values, trading volume and referrals do not earn points. Clearing browser data may erase this history. A public, server-verified campaign is not active until identity, anti-sybil, privacy, moderation and backend controls are implemented.</p>
   </div>;
 }

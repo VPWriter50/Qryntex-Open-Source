@@ -72,3 +72,6 @@ forge test -vvv
 ```
 
 Contact: qryntexbusiness@gmail.com.
+
+## Multichain vision and expansion
+Qryntex is multichain-native by architecture and Base-first by initial execution. Base Sepolia (CAIP-2 `eip155:84532`) remains the only transaction-write environment for the current pilot. Base Mainnet is read-only; Ethereum, Arbitrum One, OP Mainnet and Polygon PoS are staged research/read-data expansion candidates, not claims of complete integration. Additional EVM networks and later non-EVM ecosystems such as Solana will be added through dedicated adapters after source, reliability, security and cost validation. See [Multichain Architecture](docs/MULTICHAIN-ARCHITECTURE.md).

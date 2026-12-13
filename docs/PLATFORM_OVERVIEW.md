@@ -3,7 +3,7 @@
 **Product:** Qryntex — Your Web3 command centre  
 **Positioning:** A Web3 operating platform to discover, manage, use, build, monitor and verify an on-chain world.  
 **Release stage:** Early build · Base Sepolia testnet-first · Base Mainnet read-only  
-**Updated:** 13 December 2026
+**Updated:** 13 December 2026 · Qryntex 2.0 multichain-native / Base-first
 
 ## Business and product description
 

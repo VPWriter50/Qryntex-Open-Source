@@ -437,3 +437,13 @@ html[data-theme="light"] .callout span{color:#334155}
 .dapp-shell .environment-chip{background:#102a4b;border-color:#2c5c98;color:#a7cbff;border-radius:6px}
 .dapp-shell .app-footer{border-color:#1c2d45}
 @media(max-width:760px){.dapp-shell .sidebar{width:282px}.dapp-shell .content{padding-top:22px}.dapp-shell .hero-banner{padding:22px 18px;min-height:0}.dapp-shell .hero-orbit{display:none}}
+
+/* User guide, FAQ and dashboard additions */
+.dashboard-task-list,.dashboard-ledger,.guide-feature-list,.guide-architecture,.faq-list{display:grid;gap:12px}
+.dashboard-task,.dashboard-ledger article{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px;border:1px solid var(--border,#263449);border-radius:12px;background:var(--panel,#101a2a)}
+.dashboard-task p,.dashboard-ledger small{display:block;color:var(--muted,#93a4bb);font-size:12px;margin:5px 0 0}
+.dashboard-ledger article{justify-content:flex-start}.dashboard-ledger article strong{margin-left:auto;color:#72d6a4}.dashboard-ledger article svg{flex-shrink:0;color:#72d6a4}
+.guide-feature-list article,.guide-architecture article{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:15px;border:1px solid var(--border,#263449);border-radius:12px;background:var(--panel,#101a2a)}
+.guide-feature-list h3{margin:0 0 6px}.guide-feature-list p,.guide-architecture p{margin:0;color:var(--muted,#93a4bb);line-height:1.6;font-size:13px}.guide-feature-number{font:600 13px 'JetBrains Mono',monospace;color:#78a9ff}.guide-architecture article{display:block;border-left:3px solid #3979f6}.guide-architecture b{display:block;margin-bottom:6px}
+.faq-search{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border,#263449);border-radius:10px;margin-bottom:16px}.faq-search input{background:transparent;border:0;outline:0;color:inherit;width:100%}.faq-list details{border:1px solid var(--border,#263449);border-radius:10px;padding:15px;background:var(--panel,#101a2a)}.faq-list summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;list-style:none}.faq-list summary::-webkit-details-marker{display:none}.faq-list details p{color:var(--muted,#93a4bb);font-size:13px;line-height:1.65;margin:12px 0 0}
+@media(max-width:650px){.dashboard-task{align-items:flex-start;flex-direction:column}.dashboard-task button{width:100%}.guide-feature-list article{grid-template-columns:32px 1fr}}

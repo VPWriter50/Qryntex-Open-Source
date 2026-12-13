@@ -25,6 +25,17 @@ The application is organized into five suites:
 
 Suite names are navigation groups, not guarantees of a financial service or live capability.
 
+### Qryntex infrastructure and release model
+
+- **GitHub — master control:** source code, CI/CD, versioning, pull requests, reviews and release control.
+- **GitHub Pages — temporary preview:** used while the application is built and reviewed; not the intended permanent Web3 frontend host.
+- **IPFS — public frontend distribution:** the reviewed testnet application is intended to be published as immutable content identified by a CID. Each release is a new CID; retain the previous known-good CID for rollback.
+- **Qryntex application:** the React frontend provides wallet integration, intelligence and supported product workflows.
+- **Existing API:** the Cloudflare Worker and existing data infrastructure remain the conventional API/service layer. IPFS does not host the Worker or D1.
+- **Selected testnet:** Base Sepolia (84532) hosts supported test contracts, non-redeemable test assets and user-confirmed transactions. Publishing the website does not deploy contracts.
+
+The IPFS publisher is a separate, manually gated workflow for the reviewed `main` branch. It requires a verified Kubo-compatible provider, a stable HTTPS gateway, protected API credentials and explicit release confirmation. No provider account, CID or public IPFS deployment is claimed until a real publication is completed and verified. See [the IPFS publication runbook](IPFS-TESTNET-PUBLICATION.md).
+
 ## 3. Start safely
 
 1. Browse Home, Markets, Networks, FAQ and the User Guide without connecting a wallet.

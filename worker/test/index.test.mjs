@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import worker, { allowedOrigin, makeGraph, validateGraph } from "../src/index.mjs";
 
 const validGraph = () => ({
@@ -151,4 +152,26 @@ test("feature-control admin route remains closed without owner authentication", 
   });
   assert.equal(response.status, 503);
   assert.match((await response.json()).error, /not configured/);
+});
+
+test("frontend, D1 migration and Worker API share the complete feature-control key set", async () => {
+  const [frontend, migration, source, app] = await Promise.all([
+    readFile(new URL("../../src/lib/featureControls.ts", import.meta.url), "utf8"),
+    readFile(new URL("../migrations/0005_feature_controls.sql", import.meta.url), "utf8"),
+    readFile(new URL("../src/index.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../../src/App.tsx", import.meta.url), "utf8")
+  ]);
+  const frontendKeys = [...frontend.matchAll(/\["([^"]+)",(?:true|false),/g)].map(match => match[1]).sort();
+  const migrationKeys = [...migration.matchAll(/\('([^']+)',[01],/g)].map(match => match[1]).sort();
+  const allowlistStart = source.indexOf("const allowed=new Set([");
+  const allowlistEnd = source.indexOf("]);", allowlistStart);
+  const apiKeys = [...source.slice(allowlistStart, allowlistEnd).matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
+  assert.deepEqual(migrationKeys, frontendKeys);
+  assert.deepEqual(apiKeys, frontendKeys);
+  assert.match(app, /page==="overview"\?"home":page/);
+});
+
+test("Business child workspaces cannot be enabled when the parent is disabled or hidden", async () => {
+  const source = await readFile(new URL("../src/index.mjs", import.meta.url), "utf8");
+  assert.match(source, /item\.key\.startsWith\("business\."\)&&item\.enabled&&!input\.controls\.some\(x=>x&&x\.key==="business"&&x\.enabled&&x\.mode!=="hidden"\)/);
 });

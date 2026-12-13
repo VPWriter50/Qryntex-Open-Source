@@ -768,3 +768,124 @@ body {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+/* Accessibility pass: stronger theme contrast, readable type and stable guide layout. */
+:root { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+html, body, #root { min-height: 100%; }
+body { line-height: 1.55; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #5b9cff;
+  outline-offset: 3px;
+}
+.topbar { isolation: isolate; }
+.content { min-height: calc(100dvh - 66px); }
+.guide-stack { width: 100%; min-width: 0; padding-bottom: 20px; }
+.guide-stack > .panel { min-width: 0; }
+.guide-feature-list article { align-items: start; }
+.guide-feature-list article p, .guide-feature-list article div p { line-height: 1.75; }
+.guide-module { min-height: 138px; }
+.guide-module p, .guide-list, .guide-prose, .guide-timeline p { font-size: 12px; line-height: 1.8; }
+.guide-module > span { font-size: 13px; }
+.guide-status span { font-size: 9px; }
+.guide-status b { font-size: 11px; }
+.panel-head p, .page-intro p { line-height: 1.75; }
+.metric-label, .source-row b, .detail-list > div, .table-wrap td { font-size: 11px; }
+
+/* Dark theme: consistent foreground contrast across secondary surfaces. */
+:root:not([data-theme="light"]) .page-intro p,
+:root:not([data-theme="light"]) .panel-head p,
+:root:not([data-theme="light"]) .guide-prose,
+:root:not([data-theme="light"]) .guide-list,
+:root:not([data-theme="light"]) .guide-module p,
+:root:not([data-theme="light"]) .guide-timeline p,
+:root:not([data-theme="light"]) .feature-card span,
+:root:not([data-theme="light"]) .quick-card span {
+  color: #b4c2d8;
+}
+:root:not([data-theme="light"]) .nav-item { color: #b1bfd4; }
+:root:not([data-theme="light"]) .nav-caption,
+:root:not([data-theme="light"]) .overline { color: #9ab3d8; }
+:root:not([data-theme="light"]) .muted,
+:root:not([data-theme="light"]) .metric-foot,
+:root:not([data-theme="light"]) .source-row small { color: #9aabc4; }
+
+/* Light theme: avoid pale grey text on white cards and controls. */
+:root[data-theme="light"] body,
+:root[data-theme="light"] .app-shell { color: #17243a; }
+:root[data-theme="light"] .sidebar { background: #fdfefe; border-color: #d5deeb; }
+:root[data-theme="light"] .brand-word { color: #17243a; }
+:root[data-theme="light"] .brand-word small,
+:root[data-theme="light"] .workspace small,
+:root[data-theme="light"] .user-row small { color: #52647d; }
+:root[data-theme="light"] .workspace { background: #edf3fb; border-color: #cbd8e8; color: #1b2d47; }
+:root[data-theme="light"] .nav-item { color: #42536d; }
+:root[data-theme="light"] .nav-item svg { color: #526b8e; }
+:root[data-theme="light"] .nav-item:hover { background: #edf3fb; color: #17243a; }
+:root[data-theme="light"] .nav-item.active { background: #e5efff; border-color: #b9cdea; color: #163b70; }
+:root[data-theme="light"] .topbar { background: #fffffff5; border-color: #dbe3ef; }
+:root[data-theme="light"] .topbar-left { color: #52647d; }
+:root[data-theme="light"] .topbar-left b { color: #17243a; }
+:root[data-theme="light"] .global-search { background: #f7f9fc; border-color: #cbd6e5; color: #52647d; }
+:root[data-theme="light"] .global-search input { color: #17243a; }
+:root[data-theme="light"] .global-search input::placeholder { color: #64748b; }
+:root[data-theme="light"] .icon-action,
+:root[data-theme="light"] .mobile-menu,
+:root[data-theme="light"] .mobile-close { background: #f2f6fc; border-color: #cbd6e5; color: #304968; }
+:root[data-theme="light"] .page-intro p,
+:root[data-theme="light"] .panel-head p,
+:root[data-theme="light"] .metric-label,
+:root[data-theme="light"] .metric-foot,
+:root[data-theme="light"] .source-row small,
+:root[data-theme="light"] .network-stats small,
+:root[data-theme="light"] .feature-card span,
+:root[data-theme="light"] .quick-card span,
+:root[data-theme="light"] .guide-prose,
+:root[data-theme="light"] .guide-list,
+:root[data-theme="light"] .guide-module p,
+:root[data-theme="light"] .guide-timeline p { color: #52647d; }
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .metric,
+:root[data-theme="light"] .feature-card,
+:root[data-theme="light"] .quick-card,
+:root[data-theme="light"] .guide-module { background: #fff; border-color: #d5deeb; color: #17243a; }
+:root[data-theme="light"] .panel h2,
+:root[data-theme="light"] .metric > strong,
+:root[data-theme="light"] .feature-card b,
+:root[data-theme="light"] .quick-card b,
+:root[data-theme="light"] .guide-module > span,
+:root[data-theme="light"] .guide-list b { color: #17243a; }
+:root[data-theme="light"] .network-feature,
+:root[data-theme="light"] .network-mini,
+:root[data-theme="light"] .table-wrap,
+:root[data-theme="light"] .guide-timeline article,
+:root[data-theme="light"] .token-facts article { background: #f7f9fc; border-color: #d5deeb; }
+:root[data-theme="light"] .network-stats b,
+:root[data-theme="light"] .detail-list > div b { color: #24364f; }
+:root[data-theme="light"] .table-wrap th { background: #edf2f8; color: #42536d; }
+:root[data-theme="light"] .table-wrap td { color: #26364d; }
+:root[data-theme="light"] .table-wrap tbody tr:hover { background: #edf4ff; }
+:root[data-theme="light"] .app-footer { color: #52647d; border-color: #dbe3ef; }
+:root[data-theme="light"] .app-footer span:first-child { color: #304968; }
+:root[data-theme="light"] .guide-status { background: #f7f9fc; border-color: #d5deeb; }
+:root[data-theme="light"] .guide-status span { color: #52647d; }
+:root[data-theme="light"] .guide-status b { color: #203b60; }
+:root[data-theme="light"] .guide-hero p { color: #40536e; }
+:root[data-theme="light"] .guide-feature-list article { border-color: #e1e7f0; }
+:root[data-theme="light"] .callout { color: #244c75; }
+:root[data-theme="light"] .callout b { color: #18385d; }
+:root[data-theme="light"] .callout span { color: #405b78; }
+:root[data-theme="light"] .callout.warning { background: #fff7ed; border-color: #f0d0a9; }
+:root[data-theme="light"] .callout.warning span { color: #79552e; }
+
+@media (max-width: 760px) {
+  .content { min-height: calc(100dvh - 58px); }
+  .guide-stack { gap: 12px; }
+  .guide-stack > .panel { padding: 16px; }
+  .guide-module { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

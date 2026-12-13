@@ -61,13 +61,14 @@ A product map showing the flow from Work to Trade to Settlement to Verification.
 - Due dates, status and non-sensitive internal references.
 
 ### Trade
-- Local purchase-order records with supplier, origin, destination, amount, currency and expected delivery.
+- Local request-for-quote and supplier quotation records, purchase orders with supplier, origin, destination, amount, currency and expected delivery.
+- Return/refund request tracking and manually updated resolution states.
 - Shipment stage planning from draft through delivery.
 - Import/export document checklist: commercial invoice, packing list, purchase order, origin certificate, HS classification, customs declaration, transport/insurance documents, permits and tax/duty review.
 - No customs submission, tariff/VAT/GST calculation, carrier integration or trade-finance execution.
 
 ### Payments
-- Local receivable/payable invoice register.
+- Local receivable/payable invoice register, operating expense log and manual reconciliation labels.
 - A direct handoff to the existing Settlement Hub using a matching order reference.
 - Recurring-payment schedule planner; plans are local simulations and do not create automatic or on-chain transfers.
 - The Settlement Hub is the only currently implemented on-chain business payment slice.

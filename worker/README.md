@@ -13,7 +13,8 @@ A small Cloudflare Worker + D1 service for persistent, provenance-preserving Qry
 - Issues opaque 12-hour bearer sessions; stores only SHA-256 token hashes in D1 and supports server-side revocation.
 - Enforces five-minute nonce expiry, single-use challenges, atomic five-attempt limits and per-wallet challenge rate limits.
 - Rejects unlinked claims, unlinked entities, non-HTTPS evidence URLs, duplicate identities and oversized batches.
-- Keeps all evidence unverified; no reserve, safety, audit or truth claim is inferred.\n- Provides owner-authenticated feature-control APIs and a public read-only runtime configuration endpoint for module visibility and operating notices. Admin control changes are audit logged.
+- Keeps all evidence unverified; no reserve, safety, audit or truth claim is inferred.
+- Provides owner-authenticated feature-control APIs and a public read-only runtime configuration endpoint for module visibility and operating notices. Admin control changes are audit logged.
 
 ## Network scope and environment separation
 
@@ -68,7 +69,7 @@ Wallet login is implemented in the Worker but remains unavailable until the owne
 
 The session token is returned once and held in browser memory only; it is never written to localStorage. D1 stores only its SHA-256 hash. Nonces expire after five minutes, are single-use and allow at most five signature-verification attempts. A wallet session does not grant administrator rights by itself. The owner console may accept a wallet session only when the recovered address is also present in the server-side `ADMIN_WALLET_ADDRESSES` allowlist. The supplied owner address is configured in `wrangler.toml`; the Worker still verifies a fresh one-time signature, the D1-backed session, origin, chain and allowlist on every admin request. The allowlist is a public address, not a private key or signing secret. Email/Firebase administration remains a separate optional path when its own UID allowlist is configured.
 
-After deploying the Worker and applying all D1 migrations, verify `ADMIN_WALLET_ADDRESSES` contains the owner address in the Worker environment, add the Worker base URL as the GitHub Actions repository variable `QRYNTEX_API_URL` and rerun the Pages deployment. Until that activation is complete, the UI must show that the backend is not connected rather than claiming login succeeded. Admin sign-in requires Base Sepolia (chain ID 84532); the wallet is asked to sign an authentication message only, never a transaction.
+After deploying the Worker and applying all D1 migrations, verify `ADMIN_WALLET_ADDRESSES` contains the owner address in the Worker environment, add the Worker base URL as the GitHub Actions repository variable `QRYNTEX_API_URL` and rerun the Pages deployment. The optional guarded workflow `.github/workflows/worker-deploy.yml` can apply migrations and deploy after the owner configures its required Cloudflare credentials and explicitly confirms the deployment. Until that activation is complete, the UI must show that the backend is not connected rather than claiming login succeeded. Admin sign-in requires Base Sepolia (chain ID 84532); the wallet is asked to sign an authentication message only, never a transaction.
 
 The first scheduled capture runs at the next six-hour UTC boundary. A manual trusted ingestion can be submitted to \`POST /v1/ingest\` with \`Authorization: Bearer <server-side-token>\` and a \`{ "graph": ..., "sourceStatus": ... }\` JSON body. The API does not expose a public write endpoint.
 

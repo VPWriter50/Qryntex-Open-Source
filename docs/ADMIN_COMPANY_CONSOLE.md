@@ -1,6 +1,6 @@
 # Qryntex Admin & Company Console
 
-**Status:** Qryntex 2.0 frontend and Worker routes implemented in branch · existing Worker/D1 online · 2.0 Worker upgrade pending  
+**Status:** Qryntex 2.0 frontend merged to main · existing Worker/D1 online · 2.0 Worker upgrade pending  
 **Updated:** 13 December 2026
 
 ## What the console is for
@@ -38,7 +38,7 @@ This must be completed by the repository/cloud account owner using their own aut
 1. Confirm the live Worker health endpoint: `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev/health`. Do not treat a healthy `/health` response as proof that the new 2.0 routes are deployed.
 2. In the Cloudflare account that owns this Worker, inspect the existing Worker configuration and identify its D1 binding. From the authenticated `worker/` directory, use `npx wrangler@latest login` if needed, then `npx wrangler@latest d1 list`. Confirm the exact D1 database name and ID already bound to the live Worker. Do not create a replacement database.
 3. Verify that the existing database is the Qryntex database and inspect its migration history. The 2.0 deployment expects migrations 0001–0005 in order. If the database is not the expected Qryntex database or the migration history cannot be established, stop and reconcile it before deployment.
-4. Add that exact existing database ID as the GitHub Actions repository variable `QRYNTEX_D1_DATABASE_ID`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub Actions repository secrets. The token should have only Workers Scripts:Edit and D1:Edit plus any Cloudflare-required account read permission. Do not grant unrelated zone, DNS, billing or user-management permissions. Never paste credentials into chat or source code.
+4. Add that exact existing database ID as the GitHub Actions environment variable `QRYNTEX_D1_DATABASE_ID`. Add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and a separate `QRYNTEX_D1_BACKUP_PASSPHRASE` (at least 32 characters) as secrets in the protected `qryntex-worker` environment. Store the backup passphrase separately offline as well. The token should have only Workers Scripts:Edit and D1:Edit plus any Cloudflare-required account read permission. Do not grant unrelated zone, DNS, billing or user-management permissions. Never paste credentials into chat or source code.
 5. Before applying any migration, export and verify a backup of the existing Qryntex D1 database. Do not proceed if the backup or database identity is uncertain.
 6. After this PR stack is merged into the repository's default branch, open GitHub Actions → **Deploy Qryntex Worker and D1 migrations**, select the approved release branch, set `confirm_deploy` and `backup_confirmed` to `yes`, and optionally provide the exact Worker `/health` URL. The workflow refuses to run unless both confirmations are explicit. The workflow runs Worker tests and the frontend build, applies any missing migrations 0001–0005 to the existing remote database, then deploys the updated Worker. Until the workflow reaches the default branch, use the equivalent Wrangler commands locally from this branch. The workflow does not create a database, add secrets, change billing plans or configure the frontend URL.
 7. Alternatively, the owner may run the two Wrangler commands locally from `worker/`: `npx wrangler@latest d1 migrations apply qryntex-intelligence --remote` followed by `npx wrangler@latest deploy`. Confirm migrations 0001 through 0005 are applied successfully. Do not skip or reorder them.
@@ -59,7 +59,7 @@ The control matrix includes major product modules and the individual Business In
 
 These are availability and messaging controls, not security entitlements. They do not grant wallet signing, contract execution, mainnet writes, token issuance, bridge execution, custody, lending, paid services or real-money settlement. Such actions remain hard-gated in code and require separate security/legal/operational review and explicit owner approval.
 
-The guarded deployment workflow does not create the D1 database; database creation remains a deliberate owner action. See [Admin Feature Control Matrix](ADMIN_FEATURE_CONTROL_MATRIX.md) for the complete module list, control modes, business sub-workspace controls, API behavior and hard safety boundaries.
+The guarded deployment workflow does not create a D1 database. Before applying migrations, it verifies that the configured UUID matches an existing database named `qryntex-intelligence`, prints remote migration history, exports the full D1 database, encrypts the SQL dump with AES-256-CBC/PBKDF2 using `QRYNTEX_D1_BACKUP_PASSPHRASE`, writes a SHA-256 checksum and uploads only the encrypted export as a 90-day artifact. The workflow then applies migrations and deploys only when `confirm_deploy=yes` and `backup_confirmed=yes` are selected. The owner must retain an independent off-platform recovery copy and passphrase; the temporary GitHub artifact is not the sole backup. See [Admin Feature Control Matrix](ADMIN_FEATURE_CONTROL_MATRIX.md) for the complete module list, control modes, business sub-workspace controls, API behavior and hard safety boundaries.
 
 ## Authentication design
 

@@ -105,3 +105,42 @@ The current page is a first-stage research interface, not a complete stablecoin 
 ## Safety and scope
 
 Qryntex is an intelligence and workflow platform. This module does not issue, custody, redeem, transfer or manage stablecoins. It does not provide investment advice, guarantee peg stability or certify issuer solvency. No token deployment, wallet signing or mainnet transaction is part of this feature.
+
+
+## Issuer and reserve evidence registry
+
+The UI includes a curated source directory reviewed on 13 December 2026. It currently links to issuer/protocol primary disclosure pages for:
+
+| Issuer / protocol | Asset(s) | Primary disclosure source | Issuer-stated disclosure pattern |
+|---|---|---|---|
+| Circle | USDC, EURC | https://www.circle.com/transparency | Circle describes weekly reserve holdings and mint/burn flows, plus monthly third-party reserve assurance. |
+| Tether | USDT | https://tether.to/en/transparency/ | Tether describes circulation information as typically daily and reserve reports as quarterly. |
+| Paxos | PYUSD | https://www.paxos.com/transparency/pyusd | Paxos describes monthly reserve composition reports and independent third-party attestations. |
+| Ethena | USDe | https://app.ethena.fi/dashboards/transparency | Dashboard metrics and custodian / proof-of-reserves materials have their own timestamps and scope. |
+
+These descriptions are issuer/protocol statements about their publication practices, not Qryntex verification of the underlying reserve assets. The links are manually curated and open the original provider pages. The application does not currently scrape, archive, parse, score or independently verify report contents.
+
+### Required record schema before automated ingestion
+
+Each future disclosure record should capture:
+
+- Stablecoin asset ID and chain context
+- Issuer legal entity and relevant operating / distribution entities as separate graph nodes
+- Source URL, source publisher and retrieval timestamp
+- Report publication date and reporting period
+- Disclosure type: reserve composition, circulation, mint/burn, attestation, audit, custodian statement or proof-of-reserves
+- Reserve asset categories, reported values and units, with raw source reference
+- Outstanding liabilities / circulation denominator and its scope
+- Assurance provider, standard, examination scope, opinion and exclusions
+- Freshness state and any missing / stale report periods
+- Extraction method, parser version and review status
+
+Do not flatten an issuer, distributor, custodian, reserve manager and auditor into one organization. Do not treat an attestation as an audit, a proof-of-reserves statement as proof of liabilities, or an issuer's self-description as independently verified fact.
+
+### Current status
+
+- Issuer directory: curated primary-source links.
+- Report ingestion and historical archive: not implemented.
+- Automated extraction / validation: not implemented.
+- Reserve coverage scoring or issuer risk rating: not implemented.
+- Distribution and application revenue graph: not implemented.

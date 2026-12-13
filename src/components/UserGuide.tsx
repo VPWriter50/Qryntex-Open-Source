@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Compass, Globe2, ShieldCheck, Wallet, Zap, Search } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CircleAlert, ShieldCheck, Search } from "lucide-react";
 
 type Navigate=(page:string)=>void;
 type Article={id:string;category:string;title:string;summary:string;readTime:string;sections:{heading:string;body:string[];bullets?:string[]}[];links?:{label:string;page:string}[]};

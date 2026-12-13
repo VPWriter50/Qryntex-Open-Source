@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, BookOpen, ClipboardCheck, Download, ExternalLink, FileSearch, Globe2, Landmark, LockKeyhole, Search, ShieldCheck } from "lucide-react";
 
 type Source={name:string;url:string;scope:string};
@@ -21,6 +21,13 @@ const jurisdictions:Jurisdiction[]=[
 ];
 
 const features=["DEX interfaces, swaps and routing","Liquidity pools, LP positions and AMM exposure","Lending, borrowing and money markets","Yield vaults, staking and restaking workflows","Stablecoins, collateral and depeg exposure","Bridges, cross-chain transfers and messaging","Oracles, price feeds and protocol dependencies","DAO governance, proposals and treasury execution","Token issuance, distribution and incentive design","Wallet connection, signing and transaction simulation","Custody, key control and delegated administration","RWA tokenisation and on-chain funds","Protocol analytics, TVL, liquidity and risk intelligence","Escrow, settlement and business payment integrations","KYC/KYB, AML, sanctions and travel-rule touchpoints","Personal data, analytics, evidence and on-chain records"];
+export function getQryntexJurisdictionOptions(){return jurisdictions.map(({id,name})=>({id,name}));}
+export function getFeatureLegalContext(jurisdictionId:string,page:string){
+ const active=jurisdictions.find(x=>x.id===jurisdictionId)||jurisdictions[0];
+ const indexes:Record<string,number[]>={business:[13,14,15],settlement:[4,9,10,13,14,15],trade:[0,1,2,3,9,10],defi:[0,1,2,3,4,5],stablecoins:[4,5,13,14],rwa:[8,11,12,15],tokenstudio:[8,11,14],tokenutility:[8,14,15],tokenanalytics:[8,12,15],qrynlifecycle:[8,9,10,14],wallet:[9,10,14,15],approvals:[9,10,14],security:[9,10,14,15],testnet:[9,10,13,15],markets:[12,15],projects:[8,12,14,15],capital:[8,12,14,15],opportunities:[8,13,14,15],diligence:[8,10,14,15],engine:[12,14,15],research:[8,12,15]};
+ const activities=(indexes[page]||[12,14,15]).map(i=>features[i]).filter(Boolean);
+ return {name:active.name,frameworks:active.frameworks.slice(0,5),activities,sources:active.sources.slice(0,4)};
+}
 const STORAGE="qryntex.regulatory-intelligence.v1";
 type Review={status:"not-started"|"researching"|"counsel-review"|"reviewed";notes:string;reviewedAt?:string};
 type Reviews=Record<string,Review>;
@@ -28,11 +35,12 @@ const emptyReview:Review={status:"not-started",notes:""};
 const loadReviews=():Reviews=>{try{return JSON.parse(localStorage.getItem(STORAGE)||"{}") as Reviews}catch{return{}}};
 const statusLabel:Record<Review["status"],string>={"not-started":"Not started",researching:"Researching","counsel-review":"Counsel review","reviewed":"Source review logged"};
 export default function RegulatoryIntelligence(){
- const [selected,setSelected]=useState("IN");
+ const [selected,setSelected]=useState(()=>{try{return localStorage.getItem("qryntex.legal-jurisdiction.v1")||"IN"}catch{return "IN"}});
  const [query,setQuery]=useState("");
  const [tab,setTab]=useState<"profile"|"feature-map"|"questions">("profile");
  const [reviews,setReviews]=useState<Reviews>(loadReviews);
  const active=jurisdictions.find(x=>x.id===selected)||jurisdictions[0];
+ useEffect(()=>{try{localStorage.setItem("qryntex.legal-jurisdiction.v1",selected)}catch{/* Browser storage is optional. */}},[selected]);
  const review=reviews[selected]||emptyReview;
  const visible=useMemo(()=>jurisdictions.filter(x=>(x.name+" "+x.region+" "+x.regulators.join(" ")).toLowerCase().includes(query.toLowerCase())),[query]);
  const updateReview=(patch:Partial<Review>)=>setReviews(old=>{const next={...old,[selected]:{...(old[selected]||emptyReview),...patch}};try{localStorage.setItem(STORAGE,JSON.stringify(next))}catch{/* Browser storage is optional; current session state remains available. */}return next});

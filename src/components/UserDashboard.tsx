@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Clock3, Compass, Layers3, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import { getWalletConnection, onWalletChange, readBaseWalletBalances, type WalletState, type BaseWalletBalances } from "../lib/evidenceAnchor";
+import type { MarketAsset } from "../services/intelligence";
 
-type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain";
+type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain" | "watchlist";
 type Event = { key: string; label: string; points: number; at: string; kind: "Learning" | "Safety" };
-type Props = { onNavigate: (page: Page) => void };
+type Props = { onNavigate: (page: Page) => void; assets: MarketAsset[] };
 const STORAGE_KEY = "qryntex.user-dashboard.v1";
 const tasks: { key: string; label: string; description: string; points: number; kind: Event["kind"]; target: Page; action: string }[] = [
   { key: "guide", label: "Explore the Qryntex user guide", description: "Understand the platform, its sections and current capabilities.", points: 5, kind: "Learning", target: "userguide", action: "Open user guide" },
@@ -36,7 +37,15 @@ function readEvents(): Event[] {
     });
   } catch { return []; }
 }
-export default function UserDashboard({ onNavigate }: Props) {
+export default function UserDashboard({ onNavigate, assets }: Props) {
+  const [savedAssetIds] = useState<string[]>(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem("qryntex.watchlist.assets.v1") || "[]");
+      if (!Array.isArray(raw)) return [];
+      return [...new Set(raw.flatMap((item: unknown) => item && typeof item === "object" && typeof (item as {id?: unknown}).id === "string" ? [(item as {id:string}).id] : []))].slice(0, 100);
+    } catch { return []; }
+  });
+  const watchedAssets = savedAssetIds.map(id => assets.find(asset => asset.id === id)).filter((asset): asset is MarketAsset => Boolean(asset));
   const [events, setEvents] = useState<Event[]>(readEvents);
   const [wallet, setWallet] = useState<WalletState | null>(null);
   const [walletChecked, setWalletChecked] = useState(false);
@@ -143,6 +152,15 @@ export default function UserDashboard({ onNavigate }: Props) {
       <article className="dashboard-metric"><span><ShieldCheck size={16}/> SAFETY</span><strong>{safetyDone}<small> / 2</small></strong><p>Wallet and testnet education</p></article>
       <article className="dashboard-metric"><span><Wallet size={16}/> WALLET</span><strong className="dashboard-status-value">{!walletChecked ? "Checking" : wallet ? "Connected" : "Not connected"}</strong><p>{wallet ? wallet.address.slice(0, 6) + "…" + wallet.address.slice(-4) + " · Chain " + wallet.chainId : "Connect only when a workflow needs it"}</p></article>
       <article className="dashboard-metric"><span><Activity size={16}/> ACCOUNT SYNC</span><strong className="dashboard-status-value">Local only</strong><p>Cloud profile and synced points are not active</p></article>
+    </section>
+
+    <section className="panel dashboard-panel">
+      <div className="panel-head"><div><span className="overline">PERSONAL MARKET RADAR</span><h2>Your watchlist</h2><p>Saved assets matched against the current market-feed snapshot in this session.</p></div><button className="text-button" onClick={() => onNavigate("watchlist")}>Manage watchlist <ArrowUpRight size={13}/></button></div>
+      {savedAssetIds.length === 0 ? <div className="dashboard-empty"><Activity size={22}/><b>Your market radar is empty</b><p>Save assets in Watchlist to see their latest provider-reported snapshot here.</p><button className="secondary-button" onClick={() => onNavigate("watchlist")}>Build your watchlist <ArrowUpRight size={13}/></button></div> :
+        watchedAssets.length > 0 ? <div className="dashboard-watchlist">{watchedAssets.slice(0, 4).map(asset => <article className="dashboard-watchlist-row" key={asset.id}><div className="dashboard-watchlist-identity"><img src={asset.image} alt="" loading="lazy"/><span><b>{asset.name}</b><small>{asset.symbol.toUpperCase()}</small></span></div><strong>{asset.current_price.toLocaleString("en-US", {style:"currency",currency:"USD",maximumFractionDigits:asset.current_price < 1 ? 6 : 2})}</strong><span className={(asset.price_change_percentage_24h ?? 0) >= 0 ? "positive" : "negative"}>{asset.price_change_percentage_24h == null ? "—" : (asset.price_change_percentage_24h >= 0 ? "+" : "") + asset.price_change_percentage_24h.toFixed(2) + "%"}</span></article>)}</div> :
+        <div className="dashboard-empty"><CircleAlert size={20}/><b>Saved assets are not in the current feed</b><p>{savedAssetIds.length} saved entries exist locally, but none currently match the available top-assets response. No substitute prices are shown.</p></div>}
+      <div className="dashboard-history-footer"><span>{savedAssetIds.length} saved locally · {watchedAssets.length} matched to current feed</span><span>Market data may be delayed or unavailable</span></div>
+      <p className="table-note">Prices and 24-hour changes are provider-reported snapshots, not executable quotes. This view does not execute trades or send background alerts. Saved watchlist data remains in this browser and is not synchronized.</p>
     </section>
 
     <section className="panel dashboard-panel dashboard-wallet-snapshot">

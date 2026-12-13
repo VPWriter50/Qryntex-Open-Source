@@ -4,6 +4,13 @@
 
 This roadmap turns the 30-module research list into a staged product architecture. The five suites are navigation and information architecture, not a claim that all 30 modules are already implemented.
 
+
+## Current implementation snapshot — 13 December 2026
+
+The five-suite navigation is live in the application. Implemented workflows include global wallet connection; partial Base Mainnet/Base Sepolia native ETH and nonce snapshot; manual ERC-20 allowance inspection with Base Sepolia-only revoke; Base Sepolia Uniswap V3 ERC-20 swap cockpit; read-only Uniswap V3 liquidity-position NFT inspection on Base and Base Sepolia; Aave position inspection and Base Sepolia lending lab; project/market/stablecoin/RWA intelligence; test-token/contract tooling; activity and token distribution inspection; evidence, diligence and developer workspaces.
+
+**Do not overstate readiness:** the portfolio is not a full ERC-20/NFT aggregation product; the Uniswap swap requires an existing pool, liquidity and test assets and is not independently end-to-end validated for every token/pool; Aave lab writes are testnet-only; no mainnet DeFi writes are enabled. Worker/D1-backed public accounts, content persistence and admin authentication remain unavailable until cloud activation. No QRYN deployment, sale or mainnet token is confirmed.
+
 ## Five operating suites
 
 | Suite | User job | Modules |

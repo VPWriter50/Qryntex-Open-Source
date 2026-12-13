@@ -3,7 +3,7 @@ import { BASE_NETWORKS } from "../lib/networks";
 export type FeedStatus = "live" | "unavailable";
 export type NetworkScope = "global" | "multi-chain-mainnet" | "base-mainnet" | "base-sepolia";
 export type Feed<T> = { data: T; status: FeedStatus; source: string; sourceUrl: string; networkScope: NetworkScope; fetchedAt: string | null; latencyMs: number | null; error: string | null };
-export type MarketAsset = { id: string; name: string; symbol: string; image: string; current_price: number; market_cap: number; total_volume: number; price_change_percentage_24h: number | null };
+export type MarketAsset = { id: string; name: string; symbol: string; image: string; current_price: number; market_cap: number; total_volume: number; price_change_percentage_24h: number | null; sparkline_in_7d?: { price: number[] } };
 export type Protocol = { id: string; name: string; symbol?: string; category?: string; chains: string[]; tvl: number; change_1d?: number; change_7d?: number; url?: string; slug?: string };
 export type DexPair = { chainId: string; dexId: string; url: string; pairAddress: string; baseToken: { address: string; name: string; symbol: string }; quoteToken: { address: string; name: string; symbol: string }; priceUsd?: string; liquidity?: { usd?: number }; volume?: { h24?: number }; priceChange?: { h24?: number } };
 export type ChainTvl = { name: string; tvl: number; gecko_id?: string; tokenSymbol?: string };
@@ -34,7 +34,7 @@ export const fetchGlobal = () => loadFeed("CoinGecko · Global", "https://api.co
   const d = (raw as { data?: { total_market_cap?: { usd?: number }; total_volume?: { usd?: number }; market_cap_percentage?: { btc?: number }; market_cap_change_percentage_24h_usd?: number } } | null)?.data;
   return d ? { marketCap: d.total_market_cap?.usd ?? null, volume: d.total_volume?.usd ?? null, btcDominance: d.market_cap_percentage?.btc ?? null, change24h: d.market_cap_change_percentage_24h_usd ?? null } : null;
 });
-export const fetchCoins = () => loadFeed<MarketAsset[]>("CoinGecko · Markets", "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&sparkline=false", "global", raw => Array.isArray(raw) ? raw as MarketAsset[] : []);
+export const fetchCoins = () => loadFeed<MarketAsset[]>("CoinGecko · Markets", "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&sparkline=true", "global", raw => Array.isArray(raw) ? raw as MarketAsset[] : []);
 export const fetchProtocols = () => loadFeed<Protocol[]>("DefiLlama · Protocols", "https://api.llama.fi/protocols", "base-mainnet", raw => Array.isArray(raw) ? (raw as Protocol[]).filter(p => Array.isArray(p.chains) && p.chains.some(c => c.toLowerCase() === "base") && typeof p.tvl === "number").sort((a,b) => b.tvl-a.tvl).slice(0,100) : []);
 export const fetchAllProtocols = () => loadFeed<Protocol[]>("DefiLlama · Multi-chain protocols", "https://api.llama.fi/protocols", "multi-chain-mainnet", raw => Array.isArray(raw) ? (raw as Protocol[]).filter(p => Array.isArray(p.chains) && p.chains.length>0 && typeof p.tvl === "number").sort((a,b) => b.tvl-a.tvl) : []);
 export const fetchChains = () => loadFeed<ChainTvl[]>("DefiLlama · Chains", "https://api.llama.fi/v2/chains", "multi-chain-mainnet", raw => Array.isArray(raw) ? raw as ChainTvl[] : []);

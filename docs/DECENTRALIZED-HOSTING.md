@@ -59,7 +59,7 @@ No provider credentials, API tokens, wallet secrets or private keys belong in th
 
 ## 5. Build inspection and IPFS-specific acceptance checks
 
-The first CI artifact (run #700, source commit `3e7764d95ad918f970a537f6173f8b16bc87170a`) completed both standard and IPFS builds successfully. Its ZIP contained `index.html`, one main JavaScript bundle, one CSS bundle and the dynamically imported `ccip` chunk. The HTML references JavaScript and CSS through `./assets/...`, and the dynamic chunk uses a relative import. The artifact SHA-256 is `ed3b974f4503f86072d6576cf4b9a7ea4c9afb66c28b12a7e6a51e6578e423ff`.
+The first CI artifact (run #700) completed both standard and IPFS builds successfully. A follow-up CI run #707 passed the same builds plus the new automated `npm run verify:ipfs` check, which rejects root-relative asset paths and verifies that local HTML assets and dynamic-import targets exist inside `dist`. The run #707 artifact contains `index.html`, one main JavaScript bundle, one CSS bundle and the dynamically imported `ccip` chunk. The HTML references JavaScript and CSS through `./assets/...`, and the dynamic chunk uses a relative import. The run #707 artifact SHA-256 is `1cf7db4f4b2b68e76566aee82d51d8179d25b9e8a53b6392b5be05e1764ada69`.
 
 The app uses state-driven in-app page navigation rather than a pathname-based React Router, which avoids a server-side SPA rewrite requirement for its current navigation model. This static inspection is not a substitute for a live gateway/browser test.
 
@@ -86,6 +86,7 @@ IPFS also does not make Qryntex's Worker, RPC providers, market-data APIs, walle
 - [x] Dedicated relative-path IPFS build target added.
 - [x] CI configured to build and retain a temporary IPFS artifact for review.
 - [x] CI run #700 passed, including Worker tests, standard build, IPFS build and artifact upload.
+- [x] CI run #707 passed, including the automated IPFS asset-integrity verifier.
 - [ ] Gateway-path browser QA.
 - [x] Initial official provider terms reviewed; 4EVERLAND trial is time-limited and Standard activation has on-chain identity requirements; Aleph hosting depends on credits.
 - [ ] Confirm provider-specific free allocation and persistence at account signup.

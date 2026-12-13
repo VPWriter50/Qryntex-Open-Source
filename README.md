@@ -6,6 +6,7 @@ Qryntex is a Base-first, multi-chain Web3 application bringing together discover
 
 ## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
+- [Complete feature catalogue — every navigation section and its current status](docs/FEATURE_CATALOGUE.md)
 - [Frequently Asked Questions](docs/FAQ.md)
 - [Platform overview and architecture](docs/PLATFORM_OVERVIEW.md)
 - [Privacy Policy](docs/PRIVACY_POLICY.md)

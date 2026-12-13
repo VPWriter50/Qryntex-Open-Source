@@ -93,7 +93,7 @@ Evidence notes and document checklists organize review. They do not verify ident
 ### Credit Lab
 Mathematical scenario calculator only. It does not score borrowers, offer loans, assess creditworthiness or arrange financing.
 
-Business workspace records are stored in browser local storage. They are not server-encrypted, synchronized or independently verified. Export JSON regularly. Do not enter passports, bank credentials, private contracts or sensitive personal data.
+Business workspace records are stored in browser local storage. They are not server-encrypted, synchronized or independently verified. Use Export backup to download a portable JSON file. Import backup validates a Qryntex workspace JSON file and merges records by ID; existing browser records take precedence when IDs overlap. The importer supports earlier Qryntex exports and limits files to 5 MB and 500 records per collection. Review restored entries and export a fresh backup. Do not enter passports, bank credentials, private contracts or sensitive personal data.
 
 ## 8. Intelligence, research and data quality
 

@@ -1,6 +1,6 @@
-# Qryntex — Project Identity & Operating Profile
+# Qryntex Web3 — Project Identity & Operating Profile
 
-**Product version:** Qryntex 2.0  
+**Product brand:** Qryntex Web3  
 **Status:** Independent early-stage Web3 software project · public preview  
 **Operating posture:** Multichain-native architecture · Base-first execution · Base Sepolia testnet pilot  
 **Contact:** qryntexbusiness@gmail.com  
@@ -8,7 +8,7 @@
 
 ## Identity
 
-Qryntex is the product and project brand for an early-stage DeFi-native Web3 intelligence and infrastructure platform. This profile describes the project, not a verified incorporated company. No company registration, registered office, corporate number, regulated status, legal entity, or jurisdiction of incorporation is represented here. Those details must be added only after documentary verification and legal review.
+Qryntex Web3 is the product and project brand for an early-stage DeFi-native intelligence, digital-asset research and real-world business infrastructure platform. This profile describes the project, not a verified incorporated company. No company registration, registered office, corporate number, regulated status, legal entity, or jurisdiction of incorporation is represented here. Those details must be added only after documentary verification and legal review.
 
 ## Short description
 

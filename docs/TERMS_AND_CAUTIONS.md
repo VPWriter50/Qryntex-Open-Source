@@ -68,3 +68,14 @@ The flagship business products are being developed as testnet-first workflow sof
 
 ## 18. Testnet business pilot points
 Pilot points shown in the dashboard are local, self-attested acknowledgements. They are not QRYN, token allocations, airdrop eligibility, governance rights, discounts, money or a promise of future rewards. No conversion or reward is promised. The local checklist is not a public server-verified campaign or leaderboard. Users must not create unnecessary transactions or multiple identities to manipulate points.
+
+
+## 19. Testnet demo and campaign notice
+
+Qryntex is a testnet product preview, not a live financial product or production service. Features may be mock-ups, browser-local prototypes, simulations or testnet demonstrations of intended future workflows. A supported Base Sepolia transaction is a real transaction on a public test network, but test assets have no intended monetary value. No real-money payment, investment, lending, trade settlement or custody service is offered through this preview. Do not use real funds or submit sensitive/confidential information.
+
+The Testnet Business Pilot is a product-testing and feedback campaign. Dashboard points are local, self-attested, non-transferable and non-redeemable preview values. They are not QRYN, token allocations, airdrop eligibility or a promise of any future reward. Any future token decision, if any, depends on successful testing and separate technical, security, legal and operational review, and may never occur. No airdrop or token reward is promised.
+
+## 20. Feature-entry regulatory checkpoints
+
+For the 14 jurisdictions already included in Qryntex Regulatory Intelligence (India, European Union, United Kingdom, United States, Singapore, United Arab Emirates, Canada, Australia, Japan, Hong Kong, Switzerland, South Korea, Brazil and South Africa), relevant feature-entry notices provide issue-spotting activities, starting legal frameworks and regulator/source portals. The selected jurisdiction is user-controlled and can be changed. These notices are not legal advice, licensing determinations, permission to use a feature, or compliance clearance. Testnet status does not automatically remove legal obligations. Confirm current law and obtain qualified local advice before commercial deployment or offering a service to users in a jurisdiction.

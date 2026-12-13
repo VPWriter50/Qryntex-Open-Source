@@ -1,66 +1,77 @@
 # QRYN Utility & Tokenomics — Design Proposal
 
-**Status:** Exploratory proposal only · Base Sepolia test profile · 12 December 2026
+**Status:** Exploratory proposal only · Base Sepolia test profile · 13 December 2026  
+**Decision principle:** Product utility first; a token only if it is necessary, lawful and safer than ordinary billing.
 
 ## 1. Executive summary
 
-QRYN is intended to be considered only as a possible utility layer for Qryntex if a real product economy is demonstrated. The design principle is **product utility first, token only if necessary**. QRYN is not currently a live mainnet token, investment product, fundraising instrument or promise of future value.
+QRYN is not a launched mainnet token, investment product, fundraising instrument or promise of future value. It is a test-token code profile associated with Qryntex. The product's current business proposition is the Web3 operating platform itself: wallet context, DeFi tools, market and project intelligence, evidence-led research and developer workflows. No token is required to use the current public preview.
 
-## 2. Existing test-token specification
+## 2. Existing test-token profile
 
 | Field | Base Sepolia test profile |
 |---|---|
 | Name | Qryntex Test Token |
 | Symbol | QRYN |
 | Decimals | 18 |
-| Initial test supply | 1,000,000 |
-| Maximum test supply | 10,000,000 |
+| Initial test supply in source | 1,000,000 |
+| Maximum test supply in source | 10,000,000 |
 | Network | Base Sepolia · Chain ID 84532 |
+| Confirmed deployed address | None recorded |
+| Confirmed on-chain supply | None recorded |
 
-These values are inherited from the existing test contract profile. They are not a final mainnet allocation or issuance decision. The contract has not been deployed in the recorded project state; no contract address or on-chain supply is confirmed.
+These values describe code-level test parameters only. They are not final mainnet supply, allocation, distribution or issuance decisions. No deployed address, circulating supply, holders, market price or liquidity is confirmed.
 
-## 3. Proposed utility candidates
+## 3. Product-linked utility hypotheses (not active)
 
-1. **Research/API credits:** optional consumption credits for higher-volume API access, research exports and automation.
-2. **Evidence workflows:** optional fees for evidence packaging, timestamped records or proof-of-integrity workflows. A hash commitment does not prove the underlying claim.
-3. **Workspace automation:** usage credits for scheduled monitoring, alert rules, team workspaces and reusable data pipelines.
-4. **Contributor programme:** possible recognition for validated data corrections, curated sources and reviewed research. This would require anti-abuse, eligibility, tax and governance rules.
+If a token is ever justified, potential utility candidates could include:
+1. **API/data usage credits:** optional metering for high-volume APIs, historical data and normalized exports.
+2. **Research workflow credits:** optional consumption for advanced exports, scheduled monitoring, alert rules and collaborative diligence.
+3. **Evidence workflow credits:** optional evidence packaging, timestamped snapshots and integrity commitments. A hash does not prove the truth of a claim.
+4. **Developer workflow credits:** optional event subscriptions, contract intelligence and automation.
+5. **Contributor recognition:** non-financial recognition for reviewed corrections, source curation and research contributions, only with anti-abuse, eligibility, tax and legal controls.
 
-Every use case is conditional. First test whether ordinary subscriptions, fiat payments or stablecoin payments can serve users more simply and with less regulatory risk. Core safety notices and essential public information should not require token ownership.
+These are hypotheses. First validate whether ordinary subscriptions, fiat payments or stablecoin payments can serve users more simply and with lower regulatory risk. Core public intelligence, safety notices and basic self-custody controls should not require token ownership.
 
-## 4. Explicit exclusions from this proposal
+## 4. Business revenue is separate from token economics
 
-No guaranteed yield, staking APR, dividends, revenue share, profit rights, buyback, price floor, appreciation, redemption promise, exchange listing, public sale or investment return. No fixed team/community/treasury/liquidity allocation, vesting percentages or sale schedule has been approved. Do not publish invented allocation percentages.
+Potential company revenue, if the product earns it, may come from research workspaces, data/API services, institutional monitoring, developer integrations and commissioned research. No customer revenue, paid plan, enterprise contract or active subscription is claimed in this release.
 
-## 5. Supply and authority design questions
+Product revenue belongs to the operating business under its eventual legal and commercial structure. QRYN does not represent equity, debt, ownership, dividends, profit rights, a share of revenue or a claim on company assets.
+
+## 5. Explicit exclusions
+
+No fixed team/community/treasury/liquidity allocation, vesting percentages, sale schedule or distribution method is approved. No public sale, presale, private sale, exchange listing, liquidity provision, staking APR, lending yield, dividend, revenue share, buyback, price floor, guaranteed discount, passive income, redemption promise or appreciation claim is offered or promised. No QRYN fundraising or airdrop is authorized.
+
+## 6. Supply, authority and design questions
 
 Before any mainnet specification is approved, decide and disclose:
+- Fixed supply versus capped mintable supply, and why.
+- Whether minting remains possible, who controls it and how authority is constrained.
+- Whether burning is voluntary or tied to real service consumption.
+- Treasury, team, contributor and ecosystem allocations, beneficial control, vesting and unlocks, if any.
+- Upgradeability, ownership, pause, recovery and emergency powers.
+- Whether transferable tokens are necessary or non-transferable usage credits are safer.
+- Distribution, eligibility, transfer restrictions, disclosures and tax treatment.
 
-- Fixed supply versus capped mintable supply, with a clear reason.
-- Whether any mint function remains; who controls it and how that authority is constrained.
-- Whether burn is voluntary or tied to actual service consumption.
-- Treasury and contributor allocations, vesting, cliffs, unlocks and beneficial-control disclosures, if any.
-- Upgradeability, ownership transfer, emergency pause and recovery design.
-- Whether token transfers are required at all, or non-transferable service credits are safer.
-- Independent contract audit, verified source, reproducible build and operational key controls.
+The current test contract source includes an owner-only mint function bounded by its cap. This is a test implementation, not an approved mainnet authority model.
 
-The current test contract includes an owner-only mint function up to its immutable cap. This is a test implementation, not an approved mainnet authority design.
+## 7. Conditional release gates
 
-## 6. Conditional launch gates
+1. Complete Base Sepolia tests for supply, cap, transfers, allowances, mint/burn permissions, ownership, events and edge cases.
+2. Confirm any test deployment with transaction, chain, address, verified source and runtime bytecode; do not describe code as a deployed token.
+3. Demonstrate recurring product usage and validate that tokenization adds value over conventional billing.
+4. Complete threat modelling, independent smart-contract security audit and remediation.
+5. Obtain jurisdiction-specific legal, tax, privacy, sanctions, consumer and regulatory advice for target markets.
+6. Publish final token design, authority model, supply, allocation, vesting, distribution and risk disclosures.
+7. Obtain explicit owner approval for a separate mainnet deployment and any distribution, sale or liquidity action.
 
-1. Complete Base Sepolia test coverage for supply, transfers, allowances, mint/burn permissions, ownership changes, edge cases and event indexing.
-2. Demonstrate recurring product usage and validate that tokenization adds value over ordinary billing.
-3. Complete independent smart-contract security audit and remediation; document threat model and incident response.
-4. Obtain jurisdiction-specific legal, tax, privacy, sanctions, consumer and regulatory advice.
-5. Publish final tokenomics, contract permissions, allocations, vesting, risks, distribution method and verified official contract address.
-6. Obtain explicit owner approval for a separate mainnet deployment and any distribution or liquidity action.
+Testnet activity is not adoption, revenue, TVL, liquidity or evidence of token demand. Passing these gates does not guarantee that a mainnet token will launch; Qryntex may decide not to issue one.
 
-Testnet activity is not adoption, revenue, TVL, liquidity or evidence of token demand. Passing these gates does not guarantee that a mainnet token will launch. The project may decide not to issue one.
+## 8. Risk disclosures
 
-## 7. Risk disclosures
+Token utility may never materialize; demand may be absent; contracts may contain vulnerabilities; networks and providers may fail; transactions may be irreversible; laws may change; and any future token price could be volatile or zero. Users could lose all value. No future value or return is represented.
 
-Token utility may fail to materialize; demand may be absent; contracts can contain vulnerabilities; public networks can congest or fail; token transfers may be irreversible; regulation can change; market prices, if any, may be volatile or zero; and users may lose all value. No representation of future value or return is made.
+## 9. Relationship to Qryntex
 
-## 8. Relationship to Qryntex
-
-The platform is an intelligence, research and workflow product. QRYN must not be positioned as equity, debt, a claim on company revenue, a deposit, a share of profits or a guaranteed claim on platform assets. Any final token model requires a fresh product, technical and legal decision.
+Qryntex is a software, intelligence, research and workflow product. QRYN is not equity, debt, a deposit, a claim on company revenue or a share of platform assets. Any final token model requires a separate product, technical, legal and governance decision.

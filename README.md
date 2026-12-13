@@ -1,12 +1,12 @@
 # Qryntex — Your Web3 Command Centre
 
-Qryntex is a Base-first Web3 operating platform with multi-chain research coverage. It connects wallet context, token permissions, DeFi workflows, market and protocol intelligence, project discovery, developer tools and evidence-led research.
+Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with multichain-native architecture and Base-first execution. It connects on-chain research, wallet-permission visibility, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
 
 **Product promise:** One place to discover, manage, use, build, monitor and verify your on-chain world.
 
 **Five operating suites:** Trade & Earn · Launchpad · Alpha & Data · Rewards & Quests · Identity & DAO.
 
-## Start here
+## Project identity and product strategy\n- [Qryntex project identity, vision and operating profile](docs/COMPANY_PROJECT_PROFILE.md)\n- Multichain-native architecture; Base Sepolia (eip155:84532) is the only current write environment. Base Mainnet is read-only; additional networks expand by validated adapter and feature.\n- Qryntex is an early-stage project/product brand; this repository does not represent a verified incorporated legal entity.\n\n## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
 - [Feature Catalogue](docs/FEATURE_CATALOGUE.md)
 - [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)

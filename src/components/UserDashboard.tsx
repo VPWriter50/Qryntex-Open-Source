@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Clock3, Compass, Layers3, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import { getWalletConnection, onWalletChange, readBaseWalletBalances, type WalletState, type BaseWalletBalances } from "../lib/evidenceAnchor";
 import type { MarketAsset } from "../services/intelligence";
+import dealFlowArt from "../assets/dealflow-visual.svg";
+import businessPassportArt from "../assets/business-passport-visual.svg";
+import grantFlowArt from "../assets/grantflow-visual.svg";
 
 type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain" | "watchlist" | "approvals" | "wallet" | "defi" | "security" | "developer" | "business" | "settlement";
 type Event = { key: string; label: string; points: number; at: string; kind: "Learning" | "Safety" | "Campaign" };
@@ -171,9 +174,9 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
     <section className="dashboard-operator-launchpad dashboard-business-products">
       <div className="dashboard-section-heading"><div><span className="overline">THE BUSINESS PRODUCT SUITE</span><h2>Three products. One connected operating layer.</h2><p>Start with real-world workflows; use Base Sepolia only where verifiable on-chain events add value.</p></div></div>
       <div className="dashboard-operator-grid dashboard-suite-grid">
-        <button onClick={() => onNavigate("business")}><span><Layers3 size={19}/></span><b>Qryntex DealFlow</b><small>Local foundation: RFQs, suppliers, orders, invoices, delivery and settlement records</small><em>Open product <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("business")}><span><ShieldCheck size={19}/></span><b>Qryntex Business Passport</b><small>Early trust-note foundation; independent credential verification is not active</small><em>Open product <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("business")}><span><Sparkles size={19}/></span><b>Qryntex GrantFlow</b><small>Planned grant-programme workflow; explore current Work and evidence prototypes</small><em>Open product <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("business")}><img className="dashboard-business-art" src={dealFlowArt} alt="DealFlow procurement and invoice workflow illustration"/><span><Layers3 size={19}/></span><b>Qryntex DealFlow</b><small>Local foundation: RFQs, suppliers, orders, invoices, delivery and settlement records</small><em>Open product <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("business")}><img className="dashboard-business-art" src={businessPassportArt} alt="Business Passport credential and evidence illustration"/><span><ShieldCheck size={19}/></span><b>Qryntex Business Passport</b><small>Early trust-note foundation; independent credential verification is not active</small><em>Open product <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("business")}><img className="dashboard-business-art" src={grantFlowArt} alt="GrantFlow funding milestones illustration"/><span><Sparkles size={19}/></span><b>Qryntex GrantFlow</b><small>Planned grant-programme workflow; explore current Work and evidence prototypes</small><em>Open product <ArrowUpRight size={12}/></em></button>
       </div>
     </section>
 

@@ -19,15 +19,31 @@ The application uses Vite and React. The standard build keeps the existing GitHu
 
 The GitHub Actions build workflow validates both targets and uploads the IPFS-compatible `dist` directory as a short-lived CI artifact (7 days). This is a build artifact for inspection—not a persistent host, IPFS pin, public deployment or testnet launch.
 
-## 3. Initial provider evaluation
+## 3. Provider evaluation (checked 13 December 2026)
 
-Evaluate providers in this order, using their current free-plan terms at the time of activation:
+### 4EVERLAND — first trial candidate, not yet approved for long-term hosting
 
-1. **4EVERLAND:** first candidate for GitHub-connected IPFS deployment and gateway delivery.
-2. **Aleph Cloud:** alternative decentralised static hosting candidate.
-3. **Pinata:** optional IPFS pinning / persistence support if its free allowance is sufficient.
+Official hosting documentation supports GitHub-connected deployment, IPFS pinning, a gateway URL and immutable content hashes. Its public pricing page currently advertises free monthly resources (250 build minutes, 100 GB bandwidth and a variable 6–25 GB IPFS-storage range). The detailed account documentation is more restrictive: a 7-day Trial includes 1 GB IPFS storage and 1 GB bandwidth; the Standard tier requires on-chain identity registration and account activation. The documentation and marketing page do not present identical quota detail, so the exact account-specific allowance must be checked in the dashboard before use.
 
-Do not rely on remembered quota numbers or assume a free tier remains unchanged. Before choosing a provider, verify its current free storage, bandwidth, build, pinning, gateway, account verification and inactivity limits. Do not add a payment method or upgrade plan merely to complete a trial.
+**Zero-cost rule:** the 7-day trial may be evaluated only if signup requires no payment method or paid transaction. Do not activate Standard, complete on-chain identity registration, stake, top up, or enable pay-as-you-go until all steps and any network fees are known and separately approved. Set spend/overage protections if offered. Treat the trial as a temporary proof-of-hosting, not a durable free production commitment.
+
+Official references:
+- [4EVERLAND hosting](https://www.4everland.org/hosting/)
+- [4EVERLAND pricing](https://www.4everland.org/price/)
+- [Detailed pricing model](https://docs.4everland.org/get-started/billing-and-pricing/pricing-model)
+- [Registration and account-tier details](https://docs.4everland.org/get-started/quick-start-guide/registration)
+
+### Aleph Cloud — secondary evaluation only
+
+Aleph Cloud supports React static sites and IPFS delivery, but its detailed hosting documentation describes credit consumption and automatic garbage collection when credits run out. Its marketing page mentions a free tier, while the operational documentation makes clear that continued hosting depends on available credits. Do not assume indefinite zero-cost persistence without checking the console's exact free allocation and resource estimate.
+
+References: [Aleph Cloud web hosting](https://aleph.cloud/web-hosting/) and [hosting documentation](https://docs.aleph.cloud/devhub/deploying-and-hosting/web-hosting/).
+
+### Pinata — not yet evaluated
+
+Keep Pinata as a possible pinning-only alternative. Do not select it until its current free pinning/storage/bandwidth quotas and retention behavior have been verified from official documentation.
+
+**Provider decision:** no account is connected, no payment method is added, and no provider is selected for ongoing production availability by this build. If no provider offers genuinely persistent hosting within a verified free allowance, keep the IPFS artifact as a reproducible release candidate and use the existing free preview/fallback until funding.
 
 ## 4. Release and publication model
 
@@ -41,10 +57,15 @@ Do not rely on remembered quota numbers or assume a free tier remains unchanged.
 
 No provider credentials, API tokens, wallet secrets or private keys belong in the repository, frontend bundle, public CI logs or chat. Provider credentials, if eventually required, must be narrowly scoped and stored as repository/environment secrets only after explicit approval. The initial implementation intentionally has no provider upload action or secret requirement.
 
-## 5. IPFS-specific acceptance checks
+## 5. Build inspection and IPFS-specific acceptance checks
 
-- [ ] Built asset URLs are relative and load through a gateway path containing the CID.
-- [ ] Refresh and in-app navigation work without relying on server-side SPA rewrites.
+The first CI artifact (run #700, source commit `3e7764d95ad918f970a537f6173f8b16bc87170a`) completed both standard and IPFS builds successfully. Its ZIP contained `index.html`, one main JavaScript bundle, one CSS bundle and the dynamically imported `ccip` chunk. The HTML references JavaScript and CSS through `./assets/...`, and the dynamic chunk uses a relative import. The artifact SHA-256 is `ed3b974f4503f86072d6576cf4b9a7ea4c9afb66c28b12a7e6a51e6578e423ff`.
+
+The app uses state-driven in-app page navigation rather than a pathname-based React Router, which avoids a server-side SPA rewrite requirement for its current navigation model. This static inspection is not a substitute for a live gateway/browser test.
+
+- [x] Build output uses relative JavaScript, CSS and dynamic-chunk references.
+- [ ] Built asset URLs load through a real IPFS gateway path containing the CID.
+- [ ] Refresh and in-app navigation work through a real IPFS gateway.
 - [ ] Fonts, icons, images and all static assets load.
 - [ ] Browser wallet injection and user-approved wallet signing work from the chosen gateway origin.
 - [ ] API requests use the existing configured HTTPS Worker/API endpoint and required CORS policy.
@@ -64,9 +85,10 @@ IPFS also does not make Qryntex's Worker, RPC providers, market-data APIs, walle
 
 - [x] Dedicated relative-path IPFS build target added.
 - [x] CI configured to build and retain a temporary IPFS artifact for review.
-- [ ] CI result verified for this branch.
+- [x] CI run #700 passed, including Worker tests, standard build, IPFS build and artifact upload.
 - [ ] Gateway-path browser QA.
-- [ ] Provider free-plan and persistence review.
+- [x] Initial official provider terms reviewed; 4EVERLAND trial is time-limited and Standard activation has on-chain identity requirements; Aleph hosting depends on credits.
+- [ ] Confirm provider-specific free allocation and persistence at account signup.
 - [ ] Manual provider trial and CID verification.
 - [ ] Public IPFS publication.
 - [ ] Base Sepolia contract deployment and end-to-end QA remain separate, manual steps.

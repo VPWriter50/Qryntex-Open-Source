@@ -32,7 +32,7 @@ const rows: Array<[string, boolean, FeatureMode, string]> = [
   ["quality",true,"normal",""],["account",true,"limited","Public cloud accounts and sync are not active."],
   ["tokenutility",true,"limited","QRYN is a test-token code profile; no mainnet token approved."],
   ["usecases",true,"normal",""],["about",true,"normal",""],["userguide",true,"normal",""],
-  ["faq",true,"normal",""],["regulatory",true,"limited","Research seed; not legal advice or regulatory clearance."],
+  ["faq",true,"normal",""],["privacy",true,"normal",""],["terms",true,"normal",""],["userdashboard",true,"limited","Personal dashboard is a local/session-level view; no financial account aggregation."],["regulatory",true,"limited","Research seed; not legal advice or regulatory clearance."],
   ["business.work",true,"limited","Local-only records; no contract or legal verification."],
   ["business.trade",true,"limited","RFQs, purchase orders and returns are local workflow records."],
   ["business.payments",true,"limited","Recurring schedules are simulations; milestone escrow is testnet-only."],
@@ -47,7 +47,7 @@ export const FEATURE_CONTROL_GROUPS: Array<{label:string;description:string;keys
   {label:"DeFi & on-chain",description:"Wallet, permissions, DeFi workflows and testnet tools. These switches never grant transaction permissions.",keys:["trade","defi","approvals","wallet","onchain","tokenanalytics","testnet","tokenstudio","qrynlifecycle","settlement"]},
   {label:"Business infrastructure",description:"Parent module and independent Work, Trade, Payments, Treasury, Trust and Credit Lab workspaces.",keys:["business","business.work","business.trade","business.payments","business.treasury","business.trust","business.credit"]},
   {label:"Research & opportunities",description:"Discovery, project, capital, directory and diligence surfaces.",keys:["projects","capital","opportunities","directory","stablecoins","rwa","diligence","security","developer","watchlist"]},
-  {label:"Platform & identity",description:"Public information, help and user-facing policy surfaces.",keys:["account","tokenutility","usecases","about","userguide","faq","regulatory"]}
+  {label:"Platform & identity",description:"Public information, help and user-facing policy surfaces.",keys:["account","userdashboard","tokenutility","usecases","about","userguide","faq","privacy","terms","regulatory"]}
 ];
 export const FEATURE_LABELS: Record<string,string> = {
   home:"Home",markets:"Markets",trade:"Swap & liquidity",settlement:"Settlement",business:"Business Infrastructure",
@@ -58,7 +58,7 @@ export const FEATURE_LABELS: Record<string,string> = {
   developer:"Developer tools",wallet:"Portfolio",watchlist:"Watchlist",diligence:"Diligence",
   research:"Research",engine:"Evidence graph",security:"Security centre",quality:"Data quality",
   account:"Wallet & account",tokenutility:"QRYN token information",usecases:"Use cases",about:"About Qryntex",
-  userguide:"User guide",faq:"FAQs",regulatory:"Regulatory intelligence",
+  userguide:"User guide",faq:"FAQs",privacy:"Privacy policy",terms:"Terms & cautions",userdashboard:"My dashboard",regulatory:"Regulatory intelligence",
   "business.work":"Work","business.trade":"Trade & procurement","business.payments":"Payments & settlement",
   "business.treasury":"Treasury","business.trust":"Trust & identity","business.credit":"Credit Lab"
 };

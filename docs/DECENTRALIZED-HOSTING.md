@@ -65,7 +65,7 @@ Official references:
 
 1. GitHub CI tests the application and creates the IPFS-compatible build artifact.
 2. Review and merge the dependency stack; the publisher accepts only the reviewed `main` branch.
-3. Configure the protected GitHub Actions environment `qryntex-ipfs` with the `PINATA_JWT` secret (API key scoped only to `pinFileToIPFS`) and set `IPFS_GATEWAY_URL` to the stable dedicated Pinata HTTPS gateway origin.
+3. Configure the protected GitHub Actions environment `qryntex-ipfs` with the `PINATA_JWT` secret (API key scoped only to `pinFileToIPFS`). Set the repository-level Actions variable `IPFS_GATEWAY_URL` to the stable dedicated Pinata HTTPS gateway origin and `QRYNTEX_API_URL` to the existing Worker base URL.
 4. A release owner manually starts **Publish Qryntex 2.0 to IPFS** and explicitly selects `publish_confirmed=yes`.
 5. The workflow records the immutable CID, source commit, build timestamp, Pinata provider, gateway URL, gateway check, file count and reported pin size in a 90-day release-manifest artifact.
 6. Verify wallet, API and Base Sepolia interactions from the selected gateway origin. The guarded Worker deployment workflow derives and validates the exact stable origin from `IPFS_GATEWAY_URL`, then injects it alongside the GitHub Pages preview origin. No wildcard CORS is used.

@@ -176,3 +176,8 @@ test("Business child workspaces cannot be enabled when the parent is disabled or
   const source = await readFile(new URL("../src/index.mjs", import.meta.url), "utf8");
   assert.match(source, /item\.key\.startsWith\("business\."\)&&item\.enabled&&!input\.controls\.some\(x=>x&&x\.key==="business"&&x\.enabled&&x\.mode!=="hidden"\)/);
 });
+
+test("server refuses attempts to disable or hide the Home workspace", async () => {
+  const source = await readFile(new URL("../src/index.mjs", import.meta.url), "utf8");
+  assert.match(source, /item\.key==="home"&&\(!item\.enabled\|\|item\.mode==="hidden"\)/);
+});

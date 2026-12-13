@@ -315,7 +315,7 @@ html[data-theme="light"] .guide-doc-links a{background:#fff;border-color:#dce4f0
 
 
 /* Qryntex institutional UI foundation — additive refinement */
-:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-feature-settings:"ss01" on}
+:root{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,sans-serif;font-feature-settings:"ss01" on}
 body{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,sans-serif}
 h1,h2,h3,.brand-word,.guide-hero h2{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,sans-serif}
 .metric>strong,.metric-foot,.network-stats b,.table-wrap td,.table-wrap th,.rank-row>span,.rank-row strong,.protocol-row>strong,.directory-card-foot code,.environment-chip,.global-search input,.network-mini small,.guide-status b{font-family:"JetBrains Mono","DM Mono",monospace;font-variant-numeric:tabular-nums lining-nums}

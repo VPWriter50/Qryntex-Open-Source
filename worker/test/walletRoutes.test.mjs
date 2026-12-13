@@ -59,6 +59,8 @@ test("wallet login verifies a one-time signature and issues a revocable server s
  const me=await worker.fetch(new Request("https://qryntex-worker.example/v1/auth/me",{headers:authHeaders}),env);
  assert.equal(me.status,200);
  assert.equal((await me.json()).user.address,account.address.toLowerCase());
+ const crossOrigin=await worker.fetch(new Request("https://qryntex-worker.example/v1/auth/me",{headers:{origin:"https://preview.example",authorization:authHeaders.authorization}}),{...env,ALLOWED_ORIGINS:origin+",https://preview.example"});
+ assert.equal(crossOrigin.status,401);
  const replay=await worker.fetch(request("/v1/auth/verify",{challengeId:challenge.challengeId,address:account.address,signature}),env);
  assert.equal(replay.status,401);
  const logout=await worker.fetch(new Request("https://qryntex-worker.example/v1/auth/logout",{method:"POST",headers:authHeaders}),env);
@@ -70,4 +72,18 @@ test("wallet login verifies a one-time signature and issues a revocable server s
 test("wallet login refuses a challenge for a non-Base-Sepolia chain",async()=>{
  const response=await worker.fetch(request("/v1/auth/nonce",{address:account.address,chainId:8453}),{ALLOWED_ORIGINS:origin,DB:new AuthMemoryDB()});
  assert.equal(response.status,400);
+});
+
+test("wallet login locks a challenge after five invalid signatures",async()=>{
+ const DB=new AuthMemoryDB(),env={ALLOWED_ORIGINS:origin,DB};
+ const challengeResponse=await worker.fetch(request("/v1/auth/nonce",{address:account.address,chainId:84532}),env);
+ const challenge=await challengeResponse.json();
+ const wrongSignature=await privateKeyToAccount("0x0000000000000000000000000000000000000000000000000000000000000004").signMessage({message:challenge.message});
+ for(let i=0;i<5;i++){
+  const response=await worker.fetch(request("/v1/auth/verify",{challengeId:challenge.challengeId,address:account.address,signature:wrongSignature}),env);
+  assert.equal(response.status,401);
+ }
+ const validSignature=await account.signMessage({message:challenge.message});
+ const locked=await worker.fetch(request("/v1/auth/verify",{challengeId:challenge.challengeId,address:account.address,signature:validSignature}),env);
+ assert.equal(locked.status,429);
 });

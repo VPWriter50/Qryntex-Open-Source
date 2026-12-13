@@ -1,13 +1,13 @@
 # Qryntex Platform Overview
 
 **Product:** Qryntex — Your Web3 command centre  
-**Positioning:** A Web3 operating platform to discover, manage, use, build, monitor and verify an on-chain world.  
+**Positioning:** DeFi-native Web3 intelligence and infrastructure · multichain-native architecture · Base-first execution.  
 **Release stage:** Early build · Base Sepolia testnet-first · Base Mainnet read-only  
-**Updated:** 13 December 2026
+**Updated:** 13 December 2026 · Qryntex 2.0 multichain-native / Base-first
 
 ## Business and product description
 
-Qryntex is building a unified operating layer for Web3 users, developers, researchers and businesses. It brings wallet context, asset and protocol discovery, DeFi position inspection, permission controls, testnet transaction workflows, project intelligence, evidence-led research and developer utilities into one application.
+Qryntex is an early-stage project/product brand building a unified operating layer for Web3 users, developers, researchers and businesses. This profile does not represent a verified incorporated legal entity. It brings wallet context, asset and protocol discovery, DeFi position inspection, permission controls, testnet transaction workflows, project intelligence, evidence-led research and developer utilities into one application.
 
 The product is organized around five operating suites:
 
@@ -19,7 +19,7 @@ The product is organized around five operating suites:
 
 Home is the entry point. The five suites are the product's information architecture; they do not imply that all 30 roadmap modules are live.
 
-## Current capability register
+## Multichain strategy\n\nQryntex is multichain-native by architecture and Base-first by execution. Base Sepolia (eip155:84532) is the only current write environment. Base Mainnet is read-only. Ethereum, Arbitrum One, OP Mainnet and Polygon PoS are staged research/data candidates; Solana and other non-EVM ecosystems require dedicated adapters. Registry entries do not imply full feature support.\n\n## Current capability register
 
 ### Wallet, portfolio and permissions
 - Global wallet connection requests account access only; it does not automatically switch networks or sign a message/transaction.

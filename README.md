@@ -1,10 +1,15 @@
 # Qryntex — Your Web3 Command Centre
 
-Qryntex is a Base-first Web3 operating platform with multi-chain research coverage. It connects wallet context, token permissions, DeFi workflows, market and protocol intelligence, project discovery, developer tools and evidence-led research.
+Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with multichain-native architecture and Base-first execution. It connects on-chain research, wallet-permission visibility, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
 
 **Product promise:** One place to discover, manage, use, build, monitor and verify your on-chain world.
 
 **Five operating suites:** Trade & Earn · Launchpad · Alpha & Data · Rewards & Quests · Identity & DAO.
+
+## Project identity and product strategy
+- [Qryntex project identity, vision and operating profile](docs/COMPANY_PROJECT_PROFILE.md)
+- Multichain-native architecture; Base Sepolia (eip155:84532) is the only current write environment. Base Mainnet is read-only; additional networks expand by validated adapter and feature.
+- Qryntex is an early-stage project/product brand; this repository does not represent a verified incorporated legal entity.
 
 ## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
@@ -17,6 +22,8 @@ Qryntex is a Base-first Web3 operating platform with multi-chain research covera
 - [30-module roadmap](docs/ECOSYSTEM_MODULES_ROADMAP.md)
 - [Platform Overview](docs/PLATFORM_OVERVIEW.md)
 - [Admin Console Activation Runbook](docs/ADMIN_COMPANY_CONSOLE.md)
+- [Admin Feature Control Matrix](docs/ADMIN_FEATURE_CONTROL_MATRIX.md)
+- [Guarded Worker Deployment Workflow](.github/workflows/worker-deploy.yml)
 - [FAQ](docs/FAQ.md)
 - [Privacy Policy](docs/PRIVACY_POLICY.md)
 - [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)

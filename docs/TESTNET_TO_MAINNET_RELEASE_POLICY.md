@@ -5,11 +5,20 @@
 
 ## 1. Product direction
 
-Qryntex is being built as a production-grade Web3 intelligence platform with a **testnet-first validation path and a deliberate mainnet rollout**. Testnet is a development and validation stage, not the product's permanent destination.
+Qryntex is being built as a DeFi-native Web3 intelligence and infrastructure project with a **multichain-native architecture, Base-first execution and a testnet-first validation path**. Base Sepolia is the only current write environment. Base Mainnet remains read-only; additional networks expand feature-by-feature after adapter and source validation. Testnet is a development and validation stage, not the product's permanent destination.
 
 Qryntex is primarily an intelligence, research, analytics, evidence, and workflow product. The web application and its data services do not need to be deployed as smart contracts to a blockchain. A GitHub Pages or Cloudflare deployment is a web/infrastructure deployment; it is not a Base Mainnet deployment.
 
-## 2. Release stages
+## 2. Network expansion and release stages
+
+- Base Sepolia (eip155:84532): current testnet execution network for explicitly supported workflows.
+- Base Mainnet (eip155:8453): read-only intelligence and selected inspection.
+- Ethereum, Arbitrum One, OP Mainnet and Polygon PoS: staged research/data expansion candidates, not blanket execution support.
+- Solana and other non-EVM networks: later-stage candidates requiring separate account, token and transaction adapters.
+
+A registry entry or wallet connection is not evidence that every feature is integrated. Each network-feature pair needs explicit validation.
+
+## 3. Release stages
 
 ### Stage A — Build and local validation
 - Develop additive features without breaking existing Qryntex functionality.

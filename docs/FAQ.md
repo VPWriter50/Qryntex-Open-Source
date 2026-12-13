@@ -1,63 +1,143 @@
-# Qryntex FAQ
+# Qryntex 2.0 — Frequently Asked Questions
 
-**Updated:** 13 December 2026
+**Updated:** 13 December 2026 · Early build · Base Sepolia-first
 
-## What is Qryntex?
-A Web3 operating platform that brings together wallet context, permissions, DeFi workflows, markets, project discovery, developer tools, stablecoin/RWA intelligence and source-backed research. Its five suites are Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO.
+## Product and identity
 
-## Can I browse without connecting a wallet?
-Yes. Most discovery, research, market and documentation pages are public. Connect a wallet only when a workflow requires it.
+### What is Qryntex?
+Qryntex is a DeFi-native Web3 intelligence and infrastructure project connecting on-chain research, wallet context, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
 
-## What happens when I connect my wallet?
-The global button requests account access and reads public wallet context. It does not automatically switch networks, sign a message or send a transaction. Individual workflows may request a signature or transaction only when explicitly initiated.
+### Is Qryntex an incorporated company?
+This public project profile does not represent a verified incorporated legal entity. Do not infer company registration, registered office, corporate number or regulated status from the Qryntex brand. Verified legal details will be published only after documentation and legal review.
 
-## Is Qryntex custodial?
-No. Qryntex does not custody assets or request seed phrases/private keys. Your wallet controls signing and transaction confirmation.
+### What is the long-term vision?
+Build a trusted intelligence and operating layer for on-chain finance and cross-border digital business: understand assets, protocols and networks; manage wallet permissions; coordinate work and trade; inspect settlement evidence; and progressively connect supported workflows to verifiable infrastructure.
 
-## What can I do with swaps?
-The Uniswap V3 swap cockpit is implemented for Base Sepolia only. It supports ERC-20 exact-input swaps using an existing pool and liquidity, QuoterV2 quotes, exact allowance and wallet-confirmed execution. It requires test tokens and test ETH. Base Mainnet swaps are disabled. Real-wallet end-to-end behavior has not been independently confirmed for every token/pool.
+### Is the product live?
+The public preview is accessible, but Qryntex is an early build. Feature maturity varies: provider-dependent research, read-only inspection, Base Sepolia-only testnet writes, browser-local prototypes and roadmap candidates are clearly distinguished. CI passing does not mean production readiness.
 
-## Can I inspect liquidity positions?
-Yes. The Uniswap V3 position inspector reads a manually supplied position NFT ID on Base Mainnet or Base Sepolia. It is read-only, does not discover all wallet positions, does not value positions in USD and stored owed-token amounts may not include all uncollected fees.
+## Networks and multichain
 
-## Can I lend or borrow?
-The Aave position inspector is read-only where supported. A Base Sepolia Aave lab supports testnet experimentation only, dependent on test assets and liquidity. Qryntex is not a live lending provider; mainnet lending/borrowing writes are disabled.
+### Is Qryntex multichain?
+The architecture is multichain-native. The current execution environment is Base Sepolia. Other networks are added feature-by-feature after adapter and source validation.
 
-## Can I revoke token approvals?
-Approval Guard manually inspects an ERC-20 token/spender allowance on supported Base networks. Revocation is Base Sepolia-only and requires wallet confirmation. It is not a complete wallet-wide scanner. Mainnet writes are disabled.
+### Which network can execute transactions?
+Only Base Sepolia (chain ID 84532) for specifically supported testnet workflows. Every transaction requires explicit wallet confirmation.
 
-## Is the portfolio complete?
-No. The current native wallet snapshot reads Base Mainnet and Base Sepolia ETH balances and transaction counts. It does not provide complete ERC-20/NFT aggregation, tax accounting or a comprehensive USD valuation.
+### What about Base Mainnet?
+Base Mainnet is read-only by policy. Mainnet transaction writes are disabled.
 
-## Which network is used for test transactions?
-Base Sepolia, chain ID 84532. Obtain test assets from trusted faucets and verify every wallet prompt. Test assets have no intended monetary value.
+### Are Ethereum, Arbitrum, Optimism and Polygon fully integrated?
+They are staged research/data expansion candidates. Their registry entries do not prove that every RPC, wallet, protocol or contract adapter is live.
 
-## Is Qryntex live on mainnet?
-The website preview is public. Base Mainnet is read-only by policy. Mainnet writes and deployments are disabled.
+### Does Qryntex support Solana?
+Solana is a later-stage expansion candidate requiring its own non-EVM account, token and transaction adapter. No current execution support is claimed.
 
-## What is QRYN?
-A Qryntex Test Token code profile on Base Sepolia: 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. No deployed address or confirmed on-chain supply is established in this release. No mainnet token, sale, allocation, listing, liquidity, yield, buyback or revenue-share promise exists.
+### If my wallet connects to a chain, is that chain supported?
+No. Wallet connection capability is not proof that a specific Qryntex feature supports that chain.
 
-## Can I buy QRYN or earn yield?
-No. No sale, presale, listing, staking APR, dividend, revenue share, buyback or investment opportunity is offered or promised.
+## Wallet and DeFi
 
-## What are dashboard points?
-Local self-attested learning points, maximum 17. They are non-transferable, non-redeemable and have no monetary value. They are not QRYN, airdrop eligibility, governance or future rewards. Balances, transaction values, trading volume and referrals do not earn points.
+### Can I browse without connecting a wallet?
+Yes. Most discovery, research and help pages can be browsed without a wallet.
 
-## Why can't I access the Admin Console?
-The owner wallet allowlist is present in the Worker source, but the dedicated Cloudflare Worker and D1 backend are not yet provisioned/deployed. The remote D1 migrations (including 0004 wallet authentication) and GitHub Pages `QRYNTEX_API_URL` variable must be configured. The console intentionally disables login when the API URL is absent. Follow [Admin Console Activation](ADMIN_COMPANY_CONSOLE.md). A wallet connection alone does not grant admin rights.
+### Does Qryntex custody funds or keys?
+No. Qryntex does not custody assets or request seed phrases/private keys. Wallet providers control signing and transaction confirmation.
 
-## Are public accounts and sync active?
-No. Public cloud accounts, server-backed points and cross-device dashboard sync are not active. Some preferences and workspaces are stored locally in the browser.
+### What does wallet connection do?
+The global control requests account access and reads public context. It does not automatically switch networks, sign messages or submit transactions.
 
-## Are security checks audits?
-No. Automated checks, bytecode presence, source verification and evidence hashes are preliminary indicators, not independent audits or safety guarantees.
+### Can I swap?
+The current Uniswap V3 exact-input cockpit is Base Sepolia-only and depends on supported tokens, an existing pool, test liquidity and test ETH. There is no Base Mainnet swap write path.
 
-## Where does data come from?
-Public APIs, RPC endpoints, block explorers, protocol sources and curated primary links. Provider coverage, freshness, rate limits and methodology vary.
+### Can I lend or borrow?
+Aave position inspection is read-only where supported. The Base Sepolia lab is experimental and uses test assets; it is not a live lending provider. Mainnet lending/borrowing writes are disabled.
 
-## Is Qryntex a bank, exchange or adviser?
-No. It is an information, research and workflow application, not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor.
+### Can I inspect liquidity positions?
+Yes, using a manually supplied Uniswap V3 position NFT ID on supported Base networks. The inspector is read-only and does not guarantee complete fee accounting or USD valuation.
 
-## Contact
-qryntexbusiness@gmail.com. Never include passwords, private keys, seed phrases or authentication tokens in support messages.
+### Can I revoke approvals?
+Approval Guard is a manual token/spender inspector. Revocation is Base Sepolia-only and requires wallet confirmation. It is not a complete wallet-wide scanner.
+
+### Can I bridge, stake or use mainnet settlement?
+No Qryntex bridge execution, staking, mainnet transaction writes or real-money settlement is enabled.
+
+## Business Infrastructure
+
+### What is the Business Infrastructure workspace?
+A local-first prototype for Work, Trade, Payments, Treasury, Trust & Identity and Credit Lab, connecting operational context to Qryntex's DeFi and intelligence stack.
+
+### Are purchase orders, RFQs and invoices legally verified?
+No. They are local workflow records and do not constitute enforceable contracts, customs declarations, tax filings, accounting records or carrier tracking.
+
+### Does Trust & Identity perform KYB/KYC or sanctions screening?
+No. It stores user-entered evidence notes and checklists; it does not verify identity, beneficial ownership, sanctions status or credentials.
+
+### Are recurring payments automated?
+No. Recurring-payment schedules are local simulations and do not create bank mandates, automatic transfers or on-chain payment streams.
+
+### Is the Credit Lab a lender?
+No. It is a mathematical scenario calculator, not credit scoring, underwriting, loan origination or collateral valuation.
+
+### Is treasury a bank account?
+No. It shows read-only Base Sepolia native test ETH context where supported. It is not a bank balance or audited ledger.
+
+### Where are business records stored?
+In browser local storage. They are not encrypted by a Qryntex server or synchronized across devices. Export JSON and protect the file. Do not store sensitive identity or banking information.
+
+### Is milestone escrow live?
+It is an experimental Base Sepolia contract workflow, dependent on verified deployment/configuration and end-to-end testing. It is not regulated escrow, a payment processor or real-money settlement. No deployment is claimed unless a verified address and receipt are published.
+
+## Intelligence and evidence
+
+### Where does Qryntex data come from?
+Public APIs, RPC endpoints, block explorers, protocol sources and curated primary sources. Coverage, freshness, terms and methodology vary.
+
+### Does TVL prove adoption or solvency?
+No. TVL, supply, holders, volume and protocol listings are provider observations, not proof of unique users, solvency, revenue, reserve quality or safety.
+
+### Are security indicators audits?
+No. Automated checks, bytecode presence, source verification and evidence hashes are preliminary signals, not independent audits or safety guarantees.
+
+### Does a hash prove that information is true?
+No. A hash can show integrity against a particular commitment, not factual truth or independent verification.
+
+## QRYN and points
+
+### What is QRYN?
+A Base Sepolia test-token code profile with 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply in source. No deployed address or confirmed on-chain supply is established by this release.
+
+### Can I buy QRYN or earn yield?
+No. No sale, presale, allocation, listing, liquidity, staking APR, dividend, revenue share, buyback or investment opportunity is approved or promised.
+
+### Are token allocations or vesting finalized?
+No. No team, treasury, community, ecosystem or liquidity allocation percentages, vesting schedule or distribution plan is approved.
+
+### Could QRYN launch on mainnet later?
+It may never launch. Any future launch requires demonstrated product utility, security audit, legal/tax/regulatory review, final tokenomics and separate explicit approval.
+
+### What are dashboard points?
+A local self-attested learning checklist with a maximum of 17 points. They have no monetary value and are not QRYN, airdrop eligibility, governance rights or future rewards.
+
+### Do balances, transactions or referrals earn points?
+No.
+
+## Privacy and administration
+
+### What data is stored locally?
+Some watchlists, research snapshots, dashboard points and business workspace records. Clearing browser storage may remove them.
+
+### Are public cloud accounts and sync active?
+No. Public cloud accounts and cross-device sync are not active in this release.
+
+### Why is the Admin Console unavailable?
+The owner-only Worker/D1 backend is coded but not provisioned/deployed. Dedicated D1 provisioning, migrations 0001–0005, Worker deployment and the frontend API URL are required before login and persistent controls work.
+
+### What can the Admin Console control?
+After backend activation: content records, submission review, public project identity, feature availability and status modes, business workspace visibility, infrastructure notes and audit history. Feature controls do not grant transaction or mainnet permissions.
+
+### Can admin turn on mainnet writes?
+No. Mainnet writes, bridge execution, custody, token issuance and real-money settlement are protected by separate code, security, legal and release gates—not an admin toggle.
+
+### How do I contact Qryntex?
+Email qryntexbusiness@gmail.com. Never include passwords, private keys, seed phrases or authentication tokens.

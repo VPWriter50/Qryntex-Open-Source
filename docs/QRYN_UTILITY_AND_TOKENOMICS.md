@@ -1,6 +1,8 @@
 # QRYN Utility & Tokenomics — Working Design
 
-**Status:** Exploratory proposal only · Base Sepolia test profile · 13 December 2026
+**Status:** Exploratory proposal only · Base Sepolia test-token code profile · 13 December 2026
+
+The canonical current proposal is [QRYN_TOKENOMICS_PROPOSAL.md](QRYN_TOKENOMICS_PROPOSAL.md). QRYN is not a live mainnet token; no allocation, sale, distribution, yield or appreciation promise is approved.
 
 ## Current status
 

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import worker, { allowedOrigin, makeGraph, validateGraph } from "../src/index.mjs";
 
 const validGraph = () => ({
@@ -127,4 +128,64 @@ test("admin session endpoint does not reveal an admin session without the UID al
     FIREBASE_PROJECT_ID: "qryntex-test-project"
   });
   assert.equal(response.status, 503);
+});
+
+
+test("public feature-control endpoint returns runtime module states without exposing admin mutations", async () => {
+  const rows = [{ key: "business", enabled: 1, mode: "limited", message: "Local-first preview." }, { key: "business.work", enabled: 0, mode: "hidden", message: "Temporarily disabled." }];
+  const response = await worker.fetch(new Request("https://api.example/v1/site/feature-controls", { headers: { origin: "https://vpwriter50.github.io" } }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    DB: { prepare: (sql) => ({ all: async () => ({ results: rows }) }) }
+  });
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.controls[0].enabled, true);
+  assert.equal(data.controls[1].enabled, false);
+  assert.match(response.headers.get("cache-control"), /max-age=30/);
+});
+
+test("feature-control admin route remains closed without owner authentication", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/admin/feature-controls", { headers: { origin: "https://vpwriter50.github.io" } }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    FIREBASE_PROJECT_ID: "qryntex-test-project",
+    DB: { prepare: () => { throw new Error("Database must not be reached before admin authorization."); } }
+  });
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /not configured/);
+});
+
+test("frontend, D1 migration and Worker API share the complete feature-control key set", async () => {
+  const [frontend, migration, source, app] = await Promise.all([
+    readFile(new URL("../../src/lib/featureControls.ts", import.meta.url), "utf8"),
+    readFile(new URL("../migrations/0005_feature_controls.sql", import.meta.url), "utf8"),
+    readFile(new URL("../src/index.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../../src/App.tsx", import.meta.url), "utf8")
+  ]);
+  const frontendKeys = [...frontend.matchAll(/\["([^"]+)",(?:true|false),/g)].map(match => match[1]).sort();
+  const migrationKeys = [...migration.matchAll(/\('([^']+)',[01],/g)].map(match => match[1]).sort();
+  const allowlistStart = source.indexOf("const allowed=new Set([");
+  const allowlistEnd = source.indexOf("]);", allowlistStart);
+  const apiKeys = [...source.slice(allowlistStart, allowlistEnd).matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
+  assert.deepEqual(migrationKeys, frontendKeys);
+  assert.deepEqual(apiKeys, frontendKeys);
+  assert.match(app, /page==="overview"\?"home":page/);
+  assert.match(app, /x\.id==="overview"\?"home":x\.id/);
+});
+
+test("Business child workspaces cannot be enabled when the parent is disabled or hidden", async () => {
+  const source = await readFile(new URL("../src/index.mjs", import.meta.url), "utf8");
+  assert.match(source, /item\.key\.startsWith\("business\."\)&&item\.enabled&&!input\.controls\.some\(x=>x&&x\.key==="business"&&x\.enabled&&x\.mode!=="hidden"\)/);
+});
+
+test("server refuses attempts to disable or hide the Home workspace", async () => {
+  const source = await readFile(new URL("../src/index.mjs", import.meta.url), "utf8");
+  assert.match(source, /item\.key==="home"&&\(!item\.enabled\|\|item\.mode==="hidden"\)/);
+});
+
+test("manual Worker deployment requires both explicit deploy and verified-backup confirmations", async () => {
+  const workflow = await readFile(new URL("../../.github/workflows/worker-deploy.yml", import.meta.url), "utf8");
+  assert.match(workflow, /inputs\.confirm_deploy == 'yes' && inputs\.backup_confirmed == 'yes'/);
+  assert.match(workflow, /backup_confirmed:/);
+  assert.match(workflow, /d1 migrations apply qryntex-intelligence --remote/);
+  assert.match(workflow, /wrangler@latest deploy/);
 });

@@ -1,50 +1,52 @@
-# Qryntex Privacy Policy
+# Qryntex 2.0 Privacy Policy
 
-**Last updated:** 13 December 2026  
-**Status:** Early-build operational draft. Qualified privacy counsel must review this policy before commercial use.
+**Updated:** 13 December 2026  
+**Status:** Operational early-build notice · qualified legal review required before commercial launch.
 
-## 1. Project and contact
-Qryntex is an early-stage Web3 operating platform and research project. The public preview is hosted through GitHub Pages. Contact: [qryntexbusiness@gmail.com](mailto:qryntexbusiness@gmail.com). This policy describes the current preview and known integrations; roadmap features are not treated as active data processing.
+## 1. Project operator and identity
+Qryntex is an early-stage Web3 software project and product brand. This notice does not represent a verified incorporated company or disclose a registered legal entity, registered office or corporate number. The actual data controller/operator and applicable contact details must be confirmed by qualified counsel before commercial operation. General contact: qryntexbusiness@gmail.com.
 
-## 2. Information processed
-Depending on which features you use, the application and its independent providers may process:
-- Technical request information such as IP address, browser/device details, timestamps and security logs under hosting/provider policies.
-- Public wallet addresses and selected chain identifiers when you connect a wallet or request wallet-specific reads.
-- Public RPC, explorer and blockchain queries, including token, contract, position-NFT and transaction lookups you initiate.
-- Market, protocol, stablecoin, network and project lookup requests sent to third-party data providers.
-- Information entered into browser-local workspaces, such as watchlists, opportunity records, research notes and learning-points ledger.
-- Information voluntarily submitted for editorial review when a submission interface is available and backend services are active.
-- If the owner-only admin backend is activated in future, wallet address, nonce/challenge metadata, signature-verification result, session hash and administrative actions required for authentication and audit logging.
+## 2. Information that may be processed
+Depending on the feature used, the preview may process:
+- Public wallet addresses, selected network identifiers and public blockchain queries requested by the user.
+- Technical request, browser, hosting and diagnostic information handled by hosting and infrastructure providers.
+- Market, protocol, stablecoin, network and explorer requests sent to public data providers.
+- Information voluntarily entered into local watchlists, research notes, business workflow forms or editorial submissions.
+- Public company/project profile settings and administrative records if the Worker/D1 backend is later activated.
 
-Do not enter passwords, private keys, recovery phrases, exchange credentials, government identifiers or confidential information into Qryntex.
+Qryntex does not need or request seed phrases, private keys, wallet passwords or exchange credentials.
 
-## 3. Wallet connection and on-chain reads
-The browser wallet provider may expose the public address and selected network to the app. Wallet connection itself requests account access; it does not automatically sign a message or submit a transaction. Specific testnet workflows may request signatures or wallet-confirmed transactions after you initiate them. Qryntex does not request or store seed phrases or private keys and does not custody assets.
+## 3. Wallet connection and signatures
+The browser wallet provider shares the public address and selected chain when the user connects. A connection request is not itself a transaction. Specific workflows may request a message signature or transaction after user initiation. Read each prompt carefully. Owner/admin authentication is designed around a server-verified, origin-bound wallet signature; the backend is coded but not provisioned/deployed, so admin sessions are not currently available.
 
-Wallet addresses, balances, transactions, token approvals and contract interactions are public blockchain information. RPC, explorer and indexer providers may receive the address and query metadata and may independently log those requests. Public blockchain records generally cannot be deleted by Qryntex.
+## 4. Third-party providers
+The app may interact with CoinGecko, DefiLlama, DexScreener, Blockscout, Base public RPC/explorer endpoints, GitHub Pages and, after activation, Cloudflare Workers/D1. Wallet providers, RPCs, explorers, data providers and hosting services operate independently and have their own terms, privacy notices, logs, retention and international processing.
 
-## 4. Browser-local storage
-Some preferences, watchlists, opportunity records, research snapshots and dashboard learning points may be stored in browser local storage on your device. These records are not currently synchronized to a cloud account. Anyone with access to the same browser profile/device may be able to view them. Clearing site data may remove them. Local points are self-attested and not server-verified.
+## 5. Local storage and retention
+Watchlists, dashboard learning points, research notes and Business Infrastructure records may be stored in browser localStorage. These records are not currently synchronized across devices or encrypted by a Qryntex server. Clearing site data can remove them. Exported files are the user's responsibility to protect.
 
-## 5. Third-party services
-The app may request data from public market APIs, protocol data sources, RPC endpoints, block explorers, wallet providers, GitHub Pages hosting and other linked providers. If the optional backend is activated, Cloudflare Workers and D1 will process the requests and records necessary for its functions. Each provider operates under its own terms, logs, retention and privacy practices. Provider availability and free-tier limits may change.
+Public blockchain addresses, signatures and transactions may be permanently indexed by third parties. Qryntex cannot erase public blockchain records or logs held by independent providers.
 
-## 6. Backend, accounts and admin status
-The Cloudflare Worker + D1 schema, migrations and wallet-authentication routes are prepared in the codebase, but the dedicated cloud resources are not provisioned/deployed and the public Pages API URL is not configured in this release. Therefore public cloud accounts, server-backed points, cross-device sync, persistent public submissions and owner/admin sessions are not currently active. The owner wallet allowlist in source code is not itself a live authentication service.
-
-If the admin backend is activated, owner authentication is designed around an origin-bound, one-time Base Sepolia EIP-191 challenge, a server-verified wallet signature, a D1-backed revocable session and a server-side admin allowlist. The bearer session token is held in browser memory; only its SHA-256 hash is stored in D1. Authentication requires the wallet address, chain and origin checks. A wallet address alone is not sufficient for admin access.
+## 6. Business workspace data
+The local-first Business Infrastructure prototype may store counterparty names, work labels, RFQs, purchase orders, returns/refunds, invoice metadata, expenses, recurring-payment simulations and evidence notes in the current browser. These are not independently verified or server-synchronized. Do not enter passports, visa details, bank credentials, private keys, passwords, private contracts, confidential commercial terms or other sensitive personal data.
 
 ## 7. Submissions and publication
-Where a submission feature is available, submitted content may be reviewed, moderated, rejected or published with source attribution. Approval does not guarantee factual accuracy or endorsement. Do not submit confidential or sensitive personal information. Qryntex does not claim to sell personal information.
+If public submissions are enabled, submitted records may be reviewed, moderated, rejected or published. Approval for editorial processing is not an endorsement or guarantee of accuracy. Do not submit confidential, unlawful or sensitive personal information. The Worker/D1 moderation backend is not active until separately provisioned and deployed.
 
-## 8. Security
-Wallet connection is permission-based and user-controlled. No internet service can guarantee absolute security. The application has not undergone a complete independent security audit. Automated checks are not an audit. Do not share recovery phrases, private keys, passwords or authentication tokens. Use a trusted wallet and verify every signature/transaction prompt.
+## 8. Feature controls and administration
+Owner feature controls are designed to manage module visibility, operating mode and status messages. If activated, changes are stored in a dedicated Qryntex D1 database and may be served to the public frontend. Admin actions are intended to be recorded with actor, action, resource and timestamp. The admin backend is not currently provisioned/deployed.
 
-## 9. Your choices and requests
-You can disconnect or revoke wallet permissions through your wallet provider, clear browser storage to remove local workspace data, stop using the preview and contact qryntexbusiness@gmail.com for privacy requests. Qryntex cannot erase public blockchain records or logs controlled by independent third-party providers. Some records may need to be retained where required by law or for security.
+## 9. Security
+Wallet permissions are user-controlled. The app has not undergone a complete independent security audit. Automated checks are not an audit. No internet service can guarantee absolute security. Never share recovery phrases, private keys, passwords or authentication tokens.
 
-## 10. Children, sensitive data and international processing
-Qryntex is not designed for children. Do not submit sensitive personal information. Hosting, RPC, wallet and data providers may process information in countries other than your own. Applicable privacy requirements vary by jurisdiction; qualified legal advice is required before commercial launch.
+## 10. Your choices and requests
+Disconnect or revoke wallet permissions through your wallet provider, clear browser storage to remove local data, stop using the preview, and contact qryntexbusiness@gmail.com for privacy questions. Public blockchain records and third-party logs may not be erasable by Qryntex.
 
-## 11. Changes
-Material changes to data collection, account functionality, storage, authentication or providers should be reflected in an updated policy. Contact [qryntexbusiness@gmail.com](mailto:qryntexbusiness@gmail.com).
+## 11. Children and sensitive data
+The product is not designed for children. Do not submit sensitive personal information. Applicable privacy requirements vary by jurisdiction and actual operator; qualified advice is required before commercial launch.
+
+## 12. International processing
+Public RPC, wallet, hosting and data providers may process requests in countries other than the user's location. Their own terms and safeguards apply. The final controller/processor map and transfer analysis must be documented before commercial use.
+
+## 13. Changes
+Material changes to data collection, accounts, storage, authentication, providers or feature controls should be reflected in this notice. Contact qryntexbusiness@gmail.com.

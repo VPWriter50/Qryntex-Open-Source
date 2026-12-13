@@ -23,6 +23,12 @@ Qryntex is a Base-first Web3 operating platform with multi-chain research covera
 - [User points policy](docs/USER_POINTS_POLICY.md)
 - [Testnet-to-mainnet release policy](docs/TESTNET_TO_MAINNET_RELEASE_POLICY.md)
 
+## Regulatory Intelligence (global testnet workspace)
+- Integrated Regulatory Intelligence workspace for 14 jurisdictions: India, EU, UK, US, Singapore, UAE, Canada, Australia, Japan, Hong Kong, Switzerland, South Korea, Brazil and South Africa.
+- Country profiles, public regulator/legislation starting portals, Qryntex activity-perimeter checklist, local counsel questions, local-only research notes and JSON export.
+- Research seed dataset only: sources require manual verification; no legal clearance, automated legal feed, licence determination or production compliance certification is claimed.
+- Zero-cost-first implementation: existing React app, browser storage and user-initiated export; no paid legal API or new hosted service.
+
 ## Current product
 - Global wallet connection and partial read-only Base Mainnet/Base Sepolia native ETH and transaction-count snapshot.
 - Manual ERC-20 token/spender allowance inspection; revocation is Base Sepolia-only and wallet-confirmed.

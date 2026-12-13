@@ -24,7 +24,7 @@ function Empty({title,copy}:{title:string;copy:string}){return <div className="b
 export default function BusinessInfrastructure({onNavigate,featureControls={}}:{onNavigate:(page:string)=>void;featureControls?:Record<string,{enabled:boolean;mode:string;message:string}>}){
  const [tab,setTab]=useState<Tab>("overview");
  const businessTabKey:Record<Tab,string>={overview:"business",work:"business.work",trade:"business.trade",payments:"business.payments",treasury:"business.treasury",trust:"business.trust",credit:"business.credit"};
- const visibleTabs=tabs.filter(item=>item.id==="overview"||featureControls[businessTabKey[item.id]]?.enabled!==false);
+ const visibleTabs=tabs.filter(item=>item.id==="overview"||featureControls[businessTabKey[item.id]]?.enabled!==false&&featureControls[businessTabKey[item.id]]?.mode!=="hidden");
  useEffect(()=>{if(!visibleTabs.some(item=>item.id===tab))setTab("overview")},[tab,visibleTabs]);
  const [partners,setPartners]=useState<Partner[]>(()=>load<Partner>("partners"));
  const [work,setWork]=useState<WorkItem[]>(()=>load<WorkItem>("work"));

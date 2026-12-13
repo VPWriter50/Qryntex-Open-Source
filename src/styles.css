@@ -564,3 +564,23 @@ html[data-theme="light"] .callout span{color:#334155}
 :root[data-theme="light"] .approval-result{background:#f7f9fc;border-color:#d1dbea}
 :root[data-theme="light"] .approval-metrics>div{background:#fff;border-color:#dbe3ef}
 @media(max-width:700px){.approval-metrics{grid-template-columns:1fr}.approval-form button{width:100%;justify-content:center}}
+
+
+/* Dashboard operating launchpad */
+.dashboard-operator-launchpad{margin:0 0 16px;padding:18px;border:1px solid #315078;border-radius:11px;background:linear-gradient(135deg,#142747e8,#0e1a2ce8);box-shadow:0 14px 36px #00000018}
+.dashboard-operator-launchpad .dashboard-section-heading{margin:0 0 13px}
+.dashboard-operator-launchpad .dashboard-section-heading h2{font-size:17px;letter-spacing:-.4px;margin:6px 0}
+.dashboard-operator-launchpad .dashboard-section-heading p{font-size:10px;color:#93a7c4;margin:0}
+.dashboard-operator-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dashboard-operator-grid>button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:14px;border:1px solid #2d4566;border-radius:8px;background:#0d1b2e;color:#eaf0fb;text-align:left;transition:transform .16s,border-color .16s}
+.dashboard-operator-grid>button:hover{transform:translateY(-2px);border-color:#6d9cff}
+.dashboard-operator-grid>button>span{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#1a3153;color:#8db3ff}
+.dashboard-operator-grid>button>b{font-size:11px}
+.dashboard-operator-grid>button>small{font-size:9px;line-height:1.5;color:#8da0bc;min-height:27px}
+.dashboard-operator-grid>button>em{display:flex;align-items:center;gap:4px;margin-top:auto;color:#8db3ff;font-size:9px;font-style:normal;font-weight:700}
+:root[data-theme="light"] .dashboard-operator-launchpad{background:linear-gradient(135deg,#edf4ff,#f8fbff);border-color:#cbd9ec}
+:root[data-theme="light"] .dashboard-operator-grid>button{background:#fff;color:#17243a;border-color:#d3dfef}
+:root[data-theme="light"] .dashboard-operator-grid>button>span{background:#e8f0ff;color:#315fa8}
+:root[data-theme="light"] .dashboard-operator-grid>button>small{color:#52647d}
+@media(max-width:1050px){.dashboard-operator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dashboard-operator-grid{grid-template-columns:1fr 1fr}.dashboard-operator-launchpad{padding:13px}.dashboard-operator-grid>button{padding:11px}}

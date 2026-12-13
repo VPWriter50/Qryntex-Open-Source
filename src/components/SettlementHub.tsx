@@ -53,7 +53,7 @@ export default function SettlementHub(){
    await assertActiveWallet(wallet);
    const hash=await walletClient(wallet).writeContract({address:getAddress(tokenAddress),abi:TOKEN_ABI,functionName:"approve",args:[getAddress(escrowAddress),value]});
    await publicClient.waitForTransactionReceipt({hash});
-   setActivity(items=>[{hash,action:"TOKEN APPROVAL",orderId:orderHash(orderReference),state:"confirmed"},...items].slice(0,10));
+   setActivity(items=>[{hash,action:"TOKEN APPROVAL",orderId:orderHash(orderReference),state:"confirmed" as const},...items].slice(0,10));
    setNotice("Exact token allowance confirmed on Base Sepolia.");
    const current=await publicClient.readContract({address:getAddress(tokenAddress),abi:TOKEN_ABI,functionName:"allowance",args:[getAddress(wallet.address),getAddress(escrowAddress)]});setAllowance(current);
   }catch(e){setError(e instanceof Error?e.message:"Token approval failed or was rejected.")}finally{setBusy("")}
@@ -80,7 +80,7 @@ export default function SettlementHub(){
    if(current<value)throw new Error("Insufficient allowance. Approve the exact milestone amount first.");
    await assertActiveWallet(wallet);
    const hash=await walletClient(wallet).writeContract({address:getAddress(escrowAddress),abi:ESCROW_ABI,functionName:"createEscrow",args:[id,getAddress(seller),value,orderHash(terms)]});
-   setActivity(items=>[{hash,action:"CREATE ESCROW",orderId:id,state:"pending"},...items].slice(0,10));
+   setActivity(items=>[{hash,action:"CREATE ESCROW",orderId:id,state:"pending" as const},...items].slice(0,10));
    await publicClient.waitForTransactionReceipt({hash});
    setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed"}:item));
    setLookupId(orderReference);await lookup(orderReference,false);

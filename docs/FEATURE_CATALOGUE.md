@@ -88,6 +88,14 @@ This catalogue maps the current application navigation to its purpose, a sensibl
 | Privacy | Read the current privacy disclosure and understand local storage, wallet connection and third-party data boundaries. | Policy draft for an early build; obtain qualified legal review before commercial launch. |
 | Terms | Read the terms, disclaimers and risk cautions before using the preview. | Operational draft; not a substitute for jurisdiction-specific legal advice or a completed commercial legal review. |
 
+## Regulatory Intelligence
+
+| Navigation item | Purpose and how to use it | Current status and boundary |
+|---|---|---|
+| Regulatory Intelligence | Explore the 14-jurisdiction research profiles, regulator and legislation starting portals, product activity-perimeter checklist, counsel questions, local review notes and JSON export. | Research prototype. Seed profiles and portal links require manual verification against current official instruments, versions and commencement dates. Review status is a local research log, not counsel approval, a legal opinion, licence or compliance certification. No automated regulatory feed or legal decision engine is active. |
+
+See [Global Regulatory Intelligence](GLOBAL_REGULATORY_INTELLIGENCE.md) for evidence standards, testnet boundaries and mainnet-readiness gates.
+
 ## Safe first-use workflow
 
 1. Browse Home, the User Guide and FAQs without connecting a wallet.

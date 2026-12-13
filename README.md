@@ -11,6 +11,7 @@ Qryntex is a Base-first Web3 operating platform with multi-chain research covera
 - [Feature Catalogue](docs/FEATURE_CATALOGUE.md)
 - [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)
 - [Complete Testnet Product Blueprint](docs/QRYNTEX_TESTNET_PRODUCT_BLUEPRINT.md)
+- [Testnet Pilot Launch Runbook](docs/TESTNET-PILOT-LAUNCH-RUNBOOK.md)
 - [Use Cases](docs/FINANCIAL-USE-CASES.md)
 - [Business Model](docs/COMMERCIAL-ENGINE.md)
 - [30-module roadmap](docs/ECOSYSTEM_MODULES_ROADMAP.md)
@@ -22,6 +23,12 @@ Qryntex is a Base-first Web3 operating platform with multi-chain research covera
 - [QRYN utility and tokenomics proposal](docs/QRYN_TOKENOMICS_PROPOSAL.md)
 - [User points policy](docs/USER_POINTS_POLICY.md)
 - [Testnet-to-mainnet release policy](docs/TESTNET_TO_MAINNET_RELEASE_POLICY.md)
+
+## Regulatory Intelligence (global testnet workspace)
+- Integrated Regulatory Intelligence workspace for 14 jurisdictions: India, EU, UK, US, Singapore, UAE, Canada, Australia, Japan, Hong Kong, Switzerland, South Korea, Brazil and South Africa.
+- Country profiles, public regulator/legislation starting portals, Qryntex activity-perimeter checklist, local counsel questions, local-only research notes and JSON export.
+- Research seed dataset only: sources require manual verification; no legal clearance, automated legal feed, licence determination or production compliance certification is claimed.
+- Zero-cost-first implementation: existing React app, browser storage and user-initiated export; no paid legal API or new hosted service.
 
 ## Current product
 - Global wallet connection and partial read-only Base Mainnet/Base Sepolia native ETH and transaction-count snapshot.

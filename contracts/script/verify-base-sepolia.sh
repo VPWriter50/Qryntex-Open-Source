@@ -27,6 +27,8 @@ fi
 
 NAME="$(cast call "$ADDRESS" "name()(string)" --rpc-url "$RPC_URL")"
 SYMBOL="$(cast call "$ADDRESS" "symbol()(string)" --rpc-url "$RPC_URL")"
+NAME="${NAME#\"}"; NAME="${NAME%\"}"
+SYMBOL="${SYMBOL#\"}"; SYMBOL="${SYMBOL%\"}"
 DECIMALS="$(cast call "$ADDRESS" "decimals()(uint8)" --rpc-url "$RPC_URL")"
 SUPPLY="$(cast call "$ADDRESS" "totalSupply()(uint256)" --rpc-url "$RPC_URL")"
 CAP="$(cast call "$ADDRESS" "maxSupply()(uint256)" --rpc-url "$RPC_URL")"

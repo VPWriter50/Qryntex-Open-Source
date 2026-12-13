@@ -1,56 +1,37 @@
 # Qryntex Terms, Disclaimers & Cautions
 
 **Last updated:** 13 December 2026  
-**Product stage:** Early build / testnet-first preview.
+**Product stage:** Early build / testnet-first preview. This operational draft requires qualified legal review before commercial use.
 
-## 1. Acceptance and scope
+## 1. Scope and acceptance
+Qryntex is an evolving Web3 information, research, analytics and workflow application. Features, data coverage, integrations, interfaces and documentation may change, fail, be incomplete or be withdrawn. Accessing the preview does not make Qryntex your custodian, broker, exchange, issuer or adviser.
 
-Qryntex is an evolving Web3 research, analytics, evidence and workflow application. By accessing the preview, you understand that functionality, data coverage, integrations, interfaces and documentation may change, fail, be incomplete or be withdrawn. These terms are a practical early-build notice and must receive legal review before a commercial launch.
+## 2. No professional or financial advice
+Content, data, dashboards, scores, alerts, AI-generated text and research are for general information only. They are not investment, trading, legal, accounting, tax, compliance or other professional advice, nor an offer or recommendation to transact in any asset. Users are responsible for independent verification and their own decisions.
 
-## 2. No financial, legal or tax advice
+## 3. Data, methodology and AI limitations
+Public APIs, indexers, RPC services and explorers can be stale, delayed, incomplete, manipulated, mislabelled or unavailable. TVL, market capitalization, supply, holder counts, transfer activity, fundraising records and protocol listings are provider observations, not proof of adoption, solvency, safety, revenue, unique users, reserve quality or beneficial ownership. AI summaries may omit context or be wrong. Follow original sources and independently verify material claims.
 
-Content, data, dashboards, scores, alerts, AI-generated text and research are provided for general information and research purposes only. They are not investment, trading, legal, accounting, tax, compliance or other professional advice, and are not a solicitation, offer or recommendation to buy, sell, hold, lend, stake or otherwise transact in any asset. You are responsible for independent verification and your own decisions.
+## 4. Wallets, signatures and user control
+Wallet connection exposes a public address and chain context. Qryntex does not ask for or store seed phrases or private keys and does not custody assets. Do not sign a message or transaction unless its domain, contents, network, recipient, contract, permissions and purpose are clear. Wallet connection does not automatically create a server-verified Qryntex account.
 
-## 3. Data and methodology limitations
-
-Qryntex may rely on public APIs, indexers, explorers, RPC services and third-party directories. Data may be stale, delayed, incomplete, mislabelled, manipulated or unavailable. TVL, holder counts, transfer activity, fundraising entries and protocol listings are provider observations with methodology limitations; they are not proof of adoption, solvency, safety, revenue, unique users or beneficial ownership. AI summaries may omit context or be wrong. Follow source links and verify material facts independently.
-
-## 4. Security and audit limitations
-
-Automated contract checks, bytecode presence, explorer source verification, risk indicators, event logs and evidence hashes do not constitute a smart-contract audit or prove that a project, contract, issuer, token or claim is safe or legitimate. A hash commitment only commits to a particular hash; it does not prove the truth, authenticity or completeness of the underlying statement. Obtain independent professional review before relying on contracts or protocols.
-
-## 5. Testnet and early-build warnings
-
-- Base Sepolia is a public test network. Test ETH and test tokens have no intended monetary value, redemption rights or guaranteed utility.
-- Testnet deployment, transfers, holder counts and contract events are not real-world adoption, TVL, liquidity, revenue or commercial traction.
-- Test contracts and test assets may be reset, abandoned, replaced or become incompatible.
-- Do not send real funds to test contracts or treat testnet assets as investments.
-- The application is an early build. Do not use it as the sole control for treasury, settlement, compliance, risk or mission-critical operations.
+## 5. Testnet assets and transactions
+Base Sepolia is a public test network (chain ID 84532). Test ETH and test tokens have no intended monetary value, redemption rights or guaranteed utility. Testnet deployments, transfers, holders and events are not real-world adoption, TVL, liquidity, revenue or commercial traction. Never send real funds to test contracts.
 
 ## 6. QRYN token status
+QRYN currently refers to a test-token code profile with 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply on Base Sepolia. No deployed contract address or on-chain supply is confirmed in the recorded project state. No mainnet token, allocation, sale, presale, listing, liquidity, staking APR, dividend, revenue share, buyback or guaranteed appreciation is approved or promised. Any future token model is conditional and may never launch.
 
-QRYN currently refers to a test-token code profile for Base Sepolia. The documented profile is Qryntex Test Token (QRYN), 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. These are test-contract parameters only. No deployed QRYN contract address, circulating supply, market, liquidity, price or mainnet token is confirmed in this release.
+## 7. Points and activity system
+The current User Dashboard offers a small local learning-points prototype. Points are self-attested, stored in browser local storage, non-transferable, non-redeemable and have no monetary value. They are not QRYN, airdrop eligibility, governance rights, access to financial services or a promise of future rewards. Wallet balances, transaction values, trading volume and referrals do not earn points. No verified contribution-reputation programme is active.
 
-Any future QRYN mainnet token, utility, distribution, allocation, sale, listing, liquidity arrangement or governance mechanism is conditional and may never occur. No token sale, investment opportunity, return, profit, yield, dividend, buyback or price appreciation is promised. Do not purchase, trade or rely on any asset claiming to be an official QRYN token unless a future official announcement independently verifies its network and contract address.
+## 8. Not a regulated intermediary or auditor
+Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor. Automated contract checks, bytecode presence, source verification and evidence hashes are not security audits and do not prove a claim is true or safe.
 
-## 7. No custody or financial intermediation
+## 9. Third-party services and availability
+Wallets, RPC endpoints, explorers, data providers and hosting platforms are independent services outside Qryntex's control. The preview is best-effort and does not guarantee uptime, accuracy, fitness for a particular purpose or uninterrupted access.
 
-Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor. Wallet features currently connect public wallet addresses and support user-controlled Base Sepolia workflows. Wallet connection is not server-verified authentication; do not treat a connected address as a Qryntex account or administrator identity. Qryntex does not ask for or store wallet seed phrases or private keys. Always verify the network, recipient, contract, permissions and transaction details in your wallet before signing.
+## 10. User submissions and conduct
+Do not submit unlawful, infringing, deceptive, defamatory, confidential or sensitive personal information. Public submissions may be moderated, edited, rejected or published. Editorial inclusion is not endorsement or a guarantee of factual accuracy. Do not abuse APIs, attempt unauthorized access, manipulate points or disrupt the service.
 
-## 8. Third-party services
-
-Wallet providers, RPC endpoints, block explorers, data providers, identity providers and hosting platforms are independent services. Their availability, data, privacy practices, terms and security are outside Qryntex's control. Use them at your own discretion.
-
-## 9. User submissions and content
-
-Do not submit unlawful, infringing, deceptive, defamatory, confidential or sensitive personal information. Public directory submissions may be reviewed, edited, rejected or published by administrators. Approval into the editorial system does not mean Qryntex guarantees the truth of the submitted content. Published material should retain source attribution where available.
-
-## 10. Availability, liability and changes
-
-The preview is provided on an evolving, best-effort basis without a guarantee of uptime, accuracy, fitness for a particular purpose or uninterrupted access. To the extent permitted by applicable law, Qryntex and its contributors disclaim liability for losses arising from reliance on preview data, third-party services, wallet actions, smart contracts, test assets or interruptions. Nothing in this notice excludes liability that cannot lawfully be excluded. These terms may be revised as the product develops.
-
-## 11. Contact
-
-Questions: [qryntexbusiness@gmail.com](mailto:qryntexbusiness@gmail.com).
-
-**Legal review required:** This draft is not a complete consumer contract or jurisdiction-specific legal opinion. Before commercial operations or any token issuance, obtain appropriate legal, privacy, tax and regulatory advice for the jurisdictions involved.
+## 11. Changes and contact
+Terms may be updated as product capabilities and jurisdictions change. Contact [qryntexbusiness@gmail.com](mailto:qryntexbusiness@gmail.com). These draft terms do not replace jurisdiction-specific legal advice or mandatory consumer rights.

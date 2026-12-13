@@ -1,55 +1,51 @@
-# Qryntex — The Intelligence Layer for Web3
+# Qryntex — Your Web3 Command Centre
 
-Qryntex is a Base-first, evidence-led Web3 intelligence and developer workspace. It combines public market and protocol feeds with a Base Sepolia developer lab and a canonical evidence graph.
+Qryntex is a Base-first, multi-chain Web3 application bringing together discovery, wallet context, market and protocol intelligence, developer tools, research, evidence provenance and supported on-chain workflows.
 
-## Current build
+**Vision:** One place to discover, understand, manage, build and verify across Web3.
 
-- Live market, DeFi, stablecoin, RWA discovery and Base ecosystem intelligence from attributed public feeds.
-- Base Sepolia read-only RPC tools: network diagnostics, address and contract inspection, block and transaction lookups, event logs and `eth_call`.
-- Canonical intelligence graph with source-linked evidence and browser-local snapshot history.
-- Optional persistent intelligence backend: Cloudflare Worker + D1 schema, six-hour public-feed capture, provenance-linked graph storage, read-only API and protected server-side ingestion (see [worker setup](worker/README.md)).
-- First smart contract: `EvidenceAnchor`, a minimal registry for tamper-evident commitments to off-chain research records.
-- Foundry CI tests and a Base Sepolia-only deployment script.
-- Base Sepolia wallet authentication with server-issued nonces, EIP-191 signature recovery, replay protection and revocable D1-backed sessions (requires Worker/D1 activation).
-- Browser wallet connection and user-approved testnet evidence submission.
-- Read-only QRYN Base Sepolia deployment verification script and encrypted Foundry-keystore deployment workflow.
-- Editorial directory for projects, funding, VCs, research, airdrops, unlocks, grants, events and sources.
-- Owner-only admin/company console with server-verified access, full content CRUD, moderated submissions, company/social settings and audit history (requires Worker/D1 activation).
+## Start here
+- [Complete User Guide](docs/USER_GUIDE.md)
+- [Frequently Asked Questions](docs/FAQ.md)
+- [Platform overview and architecture](docs/PLATFORM_OVERVIEW.md)
+- [Privacy Policy](docs/PRIVACY_POLICY.md)
+- [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)
+- [QRYN utility and tokenomics proposal](docs/QRYN_TOKENOMICS_PROPOSAL.md)
+- [User points policy](docs/USER_POINTS_POLICY.md)
+- [Testnet-to-mainnet release policy](docs/TESTNET_TO_MAINNET_RELEASE_POLICY.md)
 
-## Base development policy
+## Current product
+- Public market, DeFi, stablecoin, RWA, project, capital and Base ecosystem discovery using attributed public data.
+- Base Sepolia read-only RPC tools and testnet wallet workflows.
+- Browser wallet connection and supported read-only Base native balances.
+- Token contract test studio, on-chain activity, token distribution inspection and test-contract verification.
+- Research, diligence, evidence graph, opportunity directory and provider data-quality workspaces.
+- Local user dashboard prototype with learning points; no server-synchronized public account system is active.
 
-All on-chain development starts on Base Sepolia (chain ID 84532). The deployment script refuses any other chain. Base mainnet (8453) is not part of the current deployment workflow and requires a separate reviewed release and explicit approval.
+Feature availability depends on provider health, network support and integration status. Read the User Guide for per-feature limitations.
 
-See [Base Sepolia build, wallet authentication and deployment verification guide](docs/BASE-SEPOLIA-BUILD.md).
+## Networks and safety
+- Base Sepolia (84532) is the primary test environment for supported testnet actions.
+- Base Mainnet is read-only by policy; mainnet writes and deployments are disabled.
+- Other chains are supported only where specific data adapters are integrated and validated.
+- Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor.
+- Testnet assets have no intended monetary value.
+- Never share seed phrases, private keys, passwords or authentication tokens.
 
-See [Admin & Company Console activation](docs/ADMIN_COMPANY_CONSOLE.md) before attempting to use persistent admin features.
+## QRYN
+QRYN is a Base Sepolia test-token code profile only. No deployed contract address, confirmed on-chain supply or mainnet token is established. No sale, listing, allocation, yield or appreciation promise is made.
 
-## Run locally
+## Architecture status
+The web application is a React + TypeScript frontend. Public APIs, RPC endpoints and explorers provide data. Cloudflare Worker + D1 schemas and protected ingestion are prepared in code, but public backend provisioning/activation is pending. Public cloud profiles, synchronized points and persistent user accounts are not active.
 
+## Local development
 ```sh
 npm install
 npm run dev
 ```
-
-Run smart contract tests with Foundry:
-
+Smart-contract tests (Foundry):
 ```sh
 forge test -vvv
 ```
 
-## Trust boundaries
-
-Qryntex is an intelligence and workflow product, not an exchange, custodian, issuer, broker, investment adviser or auditor. Provider-reported metrics are not independently verified facts. An evidence hash proves only that a commitment was recorded; it does not prove truth, authenticity, backing, safety or legal validity.
-
-Never commit secrets or publish sensitive source material on-chain.
-
-
-## Product transparency and token status
-
-- [Platform overview, features and intended use cases](docs/PLATFORM_OVERVIEW.md)
-- [Privacy policy](docs/PRIVACY_POLICY.md)
-- [Terms, disclaimers and cautions](docs/TERMS_AND_CAUTIONS.md)
-- [QRYN token utility and tokenomics proposal](docs/QRYN_TOKENOMICS_PROPOSAL.md)
-- [Testnet-to-mainnet release policy](docs/TESTNET_TO_MAINNET_RELEASE_POLICY.md)
-
-The in-app Platform, privacy & cautions and QRYN token utility pages explain current capabilities and conditional roadmap items. QRYN remains a Base Sepolia test-token profile only; no mainnet token launch, allocation, sale or listing is approved or promised.
+Contact: qryntexbusiness@gmail.com.

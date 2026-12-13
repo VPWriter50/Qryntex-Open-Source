@@ -17,6 +17,7 @@ Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multi
 - [Real-World Business Use Cases](docs/REAL-WORLD-BUSINESS-USE-CASES.md)
 - [DealFlow, Business Passport & GrantFlow product specification](docs/DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md)
 - [Testnet Business Pilot campaign rules](docs/TESTNET-BUSINESS-PILOT-CAMPAIGN.md)
+- [Public-facing testnet campaign guide](docs/TESTNET-CAMPAIGN-GUIDE.md)
 - [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)
 - [Complete Testnet Product Blueprint](docs/QRYNTEX_TESTNET_PRODUCT_BLUEPRINT.md)
 - [Testnet Pilot Launch Runbook](docs/TESTNET-PILOT-LAUNCH-RUNBOOK.md)
@@ -38,6 +39,7 @@ Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multi
 - [Testnet-to-mainnet release policy](docs/TESTNET_TO_MAINNET_RELEASE_POLICY.md)
 
 ## Regulatory Intelligence (global testnet workspace)
+- Feature-entry legal checkpoints use the same 14 jurisdiction profiles; users select a jurisdiction and see relevant activity areas, starting legal frameworks and authorities. These are issue-spotting prompts, not legal clearance.
 - Integrated Regulatory Intelligence workspace for 14 jurisdictions: India, EU, UK, US, Singapore, UAE, Canada, Australia, Japan, Hong Kong, Switzerland, South Korea, Brazil and South Africa.
 - Country profiles, public regulator/legislation starting portals, Qryntex activity-perimeter checklist, local counsel questions, local-only research notes and JSON export.
 - Research seed dataset only: sources require manual verification; no legal clearance, automated legal feed, licence determination or production compliance certification is claimed.
@@ -72,7 +74,7 @@ QRYN is a Base Sepolia test-token code profile only: 18 decimals, 1,000,000 init
 The existing Cloudflare Worker is live and its health endpoint has reported D1 connected. The deployed Worker does not yet expose the business product feature-control endpoint. The actual existing Worker-to-D1 binding and remote migration history still need verification; reuse the existing Qryntex database and do not create a duplicate. The guarded Worker workflow now verifies the configured D1 UUID against the existing `qryntex-intelligence` database, exports and encrypts a pre-migration backup, and requires explicit deployment/backup confirmations. The owner control plane remains unavailable until the Worker upgrade and required migrations are deployed. Follow [the activation runbook](docs/ADMIN_COMPANY_CONSOLE.md). Do not share secrets or private keys.
 
 ## Architecture and development
-GitHub is the master engineering control plane; GitHub Pages is the temporary preview; IPFS is the intended public frontend distribution; React is the application layer; the existing Cloudflare Worker and data infrastructure provide the API; Base Sepolia is the selected testnet execution layer. The IPFS publication workflow is being updated for Pinata's $0 Free plan (1 GB storage, 10 GB monthly bandwidth, one gateway; verify current quotas before use). It requires a user-owned account, a narrowly scoped `PINATA_JWT`, a stable dedicated gateway origin and manual approval. No IPFS publication has occurred yet. The API is not hosted on IPFS, and Base Sepolia does not host the website.
+GitHub is the master engineering control plane; GitHub Pages is the temporary preview; IPFS is the intended public frontend distribution; React is the application layer; the existing Cloudflare Worker and data infrastructure provide the API; Base Sepolia is the selected testnet execution layer. Pinata is the selected first IPFS pinning/publication provider for the zero-cost testnet pilot; 4EVERLAND remains an evaluation candidate, not the selected provider. The existing manually gated publisher targets Pinata and requires a user-owned account, narrowly scoped `PINATA_JWT`, a stable gateway origin and explicit manual approval. Verify current account quotas before use. It requires a user-owned account, a narrowly scoped `PINATA_JWT`, a stable dedicated gateway origin and manual approval. No IPFS publication has occurred yet. The API is not hosted on IPFS, and Base Sepolia does not host the website.
 
 ```sh
 npm install

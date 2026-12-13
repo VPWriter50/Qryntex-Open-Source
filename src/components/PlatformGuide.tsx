@@ -37,6 +37,12 @@ export function PlatformGuide({onNavigate}:{onNavigate:Navigate}){
       </div>
       <Globe2 size={20}/>
     </div>
+    <div className="guide-module-grid guide-flagship-products">
+      <article className="guide-module static"><span>Qryntex DealFlow · Primary</span><p>RFQ and supplier comparison, purchase orders, project milestones, delivery acceptance, invoices, reconciliation and transaction evidence.</p><small>BUSINESS OPERATIONS · FIRST MAJOR PRODUCT</small></article>
+      <article className="guide-module static"><span>Qryntex Business Passport</span><p>Reusable business profiles, declared capabilities, credential metadata, evidence references, expiry and revocation history.</p><small>TRUST · CREDENTIAL LIFECYCLE</small></article>
+      <article className="guide-module static"><span>Qryntex GrantFlow</span><p>Grant programmes, applications, budgets, reviewer decisions, milestones, deliverables and testnet release simulations.</p><small>ECOSYSTEM FUNDING · ACCOUNTABILITY</small></article>
+    </div>
+    <div className="callout warning"><CircleAlert size={16}/><div><b>Testnet Business Pilot preview</b><span>The user dashboard offers up to 80 local preview points for sample DealFlow, Business Passport, GrantFlow, delivery and settlement scenarios. Completions are self-attested and browser-local; a public server-verified campaign and token rewards are not active.</span></div></div>
     <div className="guide-module-grid">
       <article className="guide-module static"><span>Global services & contractor payments</span><p>Track client and contractor agreements, work milestones, invoices and testnet payment proofs in one workflow.</p><small>WORK · PAYMENTS</small></article>
       <article className="guide-module static"><span>Supplier procurement & trade</span><p>Coordinate suppliers, purchase orders, origin/destination records, shipment milestones and document checklists.</p><small>TRADE · PROCUREMENT</small></article>

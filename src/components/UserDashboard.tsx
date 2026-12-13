@@ -38,7 +38,7 @@ function readEvents(): Event[] {
   } catch { return []; }
 }
 export default function UserDashboard({ onNavigate, assets }: Props) {
-  const [savedAssetIds, setSavedAssetIds] = useState<string[]>(() => {
+  const [savedAssetIds] = useState<string[]>(() => {
     try {
       const raw = JSON.parse(localStorage.getItem("qryntex.watchlist.assets.v1") || "[]");
       if (!Array.isArray(raw)) return [];

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, AlertTriangle, CheckCircle2, ExternalLink, LockKeyhole, RefreshCw, Search, ShieldCheck, Wallet } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, ExternalLink, LockKeyhole, Search, ShieldCheck, Wallet } from "lucide-react";
 import { getEvmProvider, getWalletConnection, isEvmAddress, onWalletChange, type WalletState } from "../lib/evidenceAnchor";
 
 type Eip1193 = { request(args:{method:string;params?:unknown[]|object}):Promise<unknown> };
@@ -97,4 +97,3 @@ export default function ApprovalGuard(){
  {updated&&<p className="panel-source">Last verified allowance read: {new Date(updated).toLocaleString()} · public wallet RPC response.</p>}
  </>;
 }
-function SearchIcon(){return <RefreshCw size={14}/>;}

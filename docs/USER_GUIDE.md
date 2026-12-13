@@ -1,4 +1,4 @@
-# Qryntex 2.0 — Complete User Guide
+# Qryntex Web3 — Complete User Guide
 
 **Updated:** 13 December 2026  
 **Stage:** Early build · Base Sepolia testnet-first · multichain-native architecture
@@ -7,7 +7,7 @@
 
 ## 1. What Qryntex is
 
-Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure platform. It connects market and protocol research, network context, wallet-permission visibility, testnet DeFi workflows, business operations, developer tools and evidence-linked research.
+Qryntex Web3 is a DeFi-native intelligence and infrastructure platform. It connects market and protocol research, network context, wallet-permission visibility, testnet DeFi workflows, business operations, developer tools and evidence-linked research.
 
 Its long-term purpose is to make on-chain finance and cross-border digital business more understandable and operable. It is not a bank, exchange, custodian, payment processor, lender, investment adviser or auditor.
 
@@ -84,7 +84,22 @@ Read-only lookup by manually supplied position NFT ID on supported Base networks
 ### Settlement
 The milestone escrow is a separate experimental Base Sepolia workflow for valueless test ERC-20 assets. Deployment/configuration and end-to-end validation must be verified before use. It does not verify delivery, arbitrate disputes or guarantee recovery.
 
-## 7. Business Infrastructure
+## 7. Business products: DealFlow, Business Passport and GrantFlow
+
+Qryntex groups its real-world business workflows under three connected products. DealFlow is the primary product; Business Passport supplies reusable trust/evidence records; GrantFlow manages grant and ecosystem accountability. See [the product family specification](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md) for the full use-case map and test plan.
+
+### DealFlow
+Use the existing Business Infrastructure workspace to explore counterparties, work items, RFQs, orders, invoices, expenses, returns, cash planning and evidence. A recommended sample journey is counterparty → RFQ → quotation → purchase order → delivery/acceptance → invoice → reconciliation/evidence. The current records are browser-local. Not every step is linked or automated yet; do not assume a live procurement or accounting integration.
+
+### Business Passport
+Use the Trust & Identity area to organise sample counterparty evidence and review notes. The product direction adds reusable business profiles, capabilities, credential metadata, issuer/expiry information and evidence fingerprints. Current operator-entered review labels are not independent identity, KYB, AML, accreditation or legal verification.
+
+### GrantFlow
+Use existing work, evidence and settlement prototypes to explore grant and contributor milestones. The planned product adds programme setup, application, budget, reviewer decisions, milestone evidence and disbursement tracking. Any escrow/release flow is Base Sepolia-only and must not be treated as real funding. Simulated grant awards have no monetary value.
+
+### Testnet business pilot
+The dashboard contains a local preview checklist for procurement, invoice, Business Passport, GrantFlow, delivery and settlement scenarios. Complete the sample workflow first, then mark the activity complete. Points are self-attested, browser-local and not server-verified. Read [the campaign rules](TESTNET-BUSINESS-PILOT-CAMPAIGN.md).
+
 
 ### Work
 Local counterparties, obligations, project work items, document checklists and milestone notes. User-entered review labels are not identity/KYB/sanctions verification.
@@ -126,9 +141,9 @@ No mainnet token, sale, presale, allocation, listing, liquidity, airdrop, stakin
 
 Potential API/data usage credits, advanced research, evidence packaging, developer subscriptions or contributor recognition are hypotheses only. Product revenue, if earned, is separate from token economics. QRYN is not equity or a claim on company revenue.
 
-## 11. Learning points
+## 11. Learning and testnet campaign points
 
-The local learning checklist awards guide reading (5), FAQ review (2), wallet safety (5) and testnet safety (5), maximum 17 points. Points are self-attested, browser-local, non-transferable, non-redeemable and have no monetary value. They are not QRYN, airdrop eligibility, governance or future rewards.
+The dashboard includes 17 learning/safety points and up to 80 local business-pilot preview points. These are self-attested, browser-local, non-transferable, non-redeemable and have no monetary value. They are not QRYN, token allocation, airdrop eligibility, governance or future rewards. There is no points-to-token conversion. A public server-verified campaign is not active.
 
 ## 12. Privacy and terms
 

@@ -31,8 +31,9 @@ Create a protected GitHub Actions environment named `qryntex-ipfs` and configure
 **Environment secrets**
 - `PINATA_JWT`: a Pinata API JWT with only the `pinFileToIPFS` permission. Never commit or paste it into source, frontend code or chat.
 
-**Repository or environment variable**
-- `IPFS_GATEWAY_URL`: stable dedicated Pinata HTTPS gateway origin, for example `https://your-gateway.mypinata.cloud`. Enter only scheme and host; the workflow constructs `/ipfs/<CID>/`.
+**Repository Actions variables**
+- `IPFS_GATEWAY_URL`: stable dedicated Pinata HTTPS gateway origin, for example `https://your-gateway.mypinata.cloud`. Enter only scheme and host; the workflow constructs `/ipfs/<CID>/`. This repository variable is shared by both the IPFS publisher and Worker deployment workflow.
+- `QRYNTEX_API_URL`: the existing Cloudflare Worker base URL, used by the IPFS frontend build.
 
 Pinata's official pricing currently lists a $0 Free plan with 1 GB storage, 10 GB monthly bandwidth and one gateway; its table also lists 500 files and 10,000 requests. Verify the live account quotas before publishing. No paid plan, payment method, overage or additional storage is authorized. See https://pinata.cloud/pricing.
 
@@ -46,7 +47,9 @@ Wallet-authenticated sessions remain bound to the exact browser origin and Base 
 
 - [x] Initial product stack PRs #52–#59 merged in dependency order; publication source is the reviewed `main` branch.
 - [ ] Pinata Free plan and current account quotas verified; no paid activation or payment method required.
-- [ ] `PINATA_JWT` stored only as a GitHub Actions environment secret.
+- [ ] `PINATA_JWT` stored only as a `qryntex-ipfs` environment secret.
+- [ ] Repository variable `IPFS_GATEWAY_URL` set to the stable dedicated gateway origin.
+- [ ] Repository variable `QRYNTEX_API_URL` points to the existing Worker base URL.
 - [ ] Stable gateway serves HTML and its origin is configured in Worker allowlist.
 - [ ] Existing Worker/D1 identity and migration history verified; independent recovery copy retained and encrypted pre-migration artifact generated before any Worker migration.
 - [ ] Base Sepolia contract addresses are deployed separately, independently verified and explicitly configured in the app.

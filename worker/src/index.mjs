@@ -260,6 +260,7 @@ const DEFAULT_SITE_SETTINGS = { companyName:"Qryntex", tagline:"Multi-Chain Cryp
 function parseJson(value, fallback = {}) { try { return value == null ? fallback : JSON.parse(value); } catch { return fallback; } }
 function slugValue(value) { return String(value || "").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80); }
 async function adminIdentity(request, env) {
+  if (!env.ADMIN_WALLET_ADDRESSES && (!env.FIREBASE_PROJECT_ID || !env.ADMIN_UIDS)) return { error:"Admin access is not configured on the server.", status:503 };
   const authorization = request.headers.get("authorization") || "";
   if (!authorization.startsWith("Bearer ")) return { error:"Administrator authentication required.", status:401 };
   const bearer=authorization.slice(7).trim();

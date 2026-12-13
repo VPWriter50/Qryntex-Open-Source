@@ -1,0 +1,27 @@
+import { useMemo, useState } from "react";
+import { Search, CircleHelp } from "lucide-react";
+const entries=[
+ ["What is Qryntex?","Qryntex is a Base-first, multi-chain Web3 application combining discovery, wallet context, market and protocol intelligence, developer tools, research and supported on-chain workflows."],
+ ["Is Qryntex live on mainnet?","The web preview is available, but supported write workflows are testnet-first. Base Sepolia is the primary test environment. Base Mainnet is read-only by policy; mainnet writes are disabled."],
+ ["Can I use Qryntex without connecting a wallet?","Yes. Public market, research, discovery and documentation areas can be explored without connecting a wallet. Connect only for features that genuinely require wallet context."],
+ ["Does Qryntex hold my funds or private keys?","No. Qryntex is non-custodial. It does not ask for or store seed phrases or private keys. Wallet signatures and transactions are handled by your wallet provider."],
+ ["Which network should I use for test transactions?","Base Sepolia, chain ID 84532. Obtain test ETH from a listed faucet and confirm the network and transaction details in your wallet."],
+ ["Are test ETH and test tokens worth money?","No. Testnet assets have no intended monetary value, redemption rights or guaranteed utility. Testnet transactions are not real adoption, revenue, liquidity or TVL."],
+ ["Can I swap, lend, borrow, stake or bridge through Qryntex?","The current product includes discovery and intelligence surfaces, but native swap, lending, borrowing, staking and bridge execution are not enabled as live Qryntex services. Do not confuse pair discovery with an executable swap."],
+ ["What does QRYN represent?","QRYN is currently a Base Sepolia test-token code profile. The test profile specifies 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. No deployed contract address, mainnet token, price, liquidity or circulating supply is confirmed."],
+ ["Can I buy QRYN or earn yield?","No. Qryntex does not offer a QRYN sale, presale, listing, staking APR, dividends, revenue share, buyback or investment opportunity. Future token utility is only exploratory and may never launch."],
+ ["What are Qryntex points?","The early User Dashboard awards small, non-transferable learning points for self-attested onboarding tasks. They are local to your browser, have no monetary value and cannot be redeemed or exchanged for QRYN."],
+ ["Do transactions, wallet balances or referrals earn points?","No. On-chain actions, token holdings, transaction values, trading volume and referrals do not earn points. A verified contribution programme is not active."],
+ ["Are my watchlists and dashboard synchronized across devices?","Not currently. Several workspace items and learning points use browser-local storage. Clearing site data or changing devices may remove them. Public cloud account synchronization is not active."],
+ ["Does Qryntex support every blockchain?","The product is Base-first and designed for multi-chain expansion. Each network and feature must be individually integrated and tested. A chain appearing in research data does not mean transaction support is enabled."],
+ ["Are protocol risk indicators audits?","No. Automated indicators, source verification and contract metadata checks are preliminary research signals, not independent security audits or guarantees."],
+ ["Where does Qryntex get its data?","It uses public market data providers, public RPC endpoints, block explorers, protocol data sources and curated primary-source links. Each provider can have different methodology, coverage, rate limits and freshness."],
+ ["Can I trust every listing, airdrop or fundraising record?","No listing is a guarantee. Verify campaigns, eligibility, deadlines, project claims and fundraising details through official sources. Directory inclusion is not endorsement."],
+ ["Is Qryntex a bank, exchange or investment adviser?","No. Qryntex is an information, research and workflow application, not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor."],
+ ["How do I report an issue or privacy request?","Use the published Qryntex contact address qryntexbusiness@gmail.com. Never include passwords, seed phrases, private keys or authentication tokens in a support request."]
+];
+export default function Faq(){
+ const [query,setQuery]=useState("");
+ const visible=useMemo(()=>entries.filter(([q,a])=>(q+" "+a).toLowerCase().includes(query.toLowerCase())),[query]);
+ return <div className="guide-stack"><section className="guide-hero"><div><span className="overline">QRYNTEX · HELP CENTRE</span><h2>Frequently asked questions.</h2><p>Clear answers about product capabilities, wallets, networks, testnet, QRYN, points, privacy and limitations.</p></div><div className="guide-status"><span>HELP ARTICLES</span><b>{entries.length}</b><span>PRODUCT STAGE</span><b>EARLY BUILD</b></div></section><section className="panel"><div className="faq-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search questions…"/></div><div className="faq-list">{visible.map(([q,a])=><details key={q}><summary><span>{q}</span><CircleHelp size={16}/></summary><p>{a}</p></details>)}</div>{visible.length===0&&<p className="empty-state">No matching question. Try a different search term.</p>}</section></div>;
+}

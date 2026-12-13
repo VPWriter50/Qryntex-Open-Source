@@ -20,7 +20,7 @@ The workflow:
 3. Builds the relative-path IPFS frontend and verifies its assets and CID-path behavior.
 4. Uploads the static directory to Pinata's IPFS API using a protected JWT, multipart relative paths and CIDv1.
 5. Checks the resulting immutable CID through the configured path-style HTTPS gateway.
-6. Saves a release manifest containing the CID, source commit, gateway URL, timestamp and file count as a 90-day GitHub Actions artifact.
+6. Saves a release manifest containing the CID, source commit, Pinata provider, gateway URL, timestamp, file count and reported pin size as a 90-day GitHub Actions artifact.
 
 It does not update IPNS, a mutable DNS pointer, GitHub Pages, Cloudflare Worker, D1, or any contract. The previous CID remains the rollback reference. Re-publishing creates a new immutable CID.
 
@@ -44,11 +44,11 @@ Wallet-authenticated sessions remain bound to the exact browser origin and Base 
 
 ## Release checklist
 
-- [ ] PR stack reviewed and merged in dependency order; publication source is the reviewed `main` branch.
-- [ ] IPFS API endpoint and free quota verified; no paid activation or payment method required.
-- [ ] API token stored only as a GitHub Actions environment secret.
+- [x] Initial product stack PRs #52–#59 merged in dependency order; publication source is the reviewed `main` branch.
+- [ ] Pinata Free plan and current account quotas verified; no paid activation or payment method required.
+- [ ] `PINATA_JWT` stored only as a GitHub Actions environment secret.
 - [ ] Stable gateway serves HTML and its origin is configured in Worker allowlist.
-- [ ] Existing Worker/D1 identity and migration history verified; backup completed before any Worker migration.
+- [ ] Existing Worker/D1 identity and migration history verified; independent recovery copy retained and encrypted pre-migration artifact generated before any Worker migration.
 - [ ] Base Sepolia contract addresses are deployed separately, independently verified and explicitly configured in the app.
 - [ ] Wallet connect, read-only API, testnet actions and admin-origin behavior are tested from the chosen gateway.
 - [ ] Operator explicitly selects `publish_confirmed=yes`.

@@ -21,7 +21,7 @@ This catalogue maps the current application navigation to its purpose, a sensibl
 |---|---|---|
 | Home | Start here. Review the platform overview and choose a workflow from Explore, Onchain or Intelligence. Refresh to request current provider data. | Available · provider-dependent. A data source may be unavailable or delayed; a successful page load is not a guarantee of complete market coverage. |
 | User guide | Learn the product, its audience, architecture, feature boundaries, network policy, QRYN status and safe first-use steps. | Available. Documentation is explanatory, not a guarantee that every roadmap capability is live. |
-| My dashboard | Open the onboarding checklist, mark learning activities complete and review the local activity ledger. | Local prototype. Up to 17 self-attested learning points; no server identity or cross-device synchronization. |
+| My dashboard | Launch wallet, approval, DeFi and onchain activity workflows from the operating launchpad; continue into developer, security and discovery workspaces. The learning checklist and local activity ledger remain available below. | Local workspace prototype. Wallet and onchain features are provider-dependent; learning points are self-attested and local only. |
 | FAQs | Search answers about wallets, supported networks, QRYN, points, data, privacy and product limitations. | Available. Check the linked policy documents for the latest formal terms. |
 
 ## Explore

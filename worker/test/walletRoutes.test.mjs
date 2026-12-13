@@ -15,13 +15,13 @@ class AuthMemoryDB {
       async first(){
         if(sql.includes("SELECT COUNT(*) AS total FROM wallet_auth_nonces"))return{total:[...db.nonces.values()].filter(x=>x.wallet_address===args[0]&&x.created_at>args[1]).length};
         if(sql.includes("SELECT * FROM wallet_auth_nonces"))return db.nonces.get(args[0])||null;
+        if(sql.includes("UPDATE wallet_auth_nonces SET attempts")){const row=db.nonces.get(args[0]);if(!row||row.consumed_at||row.expires_at<=args[1]||row.attempts>=5)return null;row.attempts++;return{attempts:row.attempts};}
         if(sql.includes("UPDATE wallet_auth_nonces SET consumed_at")){const row=db.nonces.get(args[1]);if(!row||row.consumed_at||row.expires_at<=args[2])return null;row.consumed_at=args[0];return{id:row.id};}
         if(sql.includes("SELECT id,wallet_address,origin,chain_id,expires_at FROM wallet_auth_sessions"))return[...db.sessions.values()].find(x=>x.token_hash===args[0]&&!x.revoked_at&&x.expires_at>args[1])||null;
         return null;
       },
       async run(){
         if(sql.includes("INSERT INTO wallet_auth_nonces")){const [id,wallet_address,nonce_hash,message_text,origin,chain_id,issued_at,expires_at,created_at]=args;db.nonces.set(id,{id,wallet_address,nonce_hash,message_text,origin,chain_id,issued_at,expires_at,created_at,consumed_at:null,attempts:0});}
-        else if(sql.includes("UPDATE wallet_auth_nonces SET attempts")){const row=db.nonces.get(args[0]);if(row&&!row.consumed_at&&row.attempts<5)row.attempts++;}
         else if(sql.includes("INSERT INTO wallet_auth_sessions")){const [id,wallet_address,token_hash,origin,chain_id,created_at,expires_at,last_seen_at]=args;db.sessions.set(id,{id,wallet_address,token_hash,origin,chain_id,created_at,expires_at,last_seen_at,revoked_at:null});}
         else if(sql.includes("UPDATE wallet_auth_sessions SET last_seen_at")){const row=db.sessions.get(args[1]);if(row)row.last_seen_at=args[0];}
         else if(sql.includes("UPDATE wallet_auth_sessions SET revoked_at")){const row=db.sessions.get(args[1]);if(row)row.revoked_at=args[0];}

@@ -29,6 +29,8 @@ jobs:
         run: npm run build:ipfs
       - name: Verify relative IPFS assets and dynamic imports
         run: npm run verify:ipfs
+      - name: Smoke-test assets under an IPFS CID path
+        run: npm run smoke:ipfs
       - name: Upload IPFS build artifact for review
         uses: actions/upload-artifact@v4
         with:

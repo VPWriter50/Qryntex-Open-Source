@@ -27,6 +27,8 @@ jobs:
         run: npm run build
       - name: Build IPFS-compatible static application
         run: npm run build:ipfs
+      - name: Verify relative IPFS assets and dynamic imports
+        run: npm run verify:ipfs
       - name: Upload IPFS build artifact for review
         uses: actions/upload-artifact@v4
         with:

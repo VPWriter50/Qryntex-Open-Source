@@ -1,11 +1,11 @@
-# Qryntex 2.0 — Frequently Asked Questions
+# Qryntex Web3 — Frequently Asked Questions
 
 **Updated:** 13 December 2026 · Early build · Base Sepolia-first
 
 ## Product and identity
 
 ### What is Qryntex?
-Qryntex is a DeFi-native Web3 intelligence and infrastructure project connecting on-chain research, wallet context, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
+Qryntex Web3 connects on-chain intelligence and DeFi with three business products: DealFlow for procurement-to-invoice workflows, Business Passport for business evidence and credential lifecycle, and GrantFlow for grant and milestone accountability.
 
 ### Is Qryntex an incorporated company?
 This public project profile does not represent a verified incorporated legal entity. Do not infer company registration, registered office, corporate number or regulated status from the Qryntex brand. Verified legal details will be published only after documentation and legal review.
@@ -64,6 +64,12 @@ No Qryntex bridge execution, staking, mainnet transaction writes or real-money s
 
 ## Business Infrastructure
 
+### What are Qryntex DealFlow, Business Passport and GrantFlow?
+DealFlow is the primary procurement, order, delivery and invoice workflow. Business Passport organises business profiles and evidence. GrantFlow manages grant applications, milestones and accountability. Their complete product specification and current implementation boundaries are documented in the product guide.
+
+### Is there a testnet business pilot campaign?
+The dashboard currently includes a local preview checklist for procurement, invoice, Business Passport, GrantFlow, delivery and settlement scenarios. Points are self-attested and browser-local. A public server-verified campaign is not active.
+
 ### What is the Business Infrastructure workspace?
 A local-first prototype for Work, Trade, Payments, Treasury, Trust & Identity and Credit Lab, connecting operational context to Qryntex's DeFi and intelligence stack.
 
@@ -117,7 +123,7 @@ No. No team, treasury, community, ecosystem or liquidity allocation percentages,
 It may never launch. Any future launch requires demonstrated product utility, security audit, legal/tax/regulatory review, final tokenomics and separate explicit approval.
 
 ### What are dashboard points?
-A local self-attested learning checklist with a maximum of 17 points. They have no monetary value and are not QRYN, airdrop eligibility, governance rights or future rewards.
+A local self-attested learning and business-pilot checklist. Up to 17 learning/safety points and 80 business-pilot preview points are available in the current dashboard. They have no monetary value and are not QRYN, token allocation, airdrop eligibility, governance rights or future rewards. The public campaign is not server-verified.
 
 ### Do balances, transactions or referrals earn points?
 No.

@@ -1,6 +1,6 @@
-# Qryntex — Your Web3 Command Centre
+# Qryntex Web3 — Intelligence for the Onchain Economy
 
-Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with multichain-native architecture and Base-first execution. It connects on-chain research, wallet-permission visibility, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
+Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multichain-native architecture and Base-first execution. It connects on-chain research, wallet-permission visibility, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
 
 **Product promise:** One place to discover, manage, use, build, monitor and verify your on-chain world.
 
@@ -14,6 +14,10 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 ## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
 - [Feature Catalogue](docs/FEATURE_CATALOGUE.md)
+- [Real-World Business Use Cases](docs/REAL-WORLD-BUSINESS-USE-CASES.md)
+- [DealFlow, Business Passport & GrantFlow product specification](docs/DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md)
+- [Testnet Business Pilot campaign rules](docs/TESTNET-BUSINESS-PILOT-CAMPAIGN.md)
+- [Public-facing testnet campaign guide](docs/TESTNET-CAMPAIGN-GUIDE.md)
 - [On-chain Business & DeFi Infrastructure Roadmap](docs/ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md)
 - [Complete Testnet Product Blueprint](docs/QRYNTEX_TESTNET_PRODUCT_BLUEPRINT.md)
 - [Testnet Pilot Launch Runbook](docs/TESTNET-PILOT-LAUNCH-RUNBOOK.md)
@@ -35,6 +39,7 @@ Qryntex 2.0 is a DeFi-native Web3 intelligence and infrastructure project with m
 - [Testnet-to-mainnet release policy](docs/TESTNET_TO_MAINNET_RELEASE_POLICY.md)
 
 ## Regulatory Intelligence (global testnet workspace)
+- Feature-entry legal checkpoints use the same 14 jurisdiction profiles; users select a jurisdiction and see relevant activity areas, starting legal frameworks and authorities. These are issue-spotting prompts, not legal clearance.
 - Integrated Regulatory Intelligence workspace for 14 jurisdictions: India, EU, UK, US, Singapore, UAE, Canada, Australia, Japan, Hong Kong, Switzerland, South Korea, Brazil and South Africa.
 - Country profiles, public regulator/legislation starting portals, Qryntex activity-perimeter checklist, local counsel questions, local-only research notes and JSON export.
 - Research seed dataset only: sources require manual verification; no legal clearance, automated legal feed, licence determination or production compliance certification is claimed.
@@ -66,10 +71,10 @@ Availability depends on provider health, network, contract support, test assets 
 QRYN is a Base Sepolia test-token code profile only: 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. No deployed contract address or confirmed on-chain supply is established. No mainnet token, sale, allocation, listing, liquidity, yield, buyback, revenue-share or appreciation promise is approved.
 
 ## Admin and backend status
-The existing Cloudflare Worker is live and its health endpoint has reported D1 connected. The deployed Worker does not yet expose the Qryntex 2.0 feature-control endpoint. The actual existing Worker-to-D1 binding and remote migration history still need verification; reuse the existing Qryntex database and do not create a duplicate. The guarded Worker workflow now verifies the configured D1 UUID against the existing `qryntex-intelligence` database, exports and encrypts a pre-migration backup, and requires explicit deployment/backup confirmations. The owner control plane remains unavailable until the Worker upgrade and required migrations are deployed. Follow [the activation runbook](docs/ADMIN_COMPANY_CONSOLE.md). Do not share secrets or private keys.
+The existing Cloudflare Worker is live and its health endpoint has reported D1 connected. The deployed Worker does not yet expose the business product feature-control endpoint. The actual existing Worker-to-D1 binding and remote migration history still need verification; reuse the existing Qryntex database and do not create a duplicate. The guarded Worker workflow now verifies the configured D1 UUID against the existing `qryntex-intelligence` database, exports and encrypts a pre-migration backup, and requires explicit deployment/backup confirmations. The owner control plane remains unavailable until the Worker upgrade and required migrations are deployed. Follow [the activation runbook](docs/ADMIN_COMPANY_CONSOLE.md). Do not share secrets or private keys.
 
 ## Architecture and development
-GitHub is the master engineering control plane; GitHub Pages is the temporary preview; IPFS is the intended public frontend distribution; React is the application layer; the existing Cloudflare Worker and data infrastructure provide the API; Base Sepolia is the selected testnet execution layer. The IPFS publication workflow is being updated for Pinata's $0 Free plan (1 GB storage, 10 GB monthly bandwidth, one gateway; verify current quotas before use). It requires a user-owned account, a narrowly scoped `PINATA_JWT`, a stable dedicated gateway origin and manual approval. No IPFS publication has occurred yet. The API is not hosted on IPFS, and Base Sepolia does not host the website.
+GitHub is the master engineering control plane; GitHub Pages remains the current preview/fallback; React is the application layer; the existing Cloudflare Worker and data infrastructure provide the API; Base Sepolia is the selected testnet execution layer. Filebase Sites is being evaluated as an optional IPFS-hosted static frontend preview using its free Site/IPNS allowance. Filebase's public pricing page advertises 10 GB IPFS egress, but its detailed pricing, signup and service-limit documentation state 5 GB/month; Qryntex uses the conservative 5 GB hard cap. Free-tier over-limit downloads are blocked rather than automatically billed, and no upgrade or payment method is authorized. Filebase credentials, bucket, Site and deployment have not been connected or created. The existing Pinata publisher remains dormant and manually gated. No production hosting switch or IPFS publication has occurred. The API is not hosted on IPFS, and Base Sepolia does not host the website. See [Decentralised Hosting Plan](docs/DECENTRALIZED-HOSTING.md).
 
 ```sh
 npm install

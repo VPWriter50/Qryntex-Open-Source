@@ -1,4 +1,4 @@
-# Qryntex 2.0 Privacy Policy
+# Qryntex Web3 Privacy Policy
 
 **Updated:** 13 December 2026  
 **Status:** Operational early-build notice · qualified legal review required before commercial launch.
@@ -50,3 +50,7 @@ Public RPC, wallet, hosting and data providers may process requests in countries
 
 ## 13. Changes
 Material changes to data collection, accounts, storage, authentication, providers or feature controls should be reflected in this notice. Contact qryntexbusiness@gmail.com.
+
+
+## 14. Testnet business pilot and campaign points
+The Qryntex Testnet Business Pilot for DealFlow, Business Passport and GrantFlow stores self-attested completion events in browser localStorage. It is not a server-verified identity or public leaderboard. Campaign points are not QRYN or a token reward. Business test records should use synthetic, non-sensitive data. Do not enter passports, bank credentials, private contracts, private keys or confidential commercial information. Any future server-verified campaign or multi-user Business Passport requires a separate privacy review, data-flow and retention specification before activation.

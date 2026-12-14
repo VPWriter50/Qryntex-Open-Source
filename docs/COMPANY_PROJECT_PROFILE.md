@@ -1,6 +1,6 @@
-# Qryntex — Project Identity & Operating Profile
+# Qryntex Web3 — Project Identity & Operating Profile
 
-**Product version:** Qryntex 2.0  
+**Product brand:** Qryntex Web3  
 **Status:** Independent early-stage Web3 software project · public preview  
 **Operating posture:** Multichain-native architecture · Base-first execution · Base Sepolia testnet pilot  
 **Contact:** qryntexbusiness@gmail.com  
@@ -8,7 +8,7 @@
 
 ## Identity
 
-Qryntex is the product and project brand for an early-stage DeFi-native Web3 intelligence and infrastructure platform. This profile describes the project, not a verified incorporated company. No company registration, registered office, corporate number, regulated status, legal entity, or jurisdiction of incorporation is represented here. Those details must be added only after documentary verification and legal review.
+Qryntex Web3 is the product and project brand for an early-stage DeFi-native intelligence, digital-asset research and real-world business infrastructure platform. This profile describes the project, not a verified incorporated company. No company registration, registered office, corporate number, regulated status, legal entity, or jurisdiction of incorporation is represented here. Those details must be added only after documentary verification and legal review.
 
 ## Short description
 
@@ -29,6 +29,16 @@ Make complex Web3 activity more understandable, auditable and usable by combinin
 - A multichain architecture that expands only when network-specific adapters are validated.
 
 ## Product architecture
+
+### Business products
+
+- **Qryntex DealFlow:** the primary product for supplier procurement, orders, projects, delivery, invoices, reconciliation and evidence.
+- **Qryntex Business Passport:** reusable business profiles, capabilities, credential metadata and verifiable evidence references.
+- **Qryntex GrantFlow:** grant applications, programme budgets, reviewer decisions, milestones and accountability.
+
+These are the product grouping and development direction. Current business records remain local prototypes unless explicitly identified otherwise. See the [product family specification](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md).
+
+
 
 ### Trade & DeFi
 Wallet context, manual token allowance inspection, supported Base Sepolia swap and lending experiments, read-only position inspection, and experimental testnet settlement.
@@ -61,7 +71,7 @@ Testnet contract inspection, test token utilities, on-chain activity and develop
 
 ## Current maturity
 
-Qryntex 2.0 is an early build. Provider coverage is variable; several workflows are experimental or local-only; the dedicated Cloudflare Worker/D1 admin backend is coded but not provisioned/deployed. Passing CI is not production readiness. No mainnet deployment or token launch is claimed.
+Qryntex Web3 is an early build. Provider coverage is variable; several workflows are experimental or local-only; the dedicated Cloudflare Worker/D1 admin backend is coded but not provisioned/deployed. Passing CI is not production readiness. No mainnet deployment or token launch is claimed.
 
 ## What Qryntex is not
 

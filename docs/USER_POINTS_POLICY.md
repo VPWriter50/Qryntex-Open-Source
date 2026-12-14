@@ -1,8 +1,13 @@
-# Qryntex User Points & Activity Policy
+# Qryntex User Points & Testnet Business Pilot Policy
 
-**Status:** Early local prototype · 13 December 2026
+**Status:** Local preview campaign policy · 13 December 2026  
+**Products:** Qryntex DealFlow · Qryntex Business Passport · Qryntex GrantFlow
 
-The current points feature acknowledges completion of basic product education and safety onboarding. It is not a financial rewards programme, token incentive, referral scheme or verified reputation score.
+## 1. Purpose
+
+Qryntex points acknowledge product education and voluntary participation in early workflow testing. The current dashboard stores completions in browser localStorage. This is a local preview ledger, not a server-verified rewards programme.
+
+## 2. Current learning activities
 
 | Activity | Points | Frequency |
 |---|---:|---|
@@ -11,10 +16,48 @@ The current points feature acknowledges completion of basic product education an
 | Complete wallet safety learning | 5 | Once per browser profile |
 | Understand testnet safety | 5 | Once per browser profile |
 
-Maximum: 17 learning points in this prototype.
+Maximum learning points: 17.
 
-Points are not QRYN and cannot be converted, sold, transferred, redeemed or withdrawn. They have no monetary value and do not grant governance rights, airdrop eligibility or future rewards. Wallet balances, token ownership, transaction amount, trading volume and referrals do not earn points. Research, community and on-chain activity are not currently scored. Checklist completions are self-attested, not independently verified.
+## 3. Testnet Business Pilot activities
 
-The ledger uses browser local storage, is not tied to a server-verified identity and does not synchronize across devices. Clearing browser storage may erase it.
+| Activity | Points | Product |
+|---|---:|---|
+| Run a procurement / RFQ comparison scenario | 15 | DealFlow |
+| Complete an invoice lifecycle scenario | 15 | DealFlow |
+| Build a Business Passport evidence pack | 10 | Business Passport |
+| Complete a grant milestone simulation | 15 | GrantFlow |
+| Explore the Base Sepolia settlement workflow | 15 | DealFlow / Settlement |
+| Record a delivery and acceptance scenario | 10 | DealFlow |
 
-Any future reputation programme requires public rules, moderation, anti-sybil/anti-spam controls, privacy review, dispute handling, retention rules and a separate launch notice. No future rewards are promised.
+Maximum campaign preview points: 80. The dashboard may show combined learning and campaign points (maximum 97). Existing local activity records remain local and may be cleared by the user or browser.
+
+## 4. What points mean
+
+Points are self-attested acknowledgements of checklist completion. They are not independently verified, server-synchronized, transferable, saleable, redeemable or monetary. They are not QRYN, token allocation, airdrop eligibility, governance rights, reputation credentials, discounts, cash equivalents or a promise of future rewards. No conversion rate or future utility is implied.
+
+Wallet balances, token ownership, transaction amounts, trading volume, referrals and unnecessary transactions do not earn points. Users should not create transactions solely to accumulate points.
+
+## 5. Public campaign status
+
+A public, server-verified campaign is not active. The local preview does not establish unique users, prevent multiple browser profiles, provide a leaderboard, verify business actions or synchronize progress across devices.
+
+Before a public campaign can launch, Qryntex must implement and test:
+- Server-side event persistence and an appropriate verified identity/session model.
+- Published dates, eligibility, scoring, per-user caps and campaign closure rules.
+- Anti-sybil, anti-automation, duplicate-event and abuse controls.
+- Moderation, support, appeals and correction procedures.
+- Privacy notice, data minimisation, retention and deletion rules.
+- Rate limits, audit logs, incident handling and campaign pause controls.
+- A clear user notice before any scoring or eligibility change.
+
+## 6. Testnet and safety
+
+Use Base Sepolia only for supported writes. Test ETH and test tokens have no intended monetary value. A testnet transaction is not a payment, investment, proof of commercial adoption or reward entitlement. Do not share seed phrases, private keys or passwords. Never upload confidential business records or personal identity documents to public storage or a public blockchain.
+
+## 7. Measurement
+
+Until server-side controls exist, report local completions and sessions—not unique users. Product validation should focus on workflow completion, time-to-complete, errors, abandonment, repeat use, evidence quality, transaction verification and export/restore reliability. Points and synthetic testnet activity are not revenue, TVL, adoption or token demand.
+
+## 8. Changes and contact
+
+Any future points or rewards programme requires a separate public policy and launch notice. Contact qryntexbusiness@gmail.com for questions.

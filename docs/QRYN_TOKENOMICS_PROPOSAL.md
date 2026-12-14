@@ -1,4 +1,4 @@
-# QRYN Utility & Tokenomics — Qryntex 2.0 Working Design
+# QRYN Utility & Tokenomics — Qryntex Web3 Working Design
 
 **Status:** Exploratory proposal only · Base Sepolia test-token code profile · 13 December 2026  
 **Decision principle:** Product utility first; a token only if necessary, lawful, secure and safer than conventional billing.
@@ -84,3 +84,10 @@ Token utility may never materialize; demand may be absent; contracts may contain
 ## 10. Relationship to Qryntex
 
 Qryntex is a software, intelligence, research and workflow project. QRYN is not equity, debt, a deposit, a claim on project revenue or a share of platform assets. Any final token model requires separate product, technical, legal, tax, governance and issuer decisions.
+
+
+## 11. Testnet business pilot points are separate from QRYN
+
+The Qryntex Testnet Business Pilot may display local preview points for DealFlow, Business Passport and GrantFlow workflow participation. These points are not QRYN, are not backed by a token contract, cannot be converted into tokens and do not establish a future allocation or airdrop. No points-to-token conversion, multiplier, vesting schedule, allocation percentage or reward entitlement is approved. The local dashboard is self-attested and not server-verified. A future token may never launch, and a future points programme may remain non-tokenized.
+
+The business product revenue hypotheses (software subscriptions, team workspaces, evidence/reporting tools and APIs) are separate from token economics. No paid product revenue or customer contracts are claimed.

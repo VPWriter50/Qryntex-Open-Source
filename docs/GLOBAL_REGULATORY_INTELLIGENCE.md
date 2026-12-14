@@ -168,3 +168,16 @@ The application contains a jurisdiction-specific list of regulator and legislati
 ## Disclaimer
 
 This document and the Qryntex workspace are for product research and education. They do not provide legal, tax, investment, accounting or regulatory advice. Laws and supervisory expectations change. The operator must obtain current, jurisdiction-specific professional advice and any required authorisations before offering regulated services.
+
+## Feature-entry regulatory checkpoints (13 December 2026)
+
+The application now displays a regulatory checkpoint before the page content for relevant feature areas, including business workflows, settlement, DeFi, swaps, stablecoins, RWA, wallet permissions, token/contract tools, research and testnet interactions.
+
+- The checkpoint uses the existing 14 jurisdiction profiles listed above; it does not add jurisdictions.
+- The selected jurisdiction is user-controlled and shared with the Regulatory Intelligence country explorer through browser-local preference `qryntex.legal-jurisdiction.v1`. India is the initial default, not a determination of the user's legal residence.
+- Each feature maps to relevant activity-perimeter prompts from the existing DeFi-native feature list and displays that jurisdiction's starting legal framework and regulator/source directory.
+- The notice is informational issue spotting only. It does not decide whether a law applies, whether a licence is needed, whether a user may access a feature, or whether Qryntex is compliant.
+- Testnet status does not automatically remove legal, consumer, privacy, advertising, sanctions or other obligations.
+- The country profiles and legal instruments are curated research seeds, not a live legal update feed. Users must verify current primary sources and obtain qualified local advice before commercial activity.
+
+The global application banner also states that Qryntex is a testnet demo, not a live financial product; that workflows may be mock-ups, local prototypes or testnet experiments; and that the campaign points do not promise QRYN, an airdrop or future allocation.

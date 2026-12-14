@@ -49,3 +49,8 @@ No allocations, vesting, sale, presale, listing, liquidity arrangement, staking 
 - Publish complete final tokenomics and receive separate explicit owner approval before any mainnet deployment or distribution.
 
 Testnet activity is not real adoption, TVL, liquidity, revenue or token demand. A mainnet token may never launch.
+
+
+## Testnet business pilot points
+
+Qryntex DealFlow, Business Passport and GrantFlow may use local preview points to acknowledge self-attested workflow testing. These points are not QRYN, cannot be converted into QRYN, do not imply an allocation or airdrop, and are not server-verified in the current preview. See [User Points Policy](USER_POINTS_POLICY.md). No future reward is promised.

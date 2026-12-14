@@ -1,23 +1,24 @@
 # Qryntex Feature Catalogue
 
-**Product:** Qryntex — Your Web3 command centre  
-**Release stage:** Qryntex 2.0 · Early build / Base Sepolia testnet-first · multichain-native architecture  
+**Product:** Qryntex Web3 — Intelligence for the Onchain Economy  
+**Release stage:** Early build / Base Sepolia testnet-first · multichain-native architecture  
 **Updated:** 13 December 2026
 
-This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. The app navigation is organized as Home plus five operating suites: Trade & Earn, Launchpad, Alpha & Data, Rewards & Quests, and Identity & DAO. The integrated on-chain business and DeFi infrastructure expansion is documented in [ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md](ONCHAIN_BUSINESS_INFRASTRUCTURE_ROADMAP.md). The 30-module long-range architecture is documented separately. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
+This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. The app navigation is organized around Qryntex DealFlow, Business Passport and GrantFlow alongside DeFi & Digital Assets, Intelligence & Research, Build & Test, and Account & Governance. The business product family and testnet pilot rules are documented in [DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md) and [TESTNET-BUSINESS-PILOT-CAMPAIGN.md](TESTNET-BUSINESS-PILOT-CAMPAIGN.md). The 30-module long-range architecture is documented separately. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
 
-## Five operating suites
+## Product pillars and operating areas
 
-- **Trade & Earn:** Swap & liquidity, DeFi, portfolio, Approval Guard, stablecoin utility, Business Infrastructure and Settlement.
-- **Launchpad:** Projects, capital, opportunities, Token Studio, contract verification and developer tools.
-- **Alpha & Data:** Markets, ecosystem, networks, RWA, directory, diligence, research, evidence graph, security research, data quality, on-chain activity, token analytics and watchlists.
-- **Rewards & Quests:** My dashboard and Base Sepolia learning/testnet workflows. Learning points remain local, self-attested and non-redeemable; no QRYN airdrop is promised.
-- **Identity & DAO:** Wallet account, QRYN information, use cases, platform information, admin, user guide, FAQs and legal documents.
+- **Business Infrastructure:** Qryntex DealFlow (primary), Qryntex Business Passport and Qryntex GrantFlow. Shared workflows connect counterparties, orders, milestones, invoices, evidence and testnet settlement demonstrations.
+- **DeFi & Digital Assets:** Swap & liquidity, DeFi research, portfolio, Approval Guard, stablecoin and RWA intelligence.
+- **Intelligence & Research:** Markets, ecosystem, networks, projects, capital, opportunities, directory, diligence, research, evidence graph, security research, data quality, on-chain activity, token analytics and watchlists.
+- **Build & Test:** Base Sepolia, Token Studio, contract verification and developer tools.
+- **Account & Governance:** Wallet account, QRYN disclosures, use cases, platform information, admin, user guide, FAQs and legal documents.
+- **User dashboard:** Local learning and Testnet Business Pilot preview activities. Points remain self-attested and local until a separately approved server-verified campaign is launched.
 
 See [ECOSYSTEM_MODULES_ROADMAP.md](ECOSYSTEM_MODULES_ROADMAP.md) for all 30 researched modules, build phases, token policy and risk gates.
 
 
-## Qryntex 2.0 release additions (13 December 2026)
+## Qryntex Web3 release additions (13 December 2026)
 
 - **Multichain-native architecture:** canonical CAIP-2 EVM network registry; Base Sepolia is the only current write-enabled network; Base Mainnet is read-only; Ethereum, Arbitrum One, OP Mainnet and Polygon PoS are research/data candidates. Solana and other non-EVM networks require dedicated adapters.
 - **Article-style User Guide:** searchable guide library opens detailed articles for onboarding, product map, network policy, wallet safety, DeFi, Business Infrastructure, intelligence, evidence/security, tokenomics, points, privacy/terms and administration.
@@ -145,3 +146,12 @@ See [Global Regulatory Intelligence](GLOBAL_REGULATORY_INTELLIGENCE.md) for evid
 - [Terms & Cautions](TERMS_AND_CAUTIONS.md)
 - [QRYN Tokenomics Proposal](QRYN_TOKENOMICS_PROPOSAL.md)
 - [Testnet-to-Mainnet Release Policy](TESTNET_TO_MAINNET_RELEASE_POLICY.md)
+
+
+## Flagship business products
+
+- **Qryntex DealFlow (primary):** procurement, RFQs, quotation comparison, orders, project obligations, delivery/acceptance, invoice lifecycle, receivables/payables, reconciliation and evidence history. Current Business Infrastructure records are browser-local prototypes; no live accounting, banking, customs or logistics integration is active.
+- **Qryntex Business Passport:** reusable business profiles, declared capabilities, credential metadata, issuer/expiry status and evidence references. Current trust notes are not identity/KYB/AML verification or accreditation.
+- **Qryntex GrantFlow:** grant programme, application, budget, reviewer, milestone, deliverable and accountability workflows. Current escrow is experimental Base Sepolia-only where configured; no real grant funding or custody is provided.
+
+See [the product family specification](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md) for user journeys, 23 use-case mapping, test requirements and build order. See [the pilot campaign rules](TESTNET-BUSINESS-PILOT-CAMPAIGN.md) for local points and campaign limitations.

@@ -1,5 +1,9 @@
 # Qryntex Testnet Business Pilot — Campaign Rules & Test Plan
 
+**TESTNET — NON-COMMERCIAL PLATFORM**
+
+Qryntex is currently an experimental testnet platform provided for research, education, testing, user attraction and community evaluation. It is not a commercial product, does not represent a production or mainnet service, and its data, features, integrations, and outputs may be incomplete, delayed, or inaccurate. Use it at your own discretion. Commercial services and mainnet functionality, if introduced, will be announced.
+
 **Campaign type:** Product research and testnet participation preview  
 **Products:** Qryntex DealFlow · Qryntex Business Passport · Qryntex GrantFlow  
 **Network:** Base Sepolia (84532) for supported testnet actions only  
@@ -9,7 +13,7 @@
 
 ## Purpose
 
-Recruit independent testers to evaluate whether Qryntex solves practical business workflow problems. The campaign is a usability and reliability programme, not a token distribution or financial incentive programme.
+Recruit independent testers to evaluate whether Qryntex solves practical business workflow problems. The current phase focuses on usability, reliability and product feedback. Any token-related campaign or reward decision will be evaluated separately against testnet results and product, security and legal reviews.
 
 ## Preview activities
 
@@ -39,7 +43,7 @@ A later public campaign requires:
 
 ## Prohibited interpretations
 
-Points are not QRYN, a token, a token allocation, airdrop eligibility, governance rights, a cash equivalent, a discount or a promise of future rewards. No conversion rate or future utility is implied. Wallet balance, transaction value, trading volume, token holdings and referrals do not earn points.
+Points are browser-local participation records, not QRYN, transferable assets, money or a fixed allocation entitlement. They do not establish eligibility or a guaranteed outcome. Any token-related campaign or reward decision will be evaluated against testnet results and separate product, security and legal reviews. No eligibility, amount, timing or distribution mechanics have been finalised. Any decision will be communicated through official Qryntex channels. Wallet balance, transaction value, trading volume, token holdings and referrals do not earn points.
 
 Do not create unnecessary blockchain transactions to earn points. Only perform supported testnet actions when they have a genuine testing purpose. Test ETH and test tokens have no intended monetary value.
 
@@ -59,4 +63,4 @@ Measure unique independent testers only when reliable identity controls exist; o
 
 ## Public-facing campaign notice
 
-The application displays a prominent notice at the top of every page: Qryntex is a testnet demo, not a live financial product; workflows are demonstrations, local prototypes or testnet experiments; Base Sepolia is the only supported write network; test assets have no intended monetary value. The notice also states that campaign points are not QRYN and do not promise an airdrop or token allocation. Feedback, suggestions, building, mentorship, funding and sponsorship enquiries are directed to qryntexbusiness@gmail.com. Social sharing is available through the official website and existing official channels. Sharing and referrals do not earn points.
+The application displays the approved TESTNET — NON-COMMERCIAL PLATFORM disclaimer prominently. The campaign notice explains that current preview points are local participation records and that any token-related campaign or reward decision will be evaluated against testnet results and separate reviews. Feedback, suggestions, building, mentorship, funding and sponsorship enquiries are directed to qryntexbusiness@gmail.com. Social sharing is available through the official website and existing official channels. Sharing and referrals do not earn points.

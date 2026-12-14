@@ -33,7 +33,7 @@ Maximum campaign preview points: 80. The dashboard may show combined learning an
 
 ## 4. What points mean
 
-Points are self-attested acknowledgements of checklist completion. They are not independently verified, server-synchronized, transferable, saleable, redeemable or monetary. They are not QRYN, token allocation, airdrop eligibility, governance rights, reputation credentials, discounts, cash equivalents or a promise of future rewards. No conversion rate or future utility is implied.
+Points are self-attested acknowledgements of checklist completion. They are not independently verified, server-synchronized, transferable, saleable, redeemable or monetary. They are participation records only and do not create a fixed token allocation or reward entitlement. Any token-related campaign or reward decision will be evaluated against testnet results and separate product, security and legal reviews. No eligibility, amount, timing or distribution mechanics have been finalised. Any decision will be communicated through official Qryntex channels.
 
 Wallet balances, token ownership, transaction amounts, trading volume, referrals and unnecessary transactions do not earn points. Users should not create transactions solely to accumulate points.
 
@@ -60,4 +60,4 @@ Until server-side controls exist, report local completions and sessions—not un
 
 ## 8. Changes and contact
 
-Any future points or rewards programme requires a separate public policy and launch notice. Contact qryntexbusiness@gmail.com for questions.
+Any future campaign mechanics will be communicated through an official public policy and launch notice. Contact qryntexbusiness@gmail.com for questions.

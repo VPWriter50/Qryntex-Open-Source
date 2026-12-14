@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AlertTriangle, ArrowUpRight, BookOpen, ExternalLink, HeartHandshake, Mail, ShieldCheck, Users } from "lucide-react";
 import { getFeatureLegalContext, getQryntexJurisdictionOptions } from "./RegulatoryIntelligence";
 
-const SITE = "https://qryntex.pages.dev";
+const SITE = "https://vpwriter50.github.io/Qryntex-Open-Source/";
 const EMAIL = "qryntexbusiness@gmail.com";
 const X = "https://x.com/QryntexHQ";
 const LINKEDIN = "https://www.linkedin.com/company/qryntex";

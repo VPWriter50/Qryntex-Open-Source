@@ -119,15 +119,19 @@ The script checks the chain ID, validates the initial supply against the cap, an
 
 ## Read-only QRYN deployment verification
 
-After a testnet deployment, run the read-only verifier from the repository root:
+After a testnet deployment, run the combined read-only verifier from the repository root:
 
 ```sh
 export BASE_SEPOLIA_RPC_URL="https://sepolia.base.org"
-export QRYN_CONTRACT_ADDRESS="0x<DEPLOYED_TESTNET_ADDRESS>"
-bash contracts/script/verify-base-sepolia.sh
+export QRYN_CONTRACT_ADDRESS="0x<DEPLOYED_TESTNET_TOKEN_ADDRESS>"
+# Optional: verify the deployed escrow points to the exact QRYN test-token address.
+export QRYNTEX_ESCROW_ADDRESS="0x<DEPLOYED_TESTNET_ESCROW_ADDRESS>"
+# Optional: check that an EvidenceAnchor contract has deployed bytecode.
+export QRYNTEX_EVIDENCE_ANCHOR_ADDRESS="0x<DEPLOYED_EVIDENCE_ANCHOR_ADDRESS>"
+bash contracts/script/verify-testnet-deployment.sh
 ```
 
-It checks the RPC chain ID, non-empty deployed bytecode, token name/symbol/decimals, configured 10,000,000 QRYN cap, reported supply not exceeding the cap, and non-zero owner. It sends no transaction and does not establish source verification, contract safety, ownership quality or an independent audit.
+The verifier checks Base Sepolia chain ID, token bytecode and QRYN name/symbol/decimals/cap/supply/owner. If an escrow address is supplied, it checks escrow bytecode and confirms its immutable `paymentToken()` equals the supplied QRYN token. If an EvidenceAnchor address is supplied, it checks deployed bytecode. It is read-only and sends no transaction. These checks do not establish source verification, contract safety, correct ownership, economic value or an independent audit.
 
 ## Wallet authentication
 

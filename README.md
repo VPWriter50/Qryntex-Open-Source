@@ -47,7 +47,7 @@ Qryntex is currently an experimental testnet platform provided for research, edu
 - Integrated Regulatory Intelligence workspace for 14 jurisdictions: India, EU, UK, US, Singapore, UAE, Canada, Australia, Japan, Hong Kong, Switzerland, South Korea, Brazil and South Africa.
 - Country profiles, public regulator/legislation starting portals, Qryntex activity-perimeter checklist, local counsel questions, local-only research notes and JSON export.
 - Research seed dataset only: sources require manual verification; no legal clearance, automated legal feed, licence determination or production compliance certification is claimed.
--
+
 
 ## Current product
 - Global wallet connection and partial read-only Base Mainnet/Base Sepolia native ETH and transaction-count snapshot.

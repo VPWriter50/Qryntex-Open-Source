@@ -1510,3 +1510,12 @@ html[data-theme="light"] .dashboard-activity-heading span,html[data-theme="light
 html[data-theme="light"] .dashboard-chain-row{border-top-color:#e6edf5}
 html[data-theme="light"] .dashboard-chain-row>a{color:#245d9e}
 @media(max-width:760px){.dashboard-activity-grid{grid-template-columns:1fr}}
+
+
+html[data-theme="light"] .qx-feature-legal-head>span{color:#315f9d}
+html[data-theme="light"] .qx-feature-legal-head label{color:#52647d}
+html[data-theme="light"] .qx-feature-legal-head select{background:#fff;border-color:#cbd7e6;color:#17243a}
+html[data-theme="light"] .qx-feature-legal-body b{color:#17243a}
+html[data-theme="light"] .qx-feature-legal-body p,html[data-theme="light"] .qx-feature-legal-foot{color:#52647d}
+html[data-theme="light"] .qx-feature-legal-foot{border-top-color:#dce5f0}
+html[data-theme="light"] .qx-feature-legal-foot button{color:#245d9e}

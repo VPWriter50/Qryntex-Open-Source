@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowUpRight, BookOpen, CheckCircle2, CircleAlert, Clock3, Compass, Layers3, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import { getWalletConnection, onWalletChange, readBaseWalletBalances, type WalletState, type BaseWalletBalances } from "../lib/evidenceAnchor";
 import type { MarketAsset } from "../services/intelligence";
+import { CAMPAIGN_OUTCOME_TEXT } from "../lib/platformStatus";
 import dealFlowArt from "../assets/dealflow-visual.svg";
 import businessPassportArt from "../assets/business-passport-visual.svg";
 import grantFlowArt from "../assets/grantflow-visual.svg";

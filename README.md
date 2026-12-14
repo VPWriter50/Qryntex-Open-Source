@@ -2,6 +2,10 @@
 
 Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multichain-native architecture and Base-first execution. It connects on-chain research, wallet-permission visibility, testnet DeFi workflows, business operations, developer utilities and evidence-led data.
 
+**TESTNET — NON-COMMERCIAL PLATFORM**
+
+Qryntex is currently an experimental testnet platform provided for research, education, testing, user attraction and community evaluation. It is not a commercial product, does not represent a production or mainnet service, and its data, features, integrations, and outputs may be incomplete, delayed, or inaccurate. Use it at your own discretion. Commercial services and mainnet functionality, if introduced, will be announced.
+
 **Product promise:** One place to discover, manage, use, build, monitor and verify your on-chain world.
 
 **Operating model:** DeFi-native intelligence and execution · Business Infrastructure · Trade & Settlement · Research & Capital · Wallet & Security · Developer and Evidence tools.
@@ -43,7 +47,7 @@ Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multi
 - Integrated Regulatory Intelligence workspace for 14 jurisdictions: India, EU, UK, US, Singapore, UAE, Canada, Australia, Japan, Hong Kong, Switzerland, South Korea, Brazil and South Africa.
 - Country profiles, public regulator/legislation starting portals, Qryntex activity-perimeter checklist, local counsel questions, local-only research notes and JSON export.
 - Research seed dataset only: sources require manual verification; no legal clearance, automated legal feed, licence determination or production compliance certification is claimed.
-- Zero-cost-first implementation: existing React app, browser storage and user-initiated export; no paid legal API or new hosted service.
+-
 
 ## Current product
 - Global wallet connection and partial read-only Base Mainnet/Base Sepolia native ETH and transaction-count snapshot.
@@ -68,13 +72,13 @@ Availability depends on provider health, network, contract support, test assets 
 - Qryntex is not a bank, exchange, broker, custodian, issuer, payment processor, investment adviser or auditor.
 
 ## QRYN
-QRYN is a Base Sepolia test-token code profile only: 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. No deployed contract address or confirmed on-chain supply is established. No mainnet token, sale, allocation, listing, liquidity, yield, buyback, revenue-share or appreciation promise is approved.
+QRYN is a Base Sepolia test-token code profile only: 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply. No deployed contract address or confirmed on-chain supply is established. Any mainnet token or distribution decision will be evaluated against testnet results and separate product, security, legal and operational reviews. Any decision will be announced through official Qryntex channels.
 
 ## Admin and backend status
 The existing Cloudflare Worker is live and its health endpoint has reported D1 connected. The deployed Worker does not yet expose the business product feature-control endpoint. The actual existing Worker-to-D1 binding and remote migration history still need verification; reuse the existing Qryntex database and do not create a duplicate. The guarded Worker workflow now verifies the configured D1 UUID against the existing `qryntex-intelligence` database, exports and encrypts a pre-migration backup, and requires explicit deployment/backup confirmations. The owner control plane remains unavailable until the Worker upgrade and required migrations are deployed. Follow [the activation runbook](docs/ADMIN_COMPANY_CONSOLE.md). Do not share secrets or private keys.
 
 ## Architecture and development
-GitHub is the master engineering control plane; GitHub Pages remains the current preview/fallback; React is the application layer; the existing Cloudflare Worker and data infrastructure provide the API; Base Sepolia is the selected testnet execution layer. Filebase Sites is being evaluated as an optional IPFS-hosted static frontend preview using its free Site/IPNS allowance. Filebase's public pricing page advertises 10 GB IPFS egress, but its detailed pricing, signup and service-limit documentation state 5 GB/month; Qryntex uses the conservative 5 GB hard cap. Free-tier over-limit downloads are blocked rather than automatically billed, and no upgrade or payment method is authorized. Filebase credentials, bucket, Site and deployment have not been connected or created. The existing Pinata publisher remains dormant and manually gated. No production hosting switch or IPFS publication has occurred. The API is not hosted on IPFS, and Base Sepolia does not host the website. See [Decentralised Hosting Plan](docs/DECENTRALIZED-HOSTING.md).
+GitHub is the master engineering control plane; GitHub Pages remains the current preview/fallback; React is the application layer; the existing Cloudflare Worker and data infrastructure provide the API; Base Sepolia is the selected testnet execution layer. An optional IPFS-hosted static frontend preview is being evaluated separately from the existing website and API. The existing Pinata publisher remains dormant and manually gated. No production hosting switch or IPFS publication has occurred. The API is not hosted on IPFS, and Base Sepolia does not host the website. See [Decentralised Hosting Plan](docs/DECENTRALIZED-HOSTING.md).
 
 ```sh
 npm install

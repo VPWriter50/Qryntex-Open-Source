@@ -1,8 +1,8 @@
 # Qryntex 2.0 — Testnet Product Pilot Launch Runbook
 
-**Release type:** Public testnet pilot / early-access product preview  
+**Release type:** Public Base Sepolia testnet product / early access  
 **Primary execution network:** Base Sepolia (chain ID 84532)  
-**Application hosting:** GitHub Pages current verified testnet preview https://vpwriter50.github.io/Qryntex-Open-Source/; Cloudflare Pages https://qryntex.pages.dev requires a fresh deployment verification; optional IPFS publication remains separately gated  
+**Application hosting:** GitHub Pages current verified public testnet site https://vpwriter50.github.io/Qryntex-Open-Source/; Cloudflare Pages https://qryntex.pages.dev requires a fresh deployment verification; optional IPFS publication remains separately gated  
 **Cost policy:** Zero-cost-first; use existing repository, hosting, public testnet RPC and faucets  
 **Production boundary:** No mainnet writes, real-value settlement, paid infrastructure or automatic contract deployment
 
@@ -34,7 +34,7 @@ Provider data can be delayed, incomplete, rate-limited or unavailable. Label pro
 
 Every transaction must be initiated by the user and separately approved in the wallet. Mainnet write operations remain blocked.
 
-### Local-only prototypes and simulations
+### Local-first business workflows and simulations
 - Business Infrastructure Work, Trade, RFQ, PO, invoices, expenses, evidence notes, recurring payment planner, Trust & Identity notes and Credit Lab.
 - Regulatory research notes and review status.
 
@@ -42,7 +42,7 @@ These are stored in browser localStorage or current-session state as described b
 
 ## 3. Release sequence
 
-The initial release stack PRs #52–#59 has been merged into `main` in dependency order. The final merge commit is `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`. The exact main-branch build verification run #841 and temporary GitHub Pages deployment run #107 passed. PR merges and preview deployment do not publish the frontend to IPFS, upgrade the Worker/D1 database or deploy contracts.
+The initial release stack PRs #52–#59 has been merged into `main` in dependency order. The final merge commit is `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`. The exact main-branch build verification run #841 and temporary GitHub Pages deployment run #107 passed. PR merges and GitHub Pages testnet deployment do not publish the frontend to IPFS, upgrade the Worker/D1 database or deploy contracts.
 
 PR #60 has merged the Pinata publication tooling and stronger Worker/D1 safeguards. Pinata publication remains dormant until the owner configures a verified free-tier gateway and explicitly approves a publication. A successful build is not approval to publish to IPFS, deploy a Worker or broadcast a contract.
 
@@ -95,7 +95,7 @@ PR #60 has merged the Pinata publication tooling and stronger Worker/D1 safeguar
 4. Merge the stacked PRs in order only after explicit product-owner approval.
 
 ### B. Publish the web application to IPFS
-1. Use the verified GitHub Pages preview for the current pilot. Update the existing Cloudflare Pages project qryntex only after checking its Git integration, production branch and latest deployment; do not create a second Pages project.
+1. Use the verified GitHub Pages testnet site for the current release. Update the existing Cloudflare Pages project qryntex only after checking its Git integration, production branch and latest deployment; do not create a second Pages project.
 2. Create/verify a Pinata account on the $0 Free plan; confirm the current storage, bandwidth, file and request quotas in the dashboard.
 3. Create one dedicated public gateway and configure its stable HTTPS origin as `IPFS_GATEWAY_URL`.
 4. Create a narrowly scoped Pinata API key with only `pinFileToIPFS`; store its JWT as the protected GitHub Actions environment secret `PINATA_JWT` in `qryntex-ipfs`.
@@ -117,7 +117,7 @@ No contract address is assumed or pre-filled by this runbook. No deployment is c
 
 Start as a small, opt-in developer pilot rather than a broad public financial launch:
 
-- Publish the web app as a **Qryntex Base Sepolia Testnet Preview**.
+- Publish the web app as a **Qryntex Base Sepolia Testnet Product**.
 - Invite developers and selected testers to use disposable test wallets.
 - Provide a concise getting-started guide, supported feature matrix, known limitations, feedback route and issue template.
 - Ask testers to record reproducible bugs, wallet/network, transaction hash (public testnet only), expected behavior and observed behavior. Never ask for private keys or sensitive documents.
@@ -143,7 +143,7 @@ Mainnet writes remain out of scope until all applicable gates are met and separa
 - Initial Qryntex 2.0 product stack: PRs #52–#59 merged into `main`.
 - Main build: run #841 passed on merge commit `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`.
 - GitHub Pages fallback: https://vpwriter50.github.io/Qryntex-Open-Source/.
-- Current verified testnet preview: https://vpwriter50.github.io/Qryntex-Open-Source/.
+- Current verified public testnet site: https://vpwriter50.github.io/Qryntex-Open-Source/.
 - Cloudflare Pages https://qryntex.pages.dev is not yet verified against the latest merged build.
 - No IPFS CID or deployed test-contract address is asserted by this runbook.
 - Pinata publisher and hardened Worker deployment safeguards from PR #60 are merged; no Pinata account, gateway or key is configured.

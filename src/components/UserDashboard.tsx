@@ -5,22 +5,23 @@ import type { MarketAsset } from "../services/intelligence";
 import dealFlowArt from "../assets/dealflow-visual.svg";
 import businessPassportArt from "../assets/business-passport-visual.svg";
 import grantFlowArt from "../assets/grantflow-visual.svg";
+import WalletActivitySummary from "./WalletActivitySummary";
 
 type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain" | "watchlist" | "approvals" | "wallet" | "defi" | "security" | "developer" | "business" | "settlement";
-type Event = { key: string; label: string; points: number; at: string; kind: "Learning" | "Safety" | "Campaign" };
+type Event = { key: string; label: string; at: string; kind: "Learning" | "Safety" | "Campaign" };
 type Props = { onNavigate: (page: Page) => void; assets: MarketAsset[] };
 const STORAGE_KEY = "qryntex.user-dashboard.v1";
-const tasks: { key: string; label: string; description: string; points: number; kind: Event["kind"]; target: Page; action: string }[] = [
-  { key: "guide", label: "Explore the Qryntex user guide", description: "Understand the platform, its sections and current capabilities.", points: 5, kind: "Learning", target: "userguide", action: "Open user guide" },
-  { key: "faq", label: "Review the frequently asked questions", description: "Learn about data sources, wallets, QRYN and product limitations.", points: 2, kind: "Learning", target: "faq", action: "Read FAQs" },
-  { key: "wallet", label: "Complete wallet safety learning", description: "Understand signatures, permissions and how to protect your wallet.", points: 5, kind: "Safety", target: "account", action: "Wallet safety" },
-  { key: "testnet", label: "Understand testnet safety", description: "Learn the difference between testnet assets and real funds.", points: 5, kind: "Safety", target: "testnet", action: "Explore testnet" },
-  { key: "dealflow-rfq", label: "Run a DealFlow procurement scenario", description: "Record sample RFQs from multiple suppliers, compare entered quote details manually and record a purchase decision in the local workspace.", points: 15, kind: "Campaign", target: "business", action: "Open DealFlow" },
-  { key: "dealflow-invoice", label: "Complete an invoice lifecycle scenario", description: "Create a sample invoice, inspect due status and reconcile a simulated partial payment. No real payment is made.", points: 15, kind: "Campaign", target: "business", action: "Open DealFlow" },
-  { key: "passport-evidence", label: "Build a Business Passport evidence pack", description: "Use the existing Trust tab to organise a sample counterparty and non-sensitive evidence note. The full reusable Business Passport workflow is still being built.", points: 10, kind: "Campaign", target: "business", action: "Open Business Passport" },
-  { key: "grantflow-milestone", label: "Complete a GrantFlow milestone simulation", description: "Explore the GrantFlow model and use existing Work/evidence records to sketch a sample milestone. A dedicated grant-programme builder is not yet implemented.", points: 15, kind: "Campaign", target: "business", action: "Open GrantFlow" },
-  { key: "testnet-business", label: "Explore a Base Sepolia business settlement test", description: "Inspect the testnet settlement workflow and contract configuration. Only sign a transaction if the supported test contract is deployed, verified and you explicitly choose to proceed.", points: 15, kind: "Campaign", target: "settlement", action: "Open testnet settlement" },
-  { key: "dealflow-delivery", label: "Record a delivery and acceptance scenario", description: "Connect a sample order to delivery evidence and buyer acceptance in the business workspace.", points: 10, kind: "Campaign", target: "business", action: "Open DealFlow" }
+const tasks: { key: string; label: string; description: string; kind: Event["kind"]; target: Page; action: string }[] = [
+  { key: "guide", label: "Explore the Qryntex user guide", description: "Understand the platform, its sections and current capabilities.", kind: "Learning", target: "userguide", action: "Open user guide" },
+  { key: "faq", label: "Review the frequently asked questions", description: "Learn about data sources, wallets, QRYN and product limitations.", kind: "Learning", target: "faq", action: "Read FAQs" },
+  { key: "wallet", label: "Complete wallet safety learning", description: "Understand signatures, permissions and how to protect your wallet.", kind: "Safety", target: "account", action: "Wallet safety" },
+  { key: "testnet", label: "Understand testnet safety", description: "Learn the difference between testnet assets and real funds.", kind: "Safety", target: "testnet", action: "Explore testnet" },
+  { key: "dealflow-rfq", label: "Run a DealFlow procurement scenario", description: "Record sample RFQs from multiple suppliers, compare entered quote details manually and record a purchase decision in the local workspace.", kind: "Campaign", target: "business", action: "Open DealFlow" },
+  { key: "dealflow-invoice", label: "Complete an invoice lifecycle scenario", description: "Create a sample invoice, inspect due status and reconcile a simulated partial payment. No real payment is made.", kind: "Campaign", target: "business", action: "Open DealFlow" },
+  { key: "passport-evidence", label: "Build a Business Passport evidence pack", description: "Use the existing Trust tab to organise a sample counterparty and non-sensitive evidence note. The full reusable Business Passport workflow is still being built.", kind: "Campaign", target: "business", action: "Open Business Passport" },
+  { key: "grantflow-milestone", label: "Complete a GrantFlow milestone simulation", description: "Explore the GrantFlow model and use existing Work/evidence records to sketch a sample milestone. A dedicated grant-programme builder is not yet implemented.", kind: "Campaign", target: "business", action: "Open GrantFlow" },
+  { key: "testnet-business", label: "Explore a Base Sepolia business settlement test", description: "Inspect the testnet settlement workflow and contract configuration. Only sign a transaction if the supported test contract is deployed, verified and you explicitly choose to proceed.", kind: "Campaign", target: "settlement", action: "Open testnet settlement" },
+  { key: "dealflow-delivery", label: "Record a delivery and acceptance scenario", description: "Connect a sample order to delivery evidence and buyer acceptance in the business workspace.", kind: "Campaign", target: "business", action: "Open DealFlow" }
 ];
 const shortcuts: { title: string; description: string; target: Page; icon: typeof Activity; label: string }[] = [
   { title: "Portfolio & wallet", description: "Inspect your connected wallet and Base native balances.", target: "wallet", icon: Wallet, label: "Open portfolio" },
@@ -44,7 +45,7 @@ function readEvents(): Event[] {
       const task = typeof value.key === "string" ? valid.get(value.key) : undefined;
       if (!task || seen.has(task.key)) return [];
       seen.add(task.key);
-      return [{ key: task.key, label: task.label, points: task.points, kind: task.kind, at: typeof value.at === "string" && !Number.isNaN(Date.parse(value.at)) ? value.at : new Date(0).toISOString() }];
+      return [{ key: task.key, label: task.label, kind: task.kind, at: typeof value.at === "string" && !Number.isNaN(Date.parse(value.at)) ? value.at : new Date(0).toISOString() }];
     });
   } catch { return []; }
 }
@@ -67,9 +68,6 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
   const [storageWarning, setStorageWarning] = useState("");
   const [storageReady, setStorageReady] = useState(true);
   const completed = useMemo(() => new Set(events.map(event => event.key)), [events]);
-  const points = events.reduce((sum, event) => sum + event.points, 0);
-  const maxPoints = tasks.reduce((sum, task) => sum + task.points, 0);
-  const campaignPoints = events.filter(event => event.kind === "Campaign").reduce((sum, event) => sum + event.points, 0);
   const learningDone = events.filter(event => event.kind === "Learning").length;
   const safetyDone = events.filter(event => event.kind === "Safety").length;
   const progress = Math.round((events.length / tasks.length) * 100);
@@ -134,7 +132,7 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
   const complete = (key: string) => {
     const task = tasks.find(item => item.key === key);
     if (!task) return;
-    setEvents(current => current.some(event => event.key === key) ? current : [...current, { key, label: task.label, points: task.points, kind: task.kind, at: new Date().toISOString() }]);
+    setEvents(current => current.some(event => event.key === key) ? current : [...current, { key, label: task.label, kind: task.kind, at: new Date().toISOString() }]);
   };
   const reset = () => {
     if (window.confirm("Clear this browser's Qryntex learning checklist and local activity history?")) setEvents([]);
@@ -152,11 +150,11 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
         </div>
       </div>
       <div className="dashboard-score-card">
-        <span>TOTAL PREVIEW POINTS</span>
-        <strong>{points}<small> / {maxPoints}</small></strong>
+        <span>TESTNET CHECKLIST PROGRESS</span>
+        <strong>{events.length}<small> / {tasks.length}</small></strong>
         <div className="dashboard-progress"><i style={{ width: progress + "%" }}/></div>
-        <small>{events.length} of {tasks.length} learning and pilot activities completed</small>
-        <em>Local preview campaign · no monetary value</em>
+        <small>{events.length} of {tasks.length} testnet learning and workflow checks recorded in this browser</small>
+        <em>Local checklist only · not QRYN Testnet Points</em>
       </div>
     </section>
 
@@ -175,8 +173,8 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
       <div className="dashboard-section-heading"><div><span className="overline">THE BUSINESS PRODUCT SUITE</span><h2>Three products. One connected operating layer.</h2><p>Start with real-world workflows; use Base Sepolia only where verifiable on-chain events add value.</p></div></div>
       <div className="dashboard-operator-grid dashboard-suite-grid">
         <button onClick={() => onNavigate("business")}><img className="dashboard-business-art" src={dealFlowArt} alt="DealFlow procurement and invoice workflow illustration"/><span><Layers3 size={19}/></span><b>Qryntex DealFlow</b><small>Local foundation: RFQs, suppliers, orders, invoices, delivery and settlement records</small><em>Open product <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("business")}><img className="dashboard-business-art" src={businessPassportArt} alt="Business Passport credential and evidence illustration"/><span><ShieldCheck size={19}/></span><b>Qryntex Business Passport</b><small>Early trust-note foundation; independent credential verification is not active</small><em>Open product <ArrowUpRight size={12}/></em></button>
-        <button onClick={() => onNavigate("business")}><img className="dashboard-business-art" src={grantFlowArt} alt="GrantFlow funding milestones illustration"/><span><Sparkles size={19}/></span><b>Qryntex GrantFlow</b><small>Planned grant-programme workflow; explore current Work and evidence prototypes</small><em>Open product <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("business")}><img className="dashboard-business-art" src={businessPassportArt} alt="Business Passport credential and evidence illustration"/><span><ShieldCheck size={19}/></span><b>Qryntex Business Passport</b><small>Local-first trust-note workflow; independent credential verification is not active</small><em>Open product <ArrowUpRight size={12}/></em></button>
+        <button onClick={() => onNavigate("business")}><img className="dashboard-business-art" src={grantFlowArt} alt="GrantFlow funding milestones illustration"/><span><Sparkles size={19}/></span><b>Qryntex GrantFlow</b><small>Planned grant-programme workflow; explore current Work and evidence records</small><em>Open product <ArrowUpRight size={12}/></em></button>
       </div>
     </section>
 
@@ -184,7 +182,7 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
       <article className="dashboard-metric"><span><BookOpen size={16}/> LEARNING</span><strong>{learningDone}<small> / 2</small></strong><p>Guide and FAQ activities</p></article>
       <article className="dashboard-metric"><span><ShieldCheck size={16}/> SAFETY</span><strong>{safetyDone}<small> / 2</small></strong><p>Wallet and testnet education</p></article>
       <article className="dashboard-metric"><span><Wallet size={16}/> WALLET</span><strong className="dashboard-status-value">{!walletChecked ? "Checking" : wallet ? "Connected" : "Not connected"}</strong><p>{wallet ? wallet.address.slice(0, 6) + "…" + wallet.address.slice(-4) + " · Chain " + wallet.chainId : "Connect only when a workflow needs it"}</p></article>
-      <article className="dashboard-metric"><span><Activity size={16}/> ACCOUNT SYNC</span><strong className="dashboard-status-value">Local only</strong><p>Cloud profile and synced points are not active</p></article>
+      <article className="dashboard-metric"><span><Activity size={16}/> POINTS LEDGER</span><strong className="dashboard-status-value">Not active</strong><p>Verified wallet-event indexing and synced QRYN Testnet Points are not live</p></article>
     </section>
 
     <section className="panel dashboard-panel">
@@ -197,7 +195,7 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
     </section>
 
     <section className="panel dashboard-panel dashboard-wallet-snapshot">
-      <div className="panel-head"><div><span className="overline">READ-ONLY WALLET SNAPSHOT</span><h2>Base network overview</h2><p>Native ETH balances and account transaction counts from public Base RPC endpoints. No tokens, NFTs, prices or portfolio valuation are inferred.</p></div><Wallet size={18}/></div>
+      <div className="panel-head"><div><span className="overline">WALLET ACTIVITY CONTEXT</span><h2>Base network overview</h2><p>Wallet connection refreshes public Base ETH balances and account transaction counts. It does not yet provide a complete transaction history or award points.</p></div><Wallet size={18}/></div>
       {!wallet ? <div className="dashboard-empty"><Wallet size={22}/><b>Connect a wallet to view its public snapshot</b><p>Qryntex checks existing wallet permission only. This dashboard does not request a connection or sign messages.</p></div> :
         <div className="dashboard-balance-grid">
           <article className="dashboard-balance-card"><span>BASE MAINNET · 8453</span><strong>{balanceLoading ? "Loading…" : balances ? balances.mainnet.balanceEth + " ETH" : "Unavailable"}</strong><small>{balances ? "Account transaction count (nonce): " + balances.mainnet.transactionCount : "Mainnet read-only · no write actions"}</small></article>
@@ -205,28 +203,30 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
         </div>}
       {balanceError && <div className="dashboard-storage-warning">{balanceError} Public RPC providers may be unavailable or rate-limited.</div>}
       <div className="dashboard-history-footer"><span>{balanceUpdated ? "Last checked " + new Date(balanceUpdated).toLocaleString() + " · Public RPC observations" : "Balances load only when a wallet is already connected"}</span>{wallet && <button className="text-button" disabled={balanceLoading} onClick={() => { const address = wallet.address; setBalanceLoading(true); setBalanceError(""); readBaseWalletBalances(address).then(result => { setBalances(result); setBalanceUpdated(new Date().toISOString()); }).catch(error => setBalanceError(error instanceof Error ? error.message : "Public RPC data could not be loaded.")).finally(() => setBalanceLoading(false)); }}> {balanceLoading ? "Refreshing…" : "Refresh snapshot"} </button>}</div>
-      <p className="table-note">Data source: public Base RPC endpoints (mainnet.base.org and sepolia.base.org). Balances are native ETH only; they exclude ERC-20 tokens, NFTs, bridged positions and other networks. Transaction count is the account nonce, not a complete activity history. RPC observations can be delayed or unavailable.</p>
+      <p className="table-note">Data source: public Base RPC endpoints (mainnet.base.org and sepolia.base.org). Balances are native ETH only; they exclude ERC-20 tokens, NFTs, bridged positions and other networks. Transaction count is the account nonce, not a complete activity history. Full wallet-event indexing and QRYN Testnet Points attribution are not active. RPC observations can be delayed or unavailable.</p>
     </section>
+    <WalletActivitySummary wallet={wallet} onNavigate={() => onNavigate("onchain")}/>
 
     <section className="panel dashboard-panel">
-      <div className="panel-head"><div><span className="overline">TESTNET PILOT CAMPAIGN</span><h2>Explore. Execute. Verify.</h2><p>Complete realistic DealFlow, Business Passport and GrantFlow scenarios. Campaign points are local preview acknowledgements, not token rewards.</p></div><span className="dashboard-count">{events.length}/{tasks.length} DONE · {campaignPoints} CAMPAIGN PTS</span></div>
+      <div className="panel-head"><div><span className="overline">TESTNET PRODUCT ACTIVITY</span><h2>Explore. Execute. Verify.</h2><p>Complete realistic DealFlow, Business Passport and GrantFlow scenarios. This local checklist is separate from QRYN Testnet Points, which are not being issued yet.</p></div><span className="dashboard-count">{events.length}/{tasks.length} CHECKS RECORDED</span></div>
+      <div className="dashboard-points-status"><div><span>QRYN TESTNET POINTS</span><b>Issuance not active</b><p>When activated, eligible points will be attributed to verified Qryntex product events. Wallet connection alone, balances, arbitrary transfers, trading volume and referrals do not qualify.</p></div><div><span>WALLET LINK</span><b>{wallet ? wallet.address.slice(0, 6) + "…" + wallet.address.slice(-4) : "Not connected"}</b><p>{wallet ? "Connected address is available for wallet-dependent features; complete event indexing is not active." : "Connect only when a wallet-dependent testnet workflow requires it."}</p></div></div>
       <div className="dashboard-checklist">{tasks.map((task, index) => {
         const done = completed.has(task.key);
         return <article className={"dashboard-checklist-item " + (done ? "is-complete" : "")} key={task.key}>
           <div className="dashboard-task-index">{done ? <CheckCircle2 size={18}/> : String(index + 1).padStart(2, "0")}</div>
-          <div className="dashboard-task-copy"><b>{task.label}</b><p>{task.description}</p><span>{task.kind} · {task.points} preview points · once per browser profile</span></div>
+          <div className="dashboard-task-copy"><b>{task.label}</b><p>{task.description}</p><span>{task.kind} · local checklist · once per browser profile</span></div>
           <div className="dashboard-task-actions"><button className="secondary-button" onClick={() => onNavigate(task.target)}>{task.action} <ArrowUpRight size={13}/></button><button className={done ? "dashboard-complete-button" : "primary-button"} disabled={done} onClick={() => complete(task.key)}>{done ? "Completed" : "Mark complete"}</button></div>
         </article>;
       })}</div>
-      <div className="dashboard-policy-note"><CircleAlert size={16}/><span>Campaign completions are self-attested and stored in this browser. They are not server-verified activity, QRYN, airdrop eligibility, governance rights or promised rewards.</span></div>
+      <div className="dashboard-policy-note"><CircleAlert size={16}/><span>Checklist completions are self-attested and stored in this browser. They are not verified campaign activity, QRYN Testnet Points, airdrop eligibility, governance rights or promised rewards.</span></div>
     </section>
 
     <section className="dashboard-section-heading"><div><span className="overline">BUILD & DISCOVER</span><h2>More operating tools</h2><p>Continue into contract, developer, security and discovery workflows.</p></div></section>
     <section className="dashboard-shortcuts">{shortcuts.map(item => <button className="dashboard-shortcut" key={item.target} onClick={() => onNavigate(item.target)}><span className="dashboard-shortcut-icon"><item.icon size={18}/></span><span><b>{item.title}</b><small>{item.description}</small><em>{item.label} <ArrowUpRight size={12}/></em></span></button>)}</section>
 
     <section className="panel dashboard-panel">
-      <div className="panel-head"><div><span className="overline">RECENT ACTIVITY</span><h2>Your learning history</h2><p>Only checklist activity recorded in this browser is shown here.</p></div><Clock3 size={18}/></div>
-      {events.length ? <div className="dashboard-activity-list">{[...events].sort((a, b) => b.at.localeCompare(a.at)).map(event => <article key={event.key}><CheckCircle2 size={17}/><div><b>{event.label}</b><small>{event.kind} · {new Date(event.at).toLocaleString()}</small></div><strong>+{event.points}</strong></article>)}</div> : <div className="dashboard-empty"><Activity size={22}/><b>Your activity will appear here</b><p>Complete an onboarding step to create your first local activity entry.</p></div>}
+      <div className="panel-head"><div><span className="overline">RECENT ACTIVITY</span><h2>Your learning history</h2><p>Only local checklist activity recorded in this browser is shown here.</p></div><Clock3 size={18}/></div>
+      {events.length ? <div className="dashboard-activity-list">{[...events].sort((a, b) => b.at.localeCompare(a.at)).map(event => <article key={event.key}><CheckCircle2 size={17}/><div><b>{event.label}</b><small>{event.kind} · {new Date(event.at).toLocaleString()}</small></div><strong>RECORDED</strong></article>)}</div> : <div className="dashboard-empty"><Activity size={22}/><b>Your activity will appear here</b><p>Record a testnet checklist step to create your first local activity entry.</p></div>}
       <div className="dashboard-history-footer"><span>{storageReady ? "Browser storage available" : "Browser storage unavailable"} · {events.length} local records</span>{events.length > 0 && <button className="text-button" onClick={reset}>Clear local history</button>}</div>
       {storageWarning && <p className="dashboard-storage-warning">{storageWarning}</p>}
     </section>
@@ -235,6 +235,6 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
       <article className="dashboard-info-card"><span className="overline"><ShieldCheck size={13}/> WALLET & SAFETY</span><h3>You stay in control.</h3><p>Qryntex does not ask for seed phrases or private keys. Wallet connection does not grant custody. Review every signature and transaction in your wallet.</p><button className="text-button" onClick={() => onNavigate("account")}>Review wallet access <ArrowUpRight size={13}/></button></article>
       <article className="dashboard-info-card"><span className="overline"><Layers3 size={13}/> NETWORK STATUS</span><h3>Testnet first. Mainnet read-only.</h3><p>Supported writes are restricted to Base Sepolia. Mainnet write actions and production deployments remain disabled.</p><button className="text-button" onClick={() => onNavigate("testnet")}>Open Base Sepolia <ArrowUpRight size={13}/></button></article>
     </section>
-    <p className="dashboard-disclaimer">Preview campaign and learning points are stored locally in this browser, self-attested, non-transferable, non-redeemable and have no monetary value. They do not represent QRYN, governance rights, airdrop eligibility or future rewards. Wallet balances, holdings, transaction values, trading volume and referrals do not earn points. Clearing browser data may erase this history. A public, server-verified campaign is not active until identity, anti-sybil, privacy, moderation and backend controls are implemented.</p>
+    <p className="dashboard-disclaimer">The checklist shown here is local, self-attested and may be erased when browser data is cleared. It is not QRYN Testnet Points. No QRYN Testnet Points are currently issued. Future points attribution requires verified, deduplicated Qryntex activity, an operational event indexer and a server-side ledger. Wallet connection, balances, arbitrary transfers, transaction value, trading volume and referrals do not earn points. No airdrop, allocation or reward is guaranteed.</p>
   </div>;
 }

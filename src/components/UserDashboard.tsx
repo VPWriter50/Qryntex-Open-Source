@@ -156,7 +156,7 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
         <strong>{points}<small> / {maxPoints}</small></strong>
         <div className="dashboard-progress"><i style={{ width: progress + "%" }}/></div>
         <small>{events.length} of {tasks.length} learning and pilot activities completed</small>
-        <em>Local preview campaign · no monetary value</em>
+        <em>Local preview campaign · no monetary value</em><small>{CAMPAIGN_OUTCOME_TEXT}</small>
       </div>
     </section>
 

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Banknote, Blocks, BriefcaseBusiness, Building2, CheckCircle2, CircleAlert, Compass, CreditCard, FileCheck2, Filter, Globe2, HandCoins, Landmark, Layers3, LockKeyhole, Network, Repeat2, Search, ShieldCheck, ShoppingCart, Sparkles, Wallet, Workflow } from "lucide-react";
+import "./ProductSuite.css";
+import { ArrowUpRight, Blocks, BriefcaseBusiness, Building2, CheckCircle2, CircleAlert, Compass, CreditCard, FileCheck2, Filter, Globe2, HandCoins, Handshake, Landmark, Layers3, LockKeyhole, Network, Repeat2, Search, ShieldCheck, ShoppingCart, Sparkles, Wallet, Workflow } from "lucide-react";
 
 type ProductStatus = "Available module" | "Prototype" | "Research / gated" | "Planned";
 type Product = { id:number; name:string; category:string; description:string; status:ProductStatus; foundation:string; destination:string; icon:typeof Wallet; boundary:string };
@@ -11,7 +12,7 @@ const products:Product[]=[
  {id:5,name:"Subscriptions & recurring payments",category:"Payments",description:"Manage recurring obligations, schedules, approvals, renewals and reconciliation.",status:"Prototype",foundation:"Obligations · scheduling · payment approvals",destination:"business",icon:Repeat2,boundary:"The current recurring planner stores local schedules only; it does not execute payments."},
  {id:6,name:"Split bills & group wallets",category:"Payments",description:"Coordinate shared expenses, participant contributions and group settlement records.",status:"Planned",foundation:"Shared ledger · participant roles · settlement",destination:"business",icon:Network,boundary:"No pooled custody or group wallet contract is enabled."},
  {id:7,name:"Global payroll & contractor pay",category:"Work & business",description:"Coordinate contractor profiles, work milestones, invoices, approval and payout records.",status:"Prototype",foundation:"Work records · invoice lifecycle · settlement",destination:"business",icon:BriefcaseBusiness,boundary:"No payroll, employment, tax withholding or fiat payout service is provided."},
- {id:8,name:"Freelancer marketplace & escrow",category:"Work & business",description:"Connect engagements, deliverables, acceptance, exceptions and milestone-based settlement.",status:"Prototype",foundation:"DealFlow · milestones · testnet escrow",destination:"business",icon:HandshakeIcon,boundary:"No public marketplace, arbitration or production escrow is live."},
+ {id:8,name:"Freelancer marketplace & escrow",category:"Work & business",description:"Connect engagements, deliverables, acceptance, exceptions and milestone-based settlement.",status:"Prototype",foundation:"DealFlow · milestones · testnet escrow",destination:"business",icon:Handshake,boundary:"No public marketplace, arbitration or production escrow is live."},
  {id:9,name:"Invoice financing & supplier payments",category:"Work & business",description:"Track receivables, payables, supplier obligations and financing-readiness signals.",status:"Prototype",foundation:"Invoice register · evidence · credit simulation",destination:"business",icon:FileCheck2,boundary:"No factoring, underwriting, loan or supplier payment is offered."},
  {id:10,name:"Supply-chain & trade finance",category:"Work & business",description:"Connect RFQs, quotations, purchase orders, shipment milestones, delivery and evidence.",status:"Prototype",foundation:"Trade workspace · counterparties · evidence",destination:"business",icon:ShoppingCart,boundary:"Customs, logistics, trade finance and carrier integrations are not connected."},
  {id:11,name:"SME treasury dashboard",category:"Work & business",description:"Bring wallet observations, expenses, invoices, obligations and cash-flow planning together.",status:"Prototype",foundation:"Read-only wallet context · business ledger · intelligence",destination:"business",icon:Landmark,boundary:"No bank feed, ERP sync, custody or automated treasury execution."},
@@ -27,7 +28,7 @@ const products:Product[]=[
 ];
 const categories=["All products","Payments","Work & business","Markets","Data & trust","Growth & community"];
 const statusTone:Record<ProductStatus,string>={"Available module":"live","Prototype":"prototype","Research / gated":"gated","Planned":"planned"};
-function HandshakeIcon({size=18}:{size?:number}){return <Workflow size={size}/>;}
+
 export default function ProductSuite({onNavigate}:{onNavigate:(page:string)=>void}){
  const [category,setCategory]=useState("All products");
  const [query,setQuery]=useState("");

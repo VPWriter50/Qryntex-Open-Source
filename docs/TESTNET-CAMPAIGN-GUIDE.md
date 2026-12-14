@@ -1,5 +1,9 @@
 # Qryntex Web3 Testnet Campaign Guide
 
+**TESTNET — NON-COMMERCIAL PLATFORM**
+
+Qryntex is currently an experimental testnet platform provided for research, education, testing, user attraction and community evaluation. It is not a commercial product, does not represent a production or mainnet service, and its data, features, integrations, and outputs may be incomplete, delayed, or inaccurate. Use it at your own discretion. Commercial services and mainnet functionality, if introduced, will be announced.
+
 **Campaign:** Qryntex Web3 Testnet Preview & Business Pilot  
 **Environment:** Base Sepolia (chain ID 84532) for supported writes only  
 **Website:** https://qryntex-crypto-intelligence-957499588273.asia-southeast1.run.app/  
@@ -12,11 +16,11 @@ Qryntex is currently a testnet product preview, not a live financial service. Ev
 
 Do not use real funds, real customer records, confidential business information, identity documents, private keys, seed phrases or passwords. Public-chain activity and public IPFS content may be visible to others.
 
-## No airdrop or token reward promise
+## Campaign outcome and participation
 
-This is a testnet points campaign, not a token distribution. Dashboard points are currently self-attested, browser-local preview values. They are not QRYN, transferable assets, money, token allocations, airdrop eligibility, governance rights, discounts or a promise of future rewards. There is no approved points-to-token conversion rate, multiplier, entitlement or guaranteed distribution.
+The current phase is focused on product testing and feedback. Dashboard points are self-attested, browser-local participation records. They are not QRYN, transferable assets, money or a fixed allocation entitlement. Any token-related campaign or reward decision will be evaluated against testnet results and separate product, security and legal reviews. No eligibility, amount, timing or distribution mechanics have been finalised. Any decision will be communicated through official Qryntex channels.
 
-Any future token-related decision, if any, would be conditional on successful testnet outcomes, actual product utility, security and operational review, legal and tax review, and a separate public announcement. No future allocation is promised. The campaign may be changed, paused or cancelled. Do not perform unnecessary transactions or spend funds to chase points.
+Campaign design may be updated as the testnet produces results and the product, security, legal and operational reviews progress. Do not perform unnecessary transactions or spend funds to chase points.
 
 ## What to test
 
@@ -32,7 +36,7 @@ Not every described workflow is fully implemented or connected. The in-app featu
 
 The dashboard may show up to 80 local business-pilot preview points across procurement, invoices, Business Passport, GrantFlow simulation, settlement exploration, and delivery/acceptance. Existing learning and wallet-safety activities may add up to 17 separate points. These are local checklist indicators, not a verified public score. They are not synced between devices and may be lost if browser storage is cleared.
 
-Referrals, wallet balances, trading volume, token holdings and transaction value do not earn points. There is no active public leaderboard or server-verified campaign.
+Referrals, wallet balances, trading volume, token holdings and transaction value do not earn points. Current preview points are stored locally and are not a server-verified campaign score.
 
 ## How to participate
 
@@ -41,7 +45,7 @@ Referrals, wallet balances, trading volume, token holdings and transaction value
 3. Use synthetic data and only the supported Base Sepolia network for writes.
 4. Record reproducible bugs, unclear flows, missing use cases and suggestions.
 5. Send feedback to qryntexbusiness@gmail.com. Include the feature, steps, expected behaviour and actual result, but no secrets or sensitive documents.
-6. Share the official website and social channels with builders, researchers and business operators. Describe the product as a testnet demo; do not promise token rewards.
+6. Share the official website and social channels with builders, researchers and business operators. Describe the product accurately as an experimental testnet platform. Do not speculate about campaign outcomes or present unannounced mechanics as confirmed.
 
 ## Community, building and support
 
@@ -54,7 +58,7 @@ Feedback, suggestions, product testing, development contributions, business pilo
 
 ## Sharing copy
 
-> I’m testing Qryntex Web3 — a testnet demo for onchain intelligence and real-world business workflows. Explore the pilot, try the sample flows and share feedback. It is not a live financial product and no token airdrop or reward is promised.
+> Explore Qryntex Web3, an experimental testnet platform for onchain intelligence and business workflows. Try the product, share feedback and help shape what comes next.
 
 Share destinations:
 - X: https://x.com/QryntexHQ

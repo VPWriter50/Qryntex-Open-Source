@@ -2,7 +2,7 @@
 
 **Release type:** Public testnet pilot / early-access product preview  
 **Primary execution network:** Base Sepolia (chain ID 84532)  
-**Application hosting:** IPFS public frontend; GitHub Pages remains a temporary preview  
+**Application hosting:** Cloudflare Pages https://qryntex.pages.dev (current web app); GitHub Pages fallback; optional IPFS publication remains separately gated  
 **Cost policy:** Zero-cost-first; use existing repository, hosting, public testnet RPC and faucets  
 **Production boundary:** No mainnet writes, real-value settlement, paid infrastructure or automatic contract deployment
 
@@ -10,7 +10,7 @@
 
 Qryntex has two separate layers:
 
-1. **The application layer** is the React/Vite web application. GitHub Actions builds the standard preview and the relative-path IPFS release artifact. The temporary GitHub Pages preview is deployed from `main`; the intended public testnet frontend is a separately published IPFS CID.
+1. **The application layer** is the React/Vite web application. The existing Cloudflare Pages project qryntex is connected to this repository with `main` as its production branch and serves https://qryntex.pages.dev. GitHub Pages remains a fallback. IPFS is an optional immutable distribution path and has not been published.
 2. **The blockchain execution layer** is Base Sepolia. Wallet-connected actions that are explicitly supported use chain ID 84532, test ETH and test ERC-20 assets. A website deployment does not deploy a smart contract; contract deployment is a separate, manual, wallet-owner-controlled operation.
 
 The testnet product is therefore a usable web application connected to a public test blockchain—not a new blockchain, private chain or claim that all product modules are on-chain.
@@ -44,7 +44,7 @@ These are stored in browser localStorage or current-session state as described b
 
 The initial release stack PRs #52–#59 has been merged into `main` in dependency order. The final merge commit is `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`. The exact main-branch build verification run #841 and temporary GitHub Pages deployment run #107 passed. PR merges and preview deployment do not publish the frontend to IPFS, upgrade the Worker/D1 database or deploy contracts.
 
-A follow-up PR #60 prepares Pinata free-tier folder publication and adds stronger Worker/D1 safeguards. It must pass its own CI and merge before the Pinata publication workflow is used. A successful build is not approval to publish to IPFS, deploy a Worker or broadcast a contract.
+PR #60 has merged the Pinata publication tooling and stronger Worker/D1 safeguards. Pinata publication remains dormant until the owner configures a verified free-tier gateway and explicitly approves a publication. A successful build is not approval to publish to IPFS, deploy a Worker or broadcast a contract.
 
 ## 4. Pre-launch acceptance checklist
 
@@ -55,7 +55,9 @@ A follow-up PR #60 prepares Pinata free-tier folder publication and adds stronge
 - [ ] Contract workflow passes `forge build` and `forge test -vvv` for the contract changes.
 - [ ] No secrets, private keys, seed phrases, personal data or confidential documents in source, logs or browser research notes.
 - [ ] Existing app shell, wallet boundaries, API configuration and mainnet read-only behavior remain intact.
-- [x] GitHub Pages temporary preview workflow and deployment confirmed on the merged main commit.
+- [x] Existing Cloudflare Pages project qryntex and https://qryntex.pages.dev are configured for the main branch.
+- [x] GitHub Pages fallback workflow remains available.
+- [ ] Verify the updated Cloudflare Pages deployment and browser behavior after the reviewed PR stack is merged.
 - [ ] Pinata account, gateway and narrowly scoped API key configured; IPFS CID publication verified.
 
 ### Testnet contracts and configuration
@@ -93,7 +95,7 @@ A follow-up PR #60 prepares Pinata free-tier folder publication and adds stronge
 4. Merge the stacked PRs in order only after explicit product-owner approval.
 
 ### B. Publish the web application to IPFS
-1. Keep GitHub Pages as the temporary preview only.
+1. Use the existing Cloudflare Pages project qryntex for the web app; retain GitHub Pages as a fallback. Do not create a second Pages project.
 2. Create/verify a Pinata account on the $0 Free plan; confirm the current storage, bandwidth, file and request quotas in the dashboard.
 3. Create one dedicated public gateway and configure its stable HTTPS origin as `IPFS_GATEWAY_URL`.
 4. Create a narrowly scoped Pinata API key with only `pinFileToIPFS`; store its JWT as the protected GitHub Actions environment secret `PINATA_JWT` in `qryntex-ipfs`.
@@ -121,7 +123,7 @@ Start as a small, opt-in developer pilot rather than a broad public financial la
 - Ask testers to record reproducible bugs, wallet/network, transaction hash (public testnet only), expected behavior and observed behavior. Never ask for private keys or sensitive documents.
 - Track product metrics separately: successful onboarding, supported test transactions, failed/reverted transactions, feature completion, RPC errors and qualitative feedback. Mark all on-chain metrics as testnet activity.
 - Do not issue rewards, promise token value, sell test tokens, or imply QRYN test tokens convert to a future asset.
-- Keep a rollback path to the last known-good GitHub Pages commit. Pause affected testnet features if contract configuration, wallet behavior or RPC data cannot be trusted.
+- Keep a rollback path to the last known-good Cloudflare Pages deployment and Git commit; retain the GitHub Pages fallback. Pause affected testnet features if contract configuration, wallet behavior or RPC data cannot be trusted.
 
 ## 7. What must happen before any mainnet or real-value launch
 
@@ -140,8 +142,10 @@ Mainnet writes remain out of scope until all applicable gates are met and separa
 
 - Initial Qryntex 2.0 product stack: PRs #52–#59 merged into `main`.
 - Main build: run #841 passed on merge commit `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`.
-- Temporary GitHub Pages preview: run #107 passed; preview URL is `https://vpwriter50.github.io/Qryntex-Open-Source/`.
-- Pinata publisher and hardened Worker deployment safeguards: follow-up PR #60 in progress; no Pinata account, gateway or key is configured.
+- GitHub Pages fallback: https://vpwriter50.github.io/Qryntex-Open-Source/.
+- Current Cloudflare Pages site: https://qryntex.pages.dev; confirm the deployment version after each reviewed merge.
+- No IPFS CID or deployed test-contract address is asserted by this runbook.
+- Pinata publisher and hardened Worker deployment safeguards from PR #60 are merged; no Pinata account, gateway or key is configured.
 - Existing Cloudflare Worker: healthy, but Qryntex 2.0 feature-control routes are not yet active. Existing D1 binding and migration history must be verified before upgrade.
 - Base Sepolia contracts: manual deployment procedures exist; this runbook does not claim contract deployment or supply verified addresses.
 - Public IPFS testnet launch: not yet published.

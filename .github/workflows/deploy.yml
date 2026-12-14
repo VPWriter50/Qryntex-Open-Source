@@ -1,4 +1,4 @@
-name: Deploy Qryntex preview
+name: Deploy Qryntex testnet site
 
 on:
   push:

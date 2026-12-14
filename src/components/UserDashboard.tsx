@@ -5,6 +5,7 @@ import type { MarketAsset } from "../services/intelligence";
 import dealFlowArt from "../assets/dealflow-visual.svg";
 import businessPassportArt from "../assets/business-passport-visual.svg";
 import grantFlowArt from "../assets/grantflow-visual.svg";
+import WalletActivitySummary from "./WalletActivitySummary";
 
 type Page = "userguide" | "faq" | "account" | "testnet" | "markets" | "projects" | "opportunities" | "diligence" | "tokenstudio" | "onchain" | "watchlist" | "approvals" | "wallet" | "defi" | "security" | "developer" | "business" | "settlement";
 type Event = { key: string; label: string; at: string; kind: "Learning" | "Safety" | "Campaign" };
@@ -204,6 +205,7 @@ export default function UserDashboard({ onNavigate, assets }: Props) {
       <div className="dashboard-history-footer"><span>{balanceUpdated ? "Last checked " + new Date(balanceUpdated).toLocaleString() + " · Public RPC observations" : "Balances load only when a wallet is already connected"}</span>{wallet && <button className="text-button" disabled={balanceLoading} onClick={() => { const address = wallet.address; setBalanceLoading(true); setBalanceError(""); readBaseWalletBalances(address).then(result => { setBalances(result); setBalanceUpdated(new Date().toISOString()); }).catch(error => setBalanceError(error instanceof Error ? error.message : "Public RPC data could not be loaded.")).finally(() => setBalanceLoading(false)); }}> {balanceLoading ? "Refreshing…" : "Refresh snapshot"} </button>}</div>
       <p className="table-note">Data source: public Base RPC endpoints (mainnet.base.org and sepolia.base.org). Balances are native ETH only; they exclude ERC-20 tokens, NFTs, bridged positions and other networks. Transaction count is the account nonce, not a complete activity history. Full wallet-event indexing and QRYN Testnet Points attribution are not active. RPC observations can be delayed or unavailable.</p>
     </section>
+    <WalletActivitySummary wallet={wallet} onNavigate={() => onNavigate("onchain")}/>
 
     <section className="panel dashboard-panel">
       <div className="panel-head"><div><span className="overline">TESTNET PRODUCT ACTIVITY</span><h2>Explore. Execute. Verify.</h2><p>Complete realistic DealFlow, Business Passport and GrantFlow scenarios. This local checklist is separate from QRYN Testnet Points, which are not being issued yet.</p></div><span className="dashboard-count">{events.length}/{tasks.length} CHECKS RECORDED</span></div>

@@ -8,7 +8,7 @@ const EMAIL = "qryntexbusiness@gmail.com";
 const X = "https://x.com/QryntexHQ";
 const LINKEDIN = "https://www.linkedin.com/company/qryntex";
 const TELEGRAM = "https://t.me/qryntex";
-const CAMPAIGN_TEXT = "I’m testing Qryntex Web3 — a testnet demo for onchain intelligence and real-world business workflows. Explore the pilot and share feedback. No real-money product and no promised token airdrop.";
+const CAMPAIGN_TEXT = "Explore Qryntex Web3, an experimental testnet platform for onchain intelligence and business workflows. Try the product, share feedback and help shape what comes next.";
 
 export function TestnetCampaignBanner({onNavigate}:{onNavigate:(page:string)=>void}){
  return <section className="qx-testnet-banner" aria-label="Testnet and campaign notice">
@@ -80,7 +80,7 @@ export default function CampaignCenter(){
    </div>
    <div className="campaign-status"><span>ENVIRONMENT</span><b>BASE SEPOLIA</b><span>CAMPAIGN</span><b>TESTNET PREVIEW</b><span>POINTS</span><b>LOCAL · NON-TRANSFERABLE</b></div>
   </section>
-  <section className="campaign-alert"><AlertTriangle size={19}/><div><b>Important: this is a testnet product, not a real financial service.</b><p>Everything you do in this preview is a demonstration, local mock-up or testnet experiment of what we may build in the future. Do not use real funds, real customer records, confidential documents or sensitive personal data. Base Sepolia test assets have no intended monetary value.</p><p><strong>No airdrop or token reward is promised.</strong> Campaign points are local preview points, not QRYN, token allocations, airdrop eligibility, governance rights, money or a claim on future rewards. Any future token-related decision, if any, will depend on successful testnet outcomes, product and security review, legal review and a separate public announcement. The campaign may change, pause or end.</p></div>
+  <section className="campaign-alert"><AlertTriangle size={19}/><div><b>{PLATFORM_STATUS_TITLE}</b><p>{PLATFORM_STATUS_TEXT}</p><p>Do not use real funds, real customer records, confidential documents or sensitive personal data. Base Sepolia test assets have no intended monetary value.</p><p>{CAMPAIGN_OUTCOME_TEXT}</p></div>
   </section>
   <section className="campaign-section">
    <div className="campaign-section-title"><span>01 · WHAT TO TEST</span><h3>Explore the product family</h3><p>Use synthetic records and test the complete journey where the current prototype supports it.</p></div>

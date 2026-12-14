@@ -25,27 +25,11 @@ export function TestnetCampaignBanner({onNavigate}:{onNavigate:(page:string)=>vo
 }
 
 const PAGE_ACTIVITY:Record<string,string>={
- business:"DealFlow, Business Passport and GrantFlow",
+ business:"Business operations, counterparties and trade workflows",
  settlement:"Testnet settlement and milestone escrow",
- trade:"Swaps, liquidity and wallet-signed DeFi actions",
- defi:"DeFi protocol, liquidity and lending features",
- stablecoins:"Stablecoin and payment infrastructure intelligence",
- rwa:"Real-world asset and tokenised-instrument research",
- tokenstudio:"Test-token and contract operations",
- tokenutility:"QRYN token information and proposed utility",
- tokenanalytics:"Token distribution and holder analytics",
- qrynlifecycle:"Token and contract verification",
- wallet:"Wallet connection and portfolio inspection",
- approvals:"Token allowance and approval controls",
- security:"Contract and wallet security analysis",
- testnet:"Base Sepolia testnet interactions",
- markets:"Market and asset intelligence",
- projects:"Project, issuer and fundraising research",
- capital:"Capital, investor and funding intelligence",
- opportunities:"Grants, campaigns and opportunity discovery",
- diligence:"Deal diligence and evidence review",
- engine:"Evidence, claims and intelligence graph",
- research:"Research publication and source records"
+ regulatory:"Jurisdiction and regulatory research",
+ capital:"Capital raising and investor-facing business activity",
+ opportunities:"Grant programmes and business opportunities"
 };
 
 export function FeatureLegalNotice({page,onNavigate}:{page:string;onNavigate:(page:string)=>void}){

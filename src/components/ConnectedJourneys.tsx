@@ -1,4 +1,4 @@
-import { ArrowRight, Briefcase, Activity, Compass, Database, FlaskConical, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowRight, Briefcase, Activity, Compass, Database, ShieldCheck, Wallet } from "lucide-react";
 
 const journeys = [
   { id: "payments", title: "Explore a settlement flow", division: "PAYMENTS", description: "Understand a milestone workflow, inspect its testnet boundary and review the preflight path.", destination: "settlement", action: "Open settlement", icon: Wallet, mode: "TESTNET" },

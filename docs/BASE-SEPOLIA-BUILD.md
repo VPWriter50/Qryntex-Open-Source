@@ -148,3 +148,45 @@ The app's Token Distribution page uses Blockscout API v2 read endpoints for toke
 - Exports are generated locally; they are not uploaded to Qryntex or persisted to a Qryntex account.
 
 Use this for testnet contract observation, not investment, compliance or security conclusions.
+
+
+## Settlement escrow deployment (after QRYN test token)
+
+Deploy the QRYN test token first. The escrow constructor permanently fixes the payment-token address, so deploying the escrow before the token or using the wrong token address requires a new escrow deployment.
+
+Set the verified token address from the preceding deployment:
+
+```sh
+export SETTLEMENT_TOKEN_ADDRESS="0x<DEPLOYED_QRYN_TEST_TOKEN_ADDRESS>"
+```
+
+Simulate the escrow deployment first. This checks the Base Sepolia chain ID and confirms that the supplied token address has deployed bytecode; it does not broadcast a transaction:
+
+```sh
+forge script contracts/script/DeployQryntexSettlementEscrow.s.sol:DeployQryntexSettlementEscrow \
+  --rpc-url "$BASE_SEPOLIA_RPC_URL" \
+  --account "$FOUNDRY_ACCOUNT" --sender "$DEPLOYER_ADDRESS" -vvvv
+```
+
+Only after reviewing the simulation, token address, sender and estimated testnet gas, broadcast from the local encrypted Foundry keystore:
+
+```sh
+forge script contracts/script/DeployQryntexSettlementEscrow.s.sol:DeployQryntexSettlementEscrow \
+  --rpc-url "$BASE_SEPOLIA_RPC_URL" \
+  --account "$FOUNDRY_ACCOUNT" --sender "$DEPLOYER_ADDRESS" --broadcast -vvvv
+```
+
+Then deploy EvidenceAnchor separately using the same simulation-first and explicit-broadcast procedure in the EvidenceAnchor section above. Record all three contract addresses and transaction hashes locally. Run the combined read-only verifier with the token, escrow and EvidenceAnchor addresses before enabling any UI workflow.
+
+### Escrow limitations for this testnet
+
+The current escrow is deliberately a minimal experiment, not a production trade-settlement system:
+
+- It accepts only the immutable QRYN test-token address supplied at construction.
+- The buyer creates an escrow after approving the exact token allowance.
+- Only the buyer can release funds to the seller or refund funds to the buyer.
+- There is no seller acceptance, milestone oracle, dispute resolution, arbitration, expiry, cancellation by seller, fee model or emergency recovery.
+- The contract has not received an independent security audit. Do not use real assets, promise settlement finality, or represent this as production-ready escrow.
+- Use test counterparties and tiny test amounts only. Confirm every transaction and emitted event on the Base Sepolia explorer.
+
+The frontend must keep settlement actions disabled until the deployed token and escrow addresses have been independently checked, the escrow's `paymentToken()` matches the approved QRYN test token, and the user has explicitly selected Base Sepolia. A contract address alone is not sufficient evidence of a safe or correctly configured deployment.

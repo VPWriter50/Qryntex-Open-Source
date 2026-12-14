@@ -13,7 +13,7 @@ export function TestnetCampaignBanner({onNavigate}:{onNavigate:(page:string)=>vo
  return <section className="qx-testnet-banner" aria-label="Testnet and campaign notice">
   <div className="qx-testnet-banner-main">
    <span className="qx-testnet-kicker"><AlertTriangle size={14}/> QRYNTEX TESTNET PRODUCT · BASE SEPOLIA</span>
-   <b>Qryntex is a testnet product. Supported on-chain actions run on Base Sepolia; business workspace records are local to this browser unless a connected service is explicitly identified.</b>
+   <b>Qryntex is a Base Sepolia testnet product, not a read-only showcase. Wallet-confirmed testnet actions are available only in modules with the required deployed, verified contracts, liquidity and configuration. Business workspace records remain local to this browser unless a connected service is explicitly identified.</b>
    <p>Use Base Sepolia test assets only. They have no monetary value and are not real payments, investments or production settlement. Local-first business workflows do not connect to real counterparties, banks, ERP, customs, shipping or production payment rails. Each feature must be assessed by its own status and network label.</p>
    <div className="qx-testnet-points"><ShieldCheck size={14}/><span>QRYN Testnet Points are intended to reflect eligible, verifiable Qryntex activity. Points issuance is not active until wallet-event verification and the campaign ledger are live. Wallet connection alone, balances, arbitrary transfers, trading volume and referrals do not earn points. No airdrop or allocation is guaranteed.</span></div>
   </div>

@@ -1,6 +1,6 @@
 # Qryntex — Decentralised Frontend Hosting Plan
 
-**Current deployment:** The existing Cloudflare Pages project qryntex is connected to this repository with main as its production branch and serves https://qryntex.pages.dev. GitHub Pages remains a fallback. The existing Cloudflare Worker is separate and must not be upgraded until its D1 binding, migration history and independent backup are verified. IPFS remains an optional, separately gated distribution path; no IPFS publication or new host is required for the current Base Sepolia preview.  
+**Current deployment:** The latest merged testnet build is verified on GitHub Pages at https://vpwriter50.github.io/Qryntex-Open-Source/. The existing Cloudflare Pages URL https://qryntex.pages.dev still served the previous UI during the 2026-12-14 post-merge check; verify its Git integration, production branch and latest deployment before treating it as current. The Worker endpoint is also unverified and returned a Cloudflare placeholder page. IPFS remains optional and separately gated.  
 **Status:** Filebase documentation reviewed; deployment workflow and runbook prepared. No Filebase account, bucket, Site, access key or deployment has been created. No IPFS content has been published.  
 **Primary blockchain:** Base Sepolia (chain ID 84532)  
 **Cost policy:** ₹0 / $0 incremental. No gas, payment method, paid credit, top-up, overage or paid plan.  
@@ -12,7 +12,7 @@ The decision is based on recurring free capacity, compatibility with the existin
 
 | Candidate | Role fit | Zero-cost assessment | Decision |
 |---|---|---|---|
-| **Cloudflare Pages** | Current Git-connected Qryntex frontend at https://qryntex.pages.dev, production branch main | Existing project; no new host or paid plan required for the current preview. | **Current web host**; keep the existing project. |
+| **Cloudflare Pages** | Existing Qryntex Pages URL https://qryntex.pages.dev; current deployment was stale after the latest main merge | Existing project; no new host or paid plan required. | **Verify the existing project deployment before using it for the current pilot.** |
 | **GitHub Pages** | Existing fallback static host | Already used by the repository. | Retain as fallback; do not remove it. |
 | **Filebase Sites + CDN** | IPFS-backed static-site hosting with a stable myfilebase.site address backed by IPNS; CAR upload to an IPFS bucket | Free plan lists 1 Site, 1 IPNS name, 1 bucket and 5 GB shared storage. Current pricing advertises 10 GB IPFS egress, while detailed pricing/sign-up docs state 5 GB; use 5 GB as the conservative cap. Free-tier over-limit traffic is blocked, not automatically billed. No credit card or gas is required for signup. | Candidate for isolated IPFS frontend trial only; no production approval until browser, routing, bandwidth and API-origin tests pass. |
 | **IPFS + Pinata** | Immutable content-addressed distribution and independent pin/recovery copy; not a Git-based frontend build host by itself | Pinata currently lists a $0 tier with 1 GB storage, 500 files, 10 GB monthly bandwidth, 10,000 requests and one gateway. | Optional secondary pin/recovery layer only, within verified free quota. |
@@ -44,9 +44,9 @@ Official references:
 ## 2. Roles are deliberately separate
 
 - **GitHub is the engineering control plane:** source of truth, branches, pull requests, reviews, CI, release history and reproducible build inputs.
-- **Cloudflare Pages is the current web host:** use the existing qryntex project and main production branch; do not create a duplicate project.
-- **Filebase Sites and Pinata are optional future IPFS candidates:** no account, bucket, gateway or publication is required for the current Cloudflare Pages testnet preview.
-- **GitHub Pages remains the existing temporary preview/fallback:** keep it available until a new host has passed all checks.
+- **Cloudflare Pages is the intended existing host:** verify the qryntex project is connected to the correct repository and main production branch, and confirm a deployment for the latest main commit before using its URL.
+- **Filebase Sites and Pinata are optional future IPFS candidates:** no account, bucket, gateway or publication is required for the current GitHub Pages testnet preview.
+- **GitHub Pages is the currently verified testnet preview:** keep it available while the Cloudflare Pages deployment is reconciled.
 - **IPFS is the optional decentralised distribution layer:** a reviewed static build can be packaged as a content-addressed release and pinned by one or more providers. IPFS is not the API host.
 - **Pinata is optional pinning/recovery infrastructure:** retain the existing publisher code as dormant and manually gated. Do not assume a Pinata gateway is a GitHub-connected build platform.
 - **Filebase Sites traffic is IPFS egress:** it consumes the Filebase IPFS bandwidth allowance; it is not covered by the separate free-egress benefit for ordinary S3-compatible object storage.
@@ -119,7 +119,7 @@ The workflow is manual-only and requires publish_confirmed=yes. It is restricted
 
 The checked-in `worker/wrangler.toml` currently lists `https://vpwriter50.github.io` and `http://localhost:5173` in `ALLOWED_ORIGINS`. A new `pages.dev` preview origin is not automatically authorized. The deployed Worker's effective configuration must be verified separately; checked-in configuration is not proof of deployed state.
 
-The stable production origin https://qryntex.pages.dev is included in the guarded Worker deployment configuration. Authenticated API and owner-session flows remain unavailable until the existing Worker is upgraded against the verified D1 database after its migration history and independent backup are confirmed. Branch-preview origins are not automatically trusted; add only exact origins after review.
+The intended Cloudflare Pages origin and GitHub Pages fallback are included in the guarded Worker deployment configuration, but the live Worker URL itself returned a placeholder page during the 2026-12-14 check. Authenticated API and owner-session flows remain unavailable until the actual Worker and its D1 binding are identified, the migration history and independent backup are verified, and the Worker upgrade is explicitly approved. Branch-preview origins are not automatically trusted.
 
 ## 6. IPFS and Pinata secondary distribution
 

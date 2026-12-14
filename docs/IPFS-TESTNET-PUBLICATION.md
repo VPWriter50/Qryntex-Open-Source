@@ -3,9 +3,9 @@
 ## Architecture
 
 - GitHub is the master engineering control plane: source, branches, reviews, CI, versioning and release history.
-- GitHub Pages is a temporary preview while the product is built and reviewed.
+- GitHub Pages https://vpwriter50.github.io/Qryntex-Open-Source/ is the currently verified testnet preview. Cloudflare Pages https://qryntex.pages.dev still served the previous UI after the latest merge and must be reconciled.
 - IPFS is the public frontend distribution layer for the testnet product. Each publication is immutable and identified by a CID.
-- The React application connects to the existing Cloudflare Worker API for its conventional service layer.
+- The React application includes a Worker API client, but the documented public Worker URL returned Cloudflare's placeholder page during the 2026-12-14 check. Verify the actual Worker and D1 binding before treating the API as live.
 - Base Sepolia (84532) remains the selected testnet for supported wallet transactions and contracts.
 
 IPFS does not host the Worker API or the blockchain. Publishing the frontend does not deploy, upgrade or configure contracts, Worker routes, D1 migrations or wallet permissions.
@@ -39,7 +39,7 @@ Pinata's official pricing currently lists a $0 Free plan with 1 GB storage, 10 G
 
 ## Worker origin and browser access
 
-The Worker uses an exact origin allowlist, not wildcard CORS. The guarded Worker deployment workflow validates `IPFS_GATEWAY_URL` and injects only its exact HTTPS origin alongside the GitHub Pages preview origin. Do not use CID-subdomain gateways for wallet-authenticated browser sessions. CID-subdomain gateways create changing origins and should not be used until a stable origin or explicit origin strategy is configured.
+The Worker uses an exact origin allowlist, not wildcard CORS. The guarded Worker deployment workflow includes the Cloudflare Pages origin and GitHub Pages fallback; an optional IPFS gateway origin is added only when configured. The deployed Worker itself remains unverified. Do not use CID-subdomain gateways for wallet-authenticated browser sessions. CID-subdomain gateways create changing origins and should not be used until a stable origin or explicit origin strategy is configured.
 
 Wallet-authenticated sessions remain bound to the exact browser origin and Base Sepolia chain ID. CORS is not an authorization boundary; owner routes still require the server-side wallet allowlist and a valid signed challenge. Never use wildcard CORS as a shortcut.
 

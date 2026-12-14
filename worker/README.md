@@ -1,6 +1,6 @@
 # Qryntex Intelligence API
 
-A Cloudflare Worker + D1 service for persistent, provenance-preserving Qryntex snapshots. It is deliberately separate from the existing NEXORA Supabase project. The currently deployed Worker is `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev`; its health endpoint has been verified as healthy with D1 connected. The repository branch now contains a newer Qryntex 2.0 wallet-authentication and feature-control implementation that still needs to be deployed to that existing Worker.
+A Cloudflare Worker + D1 service for persistent, provenance-preserving Qryntex snapshots. It is deliberately separate from the existing NEXORA Supabase project. The repository contains a Cloudflare Worker implementation named `qryntex-intelligence-api`. The documented URL `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev` was checked on 2026-12-14 and returned Cloudflare's default placeholder page, not the expected JSON health response. Treat the live Worker URL and deployment status as unverified until the Cloudflare dashboard identifies the actual Worker and its D1 binding. Do not create a duplicate Worker or database.
 
 ## What it does
 
@@ -26,7 +26,7 @@ The current Cloudflare Workers Free and D1 Free allowances are limited. The desi
 
 ## Verify the existing D1 binding and deploy the 2.0 Worker
 
-The current Worker is already deployed at `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev`, and its health endpoint has returned HTTP 200 with D1 connected. Do not create a second Worker or database.
+The documented Worker URL did not return a valid health response during the 2026-12-14 live check. First identify the actual existing Worker in the correct Cloudflare account and verify its D1 binding. If it is absent, stop and investigate deployment history before creating anything. Do not create a second Worker or database.
 
 From this directory, with Node.js installed and the Cloudflare account signed in:
 
@@ -46,7 +46,7 @@ npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
 npx wrangler@latest deploy
 ```
 
-The workflow does not create databases, alter billing plans, add credentials, or configure the frontend URL. After the Worker upgrade, set the GitHub Actions repository variable `QRYNTEX_API_URL` to `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev` (or the verified deployed URL), then rerun the Pages deployment workflow. This URL is public configuration, not a secret.
+The workflow does not create databases, alter billing plans, add credentials, or configure the frontend URL. After a verified Worker deployment, set the GitHub Actions repository variable `QRYNTEX_API_URL` to the verified Worker base URL for the GitHub Pages fallback. For Cloudflare Pages, set the build variable `VITE_QRYNTEX_API_URL` in the existing Pages project settings. Do not use the documented placeholder URL unless the `/health` endpoint returns the expected JSON and D1 connectivity is confirmed. These URLs are public configuration, not secrets.
 
 Set a random ingestion token only if an external trusted job needs the protected \`POST /v1/ingest\` endpoint:
 

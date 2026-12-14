@@ -1,6 +1,6 @@
 # Qryntex Admin & Company Console
 
-**Status:** Qryntex 2.0 frontend merged to main · existing Worker/D1 online · 2.0 Worker upgrade pending  
+**Status:** Qryntex testnet frontend merged to main · GitHub Pages preview verified · Cloudflare Pages deployment still needs verification · Worker/D1 live status unverified  
 **Updated:** 13 December 2026
 
 ## What the console is for
@@ -22,12 +22,12 @@ It is not a public user account, wallet dashboard, treasury or transaction conso
 The login interface is deliberately disabled when the frontend has no API base URL. In the current repository state:
 - Worker routes and authentication code exist.
 - The owner wallet is configured in `ADMIN_WALLET_ADDRESSES` in `worker/wrangler.toml`.
-- The existing Worker at `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev` is live; its `/health` endpoint returned HTTP 200 with `database: connected` in the latest external check.
+- The documented Worker URL `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev` was checked on 2026-12-14; it returned Cloudflare's default placeholder page rather than a JSON health response. Do not treat this URL as live or D1-connected until the actual Worker is identified and `/health` returns the expected JSON.
 - The live `GET /v1/site/feature-controls` endpoint currently returns 404, so the Qryntex 2.0 public feature-control route is not active on the deployed Worker. A `GET` probe to `/v1/auth/nonce` also returned 404, but that route is designed for `POST`; the GET result does not establish whether wallet authentication is deployed. Verify the POST flow after the Worker upgrade.
 - The live `/v1/site/settings` endpoint still returns the older `Multi-Chain Crypto Intelligence` tagline, confirming that the deployed public identity has not been upgraded.
 - The repository's `worker/wrangler.toml` still has a placeholder D1 ID. The actual live Worker-to-D1 binding and remote migration history have not been inspected because Cloudflare account access is not connected here.
 - Do not create a second Worker or D1 database. First identify the database already bound to the live Worker, then reuse that exact database only after confirming it is the intended Qryntex database.
-- The GitHub Actions repository variable `QRYNTEX_API_URL` should point to the existing Worker URL; the frontend now has that URL as a safe public fallback.
+- The frontend contains a fallback URL for the documented Worker, but that endpoint is currently unverified. Set `QRYNTEX_API_URL` for the GitHub Pages workflow and `VITE_QRYNTEX_API_URL` in Cloudflare Pages only after confirming the actual Worker health endpoint.
 
 A wallet address in source code is only an allowlist configuration. It cannot authenticate a user while the backend is unavailable. Connecting the wallet on the public site does not grant admin access.
 
@@ -35,8 +35,8 @@ A wallet address in source code is only an allowlist configuration. It cannot au
 
 This must be completed by the repository/cloud account owner using their own authenticated Cloudflare and GitHub sessions. Never send account passwords, API tokens, private keys, seed phrases or recovery codes in chat.
 
-1. Confirm the live Worker health endpoint: `https://qryntex-intelligence-api.vigneshpalanisamy51.workers.dev/health`. Do not treat a healthy `/health` response as proof that the new 2.0 routes are deployed.
-2. In the Cloudflare account that owns this Worker, inspect the existing Worker configuration and identify its D1 binding. From the authenticated `worker/` directory, use `npx wrangler@latest login` if needed, then `npx wrangler@latest d1 list`. Confirm the exact D1 database name and ID already bound to the live Worker. Do not create a replacement database.
+1. In Cloudflare Workers & Pages, identify the actual Qryntex Worker and its deployed URL. The documented URL returned a placeholder page on 2026-12-14; do not proceed on the assumption that it is live. After identifying the correct Worker, verify its `/health` JSON response and D1 connectivity. A healthy response alone does not prove the new 2.0 routes are deployed.
+2. In the correct Cloudflare account, inspect the identified existing Worker configuration and its D1 binding. From the authenticated `worker/` directory, use `npx wrangler@latest login` if needed, then `npx wrangler@latest d1 list`. Confirm the exact database name and ID already bound to that Worker. Do not create a replacement database.
 3. Verify that the existing database is the Qryntex database and inspect its migration history. The 2.0 deployment expects migrations 0001–0005 in order. If the database is not the expected Qryntex database or the migration history cannot be established, stop and reconcile it before deployment.
 4. Add that exact existing database ID as the `qryntex-worker` GitHub Actions environment variable `QRYNTEX_D1_DATABASE_ID`. Add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and a separate `QRYNTEX_D1_BACKUP_PASSPHRASE` (at least 32 characters) as secrets in the protected `qryntex-worker` environment. Store the backup passphrase separately offline as well. The token should have only Workers Scripts:Edit and D1:Edit plus any Cloudflare-required account read permission. Do not grant unrelated zone, DNS, billing or user-management permissions. Never paste credentials into chat or source code.
 5. Create an independent off-platform recovery copy of the existing Qryntex D1 database and store its recovery credentials/passphrase separately. The guarded workflow additionally exports the current remote database, encrypts it, checksums it and uploads only the encrypted artifact before migrations. Do not proceed if the database identity or recoverability is uncertain.

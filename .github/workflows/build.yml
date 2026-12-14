@@ -29,6 +29,8 @@ jobs:
         run: forge build && forge test -vvv
       - name: Validate Base Sepolia deployment verifier syntax
         run: bash -n contracts/script/verify-base-sepolia.sh
+      - name: Validate combined Base Sepolia deployment verifier syntax
+        run: bash -n contracts/script/verify-testnet-deployment.sh
       - name: IPFS publication pipeline unit tests
         run: npm run test:ipfs-publisher
       - name: TypeScript and GitHub Pages production build

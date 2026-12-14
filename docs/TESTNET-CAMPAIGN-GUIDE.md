@@ -2,7 +2,7 @@
 
 **Campaign:** Qryntex Web3 Testnet Preview & Business Pilot  
 **Environment:** Base Sepolia (chain ID 84532) for supported writes only  
-**Website:** https://qryntex-crypto-intelligence-957499588273.asia-southeast1.run.app/  
+**Website:** https://qryntex.pages.dev  
 **Contact:** qryntexbusiness@gmail.com  
 **Official channels:** https://x.com/QryntexHQ · https://www.linkedin.com/company/qryntex · https://t.me/qryntex
 
@@ -60,7 +60,7 @@ Share destinations:
 - X: https://x.com/QryntexHQ
 - LinkedIn: https://www.linkedin.com/company/qryntex
 - Telegram announcements: https://t.me/qryntex
-- Official website: https://qryntex-crypto-intelligence-957499588273.asia-southeast1.run.app/
+- Official website: https://qryntex.pages.dev
 
 ## Jurisdiction and legal caution
 

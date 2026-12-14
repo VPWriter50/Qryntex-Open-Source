@@ -96,9 +96,9 @@ jobs:
             exit 1
           fi
           sed -i "1i account_id = \"$CLOUDFLARE_ACCOUNT_ID\"" wrangler.toml
-          sed -i "s|^ALLOWED_ORIGINS = .*|ALLOWED_ORIGINS = \"https://vpwriter50.github.io,$GATEWAY_ORIGIN\"|" wrangler.toml
+          sed -i "s|^ALLOWED_ORIGINS = .*|ALLOWED_ORIGINS = \"https://qryntex.pages.dev,https://vpwriter50.github.io,$GATEWAY_ORIGIN\"|" wrangler.toml
           grep -q "database_id = \"$QRYNTEX_D1_DATABASE_ID\"" wrangler.toml
-          grep -q "ALLOWED_ORIGINS = \"https://vpwriter50.github.io,$GATEWAY_ORIGIN\"" wrangler.toml
+          grep -q "ALLOWED_ORIGINS = \"https://qryntex.pages.dev,https://vpwriter50.github.io,$GATEWAY_ORIGIN\"" wrangler.toml
 
       - name: Inspect remote migration history and export existing D1
         working-directory: worker

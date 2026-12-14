@@ -19,7 +19,7 @@ Every external data point should carry provider ID/name, original source URL or 
 4. Use explicit decimals, token units, currencies and chain IDs.
 5. Keep testnet and mainnet entities separate.
 6. Distinguish provider-reported TVL from Qryntex-calculated TVL.
-7. Treat AI output as analysis, not source evidence.
+7. Treat automated analysis as analysis, not source evidence.
 8. Require human review for high-impact research and risk claims.
 9. Respect API terms, attribution, rate limits and redistribution restrictions.
 10. Never store or display private keys, seed phrases or unnecessary personal information.

@@ -37,7 +37,7 @@ export default function WalletActivitySummary({ wallet, onNavigate }: { wallet: 
         if (!response.ok) throw new Error("Transactions HTTP " + response.status);
         return await response.json() as ExplorerPage<Tx>;
       }),
-      fetch(API + base + "/token-transfers?type=ERC-20,ERC-721,ERC-1155", { headers: { accept: "application/json" }, signal: AbortSignal.timeout(12000) }).then(async response => {
+      fetch(API + base + "/token-transfers?type=ERC-20", { headers: { accept: "application/json" }, signal: AbortSignal.timeout(12000) }).then(async response => {
         if (!response.ok) throw new Error("Token transfers HTTP " + response.status);
         return await response.json() as ExplorerPage<Transfer>;
       })
@@ -70,7 +70,7 @@ export default function WalletActivitySummary({ wallet, onNavigate }: { wallet: 
           <div className="dashboard-activity-column"><div className="dashboard-activity-heading"><b>Transactions</b><span>{data.transactions.length} returned</span></div>
             {data.transactions.length ? data.transactions.slice(0, 5).map((tx, index) => <article className="dashboard-chain-row" key={tx.hash ?? index}><div><b>{tx.method || "Contract / transfer"}</b><small>{time(tx.timestamp)} · {tx.status || "Status unavailable"}</small></div><strong>{nativeValue(tx.value)}</strong>{tx.hash ? <a href={EXPLORER + "/tx/" + tx.hash} target="_blank" rel="noreferrer" aria-label="Open transaction in Base Sepolia explorer">{short(tx.hash)} <ArrowUpRight size={12}/></a> : <span>—</span>}</article>) : <p className="table-note">No indexed transactions returned for this address.</p>}
           </div>
-          <div className="dashboard-activity-column"><div className="dashboard-activity-heading"><b>Token transfers</b><span>{data.transfers.length} returned</span></div>
+          <div className="dashboard-activity-column"><div className="dashboard-activity-heading"><b>ERC-20 transfers</b><span>{data.transfers.length} returned</span></div>
             {data.transfers.length ? data.transfers.slice(0, 5).map((transfer, index) => <article className="dashboard-chain-row" key={(transfer.transaction_hash ?? "transfer") + index}><div><b>{transfer.token?.symbol || transfer.token?.name || "Token transfer"}</b><small>{time(transfer.timestamp)} · To {short(transfer.to?.hash)}</small></div><strong>{tokenValue(transfer.total?.value, transfer.token?.decimals)} {transfer.token?.symbol || ""}</strong>{transfer.transaction_hash ? <a href={EXPLORER + "/tx/" + transfer.transaction_hash} target="_blank" rel="noreferrer" aria-label="Open transfer in Base Sepolia explorer">{short(transfer.transaction_hash)} <ArrowUpRight size={12}/></a> : <span>—</span>}</article>) : <p className="table-note">No indexed token transfers returned for this address.</p>}
           </div>
         </div>}

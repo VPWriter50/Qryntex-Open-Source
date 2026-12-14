@@ -1,4 +1,4 @@
-import { FileCheck2, ShieldCheck } from "lucide-react";
+import { Activity, CircleAlert, Database, FileCheck2, ShieldCheck, Wallet } from "lucide-react";
 
 type LegalDocument="privacy"|"terms";
 const privacySections:[string,string][]=[
@@ -38,6 +38,16 @@ const termsSections:[string,string][]=[
 export default function LegalCenter({document}:{document:LegalDocument}){
  const isPrivacy=document==="privacy",sections=isPrivacy?privacySections:termsSections;
  return <div className="guide-stack legal-center"><section className="guide-hero"><div><span className="overline">QRYNTEX WEB3 · TRANSPARENCY CENTRE</span><h2>{isPrivacy?"Privacy policy":"Terms, disclaimers & cautions"}</h2><p>{isPrivacy?"How the Qryntex testnet product handles wallet connections, public data, browser storage and service providers.":"The scope, limitations and safety boundaries that apply when using the Qryntex testnet product."}</p><div className="guide-actions"><span className="environment-chip">TESTNET PRODUCT · BASE SEPOLIA</span><span className="table-note">Updated 14 December 2026</span></div></div><div className="guide-status"><span>DOCUMENT</span><b>{isPrivacy?"PRIVACY":"TERMS"}</b><span>PRODUCT STAGE</span><b>TESTNET</b></div></section>
+ {!isPrivacy&&<section className="trust-summary">
+ <div className="trust-summary-heading"><div><span className="overline">PLAIN-LANGUAGE SUMMARY</span><h2>Know what you are using before you begin.</h2><p>Qryntex is an early-stage testnet product. These points are a quick orientation—not a replacement for the full terms below.</p></div><div className="trust-summary-mark"><ShieldCheck size={24}/><span>TRANSPARENCY FIRST</span></div></div>
+ <div className="trust-summary-grid">
+ <article><span className="trust-summary-icon"><Activity size={17}/></span><b>Testnet product</b><p>Qryntex is an early-stage project. Testnet assets have no intended monetary value; product availability can change.</p></article>
+ <article><span className="trust-summary-icon"><Wallet size={17}/></span><b>You control your wallet</b><p>Qryntex does not custody assets or need your seed phrase. You review and approve every supported wallet transaction.</p></article>
+ <article><span className="trust-summary-icon"><Database size={17}/></span><b>Data needs checking</b><p>Provider feeds and AI summaries can be delayed, incomplete or wrong. Follow original sources before relying on a claim.</p></article>
+ <article><span className="trust-summary-icon"><CircleAlert size={17}/></span><b>Not a financial service</b><p>Qryntex is not a bank, exchange, broker, custodian, payment processor, lender or investment adviser.</p></article>
+ </div>
+ <div className="trust-summary-foot"><b>Network boundary</b><span>Base Sepolia is the only supported transaction-write environment. Base Mainnet is read-only. A connected screen does not mean every feature is live.</span></div>
+ </section>}
  <section className="panel"><div className="panel-head"><div><span className="overline">READ IN QRYNTEX</span><h2>{isPrivacy?"Privacy & data practices":"Use conditions & risk disclosures"}</h2><p>This document is displayed inside the Qryntex application. No GitHub navigation is required.</p></div>{isPrivacy?<ShieldCheck size={20}/>:<FileCheck2 size={20}/>}</div><div className="legal-sections">{sections.map(([heading,body],index)=><article key={heading}><span>{String(index+1).padStart(2,"0")}</span><div><h3>{heading}</h3><p>{body}</p></div></article>)}</div><p className="table-note">For privacy requests or questions, contact qryntexbusiness@gmail.com. These testnet product disclosures are practical notices and require qualified legal review before commercial or regulated use.</p></section>
  <section className="panel"><div className="guide-actions"><a className="secondary-button" href="mailto:qryntexbusiness@gmail.com">Contact Qryntex</a><a className="secondary-button" href="https://sepolia-explorer.base.org" target="_blank" rel="noreferrer">Base Sepolia explorer</a></div></section></div>;
 }

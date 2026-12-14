@@ -1,5 +1,9 @@
 # Qryntex Web3 Terms, Disclaimers & Cautions
 
+## TESTNET — NON-COMMERCIAL PLATFORM
+
+Qryntex is currently an experimental testnet platform provided for research, education, testing, user attraction and community evaluation. It is not a commercial product, does not represent a production or mainnet service, and its data, features, integrations, and outputs may be incomplete, delayed, or inaccurate. Use it at your own discretion. Commercial services and mainnet functionality, if introduced, will be announced.
+
 **Updated:** 13 December 2026  
 **Status:** Early-build operational draft · qualified legal review required before commercial use.
 
@@ -7,10 +11,10 @@
 Qryntex is an early-stage DeFi-native Web3 intelligence and infrastructure project/product brand. This document does not represent a verified incorporated legal entity, financial service licence or regulatory approval. Product features and data coverage may change, fail, be incomplete or be withdrawn.
 
 ## 2. No professional advice or offer
-Dashboards, data, scores, alerts, research and AI-generated text are general information only. They are not investment, trading, legal, accounting, tax, compliance or other professional advice, nor an offer or recommendation to transact. You are responsible for independent verification and your own decisions.
+Dashboards, data, scores, alerts, research and automated text are general information only. They are not investment, trading, legal, accounting, tax, compliance or other professional advice, nor an offer or recommendation to transact. You are responsible for independent verification and your own decisions.
 
-## 3. Data, AI and evidence limits
-Public APIs, indexers, RPC services and explorers can be stale, delayed, incomplete, manipulated, mislabelled, rate-limited or unavailable. TVL, market capitalization, supply, holders, transfers, fundraising records, protocol listings and yields are provider observations, not proof of adoption, solvency, safety, revenue, reserve quality, unique users or beneficial ownership. AI summaries may be wrong or omit context. Follow original sources. A hash commitment proves integrity against a particular payload, not the truth of the underlying claim.
+## 3. Data and evidence limits
+Public APIs, indexers, RPC services and explorers can be stale, delayed, incomplete, manipulated, mislabelled, rate-limited or unavailable. TVL, market capitalization, supply, holders, transfers, fundraising records, protocol listings and yields are provider observations, not proof of adoption, solvency, safety, revenue, reserve quality, unique users or beneficial ownership. Automated summaries may be wrong or omit context. Follow original sources. A hash commitment proves integrity against a particular payload, not the truth of the underlying claim.
 
 ## 4. Multichain architecture and feature-specific support
 Qryntex is multichain-native by architecture and Base-first by execution. A chain registry entry, wallet connection, provider response or appearance in protocol data does not establish that a specific feature is integrated. Each network-feature combination requires its own adapter and validation.
@@ -39,10 +43,10 @@ Recurring-payment plans are local simulations, not standing instructions, automa
 The separate milestone escrow is experimental Base Sepolia smart-contract functionality for valueless test ERC-20 assets only. It is not a bank, payment processor, regulated escrow, remittance service or legal settlement service. It does not verify delivery, arbitrate disputes or guarantee recovery. No real funds or mainnet assets should be used.
 
 ## 9. QRYN token status
-QRYN is a test-token code profile with 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply in source for Base Sepolia. No deployed contract address or confirmed on-chain supply is established by this release. No mainnet token, allocation, sale, presale, listing, liquidity, APR, dividend, revenue share, buyback, price floor, guaranteed discount, redemption right or appreciation claim is approved or promised. A future token may never launch.
+QRYN is a test-token code profile with 18 decimals, 1,000,000 initial test supply and 10,000,000 maximum test supply in source for Base Sepolia. No deployed contract address or confirmed on-chain supply is established by this release. Any future mainnet token or distribution decision will depend on successful testnet outcomes and separate product, security, operational, legal and tax reviews. No eligibility, amount, timing or distribution mechanics have been finalised. Any decision will be communicated through official Qryntex channels. No sale, presale, listing, liquidity, APR, dividend, revenue share, buyback, price floor, guaranteed discount, redemption right or appreciation claim is being offered or promised.
 
 ## 10. Dashboard points
-The learning-points prototype awards guide reading (5), FAQ review (2), wallet safety (5) and testnet safety (5), maximum 17. Points are self-attested, browser-local, non-transferable, non-redeemable and have no monetary value. They are not QRYN, airdrop eligibility, governance rights or future rewards. Holdings, transaction value, trading volume and referrals do not earn points.
+The learning-points prototype awards guide reading (5), FAQ review (2), wallet safety (5) and testnet safety (5), maximum 17. Points are self-attested, browser-local, non-transferable, non-redeemable and have no monetary value. They are participation records only and do not create a fixed token allocation or reward entitlement. Any future campaign outcome will be evaluated separately against testnet results and applicable reviews. Holdings, transaction value, trading volume and referrals do not earn points.
 
 ## 11. Security, verification and audits
 Automated contract checks, bytecode presence, source verification, position inspectors and evidence hashes are not independent security audits, formal verification or safety guarantees. Smart contracts and public networks may contain vulnerabilities and transactions may be irreversible.
@@ -67,14 +71,14 @@ Terms may be updated as product capabilities and jurisdictions change. Contact q
 The flagship business products are being developed as testnet-first workflow software. Current browser-local records are prototypes, not a production ERP, accounting, invoicing, procurement, customs, banking, payment, identity verification or grant disbursement service. User-entered data and review labels are not independently verified. Testnet receipts, simulated escrow, grant milestones and settlement events do not transfer real value or establish legal performance.
 
 ## 18. Testnet business pilot points
-Pilot points shown in the dashboard are local, self-attested acknowledgements. They are not QRYN, token allocations, airdrop eligibility, governance rights, discounts, money or a promise of future rewards. No conversion or reward is promised. The local checklist is not a public server-verified campaign or leaderboard. Users must not create unnecessary transactions or multiple identities to manipulate points.
+Pilot points shown in the dashboard are local, self-attested participation records. They do not create a fixed allocation or reward entitlement. Any token-related campaign or reward decision will be evaluated against testnet results and separate product, security, legal and operational reviews. No eligibility, amount, timing or distribution mechanics have been finalised; any decision will be communicated through official Qryntex channels. The local checklist is not a server-verified campaign score or leaderboard. Users must not create unnecessary transactions or multiple identities to manipulate points.
 
 
 ## 19. Testnet demo and campaign notice
 
 Qryntex is a testnet product preview, not a live financial product or production service. Features may be mock-ups, browser-local prototypes, simulations or testnet demonstrations of intended future workflows. A supported Base Sepolia transaction is a real transaction on a public test network, but test assets have no intended monetary value. No real-money payment, investment, lending, trade settlement or custody service is offered through this preview. Do not use real funds or submit sensitive/confidential information.
 
-The Testnet Business Pilot is a product-testing and feedback campaign. Dashboard points are local, self-attested, non-transferable and non-redeemable preview values. They are not QRYN, token allocations, airdrop eligibility or a promise of any future reward. Any future token decision, if any, depends on successful testing and separate technical, security, legal and operational review, and may never occur. No airdrop or token reward is promised.
+The Testnet Business Pilot is a product-testing and feedback campaign. Dashboard points are local, self-attested, non-transferable and non-redeemable preview values. They are not QRYN and do not create a fixed token allocation or reward entitlement. Any token-related campaign or reward decision will be evaluated against testnet results and separate technical, security, legal and operational review. No eligibility, amount, timing or distribution mechanics have been finalised. Any decision will be communicated through official Qryntex channels.
 
 ## 20. Feature-entry regulatory checkpoints
 

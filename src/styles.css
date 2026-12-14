@@ -1226,3 +1226,216 @@ html[data-theme="light"] .qx-testnet-banner{background:linear-gradient(110deg,#f
 .nav-item{min-height:36px;padding:9px 11px;font-size:10px}
 .nav-item.active{background:linear-gradient(105deg,#0757e8,#1767ff 65%,#2378ef);box-shadow:0 5px 16px rgba(0,82,255,.2)}
 @media(max-width:760px){.sidebar{overflow-y:auto;padding-bottom:18px}.brand-row{padding-bottom:18px}}
+
+
+/* Accessible theme contrast + resilient document scrolling */
+:root {
+  color-scheme: dark;
+  --q-page: #080f1c;
+  --q-surface: #111d30;
+  --q-surface-raised: #172640;
+  --q-text: #edf3ff;
+  --q-muted: #b2c1d8;
+  --q-border: #344967;
+  --q-link: #9fc0ff;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --q-page: #f4f7fc;
+  --q-surface: #ffffff;
+  --q-surface-raised: #edf3fb;
+  --q-text: #17243a;
+  --q-muted: #52647d;
+  --q-border: #cbd7e7;
+}
+html, body, #root {
+  min-height: 100%;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: auto;
+}
+html { scrollbar-gutter: stable; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--q-text);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto;
+}
+#root, .app-shell, .main-area, .content {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+.app-shell { align-items: stretch; }
+.main-area { min-width: 0; flex: 1 1 auto; }
+.content { min-width: 0; }
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+@media (max-width: 760px) {
+  .sidebar { position: fixed; inset: 0 auto 0 0; height: 100dvh; max-height: 100dvh; }
+  .main-area, .content { overflow: visible; }
+}
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #78a7ff; outline-offset: 3px; }
+
+/* Dark theme: increase secondary text and control contrast. */
+html:not([data-theme="light"]) .muted,
+html:not([data-theme="light"]) .metric-foot,
+html:not([data-theme="light"]) .panel-head p,
+html:not([data-theme="light"]) .page-intro p,
+html:not([data-theme="light"]) .guide-stack p,
+html:not([data-theme="light"]) .guide-list,
+html:not([data-theme="light"]) .guide-module p,
+html:not([data-theme="light"]) .guide-feature-list p,
+html:not([data-theme="light"]) .guide-architecture p,
+html:not([data-theme="light"]) .faq-item p,
+html:not([data-theme="light"]) .dashboard-task p {
+  color: #b7c5da;
+}
+html:not([data-theme="light"]) input,
+html:not([data-theme="light"]) select,
+html:not([data-theme="light"]) textarea {
+  color: #f2f6ff;
+}
+html:not([data-theme="light"]) input::placeholder,
+html:not([data-theme="light"]) textarea::placeholder {
+  color: #9aabc4;
+  opacity: 1;
+}
+
+/* Light theme: consistent readable surfaces, labels, forms and guide content. */
+html[data-theme="light"] body,
+html[data-theme="light"] .app-shell {
+  background: #f4f7fc;
+  color: #17243a;
+}
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .topbar {
+  background: #ffffff;
+  color: #17243a;
+  border-color: #d5dfed;
+}
+html[data-theme="light"] .brand-word,
+html[data-theme="light"] .topbar-left,
+html[data-theme="light"] .topbar-left b,
+html[data-theme="light"] .nav-item,
+html[data-theme="light"] .nav-caption,
+html[data-theme="light"] .workspace b,
+html[data-theme="light"] .user-row b {
+  color: #243650;
+}
+html[data-theme="light"] .workspace,
+html[data-theme="light"] .metric,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .quick-card,
+html[data-theme="light"] .feature-card,
+html[data-theme="light"] .guide-module,
+html[data-theme="light"] .guide-feature-list article,
+html[data-theme="light"] .guide-architecture article,
+html[data-theme="light"] .faq-item,
+html[data-theme="light"] .dashboard-task,
+html[data-theme="light"] .dashboard-ledger article,
+html[data-theme="light"] .table-wrap,
+html[data-theme="light"] .inspector-form,
+html[data-theme="light"] .log-card {
+  background: #ffffff;
+  color: #17243a;
+  border-color: #d5dfed;
+  box-shadow: 0 4px 18px #233b5c0a;
+}
+html[data-theme="light"] .metric > strong,
+html[data-theme="light"] .panel h2,
+html[data-theme="light"] .panel h3,
+html[data-theme="light"] .quick-card b,
+html[data-theme="light"] .feature-card b,
+html[data-theme="light"] .guide-stack h2,
+html[data-theme="light"] .guide-stack h3,
+html[data-theme="light"] .guide-module > span,
+html[data-theme="light"] .guide-feature-list h3,
+html[data-theme="light"] .guide-architecture b,
+html[data-theme="light"] .dashboard-task b,
+html[data-theme="light"] .faq-item b {
+  color: #17243a;
+}
+html[data-theme="light"] .page-intro p,
+html[data-theme="light"] .panel-head p,
+html[data-theme="light"] .metric-foot,
+html[data-theme="light"] .metric-label,
+html[data-theme="light"] .muted,
+html[data-theme="light"] .guide-stack p,
+html[data-theme="light"] .guide-list,
+html[data-theme="light"] .guide-feature-list p,
+html[data-theme="light"] .guide-architecture p,
+html[data-theme="light"] .faq-item p,
+html[data-theme="light"] .dashboard-task p,
+html[data-theme="light"] .dashboard-ledger small,
+html[data-theme="light"] .source-row small,
+html[data-theme="light"] .feature-card span,
+html[data-theme="light"] .table-note {
+  color: #52647d;
+}
+html[data-theme="light"] .nav-item:hover,
+html[data-theme="light"] .nav-item.active {
+  color: #173d78;
+  background: #e9f1ff;
+  border-color: #c4d7f5;
+}
+html[data-theme="light"] .topbar-actions button,
+html[data-theme="light"] .global-search,
+html[data-theme="light"] .faq-search,
+html[data-theme="light"] .inspector-input-row input,
+html[data-theme="light"] .inspector-form > input,
+html[data-theme="light"] .log-filter-grid input,
+html[data-theme="light"] .log-filter-grid select,
+html[data-theme="light"] .issuer-registry-tools,
+html[data-theme="light"] .issuer-registry-tools input,
+html[data-theme="light"] .issuer-registry-tools select {
+  color: #17243a;
+  background-color: #f8faff;
+  border-color: #cbd7e7;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #697b93;
+  opacity: 1;
+}
+html[data-theme="light"] .table-wrap th {
+  background: #eaf0f8;
+  color: #40536e;
+}
+html[data-theme="light"] .table-wrap td {
+  color: #26364d;
+  border-color: #e1e8f1;
+}
+html[data-theme="light"] .guide-hero {
+  background: linear-gradient(125deg, #eaf1ff, #ffffff);
+  border-color: #cbd9ed;
+}
+html[data-theme="light"] .guide-hero h2,
+html[data-theme="light"] .guide-status b {
+  color: #17243a;
+}
+html[data-theme="light"] .guide-hero p,
+html[data-theme="light"] .guide-status span {
+  color: #52647d;
+}
+html[data-theme="light"] .guide-status {
+  background: #f7faff;
+  border-color: #d5dfed;
+}
+html[data-theme="light"] .guide-feature-number { color: #245bb1; }
+html[data-theme="light"] .app-footer { color: #52647d; border-color: #d5dfed; }
+html[data-theme="light"] .app-footer span:first-child { color: #344963; }
+html[data-theme="light"] .app-footer a,
+html[data-theme="light"] .app-footer button,
+html[data-theme="light"] a.inline-link { color: #245bb1; }

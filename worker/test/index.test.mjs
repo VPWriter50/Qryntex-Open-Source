@@ -37,6 +37,8 @@ test("rejects oversized graph payloads", () => {
 
 test("allows only configured browser origins", () => {
   assert.equal(allowedOrigin("https://vpwriter50.github.io"), true);
+  assert.equal(allowedOrigin("https://qryntex.pages.dev", "https://qryntex.pages.dev,https://vpwriter50.github.io"), true);
+  assert.equal(allowedOrigin("https://qryntex.pages.dev", "https://vpwriter50.github.io"), false);
   assert.equal(allowedOrigin("https://ipfs.io", "https://vpwriter50.github.io,https://ipfs.io"), true);
   assert.equal(allowedOrigin("https://cid.ipfs.dweb.link", "https://vpwriter50.github.io,https://ipfs.io"), false);
   assert.equal(allowedOrigin("https://attacker.example"), false);

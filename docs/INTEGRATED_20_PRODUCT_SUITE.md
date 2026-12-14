@@ -1,11 +1,24 @@
-# Qryntex Web3 — Integrated 20-Product Suite
+# Qryntex — Six-Division Testnet Platform
 
-**Status:** Product portfolio and integration map  
-**Operating model:** One shared platform, 20 connected product lines  
+**Status:** Testnet product portfolio and integration map  
+**Operating model:** Six customer-facing divisions, 20 connected product lines  
 **Build posture:** Zero-cost-first, testnet-first, regional activation by explicit allowlist  
 **Current write environment:** Base Sepolia (84532) only; Base Mainnet remains read-only
 
-## 1. Product architecture
+## 1. Six customer-facing divisions
+
+The launch surface is organised into six divisions:
+
+1. **Payments:** QR/payment requests, P2P and merchant checkout concepts, transfers and simulated remittance.
+2. **Business:** invoices, contractor/payroll workflows, supplier obligations, trade workflows and DealFlow.
+3. **Markets:** Base Sepolia DEX experiments, asset research sandbox and portfolio tools.
+4. **Identity & trust:** business credentials, evidence, verification, issuer claims and risk controls.
+5. **Intelligence:** research, analytics, token/project intelligence, data provenance and business intelligence.
+6. **Community:** test campaigns, rewards, creator workflows and community treasury records.
+
+The division labels describe the product architecture, not a representation that every capability is live. Each product retains its own maturity status and activation boundary below.
+
+## 2. Shared platform architecture
 
 Qryntex is organised as a connected business and Web3 infrastructure platform, not 20 independent applications. Product experiences reuse six shared engines:
 
@@ -18,7 +31,7 @@ Qryntex is organised as a connected business and Web3 infrastructure platform, n
 
 A product should consume these shared capabilities rather than create its own identity store, wallet, token, payment contract, data pipeline or admin system.
 
-## 2. The 20 products and integration map
+## 3. The 20 products and integration map
 
 | # | Product | Shared platform capabilities | Current repository connection | Activation boundary |
 |---:|---|---|---|---|
@@ -38,14 +51,14 @@ A product should consume these shared capabilities rather than create its own id
 | 14 | Copy trading | Strategy observation, paper portfolio, risk limits and attribution | Markets + future simulation layer | Planned; no copied live trades |
 | 15 | Savings & yield vaults | DeFi intelligence, position inspection and protocol risk | DeFi + Aave research/lab | Research/gated; no Qryntex yield or savings product |
 | 16 | P2P lending | Borrower/lender workflow, collateral assumptions and repayment model | Credit Lab | Simulation only; no loan or credit decision |
-| 17 | Token & project rating hub | Diligence, attributed observations, evidence confidence and review | Diligence Desk + Intelligence Engine | Research prototype; not a rating agency, audit or advice |
-| 18 | Proof-of-reserves registry | Issuer claims, reserve evidence, attestations and independent review | Evidence graph + issuer evidence registry | Research/gated; no solvency certification |
+| 17 | Token & project intelligence | Diligence, attributed observations, evidence confidence and review | Diligence Desk + Intelligence Engine | Research prototype; not a rating agency, audit or advice |
+| 18 | Credentials & proof-of-reserves registry | Issuer claims, reserve evidence, attestations and independent review | Evidence graph + issuer evidence registry | Research/gated; no solvency certification |
 | 19 | Rewards & loyalty | Campaign rules, activity records, partner programme and policy | Campaign Center + User Dashboard | Testnet/local points only; not QRYN or redeemable value |
 | 20 | Creator, donations & community treasury | Proposals, contribution records, grant milestones and reporting | GrantFlow foundations + Campaign Center | Planned; no donation processor or pooled custody |
 
 The Product Suite page links each product to its current connected Qryntex module and labels the maturity/boundary explicitly. A link to an existing module does not imply the entire product is live.
 
-## 3. Product status vocabulary
+## 4. Product status vocabulary
 
 - **Available module:** a limited existing application module exists. This is not a claim of production readiness.
 - **Prototype:** some local, read-only or testnet foundations exist; the complete product workflow is not live.
@@ -54,7 +67,7 @@ The Product Suite page links each product to its current connected Qryntex modul
 
 Never describe a planned or simulated capability as a live service.
 
-## 4. Build sequence
+## 5. Build sequence
 
 ### Stage A — Connect the business operating system
 - Make DealFlow the shared journey for counterparties, RFQs, quotes, orders, work milestones, delivery, invoices and reconciliation.
@@ -83,7 +96,7 @@ Never describe a planned or simulated capability as a live service.
 - Connect creator/community funding records to GrantFlow and evidence exports.
 - Do not imply that local points convert to tokens or have monetary value.
 
-## 5. Regional availability control
+## 6. Regional availability control
 
 A jurisdiction research profile is not a launch approval. A network's availability is not permission to provide a financial service in a country.
 

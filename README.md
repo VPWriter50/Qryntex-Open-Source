@@ -13,7 +13,7 @@ Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multi
 
 ## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
-- [Integrated 20-Product Suite](docs/INTEGRATED_20_PRODUCT_SUITE.md)
+- [Six-Division Testnet Product](docs/INTEGRATED_20_PRODUCT_SUITE.md)
 - [Feature Catalogue](docs/FEATURE_CATALOGUE.md)
 - [Real-World Business Use Cases](docs/REAL-WORLD-BUSINESS-USE-CASES.md)
 - [DealFlow, Business Passport & GrantFlow product specification](docs/DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md)

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, RefreshCw, ShieldCheck } from "lucide-react";
 import { formatEther } from "viem";
 import type { WalletState } from "../lib/evidenceAnchor";
@@ -22,12 +22,14 @@ const tokenValue = (value?: string, decimals?: string) => {
 };
 
 export default function WalletActivitySummary({ wallet, onNavigate }: { wallet: WalletState | null; onNavigate: () => void }) {
+  const requestSequence = useRef(0);
   const [data, setData] = useState<ActivityData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [refreshed, setRefreshed] = useState<string | null>(null);
 
   const load = async (address: string) => {
+    const sequence = ++requestSequence.current;
     setLoading(true); setError(""); setData(null);
     const base = "/addresses/" + address;
     const results = await Promise.allSettled([
@@ -43,6 +45,7 @@ export default function WalletActivitySummary({ wallet, onNavigate }: { wallet: 
     const transactions = results[0].status === "fulfilled" ? (results[0].value.items ?? []) : [];
     const transfers = results[1].status === "fulfilled" ? (results[1].value.items ?? []) : [];
     const failures = results.flatMap((result, index) => result.status === "rejected" ? [index === 0 ? "Transaction history" : "Token transfer history"] : []);
+    if (sequence !== requestSequence.current) return;
     setData({ transactions, transfers });
     setError(failures.length === 2 ? "Base Sepolia explorer activity is unavailable. Try again later." : failures.length ? failures.join(" and ") + " could not be loaded." : "");
     setRefreshed(new Date().toISOString());
@@ -50,8 +53,11 @@ export default function WalletActivitySummary({ wallet, onNavigate }: { wallet: 
   };
 
   useEffect(() => {
+    requestSequence.current++;
     setData(null); setError(""); setRefreshed(null);
     if (wallet?.chainId === 84532) void load(wallet.address);
+    else setLoading(false);
+    return () => { requestSequence.current++; };
   }, [wallet?.address, wallet?.chainId]);
 
   return <section className="panel dashboard-panel dashboard-wallet-activity">

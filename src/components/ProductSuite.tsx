@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import "./ProductSuite.css";
-import { ArrowUpRight, Blocks, BriefcaseBusiness, Building2, CheckCircle2, CircleAlert, Compass, CreditCard, FileCheck2, Filter, Globe2, HandCoins, Handshake, Landmark, Layers3, LockKeyhole, Network, Repeat2, Search, ShieldCheck, ShoppingCart, Sparkles, Wallet, Workflow } from "lucide-react";
+import { ArrowUpRight, Blocks, BriefcaseBusiness, Building2, CheckCircle2, CircleAlert, Compass, CreditCard, FileCheck2, Filter, Globe2, HandCoins, Handshake, Landmark, Layers3, LockKeyhole, Network, Repeat2, Search, ShieldCheck, ShoppingCart, Sparkles, Wallet } from "lucide-react";
 
 type ProductStatus = "Available module" | "Prototype" | "Research / gated" | "Planned";
 type Product = { id:number; name:string; category:string; description:string; status:ProductStatus; foundation:string; destination:string; icon:typeof Wallet; boundary:string };

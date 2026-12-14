@@ -67,7 +67,6 @@ jobs:
           : "${CLOUDFLARE_ACCOUNT_ID:?Missing GitHub Actions secret CLOUDFLARE_ACCOUNT_ID}"
           : "${CLOUDFLARE_API_TOKEN:?Missing GitHub Actions secret CLOUDFLARE_API_TOKEN}"
           : "${QRYNTEX_D1_DATABASE_ID:?Missing GitHub Actions variable QRYNTEX_D1_DATABASE_ID}"
-          : "${IPFS_GATEWAY_URL:?Missing GitHub Actions variable IPFS_GATEWAY_URL}"
           if ! [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]; then
             echo "CLOUDFLARE_ACCOUNT_ID must be a 32-character hexadecimal Cloudflare account ID."
             exit 1
@@ -76,7 +75,14 @@ jobs:
             echo "QRYNTEX_D1_DATABASE_ID must be the UUID of the existing Qryntex D1 database."
             exit 1
           fi
-          GATEWAY_ORIGIN="$(node -e 'const u = new URL(process.argv[1]); if (u.protocol !== "https:" || u.username || u.password || u.pathname !== "/" || u.search || u.hash) process.exit(1); process.stdout.write(u.origin);' "$IPFS_GATEWAY_URL")"
+          GATEWAY_ORIGIN=""
+          if [ -n "${IPFS_GATEWAY_URL:-}" ]; then
+            GATEWAY_ORIGIN="$(node -e 'const u = new URL(process.argv[1]); if (u.protocol !== "https:" || u.username || u.password || u.pathname !== "/" || u.search || u.hash) process.exit(1); process.stdout.write(u.origin);' "$IPFS_GATEWAY_URL")"
+          fi
+          ALLOWED_ORIGINS="https://qryntex.pages.dev,https://vpwriter50.github.io"
+          if [ -n "$GATEWAY_ORIGIN" ]; then
+            ALLOWED_ORIGINS="$ALLOWED_ORIGINS,$GATEWAY_ORIGIN"
+          fi
           npx wrangler@latest d1 list --json > /tmp/qryntex-d1-list.json
           node -e '
             const fs = require("node:fs");
@@ -96,9 +102,9 @@ jobs:
             exit 1
           fi
           sed -i "1i account_id = \"$CLOUDFLARE_ACCOUNT_ID\"" wrangler.toml
-          sed -i "s|^ALLOWED_ORIGINS = .*|ALLOWED_ORIGINS = \"https://qryntex.pages.dev,https://vpwriter50.github.io,$GATEWAY_ORIGIN\"|" wrangler.toml
+          sed -i "s|^ALLOWED_ORIGINS = .*|ALLOWED_ORIGINS = \"$ALLOWED_ORIGINS\"|" wrangler.toml
           grep -q "database_id = \"$QRYNTEX_D1_DATABASE_ID\"" wrangler.toml
-          grep -q "ALLOWED_ORIGINS = \"https://qryntex.pages.dev,https://vpwriter50.github.io,$GATEWAY_ORIGIN\"" wrangler.toml
+          grep -q "ALLOWED_ORIGINS = \"$ALLOWED_ORIGINS\"" wrangler.toml
 
       - name: Inspect remote migration history and export existing D1
         working-directory: worker

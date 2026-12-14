@@ -114,7 +114,7 @@ As of this specification:
 - Server-side wallet-event indexer and points ledger: **not active**.
 - QRYN Testnet Points issuance: **not active**.
 
-Therefore the current dashboard may show wallet connection, public Base ETH balances and account nonces, but must not show a fabricated activity score or claim points have been earned. Local checklist entries are only a personal testing log.
+Therefore the current dashboard may show wallet connection, public Base ETH balances, account nonces and recent Base Sepolia transactions/token transfers read from Blockscout. This explorer feed is observed public activity, not a complete index of Qryntex product events. The dashboard must not show a fabricated activity score or claim points have been earned. Local checklist entries are only a personal testing log.
 
 ## 6. Campaign disclosure
 

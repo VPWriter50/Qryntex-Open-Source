@@ -1,6 +1,6 @@
 # Qryntex — Decentralised Frontend Hosting Plan
 
-**Decision:** Keep the existing GitHub Pages preview and Cloudflare Worker/API untouched. Evaluate Filebase Sites as an isolated IPFS-hosted frontend candidate; Cloudflare Pages remains the conventional static-hosting candidate. Pinata remains optional secondary pin/recovery infrastructure. No provider is promoted to production by this evaluation.  
+**Current deployment:** The existing Cloudflare Pages project qryntex is connected to this repository with main as its production branch and serves https://qryntex.pages.dev. GitHub Pages remains a fallback. The existing Cloudflare Worker is separate and must not be upgraded until its D1 binding, migration history and independent backup are verified. IPFS remains an optional, separately gated distribution path; no IPFS publication or new host is required for the current Base Sepolia preview.  
 **Status:** Filebase documentation reviewed; deployment workflow and runbook prepared. No Filebase account, bucket, Site, access key or deployment has been created. No IPFS content has been published.  
 **Primary blockchain:** Base Sepolia (chain ID 84532)  
 **Cost policy:** ₹0 / $0 incremental. No gas, payment method, paid credit, top-up, overage or paid plan.  
@@ -12,8 +12,8 @@ The decision is based on recurring free capacity, compatibility with the existin
 
 | Candidate | Role fit | Zero-cost assessment | Decision |
 |---|---|---|---|
-| **Cloudflare Pages** | Git-connected static frontend hosting, branch/PR previews, stable `pages.dev` origin; same provider family as the existing Worker/API | Free plan documents 500 builds/month, 20-minute build timeout, 20,000 files/site and 25 MiB/file. Static asset requests are free and unlimited. | **Preferred primary frontend host**, subject to an isolated branch-preview and API-origin test. |
-| **GitHub Pages** | Existing temporary preview and fallback static host | Already used by the repository; GitHub documents a 1 GB published-site limit and a soft 100 GB/month bandwidth limit. | Keep as the current preview/fallback; do not remove or replace it during this evaluation. |
+| **Cloudflare Pages** | Current Git-connected Qryntex frontend at https://qryntex.pages.dev, production branch main | Existing project; no new host or paid plan required for the current preview. | **Current web host**; keep the existing project. |
+| **GitHub Pages** | Existing fallback static host | Already used by the repository. | Retain as fallback; do not remove it. |
 | **Filebase Sites + CDN** | IPFS-backed static-site hosting with a stable myfilebase.site address backed by IPNS; CAR upload to an IPFS bucket | Free plan lists 1 Site, 1 IPNS name, 1 bucket and 5 GB shared storage. Current pricing advertises 10 GB IPFS egress, while detailed pricing/sign-up docs state 5 GB; use 5 GB as the conservative cap. Free-tier over-limit traffic is blocked, not automatically billed. No credit card or gas is required for signup. | Candidate for isolated IPFS frontend trial only; no production approval until browser, routing, bandwidth and API-origin tests pass. |
 | **IPFS + Pinata** | Immutable content-addressed distribution and independent pin/recovery copy; not a Git-based frontend build host by itself | Pinata currently lists a $0 tier with 1 GB storage, 500 files, 10 GB monthly bandwidth, 10,000 requests and one gateway. | Optional secondary pin/recovery layer only, within verified free quota. |
 | **4EVERLAND Hosting** | Git-connected hosting with IPFS deployment and an assigned HTTPS domain | Official docs describe an unconditional 7-day Trial (1 GB IPFS, 50 build minutes, 1 GB bandwidth). The recurring Standard free allowance requires on-chain identity registration/account activation; overages are billable. | **Not selected as primary**: the Trial is temporary and Standard activation conflicts with the strict no-gas/no-charge rule. Reconsider only if terms change and account activation is verifiably free. |
@@ -44,8 +44,8 @@ Official references:
 ## 2. Roles are deliberately separate
 
 - **GitHub is the engineering control plane:** source of truth, branches, pull requests, reviews, CI, release history and reproducible build inputs.
-- **Cloudflare Pages remains a conventional static-hosting candidate:** do not change the current preview or production hosting during this evaluation.
-- **Filebase Sites is the isolated decentralised-hosting candidate:** upload only the reviewed feature-branch build to a dedicated IPFS bucket, then create/update one Filebase Site manually after reviewing the CID. Do not point a production domain or change the Worker origin.
+- **Cloudflare Pages is the current web host:** use the existing qryntex project and main production branch; do not create a duplicate project.
+- **Filebase Sites and Pinata are optional future IPFS candidates:** no account, bucket, gateway or publication is required for the current Cloudflare Pages testnet preview.
 - **GitHub Pages remains the existing temporary preview/fallback:** keep it available until a new host has passed all checks.
 - **IPFS is the optional decentralised distribution layer:** a reviewed static build can be packaged as a content-addressed release and pinned by one or more providers. IPFS is not the API host.
 - **Pinata is optional pinning/recovery infrastructure:** retain the existing publisher code as dormant and manually gated. Do not assume a Pinata gateway is a GitHub-connected build platform.
@@ -55,9 +55,9 @@ Official references:
 
 ## 3. Build compatibility
 
-The application uses Vite and React. The standard `npm run build` target keeps the existing GitHub Pages repository path. The dedicated `npm run build:ipfs` target sets Vite's base path to `./`, so generated JavaScript, CSS and bundled assets resolve relative to the published directory/CID.
+The application uses Vite and React. The existing Cloudflare Pages project builds with root base path `/`. The dedicated `npm run build:ipfs` target sets Vite's base path to `./` so generated JavaScript, CSS and bundled assets resolve relative to an optional IPFS publication.
 
-For a Cloudflare Pages branch preview, use the relative-path build:
+For the current Cloudflare Pages site and its branch previews, use the root-path build:
 - Build command: `npm run build:ipfs`
 - Build output directory: `dist`
 - Production branch: do not select or deploy `main` during the isolated evaluation.
@@ -103,23 +103,23 @@ The workflow also requires the name of the already-created IPFS bucket as a disp
 
 The workflow is manual-only and requires publish_confirmed=yes. It is restricted to the named Qryntex feature branch and cannot run until the workflow file is available from the repository's default branch. This PR remains draft and unmerged, so live dispatch is intentionally unavailable at this stage. Do not merge this product PR just to enable hosting. No secrets need to be sent to ChatGPT.
 
-## 5. Cloudflare Pages isolated evaluation
+## 5. Existing Cloudflare Pages project and release checks
 
 1. First review the CI artifact and confirm its contents and size. No hosting provider is needed to run CI.
-2. If the owner elects to connect the account, create a separate Cloudflare Pages project for the Qryntex feature branch. Authorize only the required GitHub repository; do not grant broader access than necessary.
+2. Use the existing qryntex Pages project connected to this repository. Do not create a second Pages project or change its production branch. Verify branch-preview behavior in the current dashboard settings before relying on preview URLs.
 3. Configure the production branch so that no production deployment can occur during the evaluation. Restrict preview builds to the feature branch.
 4. Use `npm run build:ipfs` and `dist`. Keep deployment previews separate from the existing live site and Worker.
 5. Use only the free plan. Stop if Cloudflare asks for a paid upgrade, payment method, paid credit or other charge.
 6. Record the branch preview URL and build commit. Verify root page, JS/CSS/images/fonts, responsive layout, refresh, in-app navigation, browser-console errors and expected API behavior.
 7. Check the exact preview origin against the Worker allowlist before testing authenticated API routes. Do not broaden CORS or use wildcards.
 8. Do not change Worker `ALLOWED_ORIGINS`, deploy the Worker, migrate D1, replace the current website or alter production settings as part of this evaluation.
-9. Keep GitHub Pages available as the fallback. Do not make Cloudflare Pages the production host until a separate release review and explicit owner approval.
+9. Keep GitHub Pages available as the fallback. The existing Cloudflare Pages project is already the current host; promote only reviewed main-branch changes through the normal release process.
 
 ### Known API-origin gate
 
 The checked-in `worker/wrangler.toml` currently lists `https://vpwriter50.github.io` and `http://localhost:5173` in `ALLOWED_ORIGINS`. A new `pages.dev` preview origin is not automatically authorized. The deployed Worker's effective configuration must be verified separately; checked-in configuration is not proof of deployed state.
 
-Therefore, a Cloudflare Pages preview can be used to validate static hosting and asset delivery, but authenticated API and wallet-session flows must be treated as blocked until the exact stable preview origin has passed a separate reviewed Worker configuration and deployment gate. Do not change production CORS during this build task.
+The stable production origin https://qryntex.pages.dev is included in the guarded Worker deployment configuration. Authenticated API and owner-session flows remain unavailable until the existing Worker is upgraded against the verified D1 database after its migration history and independent backup are confirmed. Branch-preview origins are not automatically trusted; add only exact origins after review.
 
 ## 6. IPFS and Pinata secondary distribution
 
@@ -137,7 +137,7 @@ Pinata remains an optional secondary pin/recovery layer:
 
 - No paid plan, paid credits, payment method, top-up, on-chain activation, gas fee, pay-as-you-go resource or overage.
 - Use only resources visibly included in the free quota; stop before quota exhaustion.
-- Never switch or delete the existing GitHub Pages deployment, existing Worker/API or current production hosting during this task.
+- Do not delete the GitHub Pages fallback or existing Worker/API, and do not create duplicate Pages projects or D1 databases.
 - Never publish a public IPFS release, merge the draft PR, deploy a contract, migrate D1, or alter production CORS as part of a hosting compatibility test.
 - Keep the existing Pinata publisher code and credentials (if any) untouched; the Cloudflare Pages test does not require IPFS secrets.
 - Do not assume that a free plan is unlimited: monitor build minutes, storage, request limits and any provider-specific fair-use restrictions.

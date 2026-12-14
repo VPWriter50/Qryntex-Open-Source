@@ -44,7 +44,7 @@ These are stored in browser localStorage or current-session state as described b
 
 The initial release stack PRs #52–#59 has been merged into `main` in dependency order. The final merge commit is `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`. The exact main-branch build verification run #841 and temporary GitHub Pages deployment run #107 passed. PR merges and preview deployment do not publish the frontend to IPFS, upgrade the Worker/D1 database or deploy contracts.
 
-A follow-up PR #60 prepares Pinata free-tier folder publication and adds stronger Worker/D1 safeguards. It must pass its own CI and merge before the Pinata publication workflow is used. A successful build is not approval to publish to IPFS, deploy a Worker or broadcast a contract.
+PR #60 has merged the Pinata publication tooling and stronger Worker/D1 safeguards. Pinata publication remains dormant until the owner configures a verified free-tier gateway and explicitly approves a publication. A successful build is not approval to publish to IPFS, deploy a Worker or broadcast a contract.
 
 ## 4. Pre-launch acceptance checklist
 
@@ -145,7 +145,7 @@ Mainnet writes remain out of scope until all applicable gates are met and separa
 - GitHub Pages fallback: https://vpwriter50.github.io/Qryntex-Open-Source/.
 - Current Cloudflare Pages site: https://qryntex.pages.dev; confirm the deployment version after each reviewed merge.
 - No IPFS CID or deployed test-contract address is asserted by this runbook.
-- Pinata publisher and hardened Worker deployment safeguards: follow-up PR #60 in progress; no Pinata account, gateway or key is configured.
+- Pinata publisher and hardened Worker deployment safeguards from PR #60 are merged; no Pinata account, gateway or key is configured.
 - Existing Cloudflare Worker: healthy, but Qryntex 2.0 feature-control routes are not yet active. Existing D1 binding and migration history must be verified before upgrade.
 - Base Sepolia contracts: manual deployment procedures exist; this runbook does not claim contract deployment or supply verified addresses.
 - Public IPFS testnet launch: not yet published.

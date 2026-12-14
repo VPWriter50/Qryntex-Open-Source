@@ -47,7 +47,7 @@ Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multi
 - Zero-cost-first implementation: existing React app, browser storage and user-initiated export; no paid legal API or new hosted service.
 
 ## Current product
-- Global wallet connection and partial read-only Base Mainnet/Base Sepolia native ETH and transaction-count snapshot.
+- Global wallet connection, partial read-only Base Mainnet/Base Sepolia native ETH and transaction-count snapshot, and automatic recent Base Sepolia transaction/token-transfer activity via Blockscout when a wallet is connected on chain ID 84532.
 - Manual ERC-20 token/spender allowance inspection; revocation is Base Sepolia-only and wallet-confirmed.
 - Uniswap V3 swap cockpit for Base Sepolia ERC-20 exact-input test swaps, with QuoterV2 quote, pool checks, exact allowance, simulation and wallet-confirmed execution.
 - Settlement Infrastructure pilot: fixed-token Base Sepolia milestone escrow with exact approvals, buyer-authorized release/refund, on-chain state inspection and a Base Sepolia-only deploy script. Experimental and not for real funds; no deployment is claimed.

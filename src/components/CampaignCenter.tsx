@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AlertTriangle, ArrowUpRight, BookOpen, ExternalLink, HeartHandshake, Mail, ShieldCheck, Users } from "lucide-react";
 import { getFeatureLegalContext, getQryntexJurisdictionOptions } from "./RegulatoryIntelligence";
+import { PLATFORM_STATUS_TITLE, PLATFORM_STATUS_TEXT, CAMPAIGN_OUTCOME_TEXT } from "../lib/platformStatus";
 
 const SITE = "https://qryntex-crypto-intelligence-957499588273.asia-southeast1.run.app/";
 const EMAIL = "qryntexbusiness@gmail.com";
@@ -12,10 +13,10 @@ const CAMPAIGN_TEXT = "I’m testing Qryntex Web3 — a testnet demo for onchain
 export function TestnetCampaignBanner({onNavigate}:{onNavigate:(page:string)=>void}){
  return <section className="qx-testnet-banner" aria-label="Testnet and campaign notice">
   <div className="qx-testnet-banner-main">
-   <span className="qx-testnet-kicker"><AlertTriangle size={14}/> TESTNET DEMO · NOT A LIVE FINANCIAL PRODUCT</span>
-   <b>Everything here is a demo or mock-up of intended future workflows.</b>
+   <span className="qx-testnet-kicker"><AlertTriangle size={14}/> {PLATFORM_STATUS_TITLE}</span>
+   <b>{PLATFORM_STATUS_TEXT}</b>
    <p>Use synthetic information and Base Sepolia test assets only. Any supported wallet transaction is a testnet transaction—not a real payment, investment, settlement or transfer of monetary value.</p>
-   <div className="qx-testnet-points"><ShieldCheck size={14}/><span>Testnet points campaign: preview points are not QRYN, do not guarantee an airdrop or allocation, and may never convert to rewards. Any future token decision depends on successful testing and separate review.</span></div>
+   <div className="qx-testnet-points"><ShieldCheck size={14}/><span>{CAMPAIGN_OUTCOME_TEXT}</span></div>
   </div>
   <div className="qx-testnet-banner-actions">
    <button type="button" onClick={()=>onNavigate("campaign")}>Campaign guide <ArrowUpRight size={14}/></button>
@@ -94,10 +95,10 @@ export default function CampaignCenter(){
    <div className="campaign-section-title"><span>02 · PARTICIPATE</span><h3>How the preview campaign works</h3><p>We want useful product feedback and reproducible test findings—not artificial transaction volume.</p></div>
    <ol className="campaign-steps"><li><b>Open the pilot</b><span>Visit the website and read the testnet notice and feature cautions.</span></li><li><b>Choose a real workflow to test</b><span>Use the DealFlow, Passport, GrantFlow, DeFi or testnet path that matches your experience.</span></li><li><b>Use synthetic data only</b><span>Record what worked, what failed, what was confusing and what would make the workflow useful.</span></li><li><b>Send feedback or a reproducible issue</b><span>Include the page, steps, expected result and actual result. Never include secrets or private keys.</span></li><li><b>Share the pilot</b><span>Invite builders and businesses to review the website and official social channels. Referrals do not earn points.</span></li></ol>
    <div className="campaign-points"><div><span>LOCAL PREVIEW POINTS</span><b>Up to 80</b><small>Business pilot activity checklist</small></div><div><span>EXISTING LEARNING & SAFETY</span><b>Up to 17</b><small>Shown separately in the dashboard</small></div><div><span>VERIFICATION</span><b>Browser-local</b><small>Self-attested; not server-verified</small></div></div>
-   <p className="campaign-footnote">Points can be edited or lost with browser storage, are not synchronized across devices, and have no monetary value. They do not reward wallet balance, trading volume, token holdings or referrals. There is no active public leaderboard or server-verified rewards programme.</p>
+   <p className="campaign-footnote">Points can be edited or lost with browser storage, are not synchronized across devices, and have no monetary value. They record preview participation only; campaign outcomes and any future reward mechanics remain subject to testnet results and separate review.</p>
   </section>
   <section className="campaign-section campaign-share">
-   <div className="campaign-section-title"><span>03 · HELP THE PILOT REACH PEOPLE</span><h3>Share Qryntex with builders and businesses</h3><p>Share the website and follow the official channels. Please describe it accurately as a testnet demo and do not advertise token rewards or guaranteed airdrops.</p></div>
+   <div className="campaign-section-title"><span>03 · HELP THE PILOT REACH PEOPLE</span><h3>Share Qryntex with builders and businesses</h3><p>Share the website and follow the official channels. Please describe it accurately as an experimental testnet platform. Do not speculate about campaign outcomes or present unannounced mechanics as confirmed.</p></div>
    <div className="campaign-share-actions"><a href={xShare} target="_blank" rel="noreferrer">Share on X <ArrowUpRight size={14}/></a><a href={linkedinShare} target="_blank" rel="noreferrer">Share on LinkedIn <ArrowUpRight size={14}/></a><a href={telegramShare} target="_blank" rel="noreferrer">Share on Telegram <ArrowUpRight size={14}/></a></div>
    <div className="campaign-social-links"><a href={X} target="_blank" rel="noreferrer">Follow @QryntexHQ</a><a href={LINKEDIN} target="_blank" rel="noreferrer">Qryntex on LinkedIn</a><a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram announcements</a><a href={SITE} target="_blank" rel="noreferrer">Official pilot website</a></div>
   </section>

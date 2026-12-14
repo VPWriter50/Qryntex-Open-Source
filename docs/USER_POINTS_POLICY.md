@@ -1,63 +1,66 @@
-# Qryntex User Points & Testnet Business Pilot Policy
+# Qryntex QRYN Testnet Points Policy
 
-**Status:** Local preview campaign policy · 13 December 2026  
-**Products:** Qryntex DealFlow · Qryntex Business Passport · Qryntex GrantFlow
+**Status:** Points issuance not active  
+**Policy version:** Initial testnet activity design  
+**Products:** Qryntex Business Products and Web3 Products
 
 ## 1. Purpose
 
-Qryntex points acknowledge product education and voluntary participation in early workflow testing. The current dashboard stores completions in browser localStorage. This is a local preview ledger, not a server-verified rewards programme.
+QRYN Testnet Points are intended to record eligible, verifiable activity within Qryntex testnet product workflows. They are not ERC-20 QRYN tokens, money, transferable assets or a promise of future rewards.
 
-## 2. Current learning activities
+The current dashboard checklist is a personal testing log stored in browser local storage. Checklist completion is self-attested and does not create QRYN Testnet Points. No points are currently issued.
 
-| Activity | Points | Frequency |
-|---|---:|---|
-| Read the Qryntex User Guide | 5 | Once per browser profile |
-| Review the FAQ | 2 | Once per browser profile |
-| Complete wallet safety learning | 5 | Once per browser profile |
-| Understand testnet safety | 5 | Once per browser profile |
+## 2. Wallet connection and activity
 
-Maximum learning points: 17.
+Connecting a wallet identifies the public address for wallet-dependent features. Connection alone does not earn points.
 
-## 3. Testnet Business Pilot activities
+The intended activity model associates eligible Qryntex product events with the connected wallet. Only a successful, confirmed interaction with an allowlisted Qryntex Base Sepolia contract or a verified application workflow event may qualify after the event indexer, server-side verification and points ledger are active.
 
-| Activity | Points | Product |
-|---|---:|---|
-| Run a procurement / RFQ comparison scenario | 15 | DealFlow |
-| Complete an invoice lifecycle scenario | 15 | DealFlow |
-| Build a Business Passport evidence pack | 10 | Business Passport |
-| Complete a grant milestone simulation | 15 | GrantFlow |
-| Explore the Base Sepolia settlement workflow | 15 | DealFlow / Settlement |
-| Record a delivery and acceptance scenario | 10 | DealFlow |
+The current dashboard reads native ETH balances and account transaction counts (nonces) from public Base RPC endpoints. A nonce is not a complete transaction history. Full wallet-event indexing and activity-based points attribution are not active.
 
-Maximum campaign preview points: 80. The dashboard may show combined learning and campaign points (maximum 97). Existing local activity records remain local and may be cleared by the user or browser.
+## 3. Excluded activity
 
-## 4. What points mean
+The following must not earn points:
+- Wallet connection or account creation alone.
+- Wallet balances, token holdings or portfolio value.
+- Arbitrary token transfers or transactions unrelated to Qryntex product use.
+- Transaction value, gas spent, trading volume or liquidity volume.
+- Referrals, invite counts, social follows or unrelated third-party activity.
+- Failed, reverted, duplicated or non-canonical transactions.
+- Browser-local checklist clicks or user-entered claims that cannot be verified.
 
-Points are self-attested acknowledgements of checklist completion. They are not independently verified, server-synchronized, transferable, saleable, redeemable or monetary. They are not QRYN, token allocation, airdrop eligibility, governance rights, reputation credentials, discounts, cash equivalents or a promise of future rewards. No conversion rate or future utility is implied.
+## 4. Verification and scoring requirements
 
-Wallet balances, token ownership, transaction amounts, trading volume, referrals and unnecessary transactions do not earn points. Users should not create transactions solely to accumulate points.
+Before points issuance can begin, Qryntex must:
+- Publish the campaign period, eligibility rules, scoring policy, exclusions and version.
+- Allowlist the exact Base Sepolia contract addresses and event signatures.
+- Verify chain ID 84532, successful transaction receipt, expected contract, event signature, wallet address and canonical block.
+- Deduplicate activity by chain ID, transaction hash, log index, wallet and campaign.
+- Apply event-specific limits, cooldowns, campaign caps and a correction/reversal process.
+- Store an append-only server-side ledger; the browser must never submit its own points amount.
+- Provide a read-only balance/history endpoint with transaction/event provenance.
+- Complete privacy, security, moderation, support and legal review before activating scoring.
 
-## 5. Public campaign status
+## 5. Anti-abuse and privacy
 
-A public, server-verified campaign is not active. The local preview does not establish unique users, prevent multiple browser profiles, provide a leaderboard, verify business actions or synchronize progress across devices.
+Wallet connection, balance and transaction volume are excluded. Contract/event allowlists, receipt verification, deduplication, rate limits and per-event caps are required. A wallet address is public pseudonymous data and is not proof of one human. Qryntex must not claim complete sybil resistance; multi-wallet and collusion risks may remain.
 
-Before a public campaign can launch, Qryntex must implement and test:
-- Server-side event persistence and an appropriate verified identity/session model.
-- Published dates, eligibility, scoring, per-user caps and campaign closure rules.
-- Anti-sybil, anti-automation, duplicate-event and abuse controls.
-- Moderation, support, appeals and correction procedures.
-- Privacy notice, data minimisation, retention and deletion rules.
-- Rate limits, audit logs, incident handling and campaign pause controls.
-- A clear user notice before any scoring or eligibility change.
+Minimize personal data and avoid requiring identity documents for a testnet activity score unless a separate reviewed policy makes that necessary.
 
-## 6. Testnet and safety
+## 6. Points and future token decisions
 
-Use Base Sepolia only for supported writes. Test ETH and test tokens have no intended monetary value. A testnet transaction is not a payment, investment, proof of commercial adoption or reward entitlement. Do not share seed phrases, private keys or passwords. Never upload confidential business records or personal identity documents to public storage or a public blockchain.
+QRYN Testnet Points are separate from the ERC-20 QRYN test token and may never convert to rewards. They do not constitute QRYN, token allocations, airdrop eligibility, governance rights, money or a claim on future rewards. No airdrop or allocation is guaranteed.
 
-## 7. Measurement
+Any future token-related decision, if any, will depend on successful testnet outcomes, product and security review, legal review and a separate public announcement. The campaign may change, pause or end.
 
-Until server-side controls exist, report local completions and sessions—not unique users. Product validation should focus on workflow completion, time-to-complete, errors, abandonment, repeat use, evidence quality, transaction verification and export/restore reliability. Points and synthetic testnet activity are not revenue, TVL, adoption or token demand.
+## 7. Current infrastructure gate
 
-## 8. Changes and contact
+The Worker health endpoint, D1 binding, QRYN test-token deployment, settlement escrow deployment, EvidenceAnchor deployment, wallet-event indexer and points ledger are not verified as active in the current release. Therefore points issuance remains disabled. Do not infer live scoring from local checklist records or from a connected wallet.
 
-Any future points or rewards programme requires a separate public policy and launch notice. Contact qryntexbusiness@gmail.com for questions.
+## 8. Zero-cost implementation sequence
+
+Use only the existing Worker and D1 after verifying the current deployment, database binding, independent backup and migration history. Do not create a second database, add paid APIs or deploy migrations against an unverified production environment. Public Base RPC endpoints are free, rate-limited and best-effort; if they cannot support reliable verification, keep points issuance disabled rather than fabricate a score.
+
+## 9. Contact
+
+Questions: qryntexbusiness@gmail.com

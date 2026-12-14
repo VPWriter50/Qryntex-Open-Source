@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, BookOpen, CheckCircle2, ChevronDown, CircleAlert, Lightbulb, ShieldCheck, X } from "lucide-react";
+import { BookOpen, CheckCircle2, ChevronDown, Lightbulb, ShieldCheck, X } from "lucide-react";
 
 type Guide = {
   division: string;

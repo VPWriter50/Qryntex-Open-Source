@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, RefreshCw, ShieldCheck } from "lucide-react";
+import { Activity, ArrowUpRight, RefreshCw, ShieldCheck } from "lucide-react";
 import { formatEther } from "viem";
 import type { WalletState } from "../lib/evidenceAnchor";
 

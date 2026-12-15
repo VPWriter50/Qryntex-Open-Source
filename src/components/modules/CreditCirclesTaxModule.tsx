@@ -103,7 +103,7 @@ export function ReputationCreditModule() {
             type="button"
             onClick={() => {
               navigator.clipboard?.writeText(
-                `OnChainOne Verifiable Credential | @${identity.username} | Score ${score}/900 (Testnet Sim)`
+                `Qryntex Verifiable Credential | @${identity.username} | Score ${score}/900 (Testnet Sim)`
               );
               addToast('Copied shareable verifiable credential proof', 'success');
             }}

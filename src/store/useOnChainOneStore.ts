@@ -500,7 +500,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: 'QRYN',
           amount: 100,
           nextBlock: created.blockNumber,
-          contractAddress: '0x4337000000000000000000000000000000000101',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((s) => ({
           ...appendTx(s, receipt.tx, receipt.blockNumber),
@@ -673,7 +673,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: vault.asset,
           amount,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000303',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -702,7 +702,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: vault.asset,
           amount,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000303',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1014,7 +1014,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: 'tUSD',
           amount: totalTusd,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000505',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1039,7 +1039,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
             asset: item.asset,
             amount: item.totalAmount,
             nextBlock,
-            contractAddress: '0x4337000000000000000000000000000000000505',
+            contractAddress: 'Not deployed (simulation)',
           });
           set((cur) => ({
             ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1154,7 +1154,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: prod.asset,
           amount: prod.price,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000505',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1201,7 +1201,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: ord.asset,
           amount: ord.amount,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000404',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1261,7 +1261,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: cor.sendAsset,
           amount: sendAmount,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000606',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1482,7 +1482,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: 'tUSD',
           amount: faceValueTusd,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000404',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1518,7 +1518,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: 'tUSD',
           amount: inv.discountPriceTusd,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000404',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1543,7 +1543,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: 'tUSD',
           amount: inv.faceValueTusd,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000404',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1613,7 +1613,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: c.asset,
           amount: c.contributionAmount,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000303',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1813,7 +1813,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: 'QRYN',
           amount,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000303',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -1835,7 +1835,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset: 'QRYN',
           amount: 0,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000202',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -2043,7 +2043,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset,
           amount,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000303',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
@@ -2590,7 +2590,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           asset,
           amount,
           nextBlock,
-          contractAddress: '0x4337000000000000000000000000000000000808',
+          contractAddress: 'Not deployed (simulation)',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),

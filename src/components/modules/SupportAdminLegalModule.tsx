@@ -193,12 +193,14 @@ export function SettingsDeveloperModule() {
           Account & Chain Adapter Controls · 14 Global Regions · JSON Backup
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight">
-          Settings, Data Export & Developer Chain Adapter
+          Settings, Data Export & Base Sepolia Testnet Wallet
         </h1>
         <p className="text-xs text-slate-200 mt-1">
-          Choose among 14 configured demo regions, export JSON backups, and inspect the simulated Chain Adapter. Regional selection does not enable live fiat rails.
+          Choose among 14 demo regions, export JSON backups, and connect a browser wallet to Base Sepolia for native test ETH only. Other payment and fiat workflows remain simulated.
         </p>
       </div>
+
+      <BaseSepoliaWalletPanel />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
@@ -262,7 +264,7 @@ export function SettingsDeveloperModule() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
               <Code2 className="h-4 w-4 text-teal-500" />
-              <span>Developer Chain Adapter (/src/lib/chain/adapter.ts)</span>
+              <span>Legacy Simulated Chain Adapter (/src/lib/chain/adapter.ts)</span>
             </div>
             <button
               type="button"
@@ -274,10 +276,11 @@ export function SettingsDeveloperModule() {
               }`}
             >
               {connectRealTestnetFlag
-                ? 'Base Sepolia Preview Flag: ON (Coming Soon)'
-                : 'Connect real testnet (coming soon)'}
+                ? 'Legacy Simulation Flag: ON'
+                : 'Toggle local simulation flag'}
             </button>
           </div>
+          <p className="text-[11px] text-slate-500">This legacy switch only changes local demo state. Use the Base Sepolia wallet panel above for wallet connection and native test ETH transfers.</p>
           <div className="rounded-xl bg-slate-950 text-teal-300 p-3.5 text-[11px] font-mono space-y-1">
             <div>Network: {CHAIN_CONFIG.targetNetworkName} (Chain ID {CHAIN_CONFIG.chainId})</div>
             <div>Adapter: {CHAIN_CONFIG.adapterMode}</div>

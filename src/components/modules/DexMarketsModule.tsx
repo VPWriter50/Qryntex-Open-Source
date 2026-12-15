@@ -23,7 +23,7 @@ import {
   toInr,
 } from '../../lib/config';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
-import { SEED_MARKETS } from '../../lib/mock/seedData';
+import { SEED_MARKETS, SEED_POOLS } from '../../lib/mock/seedData';
 import { ComplianceBadge } from '../ui/SharedPrimitives';
 
 const PAIR_CURVES: Record<string, { label: string; unit: string; current: string; domain: [number, number]; series: { t: string; p: number }[] }> = {
@@ -123,6 +123,7 @@ export function DexModule() {
   const regCode = normalizeRegionCode(identity.region);
   const dexStatus = (regionFlags[regCode] ?? DEFAULT_REGION_RULES[regCode]).dexSwap;
   const activeCurve = PAIR_CURVES[chartPair];
+  const visiblePools = Array.isArray(pools) && pools.length > 0 ? pools : SEED_POOLS;
 
   async function handleSwap() {
     if (fromAsset === toAsset || quoteOut <= 0) return;
@@ -327,7 +328,7 @@ export function DexModule() {
 
       {tab === 'pools' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {pools.map((p) => (
+          {visiblePools.map((p) => (
             <div
               key={p.id}
               className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3"

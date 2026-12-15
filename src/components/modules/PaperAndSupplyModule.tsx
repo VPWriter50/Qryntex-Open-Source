@@ -61,7 +61,7 @@ export function PaperTradingModule() {
               Paper Trading & Synthetic Assets Sandbox
             </h1>
             <p className="text-xs text-indigo-100 max-w-2xl">
-              Practice building balanced synthetic index & commodity allocations using virtual tUSD test cash with live market tick simulation.
+              Practice building balanced synthetic index & commodity allocations using virtual tUSD test cash with illustrative simulated price updates.
             </p>
           </div>
 
@@ -234,7 +234,7 @@ export function PaperTradingModule() {
                         {h.symbol} ({h.units} units)
                       </div>
                       <div className="text-[11px] text-slate-500">
-                        Avg ${h.avgPriceUsd.toFixed(2)} · Live ${live.toFixed(2)}
+                        Avg ${h.avgPriceUsd.toFixed(2)} · Simulated ${live.toFixed(2)}
                       </div>
                     </div>
                     <span className={pnlUsd >= 0 ? 'text-teal-600 dark:text-teal-400 font-semibold' : 'text-red-500 font-semibold'}>
@@ -338,7 +338,7 @@ export function SupplyChainModule() {
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
             <Package className="h-4 w-4 text-indigo-500" />
-            <span>Create On-Chain Export Invoice (Role: Exporter)</span>
+            <span>Create Demo Export Invoice (Role: Exporter)</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <input
@@ -381,7 +381,7 @@ export function SupplyChainModule() {
             }
             className="h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-4 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Mint On-Chain Invoice
+            Record Demo Invoice
           </button>
         </div>
       )}

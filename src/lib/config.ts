@@ -1,16 +1,16 @@
 export const APP_NAME = 'Qryntex';
 
 export const APP_TAGLINE =
-  'TESTNET-ONLY, non-custodial on-chain financial super-app built in India for global users. Nothing has real value.';
+  'Cross-border payments orchestration prototype for global users. Testnet-only; no real-value assets, custody, or live fiat settlement.';
 
 export const TESTNET_BANNER_TEXT = 'TESTNET: test funds only, no real value.';
 
 export const CHAIN_CONFIG = {
-  targetNetworkName: 'Base Sepolia (Simulated)',
+  targetNetworkName: 'Base Sepolia (Testnet)',
   chainId: 84532,
   gasLabel: 'Sponsored (ERC-4337 Paymaster Sim)',
   blockTimeSeconds: 2,
-  adapterMode: 'In-Browser Simulated Ledger (Zustand + localStorage)',
+  adapterMode: 'Local simulated ledger; separate Base Sepolia native ETH wallet test',
 } as const;
 
 export type AssetSymbol = 'tUSD' | 'tINR' | 'tAED' | 'tETH' | 'tBTC' | 'QRYN';
@@ -61,9 +61,9 @@ export interface RegionMeta {
 }
 
 export const REGION_LIST: RegionMeta[] = [
-  { code: 'IND', label: 'India (IND)', shortLabel: 'IND', currency: 'INR (₹)', defaultDisplayCurrency: 'INR', corridorHint: 'UPI option + VDA Tax Estimator' },
+  { code: 'IND', label: 'India (IND)', shortLabel: 'IND', currency: 'INR (₹)', defaultDisplayCurrency: 'INR', corridorHint: 'UPI collection-flow simulation + VDA tax education' },
   { code: 'EU', label: 'European Union (EU)', shortLabel: 'EU', currency: 'EUR (€)', defaultDisplayCurrency: 'EUR', corridorHint: 'SEPA / Eurozone corridor sim' },
-  { code: 'UAE', label: 'United Arab Emirates (UAE)', shortLabel: 'UAE', currency: 'AED (د.إ)', defaultDisplayCurrency: 'AED', corridorHint: 'tAED ↔ tINR instant corridor' },
+  { code: 'UAE', label: 'United Arab Emirates (UAE)', shortLabel: 'UAE', currency: 'AED (د.إ)', defaultDisplayCurrency: 'AED', corridorHint: 'AED ↔ INR corridor simulation' },
   { code: 'UK', label: 'United Kingdom (UK)', shortLabel: 'UK', currency: 'GBP (£)', defaultDisplayCurrency: 'GBP', corridorHint: 'Faster Payments corridor sim' },
   { code: 'MALAY', label: 'Malaysia (MALAY)', shortLabel: 'MALAY', currency: 'MYR (RM)', defaultDisplayCurrency: 'USD', corridorHint: 'DuitNow / SEA corridor sim' },
   { code: 'JAP', label: 'Japan (JAP)', shortLabel: 'JAP', currency: 'JPY (¥)', defaultDisplayCurrency: 'USD', corridorHint: 'East Asia corridor sim' },
@@ -72,7 +72,7 @@ export const REGION_LIST: RegionMeta[] = [
   { code: 'AUS', label: 'Australia (AUS)', shortLabel: 'AUS', currency: 'AUD (A$)', defaultDisplayCurrency: 'USD', corridorHint: 'PayID / APAC corridor sim' },
   { code: 'NZ', label: 'New Zealand (NZ)', shortLabel: 'NZ', currency: 'NZD (NZ$)', defaultDisplayCurrency: 'USD', corridorHint: 'NZD → INR corridor sim' },
   { code: 'SINGAPORE', label: 'Singapore (SG)', shortLabel: 'SG', currency: 'SGD (S$)', defaultDisplayCurrency: 'SGD', corridorHint: 'PayNow corridor sim' },
-  { code: 'USA', label: 'United States (USA)', shortLabel: 'USA', currency: 'USD ($)', defaultDisplayCurrency: 'USD', corridorHint: 'ACH / tUSD native corridor' },
+  { code: 'USA', label: 'United States (USA)', shortLabel: 'USA', currency: 'USD ($)', defaultDisplayCurrency: 'USD', corridorHint: 'ACH collection/payout simulation; USDC corridor concept' },
   { code: 'CANADA', label: 'Canada (CAN)', shortLabel: 'CAN', currency: 'CAD (C$)', defaultDisplayCurrency: 'USD', corridorHint: 'Interac / CAD corridor sim' },
   { code: 'LATAM', label: 'Latin America (LATAM)', shortLabel: 'LATAM', currency: 'BRL / MXN', defaultDisplayCurrency: 'USD', corridorHint: 'PIX / SPEI corridor sim' },
 ];
@@ -109,7 +109,7 @@ export const ASSETS: Record<AssetSymbol, AssetMeta> = {
     contractAddress: '0x1100000000000000000000000000000000000001',
     decimals: 6,
     color: '#4F46E5',
-    description: 'Simulated 1:1 USD test stablecoin for payments, escrow, payroll, and FX.',
+    description: 'Simulated USD-denominated payment asset for USDC-style payment-flow testing; not Circle USDC and not transferable on-chain.',
   },
   tINR: {
     symbol: 'tINR',
@@ -201,10 +201,10 @@ export const DEFAULT_REGION_RULES: Record<RegionCode, RegionRule> = Object.fromE
     {
       fiatOnRamp: 'Simulated' as FeatureStatus,
       remittanceOffRamp: 'Simulated' as FeatureStatus,
-      dexSwap: 'Available' as FeatureStatus,
+      dexSwap: 'Simulated' as FeatureStatus,
       savingsCircles: 'Simulated' as FeatureStatus,
-      paperTrading: 'Available' as FeatureStatus,
-      complianceNote: `${r.label} has unrestricted testnet access across all 22 modules. Fiat ${r.currency} edge ramps (${r.corridorHint}) operate as simulated flows and connect through licensed regional partners in production.`,
+      paperTrading: 'Simulated' as FeatureStatus,
+      complianceNote: `${r.label} is configured for testnet demonstrations only. Payment, FX, DEX, and ${r.currency} collection/payout flows are simulated; no live local payment rail or licensed payout partner is connected. Production availability requires jurisdiction-specific legal review and authorized partners.`,
     },
   ])
 ) as Record<RegionCode, RegionRule>;

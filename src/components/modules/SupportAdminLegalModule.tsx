@@ -196,7 +196,7 @@ export function SettingsDeveloperModule() {
           Settings, Data Export & Developer Chain Adapter
         </h1>
         <p className="text-xs text-slate-200 mt-1">
-          Manage your global region across 14 open regions, export JSON backups, and inspect the simulated Chain Adapter ready for Base Sepolia.
+          Choose among 14 configured demo regions, export JSON backups, and inspect the simulated Chain Adapter. Regional selection does not enable live fiat rails.
         </p>
       </div>
 
@@ -216,7 +216,7 @@ export function SettingsDeveloperModule() {
               </div>
             </div>
             <div className="space-y-1">
-              <label className="font-semibold">Region Mode (All 14 Unrestricted)</label>
+              <label className="font-semibold">Region Mode (14 Demo Regions)</label>
               <select
                 value={identity.region}
                 onChange={(e) => setRegion(e.target.value as RegionCode)}

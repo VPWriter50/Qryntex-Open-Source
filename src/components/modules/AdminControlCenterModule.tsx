@@ -45,6 +45,7 @@ import { REMITTANCE_CORRIDORS, SEED_SOCIAL_ENGAGEMENTS, SEED_SOCIAL_FOLLOWS } fr
 import { LedgerTx, ModuleAdminStatus, RouteId, SocialPlatform } from '../../types/onchainone';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 import { ComplianceBadge } from '../ui/SharedPrimitives';
+import { WalletAdminAccessPanel } from './WalletAdminAccessPanel';
 
 type AdminTab =
   | 'overview'
@@ -288,6 +289,8 @@ export function AdminControlCenterModule() {
           </button>
         </div>
       </div>
+
+      <WalletAdminAccessPanel />
 
       {/* Live 4-Card Admin KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">

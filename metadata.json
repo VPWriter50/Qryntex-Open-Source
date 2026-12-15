@@ -1,0 +1,6 @@
+{
+  "name": "Qryntex",
+  "description": "TESTNET-ONLY financial super-app demo for multi-chain custody, batch payouts, programmable token streams, and audit compliance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

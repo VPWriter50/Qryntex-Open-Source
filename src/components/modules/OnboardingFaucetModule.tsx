@@ -79,7 +79,7 @@ export function OnboardingIdentityView() {
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 rounded-md bg-white/15 px-2.5 py-1 text-xs font-semibold">
             <ShieldCheck className="h-3.5 w-3.5" />
-            <span>ERC-4337 Non-Custodial Smart Account · English · Zero Seed Phrases</span>
+            <span>Smart Account Concept (Simulated) · English · No Seed Phrase Storage</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             {t.onboardingWelcome} {APP_NAME}
@@ -109,7 +109,7 @@ export function OnboardingIdentityView() {
         {[
           { step: '01. Device Passkey', desc: 'Biometric enclave signs operations—no 12-word phrase', color: 'border-indigo-200 dark:border-indigo-900/50 text-indigo-600 dark:text-indigo-400' },
           { step: '02. @Username Map', desc: 'Human-readable handle bound to your smart account', color: 'border-cyan-200 dark:border-cyan-900/50 text-cyan-600 dark:text-cyan-400' },
-          { step: '03. Paymaster Gas', desc: 'Fees sponsored automatically on Base Sepolia Sim', color: 'border-teal-200 dark:border-teal-900/50 text-teal-600 dark:text-teal-400' },
+          { step: '03. Testnet Gas', desc: 'Demo flows do not submit network transactions; native test ETH wallet actions use wallet-paid gas.', color: 'border-teal-200 dark:border-teal-900/50 text-teal-600 dark:text-teal-400' },
           { step: '04. Social Guardians', desc: '2-of-N trusted peers rotate lost device keys safely', color: 'border-violet-200 dark:border-violet-900/50 text-violet-600 dark:text-violet-400' },
         ].map((item) => (
           <div
@@ -132,7 +132,7 @@ export function OnboardingIdentityView() {
               Smart Account Setup & @Username Claim
             </h2>
             <span className="text-xs font-mono text-teal-600 dark:text-teal-400 font-semibold">
-              Gas: Sponsored
+              No on-chain transaction
             </span>
           </div>
 

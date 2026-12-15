@@ -2675,6 +2675,9 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         return {
           ...currentState,
           ...persisted,
+          // Points issuance is not active; discard legacy browser-local point balances.
+          seasonPoints: 0,
+          referralCount: 0,
           // Reapply the safe demo-only matrix after legacy browser state is restored.
           regionFlags: DEFAULT_REGION_RULES,
           balances: { ...currentState.balances, ...(persisted.balances ?? {}) },

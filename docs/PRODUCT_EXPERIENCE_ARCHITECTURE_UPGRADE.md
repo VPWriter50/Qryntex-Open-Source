@@ -340,11 +340,15 @@ Approval Guard now presents a state-derived preflight for wallet, supported Base
 
 ### 10.3 Workspace loading and navigation
 
-Settlement, Business, Intelligence Engine and Approval Guard are lazy-loaded behind an accessible loading status. This defers these workspace bundles until needed. The production build should be checked for chunk-size changes; other inline and statically imported modules may still contribute to the initial bundle.
+Settlement, Business, Intelligence Engine, Approval Guard and the majority of secondary workspace modules are lazy-loaded behind an accessible loading status. This defers those workspace bundles until needed. The production build should be checked for chunk-size changes; inline market, DeFi and other page implementations may still contribute to the initial bundle.
 
 ### 10.4 Legal disclosure navigation
 
 Privacy and Terms now provide an in-document jump list with stable section anchors. Both documents disclose the manual, browser-local Shared Reference Register and its storage, export and verification limitations.
+
+### 10.5 Automated safety regression checks
+
+The build workflow runs `npm run test:workspace-register`. This static contract check verifies six-division route coverage, browser-local storage and event wiring, HTTP(S)-only evidence links, bounded storage, export disclosures, legal navigation, and the Base Sepolia-only transaction preflight boundaries. It complements TypeScript/build/contract tests; it is not a substitute for interactive browser, screen-reader or security testing.
 
 ## 11. Manual acceptance checklist
 

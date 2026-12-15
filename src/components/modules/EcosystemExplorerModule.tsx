@@ -166,7 +166,7 @@ export function QuestsReferralsModule() {
               <span>Community Social Tasks · Follow & Engage Regularly (3x+ Target)</span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Follow OnChainOne on X (Twitter), Telegram, and LinkedIn, then like, repost, and comment regularly—hit at least 3 times each to unlock milestone bonuses and keep going beyond 3x for recurring points.
+              Follow Qryntex on its official channels once they are configured, then like, repost, and comment regularly—hit at least 3 times each to unlock milestone bonuses and keep going beyond 3x for recurring points.
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs font-mono tabular-nums shrink-0">

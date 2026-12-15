@@ -144,7 +144,7 @@ export function WalletRewardsMenu() {
           </div>
 
           <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-[10px] leading-relaxed text-amber-800 dark:text-amber-200">
-            1,000 points = 1 QRYN testnet token. Points shown here are the current in-app campaign total. Periodic token distributions are not yet automated; eligibility and payouts will be verified and announced separately. Testnet tokens have no monetary value.
+            1,000 points = 1 QRYN testnet token. Points shown here are the current browser-local in-app campaign total. Periodic token distributions are not yet automated; eligibility and payouts will be verified and announced separately. Testnet tokens have no monetary value.
           </div>
 
           {error && <p role="alert" className="text-[11px] text-rose-600">{error}</p>}

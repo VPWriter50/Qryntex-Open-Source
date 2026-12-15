@@ -229,7 +229,7 @@ export function AdminControlCenterModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `onchainone-admin-snapshot-${Date.now()}.json`;
+    a.download = `qryntex-admin-snapshot-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     store.addToast('Exported complete Admin platform snapshot JSON', 'success');

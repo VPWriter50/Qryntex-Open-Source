@@ -296,7 +296,7 @@ export function OnboardingIdentityView() {
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold flex items-center gap-1.5">
                 <Globe className="h-4 w-4 text-cyan-500" />
-                <span>Unrestricted Region Access ({region})</span>
+                <span>Demo Region Configuration ({region})</span>
               </span>
               <ComplianceBadge status={DEFAULT_REGION_RULES[region].dexSwap} />
             </div>

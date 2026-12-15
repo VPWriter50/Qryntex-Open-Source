@@ -409,7 +409,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         sponsoredGasEnabled: true,
         faucetEnabled: true,
         socialTasksEnabled: true,
-        homepageAnnouncement: 'Welcome to OnChainOne Testnet — 14 global regions open, zero real value, manual Admin Controls enabled.',
+        homepageAnnouncement: 'Welcome to Qryntex Testnet — 14 global regions open, zero real value, manual Admin Controls enabled.',
         faucetDripAmounts: { ...DEFAULT_FAUCET_AMOUNTS },
         moduleConfigs: Object.fromEntries(
           ADMIN_MODULE_REGISTRY.map((m) => [

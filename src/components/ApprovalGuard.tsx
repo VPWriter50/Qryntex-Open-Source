@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Activity, AlertTriangle, CheckCircle2, ExternalLink, LockKeyhole, Search, ShieldCheck, Wallet } from "lucide-react";
 import { getEvmProvider, getWalletConnection, isEvmAddress, onWalletChange, type WalletState } from "../lib/evidenceAnchor";
 import SharedWorkspaceRegister from "./SharedWorkspaceRegister";
+import { appendWorkspaceReference } from "../domain/workspaceEvidence";
 
 type Eip1193 = { request(args:{method:string;params?:unknown[]|object}):Promise<unknown> };
 type Snapshot = { token:string; spender:string; wallet:string; chainId:number; name:string; symbol:string; decimals:number; allowance:bigint; checkedAt:string };
@@ -87,6 +88,7 @@ export default function ApprovalGuard(){
    if(!receipt){setNotice("Transaction is still pending. Use the explorer link to check its status; allowance has not been assumed revoked.");return}
    const status=(receipt as {status?:string}).status;
    if(status!=="0x1"){setTx({hash,state:"failed",message:"The transaction was mined but reverted. The allowance was not confirmed as revoked."});return}
+   appendWorkspaceReference({title:"Token allowance revocation",reference:hash,sourceDivision:"identity",relatedDivision:"payments",recordType:"Transaction hash",sourceLabel:"Base Sepolia receipt",evidenceUrl:"https://sepolia-explorer.base.org/tx/"+hash,scope:"base-sepolia",reviewState:"unreviewed",note:"Wallet-confirmed approve(spender, 0) transaction. The app re-reads the exact token/spender allowance; verify the resulting value and receipt independently."});
    setTx({hash,state:"confirmed",message:"Base Sepolia receipt confirmed. Re-reading the allowance."});
    const after=await p.request({method:"eth_call",params:[{to:snapshot.token,data:"0x"+selectors.allowance+word(snapshot.wallet)+word(snapshot.spender)},"latest"]}) as string;
    const next={...snapshot,allowance:decodeUint(after),checkedAt:new Date().toISOString()};

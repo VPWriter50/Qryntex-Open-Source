@@ -91,8 +91,9 @@ export const NAV_ENTRIES: NavEntry[] = [
   { id: 'learn', label: 'Testnet Guides & FAQ', icon: BookOpen, color: 'text-teal-500', group: 'system' },
   { id: 'privacy', label: 'Privacy Policy & Vault', icon: Lock, color: 'text-indigo-500', group: 'system' },
   { id: 'settings', label: 'Settings & Developer', icon: Settings, color: 'text-slate-500', group: 'system' },
-  { id: 'admin', label: 'Admin Control Center', icon: ShieldAlert, color: 'text-rose-500', group: 'system' },
 ];
+
+const ADMIN_NAV_ENTRY: NavEntry = { id: 'admin', label: 'Manage Admin', icon: ShieldAlert, color: 'text-rose-500', group: 'system' };
 
 const LEGAL_META: Partial<Record<RouteId, { label: string; groupTitle: string }>> = {
   terms: { label: 'Terms of Use (Template)', groupTitle: 'Trust, Legal & Privacy' },
@@ -122,6 +123,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [adminAuthorized, setAdminAuthorized] = useState(false);
 
   const t = getCopy();
   const currentRegion = normalizeRegionCode(identity.region);
@@ -143,8 +145,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return NAV_ENTRIES;
-    return NAV_ENTRIES.filter((n) => n.label.toLowerCase().includes(q));
-  }, [searchQuery]);
+    return [...NAV_ENTRIES, ...(adminAuthorized ? [ADMIN_NAV_ENTRY] : [])].filter((n) => n.label.toLowerCase().includes(q));
+  }, [searchQuery, adminAuthorized]);
 
   const groups: { key: NavEntry['group']; title: string }[] = [
     { key: 'core', title: t.navGroups.core },
@@ -287,6 +289,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               })}
             </div>
           ))}
+          {adminAuthorized && (
+            <div className="pt-3 mt-3 border-t border-slate-200 dark:border-slate-800">
+              {!collapsed && <div className="px-2.5 pt-1 pb-2 text-[11px] font-semibold text-slate-400 dark:text-slate-500">Administration</div>}
+              <button type="button" title="Manage Admin" onClick={() => { navigate('admin'); setMobileMenuOpen(false); }} className={`w-full flex items-center rounded-xl py-2 text-xs font-semibold text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer ${collapsed ? 'justify-center px-0' : 'gap-2.5 px-2.5'}`}>
+                <ShieldAlert className="h-4 w-4 shrink-0" />{!collapsed && <span>Manage Admin</span>}
+              </button>
+            </div>
+          )}
         </nav>
 
         <div className="p-2.5 border-t border-slate-200 dark:border-slate-800 space-y-2">
@@ -445,7 +455,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
               </button>
 
-              <WalletRewardsMenu />
+              <WalletRewardsMenu onAdminAuthorized={setAdminAuthorized} />
 
               <button
                 type="button"

@@ -49,7 +49,7 @@ export function RemittanceModule() {
   const regionStatus = (regionFlags[regCode] ?? DEFAULT_REGION_RULES[regCode]).remittanceOffRamp;
 
   const compareChartData = [
-    { name: 'OnChainOne', payout: simReceiveInr, color: '#0D9488' },
+    { name: 'Qryntex', payout: simReceiveInr, color: '#0D9488' },
     { name: 'Wise (Ref)', payout: wiseReceiveInr, color: '#4F46E5' },
     { name: 'Western Union', payout: wuReceiveInr, color: '#F59E0B' },
     { name: 'Traditional Wire', payout: wireReceiveInr, color: '#64748B' },
@@ -233,7 +233,7 @@ export function RemittanceModule() {
 
           <div className="space-y-2">
             {[
-              { name: 'OnChainOne (Testnet Sim)', payout: simReceiveInr, pct: effectiveSimFeePct, eta: '~4 sec', highlight: true },
+              { name: 'Qryntex (Testnet Sim)', payout: simReceiveInr, pct: effectiveSimFeePct, eta: '~4 sec', highlight: true },
               { name: 'Wise (Illustrative Ref)', payout: wiseReceiveInr, pct: corridor.wiseFeePct, eta: '1–4 hrs', highlight: false },
               { name: 'Western Union (Illustrative Ref)', payout: wuReceiveInr, pct: corridor.wuFeePct, eta: 'Same day', highlight: false },
               { name: 'Traditional Wire Transfer', payout: wireReceiveInr, pct: corridor.wireFeePct, eta: '1–3 days', highlight: false },

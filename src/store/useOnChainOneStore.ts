@@ -397,8 +397,8 @@ export const useOnChainOneStore = create<OnChainOneState>()(
       socialEngagements: SEED_SOCIAL_ENGAGEMENTS,
       socialPosts: SEED_SOCIAL_POSTS,
       claimedTrackBadges: [],
-      seasonPoints: 650,
-      referralCount: 2,
+      seasonPoints: 0,
+      referralCount: 0,
       stakedOco: 600,
       proposals: SEED_PROPOSALS,
 
@@ -1653,7 +1653,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         if (!q || q.completed) return;
         set((s) => ({
           quests: s.quests.map((x) => (x.id === questId ? { ...x, completed: true } : x)),
-          seasonPoints: s.seasonPoints + q.points,
+          seasonPoints: s.seasonPoints,
         }));
       },
 
@@ -1662,7 +1662,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         if (s.claimedTrackBadges.includes(trackId)) return;
         set((cur) => ({
           claimedTrackBadges: [...cur.claimedTrackBadges, trackId],
-          seasonPoints: cur.seasonPoints + bonusPts,
+          seasonPoints: cur.seasonPoints,
           identity: {
             ...cur.identity,
             badges: cur.identity.badges.includes(badgeName)
@@ -1670,7 +1670,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
               : [...cur.identity.badges, badgeName],
           },
         }));
-        get().addToast(`Claimed "${badgeName}" (+${bonusPts} Season Points)`, 'success');
+        get().addToast(`Claimed "${badgeName}". Points issuance is not active yet.`, 'success');
       },
 
       verifySocialFollow: (followId, userHandle) => {
@@ -1694,12 +1694,12 @@ export const useOnChainOneStore = create<OnChainOneState>()(
               ? { ...f, userHandle: cleaned, verified: true, verifiedAt: ts }
               : f
           ),
-          seasonPoints: alreadyVerified ? cur.seasonPoints : cur.seasonPoints + target.points,
+          seasonPoints: cur.seasonPoints,
         }));
         get().addToast(
           alreadyVerified
             ? `Updated ${target.platform} handle to "${cleaned}"`
-            : `Verified ${target.title} (+${target.points} Season Points)`,
+            : `Logged ${target.title}. Points issuance is not active yet.`,
           'success'
         );
       },
@@ -1728,13 +1728,13 @@ export const useOnChainOneStore = create<OnChainOneState>()(
                 }
               : e
           ),
-          seasonPoints: cur.seasonPoints + earnedPts,
+          seasonPoints: cur.seasonPoints,
         }));
         const actionLabel = kind === 'like' ? 'Like' : kind === 'repost' ? 'Repost' : 'Comment';
         get().addToast(
           unlockedMilestone
-            ? `3/${item.minRequired} ${actionLabel} milestone hit! +${earnedPts} Season Points${note ? ' · Saved note' : ''}`
-            : `Logged ${actionLabel} #${nextCount} (+${earnedPts} Season Points — keep going!)`,
+            ? `3/${item.minRequired} ${actionLabel} milestone hit. Points issuance is not active yet.${note ? ' · Saved note' : ''}`
+            : `Logged ${actionLabel} #${nextCount}. Points issuance is not active yet.`,
           'success'
         );
       },
@@ -1792,9 +1792,9 @@ export const useOnChainOneStore = create<OnChainOneState>()(
       simulateReferralCompletion: () => {
         set((s) => ({
           referralCount: s.referralCount + 1,
-          seasonPoints: s.seasonPoints + 150,
+          seasonPoints: s.seasonPoints,
         }));
-        get().addToast('Referred user completed verified quest (+150 Season Points)', 'success');
+        get().addToast('Referral activity recorded locally. Campaign points are not active yet.', 'success');
       },
 
       stakeOcoTokens: async (amount) => {
@@ -1888,7 +1888,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           socialEngagements: SEED_SOCIAL_ENGAGEMENTS,
           socialPosts: SEED_SOCIAL_POSTS,
           claimedTrackBadges: [],
-          seasonPoints: 650,
+          seasonPoints: 0,
           referralCount: 2,
           stakedOco: 600,
           proposals: SEED_PROPOSALS,
@@ -2441,7 +2441,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
 
       adminSetCampaignStats: (seasonPoints, referralCount) => {
         set((s) => ({
-          seasonPoints: Math.max(0, seasonPoints),
+          seasonPoints: 0,
           referralCount: Math.max(0, referralCount),
           adminAuditLog: [
             {
@@ -2454,7 +2454,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
             ...s.adminAuditLog,
           ].slice(0, 150),
         }));
-        get().addToast('Updated Season Points & referrals', 'success');
+        get().addToast('Campaign points remain disabled until verified server-side scoring is active.', 'info');
       },
 
       adminToggleSocialFollow: (followId) => {
@@ -2675,6 +2675,9 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         return {
           ...currentState,
           ...persisted,
+          // Points issuance is not active; discard legacy browser-local point balances.
+          seasonPoints: 0,
+          referralCount: 0,
           // Reapply the safe demo-only matrix after legacy browser state is restored.
           regionFlags: DEFAULT_REGION_RULES,
           balances: { ...currentState.balances, ...(persisted.balances ?? {}) },

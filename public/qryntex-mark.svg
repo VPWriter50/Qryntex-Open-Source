@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Qryntex mark</title>
+<defs>
+ <linearGradient id="blue" x1="100" y1="90" x2="410" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#075BFA"/><stop offset=".55" stop-color="#0877F4"/><stop offset="1" stop-color="#19B6E5"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#16D49B" stop-opacity=".5"/><stop offset="1" stop-color="#16D49B" stop-opacity="0"/></radialGradient>
+</defs>
+<g fill="none" stroke="url(#blue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M256 64 410 156 410 332 256 424 102 332 102 156 256 64Z"/>
+ <path d="M256 64V156M102 156 196 211V300L256 332M410 156 316 211V300L256 332M196 211 256 156 316 211"/>
+ <path d="M102 332 256 424 410 332M196 300 256 336 316 300"/>
+ <path d="M256 230V302L374 371 410 350 316 294 256 260"/>
+ <path d="M256 282 374 351 410 330 316 274"/>
+ <path d="M374 351V371M410 330V350"/>
+</g>
+<circle cx="256" cy="230" r="72" fill="url(#glow)"/>
+<circle cx="256" cy="230" r="18" fill="#12B886"/>
+</svg>

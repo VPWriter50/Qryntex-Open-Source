@@ -11,10 +11,13 @@ contract QryntexTestToken {
     address public owner;
     mapping(address account => uint256) public balanceOf;
     mapping(address account => mapping(address spender => uint256)) public allowance;
+    mapping(address account => uint256) public lastDailyClaimDay;
+    uint256 public constant DAILY_CLAIM_AMOUNT = 100 ether;
     error ZeroAddress(); error NotOwner(); error InvalidSupply(); error CapExceeded(); error InsufficientBalance(); error InsufficientAllowance();
     event Transfer(address indexed from,address indexed to,uint256 value);
     event Approval(address indexed owner,address indexed spender,uint256 value);
     event OwnershipTransferred(address indexed previousOwner,address indexed newOwner);
+    event DailyClaim(address indexed account,uint256 utcDay,uint256 amount);
     constructor(string memory tokenName,string memory tokenSymbol,uint256 initialSupply,uint256 cap) {
         if(bytes(tokenName).length==0||bytes(tokenSymbol).length==0||cap==0||initialSupply>cap) revert InvalidSupply();
         name=tokenName; symbol=tokenSymbol; maxSupply=cap; owner=msg.sender;
@@ -31,6 +34,13 @@ contract QryntexTestToken {
         _transfer(from,to,value);return true;
     }
     function mint(address to,uint256 value) external onlyOwner {_mint(to,value);}
+    function claimDaily() external {
+        uint256 claimDay = (block.timestamp / 1 days) + 1;
+        require(lastDailyClaimDay[msg.sender] != claimDay, "Daily QRYN claim already used for this wallet.");
+        lastDailyClaimDay[msg.sender] = claimDay;
+        _mint(msg.sender, DAILY_CLAIM_AMOUNT);
+        emit DailyClaim(msg.sender, claimDay - 1, DAILY_CLAIM_AMOUNT);
+    }
     function burn(uint256 value) external {uint256 balance=balanceOf[msg.sender];if(balance<value) revert InsufficientBalance();unchecked{balanceOf[msg.sender]=balance-value;totalSupply-=value;}emit Transfer(msg.sender,address(0),value);}
     function _mint(address to,uint256 value) internal {if(to==address(0)) revert ZeroAddress();if(totalSupply+value>maxSupply) revert CapExceeded();totalSupply+=value;balanceOf[to]+=value;emit Transfer(address(0),to,value);}
     function _transfer(address from,address to,uint256 value) internal {if(to==address(0)) revert ZeroAddress();uint256 balance=balanceOf[from];if(balance<value) revert InsufficientBalance();unchecked{balanceOf[from]=balance-value;balanceOf[to]+=value;}emit Transfer(from,to,value);}

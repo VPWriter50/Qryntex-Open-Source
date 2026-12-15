@@ -382,7 +382,7 @@ export function HomeMoneyModule({
               symbol={a.symbol}
               amount={balances[a.symbol]}
               sharePct={slice?.sharePct ?? 0}
-              onClick={() => navigate(a.symbol === 'OCO' ? 'oco-token' : 'dex')}
+              onClick={() => navigate(a.symbol === 'QRYN' ? 'oco-token' : 'dex')}
             />
           );
         })}

@@ -271,10 +271,16 @@ async function adminIdentity(request, env) {
     if (!env.ADMIN_WALLET_ADDRESSES) return { error:"Owner wallet administration is not configured on the server.", status:503 };
     const auth=await walletSession(request,env);
     if (auth.error) return auth;
-    const allowlist=env.ADMIN_WALLET_ADDRESSES.split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);
+    const ownerAddresses=env.ADMIN_WALLET_ADDRESSES.split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);
     const address=String(auth.session.wallet_address||"").toLowerCase();
-    if (!allowlist.includes(address)) return { error:"This connected wallet is not on the Qryntex administrator allowlist.", status:403 };
-    return { identity:{uid:"wallet:"+address,walletAddress:address,chainId:auth.session.chain_id,authType:"wallet"} };
+    const isOwner=ownerAddresses.includes(address);
+    let isDelegated=false;
+    if (!isOwner) {
+      const delegated=await env.DB.prepare("SELECT wallet_address FROM admin_wallet_allowlist WHERE wallet_address=? AND revoked_at IS NULL LIMIT 1").bind(address).first();
+      isDelegated=Boolean(delegated);
+    }
+    if (!isOwner && !isDelegated) return { error:"This connected wallet is not on the Qryntex administrator allowlist.", status:403 };
+    return { identity:{uid:"wallet:"+address,walletAddress:address,chainId:auth.session.chain_id,authType:"wallet",isOwner} };
   }
   if (!env.FIREBASE_PROJECT_ID || !env.ADMIN_UIDS) return { error:"Admin access is not configured on the server.", status:503 };
   try {
@@ -341,6 +347,31 @@ export default {
         await env.DB.prepare("UPDATE wallet_auth_sessions SET revoked_at=? WHERE id=? AND revoked_at IS NULL").bind(now,auth.session.id).run();
         return json({loggedOut:true},200,{...cors,"cache-control":"no-store"});
       }
+      if (url.pathname==="/v1/profile" && (request.method==="GET" || request.method==="PUT")) {
+        const auth=await walletSession(request,env);
+        if(auth.error) return json({error:auth.error},auth.status,{...cors,"cache-control":"no-store"});
+        const wallet=String(auth.session.wallet_address).toLowerCase();
+        if(request.method==="GET") {
+          const profile=await env.DB.prepare("SELECT wallet_address,username,region,created_at,updated_at FROM wallet_profiles WHERE wallet_address=? LIMIT 1").bind(wallet).first();
+          return json({profile:profile?{walletAddress:profile.wallet_address,username:profile.username,region:profile.region,createdAt:profile.created_at,updatedAt:profile.updated_at}:null},200,{...cors,"cache-control":"no-store"});
+        }
+        let input; try { input=await readJsonBody(request,4_000); } catch(error) { return json({error:error.message},400,cors); }
+        const username=String(input?.username||"").trim().replace(/^@/,"");
+        const region=String(input?.region||"IND").toUpperCase();
+        const validRegions=new Set(["IND","EU","UAE","UK","MALAY","JAP","SKOREA","HK","AUS","NZ","SINGAPORE","USA","CANADA","LATAM"]);
+        if(!/^[a-zA-Z0-9._-]{3,24}$/.test(username)) return json({error:"Username must be 3–24 characters using letters, numbers, dots, underscores or hyphens."},400,cors);
+        if(!validRegions.has(region)) return json({error:"Choose a supported Qryntex region."},400,cors);
+        const now=new Date().toISOString();
+        try {
+          await env.DB.prepare("INSERT INTO wallet_profiles (wallet_address,username,region,created_at,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(wallet_address) DO UPDATE SET region=excluded.region,updated_at=excluded.updated_at")
+            .bind(wallet,username,region,now,now).run();
+        } catch(error) {
+          if(String(error).includes("UNIQUE")) return json({error:"That Qryntex username is already taken. Choose another."},409,cors);
+          throw error;
+        }
+        const profile=await env.DB.prepare("SELECT wallet_address,username,region,created_at,updated_at FROM wallet_profiles WHERE wallet_address=? LIMIT 1").bind(wallet).first();
+        return json({profile:{walletAddress:profile.wallet_address,username:profile.username,region:profile.region,createdAt:profile.created_at,updatedAt:profile.updated_at}},200,{...cors,"cache-control":"no-store"});
+      }
       if (request.method === "GET" && url.pathname === "/v1/me") {
         if (!env.FIREBASE_PROJECT_ID || env.FIREBASE_PROJECT_ID.startsWith("REPLACE_")) return json({ error: "Email identity verification is not configured." }, 503, cors);
         const authorization = request.headers.get("authorization") || "";
@@ -359,7 +390,34 @@ export default {
         const auth = await adminIdentity(request, env);
         if (auth.error) return json({ error:auth.error },auth.status,cors);
         const actor=auth.identity.uid;
-        if(request.method==="GET" && url.pathname==="/v1/admin/me") return json({authenticated:true,admin:true,user:{uid:actor,email:auth.identity.email??null,emailVerified:auth.identity.emailVerified??false,walletAddress:auth.identity.walletAddress??null,authType:auth.identity.authType??"firebase",chainId:auth.identity.chainId??null}},200,{...cors,"cache-control":"no-store"});
+        if(request.method==="GET" && url.pathname==="/v1/admin/me") return json({authenticated:true,admin:true,owner:auth.identity.isOwner===true,user:{uid:actor,email:auth.identity.email??null,emailVerified:auth.identity.emailVerified??false,walletAddress:auth.identity.walletAddress??null,authType:auth.identity.authType??"firebase",chainId:auth.identity.chainId??null}},200,{...cors,"cache-control":"no-store"});
+        if(url.pathname==="/v1/admin/wallets" && auth.identity.isOwner!==true) return json({error:"Only the Qryntex owner wallet can grant or revoke administrator access."},403,cors);
+        if(request.method==="GET" && url.pathname==="/v1/admin/wallets") {
+          const ownerAddresses=(env.ADMIN_WALLET_ADDRESSES||"").split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);
+          const result=await env.DB.prepare("SELECT wallet_address,label,granted_by,created_at FROM admin_wallet_allowlist WHERE revoked_at IS NULL ORDER BY created_at DESC").all();
+          return json({wallets:[...ownerAddresses.map(walletAddress=>({walletAddress, label:"Owner", owner:true})),...(result.results||[]).map(row=>({walletAddress:row.wallet_address,label:row.label,owner:false,grantedBy:row.granted_by,createdAt:row.created_at}))]},200,{...cors,"cache-control":"no-store"});
+        }
+        if(request.method==="POST" && url.pathname==="/v1/admin/wallets") {
+          let input; try { input=await readJsonBody(request,4_000); } catch(e) { return json({error:e.message},400,cors); }
+          const wallet=String(input?.walletAddress||"").toLowerCase(),label=String(input?.label||"").trim().slice(0,80);
+          if(!isWalletAddress(wallet)) return json({error:"Enter a valid EVM wallet address."},400,cors);
+          if((env.ADMIN_WALLET_ADDRESSES||"").split(",").map(value=>value.trim().toLowerCase()).includes(wallet)) return json({error:"The owner wallet is already permanently authorized."},409,cors);
+          const now=new Date().toISOString();
+          await env.DB.prepare("INSERT INTO admin_wallet_allowlist (wallet_address,label,granted_by,created_at,revoked_at) VALUES (?,?,?,?,NULL) ON CONFLICT(wallet_address) DO UPDATE SET label=excluded.label,granted_by=excluded.granted_by,created_at=excluded.created_at,revoked_at=NULL")
+            .bind(wallet,label,auth.identity.walletAddress,now).run();
+          await auditAdmin(env.DB,actor,"grant_admin_wallet","admin_wallet",wallet,{label});
+          return json({granted:true,walletAddress:wallet,label},201,cors);
+        }
+        const adminWalletMatch=url.pathname.match(/^\/v1\/admin\/wallets\/(0x[0-9a-fA-F]{40})$/);
+        if(adminWalletMatch && request.method==="DELETE") {
+          const wallet=adminWalletMatch[1].toLowerCase();
+          if((env.ADMIN_WALLET_ADDRESSES||"").split(",").map(value=>value.trim().toLowerCase()).includes(wallet)) return json({error:"The owner wallet cannot be revoked."},403,cors);
+          const now=new Date().toISOString();
+          const result=await env.DB.prepare("UPDATE admin_wallet_allowlist SET revoked_at=? WHERE wallet_address=? AND revoked_at IS NULL").bind(now,wallet).run();
+          if(!result.meta?.changes) return json({error:"No active delegated administrator was found."},404,cors);
+          await auditAdmin(env.DB,actor,"revoke_admin_wallet","admin_wallet",wallet,{});
+          return json({revoked:true,walletAddress:wallet},200,cors);
+        }
         if (request.method==="GET" && url.pathname==="/v1/admin/records") {
           const category=url.searchParams.get("category");
           const result=category && ADMIN_CATEGORIES.has(category)

@@ -2655,7 +2655,13 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           }
           return typeof value === 'string' ? value.replaceAll('OCO', 'QRYN') : value;
         };
-        const persisted = migrateLegacyToken(persistedState ?? {}) as Partial<OnChainOneState>;
+        const migrated = migrateLegacyToken(persistedState ?? {}) as Partial<OnChainOneState>;
+        const persisted: Partial<OnChainOneState> = {
+          ...migrated,
+          markets: migrated.markets?.filter((market) => market.symbol !== 'QRYN'),
+          pools: migrated.pools?.filter((pool) => pool.tokenA !== 'QRYN' && pool.tokenB !== 'QRYN'),
+          dexOrders: migrated.dexOrders?.filter((order) => order.fromAsset !== 'QRYN' && order.toAsset !== 'QRYN'),
+        };
         return {
           ...currentState,
           ...persisted,

@@ -161,7 +161,7 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
     ],
     testnetCampaignTip: 'Completing a Demo Merchant Store purchase verifies Quest Q-3 (+200 Season Points).',
     faqs: [
-      { q: 'How do merchants integrate Qryntex?', a: 'Copy the <onchainone-checkout> web component snippet and subscribe to signed webhook events.' },
+      { q: 'How do merchants integrate Qryntex?', a: 'Copy the <qryntex-checkout> web component snippet and subscribe to signed webhook events.' },
       { q: 'Are refunds supported?', a: 'Yes, escrow-backed checkouts support 1-click refund settlement back to the buyer handle.' },
     ],
   },

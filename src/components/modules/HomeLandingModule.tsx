@@ -397,7 +397,7 @@ export function HomeLandingModule() {
               8-Layer Shared Core Architecture (Simulated OpenZeppelin Standards)
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Every OnChainOne workflow connects to one shared smart-account identity, stablecoin registry, escrow engine, and event indexer.
+              Every Qryntex workflow connects to one shared smart-account identity, stablecoin registry, escrow engine, and event indexer.
             </p>
           </div>
           <button

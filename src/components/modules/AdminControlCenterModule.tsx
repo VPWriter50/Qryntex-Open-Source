@@ -259,13 +259,13 @@ export function AdminControlCenterModule() {
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-900 via-indigo-950 to-rose-950 text-white p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="text-[11px] font-mono text-rose-200">
-            Admin Control Center (/admin) · Full Manual Governance · 24 Modules · 14 Demo Regions
+            Admin Control Center (/admin) · Local Demo Controls · 24 Modules · 14 Demo Regions
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-            Platform Control Center & Manual Operations
+            Local Demo Control Center
           </h1>
           <p className="text-xs text-slate-300 max-w-2xl">
-            Control every feature and section manually—toggle module availability, mint or burn test balances, configure faucet drips, override escrow disputes, adjust DEX & FX parameters, inject blocks, and audit every action.
+            Manage local demo state only: feature switches, test balances, faucet amounts, simulated disputes, illustrative DEX/FX settings, and fixture ledger records. These controls do not alter deployed contracts or payment providers.
           </p>
         </div>
 
@@ -297,11 +297,11 @@ export function AdminControlCenterModule() {
             {activeModuleCount} / {ADMIN_MODULE_REGISTRY.length}
           </div>
           <div className="text-[11px] text-teal-600 dark:text-teal-400">
-            {adminConfig.globalMaintenanceMode ? 'Global Maintenance ON' : 'All systems nominal'}
+            {adminConfig.globalMaintenanceMode ? 'Global Maintenance ON' : 'Local demo active'}
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-semibold text-slate-500">Wallet Liquidity ({displayCurrency})</div>
+          <div className="text-xs font-semibold text-slate-500">Simulated Wallet Balance ({displayCurrency})</div>
           <div className="font-mono tabular-nums text-xl font-bold mt-1 text-slate-900 dark:text-white">
             {formatDisplayFiat(totalBalanceInr, displayCurrency)}
           </div>
@@ -319,7 +319,7 @@ export function AdminControlCenterModule() {
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-semibold text-slate-500">Security & Compliance</div>
+          <div className="text-xs font-semibold text-slate-500">Demo Policy Checks</div>
           <div className="font-mono tabular-nums text-xl font-bold mt-1 text-slate-900 dark:text-white">
             {sanctionsBlockedList.length} Blocked · {allowlistHandles.length} Trusted
           </div>
@@ -382,7 +382,7 @@ export function AdminControlCenterModule() {
                 {
                   key: 'sponsoredGasEnabled' as const,
                   title: 'Local Gas Subsidy Simulation (No Paymaster)',
-                  desc: 'Sponsor simulated gas fees across transfers, swaps, escrows, and payroll.',
+                  desc: 'Show simulation-only gas subsidy labels in local receipts; no paymaster or network fee is paid by Qryntex.',
                   on: adminConfig.sponsoredGasEnabled,
                   onColor: 'bg-indigo-600 text-white',
                 },

@@ -2665,6 +2665,8 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         return {
           ...currentState,
           ...persisted,
+          // Reapply the safe demo-only matrix after legacy browser state is restored.
+          regionFlags: DEFAULT_REGION_RULES,
           balances: { ...currentState.balances, ...(persisted.balances ?? {}) },
           adminConfig: {
             ...currentState.adminConfig,

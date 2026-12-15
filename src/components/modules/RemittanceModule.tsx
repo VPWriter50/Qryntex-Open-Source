@@ -46,7 +46,7 @@ export function RemittanceModule() {
   const corridorSupported = toRegion === 'IND' && corridor.region === fromRegion;
   const effectiveSimFeePct = adminConfig.corridorFeeOverrides[corridor.id] ?? corridor.simFeePct;
   const amt = parseFloat(sendAmount) || 0;
-  const grossInr = amt * corridor.rateToInr;
+  const grossInr = corridorSupported ? amt * corridor.rateToInr : 0;
   const simReceiveInr = Math.round(grossInr * (1 - effectiveSimFeePct / 100));
   const wireReceiveInr = Math.round(grossInr * (1 - corridor.wireFeePct / 100));
   const wiseReceiveInr = Math.round(grossInr * (1 - corridor.wiseFeePct / 100));

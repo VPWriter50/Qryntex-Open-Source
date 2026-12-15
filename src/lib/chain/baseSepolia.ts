@@ -10,7 +10,7 @@ import {
 import { baseSepolia } from 'viem/chains';
 
 type Eip1193Provider = {
-  request(args: { method: string; params?: readonly unknown[] | object }): Promise<unknown>;
+  request(args: { method: string; params?: readonly unknown[] }): Promise<unknown>;
 };
 
 declare global {

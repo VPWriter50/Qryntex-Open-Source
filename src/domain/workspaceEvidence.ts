@@ -59,3 +59,40 @@ export function parseWorkspaceReferences(raw: string | null): WorkspaceReference
     return [];
   }
 }
+
+
+export type NewWorkspaceReference = Omit<WorkspaceReference, "id" | "createdAt" | "updatedAt">;
+
+/** Append a source-attributed reference to this browser profile and notify open workspace views. */
+export function appendWorkspaceReference(input: NewWorkspaceReference): WorkspaceReference | null {
+  if (!input.title.trim() || !input.reference.trim() ||
+      !WORKSPACE_DIVISIONS.some(x => x.id === input.sourceDivision) ||
+      !WORKSPACE_DIVISIONS.some(x => x.id === input.relatedDivision) ||
+      input.sourceDivision === input.relatedDivision ||
+      !isSafeEvidenceUrl(input.evidenceUrl)) return null;
+  if (typeof window === "undefined") return null;
+  try {
+    const existing = parseWorkspaceReferences(window.localStorage.getItem(WORKSPACE_REFERENCE_KEY));
+    const duplicate = existing.find(row =>
+      row.reference === input.reference &&
+      row.sourceDivision === input.sourceDivision &&
+      row.relatedDivision === input.relatedDivision &&
+      row.recordType === input.recordType
+    );
+    if (duplicate) return duplicate;
+    const now = new Date().toISOString();
+    const row: WorkspaceReference = {
+      ...input,
+      id: typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `ref-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`,
+      createdAt: now,
+      updatedAt: now,
+    };
+    window.localStorage.setItem(WORKSPACE_REFERENCE_KEY, JSON.stringify([row, ...existing].slice(0, 500)));
+    window.dispatchEvent(new Event(WORKSPACE_REFERENCE_EVENT));
+    return row;
+  } catch {
+    return null;
+  }
+}

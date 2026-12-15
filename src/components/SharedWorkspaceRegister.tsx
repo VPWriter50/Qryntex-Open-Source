@@ -107,7 +107,7 @@ export default function SharedWorkspaceRegister({ sourceDivision }: { sourceDivi
     {notice&&<p className="shared-register-notice" role="status">{notice}</p>}
     {relatedRows.length===0 ? <p className="empty-state">No shared references yet. Add a stable reference to connect work across divisions.</p> :
       <div className="shared-register-list">{relatedRows.slice(0,8).map(row=><article key={row.id}>
-        <div className="shared-register-row-main"><b>{row.title}</b><code>{row.reference}</code><span>{labels[row.sourceDivision]} → {labels[row.relatedDivision]} · {row.recordType}</span></div>
+        <div className="shared-register-row-main"><b>{row.title}</b><code>{row.reference}</code><span>{labels[row.sourceDivision]} → {labels[row.relatedDivision]} · {row.recordType} · {row.sourceLabel || "Source not labelled"}</span></div>
         <div className="shared-register-row-meta"><span className={`shared-register-state ${row.reviewState}`}>{row.reviewState==="operator-reviewed"?"OPERATOR REVIEWED":row.reviewState==="conflicted"?"CONFLICT NOTED":"UNREVIEWED"}</span><span>{row.scope==="base-sepolia"?"BASE SEPOLIA":row.scope==="public-source"?"PUBLIC SOURCE":"BROWSER LOCAL"}</span>
           {row.evidenceUrl&&<a href={row.evidenceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={12}/></a>}
           <button type="button" className="shared-register-remove" aria-label={`Remove ${row.title}`} onClick={()=>removeRecord(row.id)}><Trash2 size={13}/></button>

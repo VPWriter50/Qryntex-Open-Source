@@ -409,7 +409,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         sponsoredGasEnabled: true,
         faucetEnabled: true,
         socialTasksEnabled: true,
-        homepageAnnouncement: 'Welcome to Qryntex Testnet — 14 global regions open, zero real value, manual Admin Controls enabled.',
+        homepageAnnouncement: 'Welcome to Qryntex Testnet — 14 demo regions configured; payment and fiat flows are simulated only.',
         faucetDripAmounts: { ...DEFAULT_FAUCET_AMOUNTS },
         moduleConfigs: Object.fromEntries(
           ADMIN_MODULE_REGISTRY.map((m) => [
@@ -425,7 +425,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           timestamp: '2026-12-15 01:00:00 UTC',
           section: 'Global Governance',
           action: 'System Initialized',
-          detail: 'All 14 regions unlocked and 24 module switches active in testnet mode.',
+          detail: 'All 14 region profiles configured for demo; local feature switches only.',
         },
       ],
       toasts: [],

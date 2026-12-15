@@ -184,7 +184,7 @@ export function HomeMoneyModule({
               <span>·</span>
               <span>{t.smartAccountTag}</span>
               <span>·</span>
-              <span>Region: {regionCode} (Open Access)</span>
+              <span>Region: {regionCode} (Demo Region)</span>
             </div>
             <div className="flex items-center gap-3">
               <h1 className="font-display font-mono tabular-nums text-3xl sm:text-4xl font-bold tracking-tight">

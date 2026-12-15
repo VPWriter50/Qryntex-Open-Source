@@ -16,7 +16,7 @@ compatibility_flags = ["nodejs_compat"]
 # Do not commit secrets or real account/database credentials here.
 
 [vars]
-ALLOWED_ORIGINS = "https://qryntex.pages.dev,https://vpwriter50.github.io,https://fix-qryn-native-token-and-re.qryntex.pages.dev,http://localhost:5173"
+ALLOWED_ORIGINS = "https://qryntex.pages.dev,https://vpwriter50.github.io,https://fix-qryn-native-token-and-re.qryntex.pages.dev,https://feat-x402-usdc-base-sepolia-payments.qryntex.pages.dev,http://localhost:5173"
 X402_PAY_TO = "REPLACE_WITH_BASE_SEPOLIA_RECEIVER_ADDRESS"
 X402_FACILITATOR_URL = "https://x402.org/facilitator"
 # Firebase project ID is public configuration, not a secret.

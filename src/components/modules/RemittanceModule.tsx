@@ -70,9 +70,9 @@ export function RemittanceModule() {
       <div className="rounded-2xl border border-cyan-200 dark:border-cyan-900/50 bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono text-cyan-100 mb-1">
-            StableFX Remittance · 13 Inbound Corridors · Edge Off-Ramps Simulated
+            StableFX Remittance Demo · 13 Inbound Routes · Fiat Off-Ramps Simulated
           </div>
-          <h1 className="font-display text-2xl font-bold">Global Remittance Corridors (All 13 Inbound Routes)</h1>
+          <h1 className="font-display text-2xl font-bold">Illustrative Remittance Corridors (13 Routes to India)</h1>
           <p className="text-xs text-cyan-100 mt-1">
             Open corridors from UAE, USA, EU, UK, Singapore, Malaysia, Japan, South Korea, HK, Australia, NZ, Canada & LATAM → India.
           </p>
@@ -86,7 +86,7 @@ export function RemittanceModule() {
       {/* Corridor Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="rounded-xl border border-cyan-200 dark:border-cyan-900/50 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-semibold text-cyan-600 dark:text-cyan-400">Active Routes</div>
+          <div className="text-xs font-semibold text-cyan-600 dark:text-cyan-400">Configured Demo Routes</div>
           <div className="font-mono tabular-nums text-xl font-bold mt-1">{REMITTANCE_CORRIDORS.length} Corridors</div>
         </div>
         <div className="rounded-xl border border-teal-200 dark:border-teal-900/50 bg-white dark:bg-slate-900 p-4">
@@ -94,11 +94,11 @@ export function RemittanceModule() {
           <div className="font-mono tabular-nums text-xl font-bold mt-1">{effectiveSimFeePct}% (Sim)</div>
         </div>
         <div className="rounded-xl border border-indigo-200 dark:border-indigo-900/50 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Completed Transfers</div>
+          <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Completed Demo Transfers</div>
           <div className="font-mono tabular-nums text-xl font-bold mt-1">{totalSentCount}</div>
         </div>
         <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Est. Wire Savings</div>
+          <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Illustrative Wire Savings</div>
           <div className="font-mono tabular-nums text-xl font-bold mt-1">
             {formatDisplayFiat(totalSavedInr, displayCurrency)}
           </div>
@@ -179,7 +179,7 @@ export function RemittanceModule() {
           </div>
 
           <StatusTimeline
-            steps={['1. On-Ramp (Sim)', '2. Stablecoin Transit', '3. INR Off-Ramp (Sim)', '4. Delivered']}
+            steps={['1. On-Ramp (Demo)', '2. Simulated Stablecoin Transit', '3. INR Off-Ramp (Demo)', '4. Delivered']}
             currentIndex={step === 1 ? 0 : step === 2 ? 1 : 3}
           />
 

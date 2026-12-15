@@ -103,7 +103,6 @@ export function DexModule() {
     'pool-tusd-tinr': '100',
     'pool-taed-tinr': '200',
     'pool-teth-tusd': '0.1',
-    'pool-oco-tusd': '100',
   });
 
   const [orderKind, setOrderKind] = useState<'Limit' | 'DCA'>('Limit');

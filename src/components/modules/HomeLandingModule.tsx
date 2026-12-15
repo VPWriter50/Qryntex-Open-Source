@@ -232,7 +232,7 @@ export function HomeLandingModule() {
               {masked ? '••••••' : formatDisplayFiat(totalInr, displayCurrency)}
             </div>
             <div className="text-[11px] text-teal-300 font-mono">
-              Human Verification Score: {identity.humanScore}/100 · Test Funds Only
+              Simulated Human Score: {identity.humanScore}/100 · Test Data Only
             </div>
           </div>
 
@@ -291,17 +291,17 @@ export function HomeLandingModule() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
-          <div className="text-xs font-semibold text-slate-500">Work, Streams & Circles</div>
+          <div className="text-xs font-semibold text-slate-500">Work, Streams & Circles (Demo)</div>
           <div className="font-mono tabular-nums text-2xl font-bold text-slate-900 dark:text-white">
-            {jobs.length} Escrows · {streams.filter((s) => s.active).length} Streams
+            {jobs.length} Demo Escrows · {streams.filter((s) => s.active).length} Demo Streams
           </div>
           <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-            {circles.length} rotating savings circles active
+            {circles.length} demo savings circles
           </div>
         </div>
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
-          <div className="text-xs font-semibold text-slate-500">Genesis Testnet Campaign</div>
+          <div className="text-xs font-semibold text-slate-500">Local Testnet Demo Campaign</div>
           <div className="font-mono tabular-nums text-2xl font-bold text-slate-900 dark:text-white">
             {seasonPoints.toLocaleString('en-US')} pts
           </div>
@@ -311,7 +311,7 @@ export function HomeLandingModule() {
         </div>
       </section>
 
-      {/* Interactive Feature & Section Directory (All 24 Modules, Live Admin Status Synced) */}
+      {/* Interactive Feature & Section Directory (24 Demo Modules, Local Admin State) */}
       <section className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
@@ -455,7 +455,7 @@ export function HomeLandingModule() {
               <span>Admin Control Center (/admin)</span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Manually control modules, mint/burn balances, resolve disputes, tune DEX/remittance fees, and audit everything live.
+              Manage local demo switches, test balances, simulated disputes, and illustrative DEX/FX settings. No deployed contracts or payment providers are controlled here.
             </p>
           </div>
           <button

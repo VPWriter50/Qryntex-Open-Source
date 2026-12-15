@@ -61,7 +61,7 @@ export function MerchantGatewayModule() {
       <div className="rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono text-amber-100 mb-1">
-            Merchant Checkout SDK · @localstore.demo · Gas: Sponsored
+            Merchant Checkout SDK · @localstore.demo · Local simulation · no network gas
           </div>
           <h1 className="font-display text-2xl font-bold">Merchant Gateway & Demo Storefront</h1>
           <p className="text-xs text-amber-50 mt-1">

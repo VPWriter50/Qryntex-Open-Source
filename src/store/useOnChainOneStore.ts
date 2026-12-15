@@ -2656,11 +2656,21 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           return typeof value === 'string' ? value.replaceAll('OCO', 'QRYN') : value;
         };
         const migrated = migrateLegacyToken(persistedState ?? {}) as Partial<OnChainOneState>;
+        const restoredMarkets = Array.isArray(migrated.markets)
+          ? migrated.markets.filter((market) => market && market.symbol !== 'QRYN' && typeof market.symbol === 'string')
+          : [];
+        const restoredPools = Array.isArray(migrated.pools)
+          ? migrated.pools.filter((pool) => pool && pool.tokenA !== 'QRYN' && pool.tokenB !== 'QRYN')
+          : [];
         const persisted: Partial<OnChainOneState> = {
           ...migrated,
-          markets: migrated.markets?.filter((market) => market.symbol !== 'QRYN'),
-          pools: migrated.pools?.filter((pool) => pool.tokenA !== 'QRYN' && pool.tokenB !== 'QRYN'),
-          dexOrders: migrated.dexOrders?.filter((order) => order.fromAsset !== 'QRYN' && order.toAsset !== 'QRYN'),
+          // Older localStorage snapshots may contain empty arrays that overwrite
+          // current demo defaults. Restore usable sample data so both routes render.
+          markets: restoredMarkets.length > 0 ? restoredMarkets : SEED_MARKETS,
+          pools: restoredPools.length > 0 ? restoredPools : SEED_POOLS,
+          dexOrders: Array.isArray(migrated.dexOrders)
+            ? migrated.dexOrders.filter((order) => order && order.fromAsset !== 'QRYN' && order.toAsset !== 'QRYN')
+            : SEED_DEX_ORDERS,
         };
         return {
           ...currentState,

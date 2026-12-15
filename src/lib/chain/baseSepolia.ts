@@ -102,7 +102,14 @@ export async function sendBaseSepoliaTestEth(
   if (chainId !== BASE_SEPOLIA_CHAIN_ID) {
     throw new Error('Wrong network. Switch to Base Sepolia before sending.');
   }
-  if (!isAddress(toInput)) throw new Error('Enter a valid recipient address.');
+  const connectedAccounts = await provider.request({ method: 'eth_accounts' });
+  if (
+    !Array.isArray(connectedAccounts) ||
+    !connectedAccounts.some((account) => typeof account === 'string' && account.toLowerCase() === from.toLowerCase())
+  ) {
+    throw new Error('The connected wallet account changed. Reconnect the wallet before sending.');
+  }
+  if (!isAddress(toInput, { strict: false })) throw new Error('Enter a valid recipient address.');
   let value: bigint;
   try {
     value = parseEther(amountInput);
@@ -133,6 +140,13 @@ export async function refreshBaseSepoliaBalance(address: `0x${string}`): Promise
   const chainId = Number.parseInt(String(await provider.request({ method: 'eth_chainId' })), 16);
   if (chainId !== BASE_SEPOLIA_CHAIN_ID) {
     throw new Error('Wallet network changed. Reconnect to Base Sepolia.');
+  }
+  const connectedAccounts = await provider.request({ method: 'eth_accounts' });
+  if (
+    !Array.isArray(connectedAccounts) ||
+    !connectedAccounts.some((account) => typeof account === 'string' && account.toLowerCase() === address.toLowerCase())
+  ) {
+    throw new Error('The connected wallet account changed. Reconnect to refresh this balance.');
   }
   return formatEther(await publicClient.getBalance({ address }));
 }

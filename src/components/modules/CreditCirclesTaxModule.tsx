@@ -50,13 +50,13 @@ export function ReputationCreditModule() {
     <div className="space-y-6">
       <div className="rounded-2xl bg-gradient-to-r from-indigo-600 via-teal-600 to-emerald-600 p-6 text-white shadow-lg">
         <div className="text-[11px] font-mono text-teal-100 mb-1">
-          UsernameAndAttestationRegistry · Consent-Gated Credentials
+          Local Demo Identity Records · Simulated Consent
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight">
-          On-Chain Reputation & Portable Credit Layer
+          Demo Reputation & Credit Simulation
         </h1>
         <p className="text-xs text-teal-100 mt-1 max-w-2xl">
-          Score derived from settled test payment history, completed escrow milestones, and human verification — shared only with your explicit consent.
+          Illustrative score from local demo payment and escrow activity. No credit bureau, lender, or external partner receives this data.
         </p>
       </div>
 
@@ -64,7 +64,7 @@ export function ReputationCreditModule() {
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-teal-600 dark:text-teal-400">
             <Award className="h-4 w-4" />
-            <span>On-Chain Repayment & Work Score (Testnet)</span>
+            <span>Simulated Repayment & Work Score</span>
           </div>
           <div className="font-mono tabular-nums text-5xl font-bold text-slate-900 dark:text-white">
             {score} <span className="text-lg text-slate-400">/ 900</span>
@@ -138,10 +138,10 @@ export function ReputationCreditModule() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
             <div className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
               <Lock className="h-4 w-4 text-indigo-500" />
-              <span>Lender & Partner Consent Controls</span>
+              <span>Local Demo Consent Controls</span>
             </div>
             <p className="text-xs text-slate-500">
-              You own your on-chain attestations. Toggle which external protocols or licensed credit partners can read your score summary.
+              These are local demo records only. No on-chain attestations or partner integrations exist; toggles change only the browser simulation.
             </p>
             <div className="space-y-3">
               {creditConsents.map((c) => (

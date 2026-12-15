@@ -235,7 +235,7 @@ export function DexModule() {
                   onChange={(e) => setToAsset(e.target.value as AssetSymbol)}
                   className="h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 text-xs font-bold"
                 >
-                  {(Object.keys(ASSETS) as AssetSymbol[]).map((s) => (
+                  {(Object.keys(ASSETS) as AssetSymbol[]).filter((s) => s !== 'QRYN').map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
                 </select>

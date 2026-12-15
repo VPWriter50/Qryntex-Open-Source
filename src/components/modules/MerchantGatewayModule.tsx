@@ -51,7 +51,7 @@ export function MerchantGatewayModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'onchainone-merchant-settlement.csv';
+    a.download = 'qryntex-merchant-settlement.csv';
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -144,7 +144,7 @@ export function MerchantGatewayModule() {
                   }}
                   className="w-full h-9 rounded-lg bg-gradient-to-r from-indigo-600 to-teal-600 hover:opacity-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {buyingId === p.id ? 'Processing...' : 'Buy with OnChainOne'}
+                  {buyingId === p.id ? 'Processing...' : 'Buy with Qryntex'}
                 </button>
               </div>
             </div>

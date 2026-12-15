@@ -4,6 +4,7 @@ const API_BASE = (import.meta as ImportMeta & { env?: Record<string, string | un
 let accessToken: string | null = null;
 let authenticatedAddress: string | null = null;
 let adminVerified = false;
+let ownerVerified = false;
 
 type WalletProvider = { request(args: { method: string; params?: unknown[] }): Promise<unknown> };
 function provider(): WalletProvider {
@@ -33,20 +34,24 @@ export async function signInQryntexWallet() {
   try {
     const admin = await api('/v1/admin/me', { headers: { authorization: 'Bearer ' + accessToken } });
     adminVerified = admin?.admin === true && String(admin?.user?.walletAddress || '').toLowerCase() === authenticatedAddress;
+    ownerVerified = adminVerified && admin?.user?.owner === true;
   } catch {
     adminVerified = false;
+    ownerVerified = false;
   }
-  return { address, admin: adminVerified };
+  return { address, admin: adminVerified, owner: ownerVerified };
 }
 export function getWalletAccessToken() { return accessToken; }
 export function getAuthenticatedWallet() { return authenticatedAddress; }
 export function hasVerifiedAdminSession() { return adminVerified && !!accessToken; }
+export function isOwnerWalletSession() { return ownerVerified && !!accessToken; }
 export async function verifyExistingAdminSession() {
   if (!accessToken) return false;
   try {
     const admin = await api('/v1/admin/me', { headers: { authorization: 'Bearer ' + accessToken } });
     adminVerified = admin?.admin === true && String(admin?.user?.walletAddress || '').toLowerCase() === authenticatedAddress;
-  } catch { adminVerified = false; }
+    ownerVerified = adminVerified && admin?.user?.owner === true;
+  } catch { adminVerified = false; ownerVerified = false; }
   return adminVerified;
 }
 
@@ -60,4 +65,13 @@ export async function saveWalletProfile(input: { username: string; displayName: 
   if (!accessToken) throw new Error('Connect and sign in before saving your profile.');
   const result = await api('/v1/profile', { method: 'PUT', headers: { authorization: 'Bearer ' + accessToken }, body: JSON.stringify(input) });
   return result.profile as WalletProfile;
+}
+
+export async function listAdminWalletGrants() {
+  if (!accessToken || !ownerVerified) throw new Error('Only the owner wallet can manage administrator access.');
+  return api('/v1/admin/wallet-access', { headers: { authorization: 'Bearer ' + accessToken } });
+}
+export async function changeAdminWalletGrant(walletAddress: string, action: 'grant' | 'revoke') {
+  if (!accessToken || !ownerVerified) throw new Error('Only the owner wallet can manage administrator access.');
+  return api('/v1/admin/wallet-access', { method: 'PUT', headers: { authorization: 'Bearer ' + accessToken }, body: JSON.stringify({ walletAddress, action }) });
 }

@@ -21,7 +21,7 @@ import {
   Users,
 } from 'lucide-react';
 import { ASSET_LIST, AssetSymbol, formatDisplayFiat, toInr } from '../../lib/config';
-import { useQryntexStore } from '../../store/useQryntexStore';
+import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 
 const TEAM_COLORS = ['#4F46E5', '#0D9488', '#7C3AED', '#0891B2', '#F59E0B'];
 
@@ -38,7 +38,7 @@ export function PayrollModule() {
     claimStream,
     toggleStreamActive,
     addToast,
-  } = useQryntexStore();
+  } = useOnChainOneStore();
 
   const [nowMs, setNowMs] = useState(Date.now());
   const [name, setName] = useState('');
@@ -427,7 +427,7 @@ export function PayrollModule() {
 }
 
 export function TreasuryModule() {
-  const { balances, transactions, displayCurrency, runPayrollBatch, navigate } = useQryntexStore();
+  const { balances, transactions, displayCurrency, runPayrollBatch, navigate } = useOnChainOneStore();
 
   const totalTreasuryInr = ASSET_LIST.reduce(
     (sum, a) => sum + toInr(a.symbol, balances[a.symbol]),

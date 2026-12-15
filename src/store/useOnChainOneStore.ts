@@ -248,7 +248,7 @@ interface OnChainOneState {
   contributeToCircle: (circleId: string) => Promise<void>;
   advanceCircleRound: (circleId: string) => void;
 
-  // Quests, Campaign, Social Tasks, OCO, Privacy & Reset
+  // Quests, Campaign, Social Tasks, QRYN, Privacy & Reset
   completeQuest: (questId: string) => void;
   claimCampaignBadge: (trackId: string, badgeName: string, bonusPts: number) => void;
   verifySocialFollow: (followId: string, userHandle: string) => void;
@@ -497,7 +497,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
           plainReceipt: `ERC-4337 smart account deployed on simulated Base Sepolia with Sponsored gas.`,
           from: 'AccountFactory',
           to: username,
-          asset: 'OCO',
+          asset: 'QRYN',
           amount: 100,
           nextBlock: created.blockNumber,
           contractAddress: '0x4337000000000000000000000000000000000101',
@@ -538,7 +538,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
             tAED: Number((cur.balances.tAED + (drip.tAED ?? 1000)).toFixed(4)),
             tETH: Number((cur.balances.tETH + (drip.tETH ?? 0.25)).toFixed(4)),
             tBTC: Number((cur.balances.tBTC + (drip.tBTC ?? 0.01)).toFixed(4)),
-            OCO: Number((cur.balances.OCO + (drip.OCO ?? 500)).toFixed(4)),
+            QRYN: Number((cur.balances.QRYN + (drip.QRYN ?? 500)).toFixed(4)),
           },
         }));
         get().completeQuest('Q-1');
@@ -931,20 +931,20 @@ export const useOnChainOneStore = create<OnChainOneState>()(
               : j
           ),
         }));
-        get().addToast('Dispute routed to OCO staked arbitrator panel', 'warning');
+        get().addToast('Dispute routed to QRYN staked arbitrator panel', 'warning');
       },
 
       stakeArbitratorOco: async (amount) => {
         const s = get();
-        if (amount <= 0 || amount > s.balances.OCO) {
-          get().addToast('Insufficient OCO test tokens', 'error');
+        if (amount <= 0 || amount > s.balances.QRYN) {
+          get().addToast('Insufficient QRYN test tokens', 'error');
           return;
         }
         set((cur) => ({
-          balances: { ...cur.balances, OCO: cur.balances.OCO - amount },
+          balances: { ...cur.balances, QRYN: cur.balances.QRYN - amount },
           arbitratorStakedOco: cur.arbitratorStakedOco + amount,
         }));
-        get().addToast(`Staked ${amount} OCO as arbitrator`, 'success');
+        get().addToast(`Staked ${amount} QRYN as arbitrator`, 'success');
       },
 
       voteOnDispute: (jobId, side) => {
@@ -1799,28 +1799,28 @@ export const useOnChainOneStore = create<OnChainOneState>()(
 
       stakeOcoTokens: async (amount) => {
         const s = get();
-        if (amount <= 0 || amount > s.balances.OCO) {
-          get().addToast('Insufficient OCO test tokens', 'error');
+        if (amount <= 0 || amount > s.balances.QRYN) {
+          get().addToast('Insufficient QRYN test tokens', 'error');
           return;
         }
         const nextBlock = (s.blocks[0]?.number ?? 19482315) + 1;
         const receipt = await buildSimulatedTx({
-          type: 'OCO Stake',
-          title: `Staked ${amount} OCO (Test-Only)`,
-          plainReceipt: `Staked ${amount} OCO for testnet fee-discount tier & governance voting.`,
+          type: 'QRYN Stake',
+          title: `Staked ${amount} QRYN (Test-Only)`,
+          plainReceipt: `Staked ${amount} QRYN for testnet fee-discount tier & governance voting.`,
           from: s.identity.username,
-          to: 'OCO Staking Contract',
-          asset: 'OCO',
+          to: 'QRYN Staking Contract',
+          asset: 'QRYN',
           amount,
           nextBlock,
           contractAddress: '0x4337000000000000000000000000000000000303',
         });
         set((cur) => ({
           ...appendTx(cur, receipt.tx, receipt.blockNumber),
-          balances: { ...cur.balances, OCO: cur.balances.OCO - amount },
+          balances: { ...cur.balances, QRYN: cur.balances.QRYN - amount },
           stakedOco: cur.stakedOco + amount,
         }));
-        get().addToast(`Staked ${amount} OCO`, 'success');
+        get().addToast(`Staked ${amount} QRYN`, 'success');
       },
 
       voteOnProposal: async (proposalId, choice) => {
@@ -1829,10 +1829,10 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         const receipt = await buildSimulatedTx({
           type: 'Governance Vote',
           title: `Voted "${choice}" on ${proposalId}`,
-          plainReceipt: `Recorded ${s.stakedOco} OCO voting weight on testnet governance proposal ${proposalId}.`,
+          plainReceipt: `Recorded ${s.stakedOco} QRYN voting weight on testnet governance proposal ${proposalId}.`,
           from: s.identity.username,
           to: 'Governance Contract',
-          asset: 'OCO',
+          asset: 'QRYN',
           amount: 0,
           nextBlock,
           contractAddress: '0x4337000000000000000000000000000000000202',
@@ -2575,7 +2575,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
 
       adminSetStakedOco: (amount) => {
         set({ stakedOco: Math.max(0, amount) });
-        get().addToast(`Staked OCO set to ${amount}`, 'success');
+        get().addToast(`Staked QRYN set to ${amount}`, 'success');
       },
 
       adminInjectCustomTx: async ({ title, type, asset, amount, from, to }) => {
@@ -2644,9 +2644,18 @@ export const useOnChainOneStore = create<OnChainOneState>()(
       },
       merge: (persistedState, currentState) => {
         const persisted = (persistedState ?? {}) as Partial<OnChainOneState>;
+        const legacyBalances = persisted.balances as
+          | (Partial<Record<AssetSymbol, number>> & { OCO?: number })
+          | undefined;
+        const { OCO: _legacyOcoBalance, ...migratedBalances } = legacyBalances ?? {};
         return {
           ...currentState,
           ...persisted,
+          balances: {
+            ...currentState.balances,
+            ...migratedBalances,
+            QRYN: migratedBalances.QRYN ?? legacyBalances?.OCO ?? currentState.balances.QRYN,
+          },
           adminConfig: {
             ...currentState.adminConfig,
             ...(persisted.adminConfig ?? {}),

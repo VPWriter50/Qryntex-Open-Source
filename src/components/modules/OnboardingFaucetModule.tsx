@@ -235,7 +235,7 @@ export function OnboardingIdentityView() {
             />
             <span>
               I understand {APP_NAME} is a <strong>TESTNET-ONLY</strong> prototype. All tokens
-              (tUSD, tINR, tAED, OCO) have <strong>zero real monetary value</strong> and there is no
+              (tUSD, tINR, tAED, QRYN) have <strong>zero real monetary value</strong> and there is no
               token sale.
             </span>
           </label>
@@ -315,7 +315,7 @@ export function TestnetFaucetView() {
   const [claiming, setClaiming] = useState(false);
 
   const drip: { asset: AssetSymbol; amount: number }[] = (
-    ['tUSD', 'tINR', 'tAED', 'tETH', 'tBTC', 'OCO'] as AssetSymbol[]
+    ['tUSD', 'tINR', 'tAED', 'tETH', 'tBTC', 'QRYN'] as AssetSymbol[]
   ).map((asset) => ({
     asset,
     amount: adminConfig.faucetDripAmounts[asset] ?? 0,

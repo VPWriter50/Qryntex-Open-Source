@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, CheckCircle2, CircleAlert, ExternalLink, FileText, LockKeyhole, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
 import { createPublicClient, createWalletClient, custom, defineChain, formatUnits, getAddress, isAddress, keccak256, parseAbi, parseUnits, toBytes, http, type Address, type Hash } from "viem";
 import { connectBaseSepoliaWallet, getEvmProvider, getWalletConnection, type WalletState } from "../lib/evidenceAnchor";
+import SharedWorkspaceRegister from "./SharedWorkspaceRegister";
 
 const CHAIN=defineChain({id:84532,name:"Base Sepolia",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:{default:{http:["https://sepolia.base.org"]}},blockExplorers:{default:{name:"Base Sepolia Explorer",url:"https://sepolia-explorer.base.org"}},testnet:true});
 const ESCROW_ABI=parseAbi(["function paymentToken() view returns (address)","function escrows(bytes32) view returns (address buyer,address seller,uint256 amount,uint8 status,bytes32 termsHash,uint64 createdAt)","function createEscrow(bytes32 orderId,address seller,uint256 amount,bytes32 termsHash)","function release(bytes32 orderId)","function refund(bytes32 orderId)"]);
@@ -126,5 +127,6 @@ export default function SettlementHub(){
    {activity.length===0?<p className="empty-state">No settlement transactions submitted in this session.</p>:<div className="settlement-activity">{activity.map(item=><div key={item.hash}><div><b>{item.action}</b><small className="mono">{short(item.orderId)}</small></div><span className={"source-status "+(item.state==="confirmed"?"live":"pending")}><i/>{item.state.toUpperCase()}</span><a href={explorer+"/tx/"+item.hash} target="_blank" rel="noreferrer">{short(item.hash)} <ExternalLink size={12}/></a></div>)}</div>}
   </section>
   <div className="callout warning"><ShieldCheck size={18}/><div><b>Testnet prototype — not a production payment service</b><span>Use only faucet-funded test assets. This escrow has no dispute arbitration, timeout refund, delivery verification, identity checks or independent audit. Never use real funds. Mainnet writes remain disabled.</span></div></div>
+  <SharedWorkspaceRegister sourceDivision="payments"/>
  </>;
 }

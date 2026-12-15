@@ -35,11 +35,11 @@ contract QryntexTestToken {
     }
     function mint(address to,uint256 value) external onlyOwner {_mint(to,value);}
     function claimDaily() external {
-        uint256 utcDay = block.timestamp / 1 days;
-        require(lastDailyClaimDay[msg.sender] != utcDay, "Daily QRYN claim already used for this wallet.");
-        lastDailyClaimDay[msg.sender] = utcDay;
+        uint256 claimDay = (block.timestamp / 1 days) + 1;
+        require(lastDailyClaimDay[msg.sender] != claimDay, "Daily QRYN claim already used for this wallet.");
+        lastDailyClaimDay[msg.sender] = claimDay;
         _mint(msg.sender, DAILY_CLAIM_AMOUNT);
-        emit DailyClaim(msg.sender, utcDay, DAILY_CLAIM_AMOUNT);
+        emit DailyClaim(msg.sender, claimDay - 1, DAILY_CLAIM_AMOUNT);
     }
     function burn(uint256 value) external {uint256 balance=balanceOf[msg.sender];if(balance<value) revert InsufficientBalance();unchecked{balanceOf[msg.sender]=balance-value;totalSupply-=value;}emit Transfer(msg.sender,address(0),value);}
     function _mint(address to,uint256 value) internal {if(to==address(0)) revert ZeroAddress();if(totalSupply+value>maxSupply) revert CapExceeded();totalSupply+=value;balanceOf[to]+=value;emit Transfer(address(0),to,value);}

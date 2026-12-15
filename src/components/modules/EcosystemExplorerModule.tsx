@@ -698,8 +698,7 @@ export function QuestsReferralsModule() {
               <span>Anti-Bot Integrity Explainer</span>
             </div>
             <p className="text-slate-500 leading-relaxed">
-              Referrals only credit after the invitee passes Passkey verification (Human Score ≥ 70)
-              and completes a real on-chain test action—filtering out automated sybil farms.
+              Referral rewards are local demo counters. Passkey and Human Score checks are simulated; no real-person verification, on-chain action, or Sybil filtering is performed.
             </p>
           </div>
         </div>

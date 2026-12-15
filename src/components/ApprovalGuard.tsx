@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Activity, AlertTriangle, CheckCircle2, ExternalLink, LockKeyhole, Search, ShieldCheck, Wallet } from "lucide-react";
 import { getEvmProvider, getWalletConnection, isEvmAddress, onWalletChange, type WalletState } from "../lib/evidenceAnchor";
+import SharedWorkspaceRegister from "./SharedWorkspaceRegister";
 
 type Eip1193 = { request(args:{method:string;params?:unknown[]|object}):Promise<unknown> };
 type Snapshot = { token:string; spender:string; wallet:string; chainId:number; name:string; symbol:string; decimals:number; allowance:bigint; checkedAt:string };
@@ -95,5 +96,6 @@ export default function ApprovalGuard(){
  <div className="safety-strip"><AlertTriangle size={15}/> No automatic discovery of every approval is claimed. This first release inspects one token/spender pair at a time. Base Mainnet transactions are disabled; Base Sepolia is a test network and has no assumed monetary value.</div>
  {tx&&<section className="panel"><div className="inspection-head"><b>Revocation transaction</b><span className={"source-status "+(tx.state==="confirmed"?"live":tx.state==="failed"?"unavailable":"pending")}><i/>{tx.state.toUpperCase()}</span></div><p>{tx.message}</p><a className="inline-link" href={"https://sepolia-explorer.base.org/tx/"+tx.hash} target="_blank" rel="noreferrer">View Base Sepolia transaction <ExternalLink size={13}/></a></section>}
  {updated&&<p className="panel-source">Last verified allowance read: {new Date(updated).toLocaleString()} · public wallet RPC response.</p>}
+ <SharedWorkspaceRegister sourceDivision="identity"/>
  </>;
 }

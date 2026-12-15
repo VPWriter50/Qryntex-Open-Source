@@ -11,7 +11,7 @@ export interface ModuleGuideSpec {
 
 export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
   home: {
-    title: 'OnChainOne Home Hub Guide & Ecosystem Map',
+    title: 'Qryntex Home Hub Guide & Ecosystem Map',
     subtitle: 'Your central platform overview connecting all 24 testnet modules, live balances, 8-layer Shared Core contracts, and the Admin Control Center.',
     useCases: [
       { persona: 'First-Time Explorer', scenario: 'Browses all 6 product pillars from one clean directory before picking a workflow.', outcome: 'Instant clarity on how everything connects.' },
@@ -44,7 +44,7 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
     ],
     testnetCampaignTip: 'Completing a Vault deposit and inspecting a transaction receipt earns progress in Track 1 of the Genesis Testnet Campaign.',
     faqs: [
-      { q: 'Is OnChainOne a real financial institution?', a: 'No. OnChainOne is a non-custodial testnet smart-account interface. Test tokens have zero real monetary value.' },
+      { q: 'Is Qryntex a real financial institution?', a: 'No. Qryntex is a non-custodial testnet smart-account interface. Test tokens have zero real monetary value.' },
       { q: 'Where are my private keys stored?', a: 'Never asked for and never stored. Transactions simulate device Passkey signatures with Sponsored gas.' },
       { q: 'What happens if I hit my Daily Spending Limit?', a: 'Outbound transfers exceeding your limit are blocked automatically until you update the safety cap.' },
     ],
@@ -154,20 +154,20 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
       { persona: 'SaaS Product Builder', scenario: 'Tracks recurring Active / Past Due / Dunning subscriptions + webhooks.', outcome: 'Automated billing recovery visibility.' },
     ],
     userGuideSteps: [
-      { step: '1. Buy from Demo Merchant Store', detail: 'Click "Buy with OnChainOne" on Artisan Espresso Roast or any item to simulate a live checkout.' },
+      { step: '1. Buy from Demo Merchant Store', detail: 'Click "Buy with Qryntex" on Artisan Espresso Roast or any item to simulate a live checkout.' },
       { step: '2. Inspect Orders & Webhooks', detail: 'See your order settle immediately and check the 200 OK checkout.completed webhook event.' },
       { step: '3. Test Escrow Refund & Dunning', detail: 'Refund an order back to your wallet or click a subscription status chip to cycle Active → Past Due → Dunning.' },
       { step: '4. Copy Embed Snippet & Export CSV', detail: 'Grab the HTML widget snippet or download your Settlement Report CSV.' },
     ],
     testnetCampaignTip: 'Completing a Demo Merchant Store purchase verifies Quest Q-3 (+200 Season Points).',
     faqs: [
-      { q: 'How do merchants integrate OnChainOne?', a: 'Copy the <onchainone-checkout> web component snippet and subscribe to signed webhook events.' },
+      { q: 'How do merchants integrate Qryntex?', a: 'Copy the <onchainone-checkout> web component snippet and subscribe to signed webhook events.' },
       { q: 'Are refunds supported?', a: 'Yes, escrow-backed checkouts support 1-click refund settlement back to the buyer handle.' },
     ],
   },
   remittance: {
     title: 'Global Remittance Corridors Guide',
-    subtitle: 'Compare OnChainOne simulated corridors across 13 global regions into India against Wise, Western Union, and Traditional Wire Transfers.',
+    subtitle: 'Compare Qryntex simulated corridors across 13 global regions into India against Wise, Western Union, and Traditional Wire Transfers.',
     useCases: [
       { persona: 'NRI Sending Home from UAE/USA/UK/EU/SG', scenario: 'Compares exact INR payout after spreads before sending.', outcome: 'Transparent savings vs ~3.5% wire fees.' },
       { persona: 'APAC & LATAM Senders', scenario: 'Tests corridors from Malaysia, Japan, South Korea, HK, Australia, NZ, Canada, and LATAM.', outcome: 'Unified 3-step settlement tracking.' },
@@ -217,7 +217,7 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
     ],
     testnetCampaignTip: 'Inspect asset volatility here before practicing allocations in Paper Trading.',
     faqs: [
-      { q: 'What does the Verified checkmark indicate?', a: 'Official OnChainOne core test assets carry Verified status; user-submitted listings appear as NEW until reviewed.' },
+      { q: 'What does the Verified checkmark indicate?', a: 'Official Qryntex core test assets carry Verified status; user-submitted listings appear as NEW until reviewed.' },
     ],
   },
   'paper-trading': {
@@ -317,7 +317,7 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
     ],
     testnetCampaignTip: 'Run swaps and remittances first, then return here to see how your VDA ledger updates live.',
     faqs: [
-      { q: 'Do I owe real taxes on OnChainOne testnet tokens?', a: 'Zero. Testnet tokens have no monetary value and incur zero tax liability. This is purely an educational tool.' },
+      { q: 'Do I owe real taxes on Qryntex testnet tokens?', a: 'Zero. Testnet tokens have no monetary value and incur zero tax liability. This is purely an educational tool.' },
     ],
   },
   quests: {
@@ -328,7 +328,7 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
       { persona: 'Community Ambassador', scenario: 'Follows X (Twitter), Telegram, and LinkedIn, and regularly likes, reposts, and comments at least 3+ times.', outcome: 'Unlocks the Community Voice Badge plus ongoing streak points.' },
     ],
     userGuideSteps: [
-      { step: '1. Follow Official Channels', detail: 'Follow OnChainOne on Twitter (X), Telegram, and LinkedIn and verify your handle for instant points.' },
+      { step: '1. Follow Official Channels', detail: 'Follow Qryntex on Twitter (X), Telegram, and LinkedIn and verify your handle for instant points.' },
       { step: '2. Like, Repost & Comment (3x+ Minimum)', detail: 'Regularly like, repost, and comment on official campaign posts at least 3 times each to hit milestone bonuses—and keep going beyond 3x for recurring points.' },
       { step: '3. Complete the 4 Product Tracks', detail: 'Run missions inside Core Money, Work & Escrow, Cross-Border FX, and Ecosystem Integrity.' },
       { step: '4. Claim Badges & Invite Peers Safely', detail: 'Claim track and community badges onto your Identity Profile and share your referral link.' },
@@ -392,7 +392,7 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
     title: 'End-to-End Testnet User Guides & Help Center',
     subtitle: 'Complete walkthrough manuals, scam protection warnings, and interactive support logging.',
     useCases: [
-      { persona: 'New Testnet Participant', scenario: 'Reads the full 8-chapter Testnet Playbook before testing complex modules.', outcome: 'Mastery of every OnChainOne workflow in 5 minutes.' },
+      { persona: 'New Testnet Participant', scenario: 'Reads the full 8-chapter Testnet Playbook before testing complex modules.', outcome: 'Mastery of every Qryntex workflow in 5 minutes.' },
     ],
     userGuideSteps: [
       { step: '1. Pick a Detailed Guide Tab', detail: 'Browse step-by-step manuals for Smart Accounts, Escrow, Remittance, Merchant, DEX, and Tax.' },
@@ -460,7 +460,7 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
     ],
     testnetCampaignTip: 'Zero personal documents, Aadhaar/PAN, or seed phrases are ever requested in any campaign mission.',
     faqs: [
-      { q: 'Does OnChainOne send my wallet data to external analytics servers?', a: 'No. All simulated account state resides strictly in your browser localStorage under your control.' },
+      { q: 'Does Qryntex send my wallet data to external analytics servers?', a: 'No. All simulated account state resides strictly in your browser localStorage under your control.' },
       { q: 'What does Erase All Local Data do?', a: 'It deletes local testnet storage and resets privacy preferences back to clean defaults.' },
     ],
   },

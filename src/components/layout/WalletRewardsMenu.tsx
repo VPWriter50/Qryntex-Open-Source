@@ -20,7 +20,10 @@ export function WalletRewardsMenu() {
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.ethereum) return;
-    const provider = window.ethereum;
+    const provider = window.ethereum as typeof window.ethereum & {
+      on?: (event: string, listener: (...args: unknown[]) => void) => void;
+      removeListener?: (event: string, listener: (...args: unknown[]) => void) => void;
+    };
 
     const syncWallet = async () => {
       try {

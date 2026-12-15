@@ -11,6 +11,12 @@ Qryntex Web3 is a DeFi-native intelligence and infrastructure project with multi
 - Multichain-native architecture; Base Sepolia (eip155:84532) is the only current write environment. Base Mainnet is read-only; additional networks expand by validated adapter and feature.
 - Qryntex is an early-stage project/product brand; this repository does not represent a verified incorporated legal entity.
 
+
+## Smart Account and decentralized financial super-app
+- [Qryntex Smart Account & Financial Super-App Architecture](docs/QRYNTEX_SMART_ACCOUNT_AND_FINANCIAL_SUPERAPP.md)
+- Product direction: one self-custodied Smart Account across Payments, Business, Markets, Identity & Trust, Intelligence and Community. The long-term ambition covers payment, global work, FX, crypto-to-fiat and neobank-style workflows, with on-chain primitives and licensed partners where required.
+- The current Smart Account overview is an account-centre experience showing only Base Sepolia and Base Mainnet native ETH reads. Multi-currency fiat balances, cards, bank rails, live off-ramp, passkeys, gas sponsorship and smart-account recovery are not claimed as implemented.
+
 ## Start here
 - [Complete User Guide](docs/USER_GUIDE.md)
 - [Six-Division Testnet Product](docs/INTEGRATED_20_PRODUCT_SUITE.md)

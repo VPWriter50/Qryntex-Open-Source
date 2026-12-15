@@ -14,6 +14,7 @@ import {
   formatDisplayFiat,
   formatInr,
   normalizeRegionCode,
+  REGION_LIST,
 } from '../../lib/config';
 import { REMITTANCE_CORRIDORS } from '../../lib/mock/seedData';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
@@ -31,13 +32,16 @@ export function RemittanceModule() {
     executeRemittance,
   } = useOnChainOneStore();
 
+  const [fromRegion, setFromRegion] = useState<string>(REMITTANCE_CORRIDORS[0].region);
+  const [toRegion, setToRegion] = useState<string>('IND');
+  const availableCorridors = REMITTANCE_CORRIDORS.filter((item) => item.region === fromRegion && toRegion === 'IND');
   const [corridorId, setCorridorId] = useState(REMITTANCE_CORRIDORS[0].id);
   const [sendAmount, setSendAmount] = useState('1000');
   const [recipientHandle, setRecipientHandle] = useState(identity.username);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [sending, setSending] = useState(false);
 
-  const corridor = REMITTANCE_CORRIDORS.find((c) => c.id === corridorId) ?? REMITTANCE_CORRIDORS[0];
+  const corridor = availableCorridors.find((c) => c.id === corridorId) ?? availableCorridors[0] ?? REMITTANCE_CORRIDORS[0];
   const effectiveSimFeePct = adminConfig.corridorFeeOverrides[corridor.id] ?? corridor.simFeePct;
   const amt = parseFloat(sendAmount) || 0;
   const grossInr = amt * corridor.rateToInr;
@@ -108,9 +112,18 @@ export function RemittanceModule() {
 
       <X402PaymentPanel />
 
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+        <div className="text-sm font-bold">Choose transfer regions</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label className="space-y-1 text-xs font-semibold"><span>From Region</span><select value={fromRegion} onChange={(event) => { const next = event.target.value; setFromRegion(next); const match = REMITTANCE_CORRIDORS.find((item) => item.region === next && toRegion === 'IND'); if (match) setCorridorId(match.id); }} className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3">{REGION_LIST.map((region) => <option key={region.code} value={region.code}>{region.label}</option>)}</select></label>
+          <label className="space-y-1 text-xs font-semibold"><span>To Region</span><select value={toRegion} onChange={(event) => { const next = event.target.value; setToRegion(next); const match = REMITTANCE_CORRIDORS.find((item) => item.region === fromRegion && next === 'IND'); if (match) setCorridorId(match.id); }} className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3">{REGION_LIST.map((region) => <option key={region.code} value={region.code}>{region.label}</option>)}</select></label>
+        </div>
+        {availableCorridors.length === 0 && <p role="status" className="text-xs text-amber-700 dark:text-amber-300">This corridor is not configured yet. Current remittance simulations support the listed inbound routes to India only; no exchange rate or payout is fabricated for other region pairs.</p>}
+      </div>
+
       {/* 13 Global Corridor Selector Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-        {REMITTANCE_CORRIDORS.map((c) => (
+        {availableCorridors.map((c) => (
           <button
             key={c.id}
             type="button"
@@ -190,6 +203,7 @@ export function RemittanceModule() {
             {step === 1 && (
               <button
                 type="button"
+                disabled={availableCorridors.length === 0}
                 onClick={() => setStep(2)}
                 className="flex-1 h-11 rounded-xl bg-indigo-600 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
@@ -200,7 +214,7 @@ export function RemittanceModule() {
             {step >= 2 && (
               <button
                 type="button"
-                disabled={sending}
+                disabled={sending || availableCorridors.length === 0}
                 onClick={handleSend}
                 className="flex-1 h-11 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
               >

@@ -169,8 +169,7 @@ export function X402PaymentPanel() {
               {apiStatus.enabled ? 'Enabled' : 'Not enabled'} · {apiStatus.network} · {apiStatus.price} · {apiStatus.facilitatorUrl}
             </p>
           )}
-          {apiStatus?.payTo && <p className="text-[11px] font-mono text-slate-500 break-all">Receiver: {apiStatus.payTo}</p>
-          )}
+          {apiStatus?.payTo && <p className="text-[11px] font-mono text-slate-500 break-all">Receiver: {apiStatus.payTo}</p>}
         </div>
 
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">

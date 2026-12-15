@@ -8,7 +8,7 @@ export const TESTNET_BANNER_TEXT = 'TESTNET: test funds only, no real value.';
 export const CHAIN_CONFIG = {
   targetNetworkName: 'Base Sepolia (Testnet)',
   chainId: 84532,
-  gasLabel: 'Sponsored (ERC-4337 Paymaster Sim)',
+  gasLabel: 'Simulated (no paymaster connected)',
   blockTimeSeconds: 2,
   adapterMode: 'Local simulated ledger; separate Base Sepolia native ETH wallet test',
 } as const;
@@ -176,14 +176,14 @@ export const ASSETS: Record<AssetSymbol, AssetMeta> = {
 export const ASSET_LIST: AssetMeta[] = Object.values(ASSETS);
 
 export const CORE_CONTRACTS = [
-  { layer: '1. Smart Account', name: 'QryntexAccount (ERC-4337)', address: '0x4337000000000000000000000000000000000101', standard: 'OpenZeppelin ERC4337 + SocialRecovery' },
-  { layer: '2. Identity Registry', name: 'UsernameAndAttestationRegistry', address: '0x4337000000000000000000000000000000000202', standard: 'EAS-compatible Attestation + Handle Map' },
-  { layer: '3. Test Assets & Vaults', name: 'TestStablecoinFactory & SavingsVault', address: '0x4337000000000000000000000000000000000303', standard: 'OpenZeppelin ERC20 + ERC4626 Vault' },
-  { layer: '4. Escrow Engine', name: 'MilestoneEscrowAndArbitration', address: '0x4337000000000000000000000000000000000404', standard: 'OpenZeppelin ReentrancyGuard + Staked Jury' },
-  { layer: '5. Payment Router', name: 'PaymentRouterAndStreams', address: '0x4337000000000000000000000000000000000505', standard: 'Push/Pull Splits + Linear Stream Vesting' },
-  { layer: '6. Swap Pools', name: 'QryntexAMMAndFXRouter', address: '0x4337000000000000000000000000000000000606', standard: 'Constant-Product + StableSwap Curve' },
-  { layer: '7. Synthetic Assets', name: 'PaperTradingSynthEngine', address: '0x4337000000000000000000000000000000000707', standard: 'Simulated Price-Feed Indexer (No Value)' },
-  { layer: '8. Indexer / Data', name: 'QryntexSubgraphMock', address: '0x4337000000000000000000000000000000000808', standard: 'In-Browser Event & Receipt Indexer' },
+  { layer: '1. Smart Account', name: 'QryntexAccount (ERC-4337)', address: 'Not deployed (design placeholder)', standard: 'OpenZeppelin ERC4337 + SocialRecovery' },
+  { layer: '2. Identity Registry', name: 'UsernameAndAttestationRegistry', address: 'Not deployed (design placeholder)', standard: 'EAS-compatible Attestation + Handle Map' },
+  { layer: '3. Test Assets & Vaults', name: 'TestStablecoinFactory & SavingsVault', address: 'Not deployed (design placeholder)', standard: 'OpenZeppelin ERC20 + ERC4626 Vault' },
+  { layer: '4. Escrow Engine', name: 'MilestoneEscrowAndArbitration', address: 'Not deployed (design placeholder)', standard: 'OpenZeppelin ReentrancyGuard + Staked Jury' },
+  { layer: '5. Payment Router', name: 'PaymentRouterAndStreams', address: 'Not deployed (design placeholder)', standard: 'Push/Pull Splits + Linear Stream Vesting' },
+  { layer: '6. Swap Pools', name: 'QryntexAMMAndFXRouter', address: 'Not deployed (design placeholder)', standard: 'Constant-Product + StableSwap Curve' },
+  { layer: '7. Synthetic Assets', name: 'PaperTradingSynthEngine', address: 'Not deployed (design placeholder)', standard: 'Simulated Price-Feed Indexer (No Value)' },
+  { layer: '8. Indexer / Data', name: 'QryntexSubgraphMock', address: 'Not deployed (design placeholder)', standard: 'In-Browser Event & Receipt Indexer' },
 ] as const;
 
 export interface RegionRule {
@@ -253,7 +253,7 @@ export const ADMIN_MODULE_REGISTRY: AdminModuleMeta[] = [
   { id: 'money-account', label: 'Money Account', section: 'Core Account', summary: 'Multi-currency wallet, vaults, sub-accounts, spending guardrails, and guardians', defaultStatus: 'Active' },
   { id: 'send-pay', label: 'Send, QR & Pay', section: 'Core Account', summary: '@username transfers, custom QR URIs, split bills, and payment links', defaultStatus: 'Active' },
   { id: 'faucet', label: 'Daily Test Faucet', section: 'Core Account', summary: 'One-click testnet token drip across 6 test assets', defaultStatus: 'Active' },
-  { id: 'onboarding', label: 'Identity & Passkey', section: 'Core Account', summary: 'ERC-4337 smart account creation, passkey, and human score', defaultStatus: 'Active' },
+  { id: 'onboarding', label: 'Identity & Passkey', section: 'Core Account', summary: 'Simulated smart-account concept, passkey UX, and human score', defaultStatus: 'Active' },
   { id: 'freelancer', label: 'Freelancer Escrow', section: 'Work & Ops', summary: 'Milestone escrow contracts, partial releases, and QRYN jury arbitration', defaultStatus: 'Active' },
   { id: 'payroll', label: 'Payroll & Streams', section: 'Work & Ops', summary: 'Multi-recipient batch payroll, % splits, multi-sig, and live streams', defaultStatus: 'Active' },
   { id: 'merchant', label: 'Merchant Storefront', section: 'Work & Ops', summary: 'Demo Merchant Store, checkout widget, webhooks, and subscription dunning', defaultStatus: 'Active' },

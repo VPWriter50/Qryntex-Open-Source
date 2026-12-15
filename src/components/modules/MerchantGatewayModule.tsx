@@ -36,7 +36,7 @@ export function MerchantGatewayModule() {
   const [buyingId, setBuyingId] = useState<string | null>(null);
   const [widgetPreviewOpen, setWidgetPreviewOpen] = useState(false);
 
-  const widgetSnippet = `<script src="https://onchainone.test/embed.js"></script>\n<onchainone-checkout merchant="@localstore.demo" asset="tINR" amount="180" network="base-sepolia-sim" />`;
+  const widgetSnippet = `<script src="https://qryntex.test/embed.js"></script>\n<qryntex-checkout merchant="@localstore.demo" asset="tINR" amount="180" network="base-sepolia-sim" />`;
 
   const settledInr = merchantOrders
     .filter((o) => o.status === 'Settled')
@@ -237,7 +237,7 @@ export function MerchantGatewayModule() {
               <div>
                 <div className="font-bold flex items-center gap-1.5 text-slate-900 dark:text-white">
                   <ShieldCheck className="h-4 w-4 text-teal-500" />
-                  <span>&lt;onchainone-checkout&gt; Live Widget</span>
+                  <span>&lt;qryntex-checkout&gt; Live Widget</span>
                 </div>
                 <div className="text-slate-600 dark:text-slate-300 mt-0.5">
                   Merchant: @localstore.demo · Item: {merchantProducts[0].name} ({merchantProducts[0].price} {merchantProducts[0].asset})

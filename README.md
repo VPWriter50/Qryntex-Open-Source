@@ -6,7 +6,7 @@
 To rename the product globally across every screen, header, footer, and receipt, update `APP_NAME` in `/src/lib/config.ts`.
 
 ## Architecture & Simulated Chain Adapter (`/src/lib/chain/adapter.ts`)
-There is **no real blockchain connection** in this build. All transfers, escrow locks, streams, swaps, and receipts execute against `/src/lib/chain/adapter.ts` backed by persistent browser state (`Zustand` + `localStorage` under key `onchainone-testnet-store-v1`).
+There is **no real blockchain connection** in this build. All transfers, escrow locks, streams, swaps, and receipts execute against `/src/lib/chain/adapter.ts` backed by persistent browser state (`Zustand` + `localStorage` under key `qryntex-testnet-store-v1`).
 
 Every function in `/src/lib/chain/adapter.ts` (`createAccount`, `getBalances`, `transfer`, `claimFaucet`, `createEscrow`, `releaseMilestone`, `openDispute`, `swap`, `addLiquidity`, `stream`) includes explicit `// TODO (wagmi/viem -> Base Sepolia)` markers showing where real Base Sepolia (`chainId: 84532`) contract calls drop in.
 

@@ -122,7 +122,7 @@ export function HomeMoneyModule({
     [balances, totalInr]
   );
 
-  // Dynamic 7-day volume curve combining baseline + live ledger transactions
+  // Illustrative 7-day volume curve combining sample baseline and local demo transactions
   const velocitySeries = useMemo(() => {
     const todayExtraK = Math.round(
       transactions.slice(0, 8).reduce((s, tx) => s + tx.inrEquivalent, 0) / 1000
@@ -343,7 +343,7 @@ export function HomeMoneyModule({
         <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-bold">7-Day On-Chain Volume Curve (₹ Thousands Sim)</h2>
+              <h2 className="text-sm font-bold">Simulated 7-Day Payment Volume (₹ Thousands)</h2>
               <p className="text-xs text-slate-500">
                 Payments, escrow releases, remittances & DEX test volume
               </p>

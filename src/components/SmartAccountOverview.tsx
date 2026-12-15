@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, ArrowLeftRight, ShieldCheck, Wallet, RefreshCw, CircleHelp, Landmark, Globe2, CreditCard, BriefcaseBusiness, Clock3 } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, ArrowLeftRight, ShieldCheck, Wallet, RefreshCw, CircleHelp, Landmark, Globe2, CreditCard, BriefcaseBusiness } from "lucide-react";
 import { readBaseWalletBalances, type BaseWalletBalances, type WalletState } from "../lib/evidenceAnchor";
 import "./SmartAccountOverview.css";
 

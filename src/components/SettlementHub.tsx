@@ -3,6 +3,7 @@ import { ArrowDownLeft, ArrowUpRight, CheckCircle2, CircleAlert, ExternalLink, F
 import { createPublicClient, createWalletClient, custom, defineChain, formatUnits, getAddress, isAddress, keccak256, parseAbi, parseUnits, toBytes, http, type Address, type Hash } from "viem";
 import { connectBaseSepoliaWallet, getEvmProvider, getWalletConnection, type WalletState } from "../lib/evidenceAnchor";
 import SharedWorkspaceRegister from "./SharedWorkspaceRegister";
+import { appendWorkspaceReference } from "../domain/workspaceEvidence";
 
 const CHAIN=defineChain({id:84532,name:"Base Sepolia",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:{default:{http:["https://sepolia.base.org"]}},blockExplorers:{default:{name:"Base Sepolia Explorer",url:"https://sepolia-explorer.base.org"}},testnet:true});
 const ESCROW_ABI=parseAbi(["function paymentToken() view returns (address)","function escrows(bytes32) view returns (address buyer,address seller,uint256 amount,uint8 status,bytes32 termsHash,uint64 createdAt)","function createEscrow(bytes32 orderId,address seller,uint256 amount,bytes32 termsHash)","function release(bytes32 orderId)","function refund(bytes32 orderId)"]);
@@ -65,6 +66,7 @@ export default function SettlementHub(){
    await assertActiveWallet(wallet);
    const hash=await walletClient(wallet).writeContract({address:getAddress(tokenAddress),abi:TOKEN_ABI,functionName:"approve",args:[getAddress(escrowAddress),value]});
    await publicClient.waitForTransactionReceipt({hash});
+   appendWorkspaceReference({title:"Test-token approval · "+orderReference,reference:hash,sourceDivision:"payments",relatedDivision:"identity",recordType:"Transaction hash",sourceLabel:"Base Sepolia receipt",evidenceUrl:"https://sepolia-explorer.base.org/tx/"+hash,scope:"base-sepolia",reviewState:"unreviewed",note:"Wallet-confirmed token approval transaction. Verify token, escrow spender and exact allowance independently; test assets have no monetary value."});
    setActivity(items=>[{hash,action:"TOKEN APPROVAL",orderId:orderHash(orderReference),state:"confirmed" as const},...items].slice(0,10));
    setNotice("Exact token allowance confirmed on Base Sepolia.");
    const current=await publicClient.readContract({address:getAddress(tokenAddress),abi:TOKEN_ABI,functionName:"allowance",args:[getAddress(wallet.address),getAddress(escrowAddress)]});setAllowance(current);
@@ -94,6 +96,7 @@ export default function SettlementHub(){
    const hash=await walletClient(wallet).writeContract({address:getAddress(escrowAddress),abi:ESCROW_ABI,functionName:"createEscrow",args:[id,getAddress(seller),value,orderHash(terms)]});
    setActivity(items=>[{hash,action:"CREATE ESCROW",orderId:id,state:"pending" as const},...items].slice(0,10));
    await publicClient.waitForTransactionReceipt({hash});
+   appendWorkspaceReference({title:"Testnet escrow created · "+orderReference,reference:hash,sourceDivision:"payments",relatedDivision:"business",recordType:"Transaction hash",sourceLabel:"Base Sepolia receipt",evidenceUrl:"https://sepolia-explorer.base.org/tx/"+hash,scope:"base-sepolia",reviewState:"unreviewed",note:"Wallet-confirmed Base Sepolia escrow creation. The transaction receipt is evidence of execution, not proof of delivery, counterparty identity or legal settlement."});
    setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed" as const}:item));
    setLookupId(orderReference);await lookup(orderReference,false);
    setNotice("Milestone funds locked in the Base Sepolia escrow contract.");
@@ -113,7 +116,9 @@ export default function SettlementHub(){
    await assertActiveWallet(wallet);
    const hash=await walletClient(wallet).writeContract({address:getAddress(escrowAddress),abi:ESCROW_ABI,functionName:action,args:[id]});
    setActivity(items=>[{hash,action:action.toUpperCase(),orderId:id,state:"pending" as const},...items].slice(0,10));
-   await publicClient.waitForTransactionReceipt({hash});setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed" as const}:item));
+   await publicClient.waitForTransactionReceipt({hash});
+   appendWorkspaceReference({title:"Testnet escrow "+action+" · "+lookupId,reference:hash,sourceDivision:"payments",relatedDivision:"business",recordType:"Transaction hash",sourceLabel:"Base Sepolia receipt",evidenceUrl:"https://sepolia-explorer.base.org/tx/"+hash,scope:"base-sepolia",reviewState:"unreviewed",note:"Wallet-confirmed Base Sepolia "+action+" transaction. Confirm the final contract state and counterparties independently; test assets have no monetary value."});
+   setActivity(items=>items.map(item=>item.hash===hash?{...item,state:"confirmed" as const}:item));
    await lookup(lookupId,false);setNotice(action==="release"?"Milestone released to the seller on Base Sepolia.":"Open milestone refunded to the buyer on Base Sepolia.");
   }catch(e){setError(e instanceof Error?e.message:"Escrow settlement failed or was rejected.")}finally{setBusy("")}
  };

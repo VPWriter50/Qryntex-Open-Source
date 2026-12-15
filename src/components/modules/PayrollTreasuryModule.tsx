@@ -94,9 +94,9 @@ export function PayrollModule() {
       <div className="rounded-2xl border border-teal-200 dark:border-teal-900/50 bg-gradient-to-r from-teal-600 via-emerald-600 to-indigo-600 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono text-teal-100 mb-1">
-            PaymentRouterAndStreams · Multi-Sig Signer Queue · Gas: Sponsored
+            Local Payroll & Stream Simulation · No Network Transactions
           </div>
-          <h1 className="font-display text-2xl font-bold">Payroll, % Splits & Live Salary Streams</h1>
+          <h1 className="font-display text-2xl font-bold">Payroll, % Splits & Simulated Salary Streams</h1>
           <p className="text-xs text-teal-100 mt-1">
             1-click batch payroll, % split payouts, multi-sig approval queue, and pausable per-second salary streams (Testnet).
           </p>
@@ -121,7 +121,7 @@ export function PayrollModule() {
             className="h-10 rounded-xl bg-white text-teal-700 hover:bg-teal-50 px-4 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Play className="h-3.5 w-3.5" />
-            <span>Run 1-Click Batch Payroll</span>
+            <span>Simulate Batch Payroll</span>
           </button>
         </div>
       </div>
@@ -134,7 +134,7 @@ export function PayrollModule() {
             <span>Live Per-Second Salary Streams</span>
           </div>
           <span className="text-xs font-mono text-teal-600 dark:text-teal-400 font-semibold">
-            Accruing every second · Gas: Sponsored
+            Accruing in local demo · No network gas
           </span>
         </div>
 

@@ -75,7 +75,7 @@ export function SendPayModule() {
       ? Number(((parseFloat(splitTotal) || 0) / parsedSplitHandles.length).toFixed(2))
       : 0;
 
-  const customQrUri = `onchainone://pay/@${identity.username}?amount=${qrAmount || '0'}&asset=${qrAsset}&memo=${encodeURIComponent(qrMemo || 'Transfer')}`;
+  const customQrUri = `qryntex://pay/@${identity.username}?amount=${qrAmount || '0'}&asset=${qrAsset}&memo=${encodeURIComponent(qrMemo || 'Transfer')}`;
 
   async function handleConfirmSend() {
     setSending(true);
@@ -129,7 +129,7 @@ export function SendPayModule() {
         <div className="rounded-2xl border border-indigo-300 dark:border-indigo-800 bg-slate-900 text-white p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="text-xs font-semibold text-teal-400">Camera Preview Mock</div>
-            <div className="text-sm font-bold">Point at any OnChainOne QR or pick a demo QR code:</div>
+            <div className="text-sm font-bold">Point at any Qryntex QR or pick a demo QR code:</div>
             <p className="text-xs text-slate-400">
               No camera hardware permission needed in test sandbox.
             </p>

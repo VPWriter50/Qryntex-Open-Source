@@ -136,19 +136,19 @@ export function HomeLandingModule() {
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
               <span>Base Sepolia Testnet</span>
               <span aria-hidden="true">·</span>
-              <span>Non-Custodial ERC-4337</span>
+              <span>Smart Account UX (Simulated)</span>
               <span aria-hidden="true">·</span>
               <span>Zero Real Monetary Value</span>
               <span aria-hidden="true">·</span>
-              <span>14 Open Regions</span>
+              <span>14 Demo Regions</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight text-balance">
-              One Non-Custodial Smart Account for Payments, Global Work & On-Chain Finance
+              Cross-Border Payments, Global Work & Finance — One Demo Workspace
             </h1>
 
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Built in India for global builders alongside UPI and traditional payment rails—never a depository institution, never collects seed phrases or private keys, and uses Sponsored paymaster gas across 24 interactive testnet modules.
+              Qryntex is a testnet product demo for cross-border payment orchestration. Most balances, transfers, FX, escrow and fiat flows are local simulations. Only the Settings wallet panel supports native test ETH on Base Sepolia; the connected wallet pays gas. No paymaster, USDC contract or fiat payout partner is connected.
             </p>
           </div>
 
@@ -193,7 +193,7 @@ export function HomeLandingModule() {
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
               <span>Active Region: <strong className="text-slate-800 dark:text-slate-200">{currentRegion.label}</strong></span>
               <span aria-hidden="true">·</span>
-              <span>Gas Mode: <strong className="text-teal-600 dark:text-teal-400">{adminConfig.sponsoredGasEnabled ? 'Sponsored Paymaster' : 'Standard Sim Fee'}</strong></span>
+              <span>Gas Mode: <strong className="text-teal-600 dark:text-teal-400">Wallet-paid test ETH · No paymaster</strong></span>
               <span aria-hidden="true">·</span>
               <button
                 type="button"
@@ -210,7 +210,7 @@ export function HomeLandingModule() {
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-7 flex flex-col justify-between gap-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="text-xs font-mono text-indigo-300">Active Smart Account</div>
+              <div className="text-xs font-mono text-indigo-300">Local Demo Account (Fixture)</div>
               <div className="text-lg font-bold tracking-tight mt-0.5">@{identity.username}</div>
               <div className="text-[11px] font-mono text-slate-400 mt-0.5">
                 {identity.smartAccountAddress.slice(0, 10)}...{identity.smartAccountAddress.slice(-6)}
@@ -277,7 +277,7 @@ export function HomeLandingModule() {
           <div className="font-mono tabular-nums text-2xl font-bold text-slate-900 dark:text-white">
             {masked ? '••••••' : formatDisplayFiat(totalInr, displayCurrency)}
           </div>
-          <div className="text-[11px] text-teal-600 dark:text-teal-400">6 test tokens across 14 open regions</div>
+          <div className="text-[11px] text-teal-600 dark:text-teal-400">6 test assets across 14 demo regions</div>
         </div>
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
@@ -397,7 +397,7 @@ export function HomeLandingModule() {
               8-Layer Shared Core Architecture (Simulated OpenZeppelin Standards)
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Every Qryntex workflow connects to one shared smart-account identity, stablecoin registry, escrow engine, and event indexer.
+              Demo workflows share local browser state and simulated identity. The architecture layers below are design placeholders, not deployed or connected contracts.
             </p>
           </div>
           <button

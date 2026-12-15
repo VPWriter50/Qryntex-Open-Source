@@ -56,8 +56,8 @@ export const SEED_BALANCES: Record<AssetSymbol, number> = {
 
 export const SEED_BLOCKS: BlockRecord[] = [
   { number: 19482315, hash: '0x9a11e0c4f8b2d7193a84f2c90e4471b2e6c88a01', timestamp: '2026-12-15 00:52:10 UTC', txCount: 2, gasUsed: 'Simulated' },
-  { number: 19482314, hash: '0x4b72c9f1a0e3d5182c74b9a81f5562c1d9e03b22', timestamp: '2026-12-15 00:46:32 UTC', txCount: 1, gasUsed: 'Sponsored' },
-  { number: 19482313, hash: '0x8d04a1e2b9c7f6041a63e8d72a6653b0c8f14c33', timestamp: '2026-12-15 00:38:04 UTC', txCount: 1, gasUsed: 'Sponsored' },
+  { number: 19482314, hash: '0x4b72c9f1a0e3d5182c74b9a81f5562c1d9e03b22', timestamp: '2026-12-15 00:46:32 UTC', txCount: 1, gasUsed: 'Simulated' },
+  { number: 19482313, hash: '0x8d04a1e2b9c7f6041a63e8d72a6653b0c8f14c33', timestamp: '2026-12-15 00:38:04 UTC', txCount: 1, gasUsed: 'Simulated' },
 ];
 
 export const SEED_TRANSACTIONS: LedgerTx[] = [
@@ -91,7 +91,7 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     asset: 'tINR',
     amount: 23000,
     inrEquivalent: 23000,
-    gasLabel: 'Sponsored (ERC-4337 Paymaster Sim)',
+    gasLabel: 'Simulated (no paymaster connected)',
     status: 'Confirmed',
     contractAddress: '0x4337000000000000000000000000000000000606',
   },
@@ -108,7 +108,7 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     asset: 'tUSD',
     amount: 450,
     inrEquivalent: 38025,
-    gasLabel: 'Sponsored (ERC-4337 Paymaster Sim)',
+    gasLabel: 'Simulated (no paymaster connected)',
     status: 'Confirmed',
     contractAddress: '0x4337000000000000000000000000000000000404',
   },
@@ -224,7 +224,7 @@ export const SEED_JOBS: FreelancerJob[] = [
     freelancerHandle: 'aarav.qryntex',
     asset: 'tUSD',
     budget: 600,
-    proposalNote: 'Benchmark sponsored ERC-4337 bundler throughput on Base Sepolia.',
+    proposalNote: 'Research future sponsored ERC-4337 bundler throughput; no paymaster is connected in this demo.',
     milestones: [
       { id: 'M-3', title: 'Load Test Report', amount: 600, status: 'Delivered', deliverableNote: 'Attached benchmark CSV and trace logs' },
     ],
@@ -559,7 +559,7 @@ export const SEED_SOCIAL_POSTS: SocialPostItem[] = [
     id: 'POST-01',
     platform: 'twitter',
     title: 'Genesis Testnet Season 1 is Live Across 14 Global Regions',
-    excerpt: 'Explore passkey-powered ERC-4337 Money Accounts, freelancer escrow, and 13 remittance corridors with zero real monetary value.',
+    excerpt: 'Explore simulated smart-account UX, freelancer escrow, and remittance workflow demos with zero real monetary value.',
     publishedAt: 'Today · Official Thread',
     url: '',
     likedByMe: false,
@@ -634,7 +634,7 @@ export const LEARN_GUIDES = [
     title: 'Guide 01 · Non-Custodial Smart Accounts (No Seed Phrase)',
     category: 'Identity & Safety',
     route: 'onboarding' as RouteId,
-    summary: 'Your device Passkey signs ERC-4337 UserOperations while 2-of-N Social Recovery Guardians protect recovery—zero 12-word seed phrases ever exist.',
+    summary: 'Passkey and social-recovery screens are simulated UX only; this build does not submit ERC-4337 UserOperations or deploy guardian contracts.',
     steps: [
       'Open Identity & Passkey and pick any unique @username handle.',
       'Select your home region across all 14 global regions—no restrictions apply.',

@@ -106,7 +106,7 @@ export function X402PaymentPanel() {
   async function payForResource() {
     if (!walletAddress || !apiStatus?.enabled) return;
     const approved = window.confirm(
-      'Qryntex will request a wallet signature for exactly 0.01 Base Sepolia test USDC. The payment goes to the configured Qryntex test receiver wallet. It is not a fiat payout or a transfer to your remittance beneficiary. Continue?'
+      'Qryntex will request a wallet signature for exactly ${apiStatus.price} Base Sepolia test USDC. The payment goes to the configured Qryntex test receiver wallet. It is not a fiat payout or a transfer to your remittance beneficiary. Continue?'
     );
     if (!approved) return;
 
@@ -146,7 +146,7 @@ export function X402PaymentPanel() {
           </p>
         </div>
         <div className="shrink-0 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 px-3 py-2 text-xs font-semibold text-cyan-800 dark:text-cyan-200">
-          Testnet · 0.01 USDC
+          Testnet · {apiStatus?.price || '0.01'} USDC
         </div>
       </div>
 
@@ -200,12 +200,12 @@ export function X402PaymentPanel() {
         <div>
           <div className="text-sm font-bold">Pay for a test resource with x402</div>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-            One exact payment of 0.01 USDC on Base Sepolia. No private key is entered or stored by Qryntex. The facilitator handles verification and settlement.
+            One exact payment of {apiStatus?.price || '0.01'} USDC on Base Sepolia. No private key is entered or stored by Qryntex. The facilitator handles verification and settlement.
           </p>
         </div>
         <button type="button" disabled={busy || !walletAddress || !apiStatus?.enabled} onClick={payForResource}
           className="h-10 rounded-lg bg-teal-700 hover:bg-teal-800 text-white px-4 text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50">
-          <Zap className="h-4 w-4" /> {busy ? 'Processing…' : 'Sign & pay 0.01 test USDC'}
+          <Zap className="h-4 w-4" /> {busy ? 'Processing…' : 'Sign & pay {apiStatus?.price || '0.01'} test USDC'}
         </button>
         {!apiStatus?.enabled && (
           <p className="text-[11px] text-amber-700 dark:text-amber-300">

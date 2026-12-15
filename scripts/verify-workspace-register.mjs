@@ -8,6 +8,8 @@ const [domain, register, app, settlement, approvals, business, intelligence, leg
   read("../src/App.tsx"),
   read("../src/components/SettlementHub.tsx"),
   read("../src/components/ApprovalGuard.tsx"),
+  read("../src/components/BusinessInfrastructure.tsx"),
+  read("../src/components/IntelligenceEngine.tsx"),
   read("../src/components/LegalCenter.tsx"),
   read("../docs/PRODUCT_EXPERIENCE_ARCHITECTURE_UPGRADE.md"),
 ]);

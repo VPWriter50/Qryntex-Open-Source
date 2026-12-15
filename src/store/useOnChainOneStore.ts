@@ -461,7 +461,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
             {
               id: `WH-${Date.now().toString().slice(-3)}`,
               event,
-              endpoint: 'https://demo-store.local/webhooks/onchainone',
+              endpoint: 'https://demo-store.local/webhooks/qryntex',
               statusCode: 200,
               timestamp: new Date().toISOString().slice(11, 19) + ' UTC',
             },
@@ -808,7 +808,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
               freelancerHandle,
               asset,
               budget,
-              proposalNote: 'Scope agreed via OnChainOne Freelancer Workspace',
+              proposalNote: 'Scope agreed via Qryntex Freelancer Workspace',
               milestones: [
                 { id: 'M-1', title: 'Milestone 1 · Initial Deliverable', amount: half, status: 'Pending Fund' },
                 { id: 'M-2', title: 'Milestone 2 · Final Handover', amount: budget - half, status: 'Pending Fund' },
@@ -1176,7 +1176,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
             {
               id: `WH-${Date.now().toString().slice(-3)}`,
               event: 'checkout.completed',
-              endpoint: 'https://demo-store.local/webhooks/onchainone',
+              endpoint: 'https://demo-store.local/webhooks/qryntex',
               statusCode: 200,
               timestamp: new Date().toISOString().slice(11, 19) + ' UTC',
             },
@@ -1213,7 +1213,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
             {
               id: `WH-${Date.now().toString().slice(-3)}`,
               event: 'escrow.refunded',
-              endpoint: 'https://demo-store.local/webhooks/onchainone',
+              endpoint: 'https://demo-store.local/webhooks/qryntex',
               statusCode: 200,
               timestamp: new Date().toISOString().slice(11, 19) + ' UTC',
             },
@@ -1900,7 +1900,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
 
       eraseAllLocalData: () => {
         try {
-          localStorage.removeItem('onchainone-testnet-store-v2');
+          localStorage.removeItem('qryntex-testnet-store-v2');
         } catch {
           // ignore storage access issues
         }
@@ -2508,9 +2508,9 @@ export const useOnChainOneStore = create<OnChainOneState>()(
       adminAddSocialPost: (platform, title, excerpt) => {
         if (!title.trim()) return;
         const urlMap = {
-          twitter: 'https://x.com/OnChainOne',
-          telegram: 'https://t.me/OnChainOneOfficial',
-          linkedin: 'https://www.linkedin.com/company/onchainone',
+          twitter: '',
+          telegram: '',
+          linkedin: '',
         };
         set((s) => ({
           socialPosts: [
@@ -2637,7 +2637,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
       },
     }),
     {
-      name: 'onchainone-testnet-store-v2',
+      name: 'qryntex-testnet-store-v2',
       partialize: (state) => {
         const { toasts: _ignored, ...rest } = state;
         return rest;

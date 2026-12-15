@@ -81,7 +81,7 @@ export const NAV_ENTRIES: NavEntry[] = [
 
   { id: 'reputation', label: 'Reputation & Credit', icon: Award, color: 'text-amber-500', group: 'finance' },
   { id: 'savings-circles', label: 'Savings Circles (Sim)', icon: CircleDollarSign, color: 'text-emerald-500', group: 'finance' },
-  { id: 'tax', label: 'India VDA Tax Tool', icon: Calculator, color: 'text-rose-500', group: 'finance' },
+  { id: 'tax', label: 'VDA Tax Tool', icon: Calculator, color: 'text-rose-500', group: 'finance' },
 
   { id: 'quests', label: 'Testnet Campaign', icon: Trophy, color: 'text-amber-500', group: 'ecosystem' },
   { id: 'transparency', label: 'Transparency Stats', icon: BarChart3, color: 'text-cyan-500', group: 'ecosystem' },
@@ -570,9 +570,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button type="button" onClick={() => navigate('risk')} className="hover:text-indigo-600 whitespace-nowrap cursor-pointer">
                 {t.riskDisclosure}
               </button>
-              <button type="button" onClick={() => navigate('admin')} className="hover:text-indigo-600 whitespace-nowrap cursor-pointer">
-                /admin
-              </button>
+              <a href="https://x.com/QryntexHQ" target="_blank" rel="noreferrer" className="hover:text-indigo-600 whitespace-nowrap">X</a>
+              <a href="https://www.linkedin.com/company/qryntex" target="_blank" rel="noreferrer" className="hover:text-indigo-600 whitespace-nowrap">LinkedIn</a>
+              <a href="https://t.me/qryntex" target="_blank" rel="noreferrer" className="hover:text-indigo-600 whitespace-nowrap">Telegram</a>
             </div>
           </footer>
         </div>

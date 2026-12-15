@@ -65,7 +65,7 @@ export function OnboardingIdentityView() {
     }
     setSubmitting(true);
     await completeOnboarding({
-      contact: contact.trim() || 'demo@onchainone.test',
+      contact: contact.trim() || 'demo@qryntex.test',
       username: cleaned,
       region,
       humanScore: computedScore,
@@ -145,7 +145,7 @@ export function OnboardingIdentityView() {
                 type="text"
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
-                placeholder="name@onchainone.test"
+                placeholder="name@qryntex.test"
                 className="w-full h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 text-sm"
               />
             </div>

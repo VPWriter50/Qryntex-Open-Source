@@ -26,6 +26,7 @@ import {
 } from '../../lib/config';
 import { LEARN_GUIDES } from '../../lib/mock/seedData';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
+import { BaseSepoliaWalletPanel } from './BaseSepoliaWalletPanel';
 
 export function LearnHelpModule() {
   const { addToast, navigate } = useOnChainOneStore();

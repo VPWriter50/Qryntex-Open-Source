@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Award, ChevronDown, Copy, ExternalLink, Loader2, LogOut, Wallet, X } from 'lucide-react';
 import { isAddress } from 'viem';
 import { hasWalletSession, loadWalletProfile, saveWalletProfile, signInQryntexWallet, signOutQryntexWallet } from '../../lib/walletAuth';
@@ -6,7 +6,7 @@ import { REGION_LIST } from '../../lib/config';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 
 const BASE_SEPOLIA_EXPLORER = 'https://sepolia-explorer.base.org/address/';
-const POINTS_PER_QRYN = 1000;
+
 
 function shortAddress(address: string) {
   return address ? `${address.slice(0, 6)}…${address.slice(-4)}` : '';
@@ -58,8 +58,6 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
   }, []);
 
   const points = Math.max(0, Number(seasonPoints) || 0);
-  const eligibleQryn = Math.floor(points / POINTS_PER_QRYN);
-  const progress = points % POINTS_PER_QRYN;
   const username = usernameDraft.trim() || identity.username?.trim();
   const displayName = username ? `@${username.replace(/^@/, '')}` : shortAddress(address);
 
@@ -124,7 +122,6 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
     }
   };
 
-  const progressPct = useMemo(() => Math.min(100, (progress / POINTS_PER_QRYN) * 100), [progress]);
 
   return (
     <div className="relative">
@@ -188,17 +185,11 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
                 <div className="mt-0.5 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">{points.toLocaleString('en-IN')}</div>
               </div>
               <div>
-                <div className="text-[10px] text-slate-500">QRYN equivalent</div>
-                <div className="mt-0.5 text-2xl font-bold font-mono tabular-nums text-teal-600 dark:text-teal-300">{eligibleQryn.toLocaleString('en-IN')}</div>
+                <div className="text-[10px] text-slate-500">Proposed daily QRYN cap</div>
+                <div className="mt-0.5 text-2xl font-bold font-mono tabular-nums text-teal-600 dark:text-teal-300">100</div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-slate-500">
-              <span>{progress.toLocaleString('en-IN')} / 1,000 points to next QRYN</span>
-              <span>{Math.floor(progressPct)}%</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-              <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-teal-500" style={{ width: `${progressPct}%` }} />
-            </div>
+            <p className="text-[10px] leading-relaxed text-slate-500">Points and QRYN are separate. The 100 QRYN limit is per wallet per UTC day in the updated token contract; it is not proof of one-human-one-wallet and is not active until a new contract is deployed and verified.</p>
           </div>
 
           <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-[10px] leading-relaxed text-amber-800 dark:text-amber-200">

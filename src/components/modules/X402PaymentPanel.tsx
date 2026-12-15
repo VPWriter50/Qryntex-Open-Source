@@ -34,7 +34,7 @@ function endpointFor(apiBase: string, path: string) {
   if (parsed.protocol !== 'https:' && !(local && parsed.protocol === 'http:')) {
     throw new Error('The Qryntex Worker URL must use HTTPS (HTTP is allowed only for localhost).');
   }
-  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+  if (parsed.pathname !== '/' || parsed.username || parsed.password || parsed.search || parsed.hash) {
     throw new Error('Enter only the Worker base URL, without credentials, query parameters or fragments.');
   }
   return new URL(path, parsed.origin).toString();

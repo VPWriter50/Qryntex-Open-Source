@@ -54,7 +54,7 @@ export function LearnHelpModule() {
         <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
         <div>
           <strong>Scam & Seed-Phrase Warning:</strong> {APP_NAME} never asks for a seed phrase or
-          private key, and there is no OCO token sale. Never send real funds to any testnet demo
+          private key, and there is no QRYN token sale. Never send real funds to any testnet demo
           address.
         </div>
       </div>
@@ -603,7 +603,7 @@ export function LegalDocView({ kind }: { kind: 'terms' | 'privacy' | 'risk' }) {
               },
               {
                 title: '2. Zero Monetary Value & No Token Sale',
-                body: 'Test assets (tUSD, tINR, tAED, tETH, tBTC, OCO) hold zero real monetary value, cannot be traded for real currency, and are not offered in any token sale or public investment offering.',
+                body: 'Test assets (tUSD, tINR, tAED, tETH, tBTC, QRYN) hold zero real monetary value, cannot be traded for real currency, and are not offered in any token sale or public investment offering.',
               },
               {
                 title: '3. Money Account (Not a Depository Institution)',
@@ -615,7 +615,7 @@ export function LegalDocView({ kind }: { kind: 'terms' | 'privacy' | 'risk' }) {
               },
               {
                 title: '5. Escrow & Staked Arbitration Rules',
-                body: 'Milestone escrow releases and OCO arbitrator dispute rulings in this workspace demonstrate neutral contract logic using simulated testnet balances only.',
+                body: 'Milestone escrow releases and QRYN arbitrator dispute rulings in this workspace demonstrate neutral contract logic using simulated testnet balances only.',
               },
               {
                 title: '6. Acceptable Use & Sanctions Simulation',

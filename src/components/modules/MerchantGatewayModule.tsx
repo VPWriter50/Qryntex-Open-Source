@@ -106,11 +106,11 @@ export function MerchantGatewayModule() {
           <div className="flex items-center gap-2">
             <Coffee className="h-5 w-5 text-amber-600 dark:text-amber-400" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Live Storefront: Demo Merchant Store (@localstore.demo)
+              Demo Storefront: Local Merchant Fixture (@localstore.demo)
             </h2>
           </div>
           <span className="text-xs font-mono text-teal-700 dark:text-teal-300 font-semibold">
-            Gas: Sponsored · Zero Card MDR
+            Local simulation · No card processing or network gas
           </span>
         </div>
 
@@ -144,7 +144,7 @@ export function MerchantGatewayModule() {
                   }}
                   className="w-full h-9 rounded-lg bg-gradient-to-r from-indigo-600 to-teal-600 hover:opacity-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {buyingId === p.id ? 'Processing...' : 'Buy with Qryntex'}
+                  {buyingId === p.id ? 'Processing...' : 'Simulate Checkout'}
                 </button>
               </div>
             </div>

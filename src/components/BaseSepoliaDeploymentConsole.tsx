@@ -62,6 +62,7 @@ export default function BaseSepoliaDeploymentConsole() {
 
   const deploy = async (kind: "token" | "escrow" | "evidence") => {
     setBusy(kind); setError(""); setNotice("");
+    let failedReceipt = false;
     try {
       const p = getEvmProvider() as unknown as Provider;
       const currentWallet = await getWalletConnection();
@@ -118,6 +119,7 @@ export default function BaseSepoliaDeploymentConsole() {
         return;
       }
       if (receipt.status !== "0x1" || !addressOk(receipt.contractAddress ?? undefined)) {
+        failedReceipt = true;
         throw new Error("Deployment receipt did not confirm a successful contract creation. Inspect the transaction before retrying.");
       }
       const next = { ...deployment };
@@ -127,6 +129,13 @@ export default function BaseSepoliaDeploymentConsole() {
       persist(next);
       setNotice(kind.toUpperCase() + " contract deployment confirmed on Base Sepolia.");
     } catch (e) {
+      if (failedReceipt) {
+        const retryable = { ...deployment };
+        if (kind === "token") delete retryable.tokenTx;
+        if (kind === "escrow") delete retryable.escrowTx;
+        if (kind === "evidence") delete retryable.evidenceTx;
+        persist(retryable);
+      }
       setError(e instanceof Error ? e.message : "Deployment failed or was rejected by the wallet.");
     } finally { setBusy(""); }
   };

@@ -92,7 +92,7 @@ export default function BaseSepoliaDeploymentConsole() {
         const [tokenSymbol] = decodeAbiParameters([{ type: "string" }], symbolData);
         const [tokenDecimals] = decodeAbiParameters([{ type: "uint8" }], decimalsData);
         const [tokenCap] = decodeAbiParameters([{ type: "uint256" }], capData);
-        if (tokenName !== "Qryntex Test Token" || tokenSymbol !== "QRYN" || tokenDecimals !== 18n || tokenCap !== 10_000_000n * 10n ** 18n) throw new Error("The saved token address does not match the expected Qryntex QRYN test-token profile.");
+        if (tokenName !== "Qryntex Test Token" || tokenSymbol !== "QRYN" || tokenDecimals !== 18 || tokenCap !== 10_000_000n * 10n ** 18n) throw new Error("The saved token address does not match the expected Qryntex QRYN test-token profile.");
         data = encodeDeployData({ abi: artifact.abi, bytecode: artifact.bytecode, args: [deployment.token as Hex] });
       } else {
         data = encodeDeployData({ abi: artifact.abi, bytecode: artifact.bytecode });

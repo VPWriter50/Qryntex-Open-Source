@@ -38,3 +38,5 @@ The simulated adapter remains separate from the native test ETH wallet panel. No
 20. **Learn & Help** (Plain-language guides, scam warnings, support form)
 21. **Settings & Developer** (Data JSON export, language/region controls, Chain Adapter inspector)
 22. **Compliance Admin (`/admin`)** (Interactive geo-gating flags, sanctions check mock, incident banner toggle)
+## Regional demo coverage
+The region selector contains 14 demo profiles: India, European Union, United Arab Emirates, United Kingdom, Malaysia, Japan, South Korea, Hong Kong, Australia, New Zealand, Singapore, United States, Canada, and Latin America. These profiles enable localised UI and test workflows only. Currency labels and corridor examples are illustrative; no local bank, UPI, ACH, SEPA, Faster Payments, PIX, SPEI, or other fiat rail is connected. Real collection and payout require authorized providers and jurisdiction-specific approvals.

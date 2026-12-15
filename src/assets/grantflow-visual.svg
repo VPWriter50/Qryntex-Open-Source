@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" fill="none">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="520" y2="240"><stop stop-color="#103B43"/><stop offset="1" stop-color="#111A31"/></linearGradient><linearGradient id="path" x1="55" y1="0" x2="470" y2="0"><stop stop-color="#42D6C1"/><stop offset=".52" stop-color="#66A7FF"/><stop offset="1" stop-color="#B08BFF"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter></defs>
-<rect width="520" height="240" rx="18" fill="url(#bg)"/><circle cx="420" cy="45" r="100" fill="#3DD5B5" opacity=".09"/>
-<path d="M70 154C140 154 142 83 220 83s75 72 145 72 66-54 91-54" stroke="url(#path)" stroke-width="4" stroke-linecap="round"/><path d="M70 154C140 154 142 83 220 83s75 72 145 72 66-54 91-54" stroke="url(#path)" stroke-width="15" opacity=".18" filter="url(#glow)"/>
-<g><rect x="34" y="111" width="75" height="86" rx="12" fill="#102B3A" stroke="#3EBFAE"/><rect x="181" y="38" width="78" height="86" rx="12" fill="#142746" stroke="#659BFF"/><rect x="329" y="112" width="78" height="86" rx="12" fill="#1C2345" stroke="#A28CFF"/><rect x="430" y="129" width="62" height="69" rx="12" fill="#17243C" stroke="#9D8BFF"/></g>
-<g stroke="#B7D7E9" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M52 132h38M52 144h28M199 59h40M199 72h28M347 134h41M347 147h29M444 151h33M444 163h25"/></g>
-<g fill="#70E4CB"><circle cx="70" cy="154" r="8"/><circle cx="220" cy="83" r="8"/></g><g fill="#A5B7FF"><circle cx="365" cy="155" r="8"/><circle cx="456" cy="101" r="8"/></g>
-<g fill="#D8E9F4" font-family="Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle"><text x="71" y="216">APPLY</text><text x="220" y="144">REVIEW</text><text x="368" y="217">MILESTONE</text><text x="461" y="216">RELEASE</text></g>
-</svg>

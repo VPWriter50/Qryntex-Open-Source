@@ -5,6 +5,10 @@
 **Network:** Base Sepolia (84532) is the supported write environment; Base Mainnet remains read-only  
 **Cost posture:** Reuse the existing repository, application, integrations and CI; no new paid infrastructure is part of this scope.
 
+## Smart Account-led product model
+
+The Smart Account is the shared account context across all six divisions, not a separate seventh division. Payment, business, market and neobank-style experiences should compose reusable primitives rather than create disconnected ledgers and wallet systems. The long-term capability ambition includes the breadth of payment gateway, consumer payments, global FX, contractor/payroll operations, crypto-to-fiat routing and neobank account management. These are roadmap targets; local simulations, testnet writes, read-only data and partner-dependent fiat services must remain visibly distinct.
+
 ## Product structure
 
 Qryntex is presented as six connected divisions, not a collection of unrelated apps. The product catalogue is a curated set of testnet, local-first, read-only and research workflows. A catalogue entry is not a claim that the complete product is live.

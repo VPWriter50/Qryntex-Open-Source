@@ -34,7 +34,7 @@ The simulated adapter remains separate from the native test ETH wallet panel. No
 16. **Points, Quests & Referrals** (Action-verified quests & anti-bot integrity explainer)
 17. **Transparency Dashboard** (Recharts charts for verified vs raw DAU, tx volume, 30-day cohorts)
 18. **QRYN Token & Governance** (Fee-discount tiers, staking, governance proposal voting)
-19. **Mock Block Explorer** (Inspect simulated blocks, tx hashes, Sponsored gas proofs, and 8 Shared Core contracts)
+19. **Mock Block Explorer** (Inspect simulated blocks, tx hashes, simulation-only gas labels, and 8 undeployed architecture layers)
 20. **Learn & Help** (Plain-language guides, scam warnings, support form)
 21. **Settings & Developer** (Data JSON export, language/region controls, Chain Adapter inspector)
 22. **Compliance Admin (`/admin`)** (Interactive geo-gating flags, sanctions check mock, incident banner toggle)

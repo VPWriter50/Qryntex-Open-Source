@@ -161,7 +161,7 @@ export const ASSETS: Record<AssetSymbol, AssetMeta> = {
   },
   OCO: {
     symbol: 'OCO',
-    name: 'OnChainOne Test Token',
+    name: 'Qryntex Test Token',
     unitLabel: 'OCO',
     inrRate: 12.5,
     usdRate: 0.1479,
@@ -176,14 +176,14 @@ export const ASSETS: Record<AssetSymbol, AssetMeta> = {
 export const ASSET_LIST: AssetMeta[] = Object.values(ASSETS);
 
 export const CORE_CONTRACTS = [
-  { layer: '1. Smart Account', name: 'OnChainOneAccount (ERC-4337)', address: '0x4337000000000000000000000000000000000101', standard: 'OpenZeppelin ERC4337 + SocialRecovery' },
+  { layer: '1. Smart Account', name: 'QryntexAccount (ERC-4337)', address: '0x4337000000000000000000000000000000000101', standard: 'OpenZeppelin ERC4337 + SocialRecovery' },
   { layer: '2. Identity Registry', name: 'UsernameAndAttestationRegistry', address: '0x4337000000000000000000000000000000000202', standard: 'EAS-compatible Attestation + Handle Map' },
   { layer: '3. Test Assets & Vaults', name: 'TestStablecoinFactory & SavingsVault', address: '0x4337000000000000000000000000000000000303', standard: 'OpenZeppelin ERC20 + ERC4626 Vault' },
   { layer: '4. Escrow Engine', name: 'MilestoneEscrowAndArbitration', address: '0x4337000000000000000000000000000000000404', standard: 'OpenZeppelin ReentrancyGuard + Staked Jury' },
   { layer: '5. Payment Router', name: 'PaymentRouterAndStreams', address: '0x4337000000000000000000000000000000000505', standard: 'Push/Pull Splits + Linear Stream Vesting' },
-  { layer: '6. Swap Pools', name: 'OnChainOneAMMAndFXRouter', address: '0x4337000000000000000000000000000000000606', standard: 'Constant-Product + StableSwap Curve' },
+  { layer: '6. Swap Pools', name: 'QryntexAMMAndFXRouter', address: '0x4337000000000000000000000000000000000606', standard: 'Constant-Product + StableSwap Curve' },
   { layer: '7. Synthetic Assets', name: 'PaperTradingSynthEngine', address: '0x4337000000000000000000000000000000000707', standard: 'Simulated Price-Feed Indexer (No Value)' },
-  { layer: '8. Indexer / Data', name: 'OnChainOneSubgraphMock', address: '0x4337000000000000000000000000000000000808', standard: 'In-Browser Event & Receipt Indexer' },
+  { layer: '8. Indexer / Data', name: 'QryntexSubgraphMock', address: '0x4337000000000000000000000000000000000808', standard: 'In-Browser Event & Receipt Indexer' },
 ] as const;
 
 export interface RegionRule {

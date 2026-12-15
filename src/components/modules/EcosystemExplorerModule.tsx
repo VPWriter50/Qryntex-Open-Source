@@ -1078,14 +1078,14 @@ export function MockExplorerModule({
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
                 <th className="py-2 pr-3">Layer</th>
-                <th className="py-2 pr-3">Contract</th>
-                <th className="py-2 pr-3">Simulated Address</th>
+                <th className="py-2 pr-3">Component</th>
+                <th className="py-2 pr-3">Deployment Status</th>
                 <th className="py-2">Standard</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {CORE_CONTRACTS.map((c) => (
-                <tr key={c.address}>
+                <tr key={c.layer}>
                   <td className="py-2.5 pr-3 font-semibold text-slate-900 dark:text-white">{c.layer}</td>
                   <td className="py-2.5 pr-3 font-mono">{c.name}</td>
                   <td className="py-2.5 pr-3 font-mono text-indigo-600 dark:text-teal-400">{c.address}</td>

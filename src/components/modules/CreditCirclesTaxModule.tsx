@@ -18,7 +18,7 @@ import {
   Play,
   ShieldAlert,
 } from 'lucide-react';
-import { AssetSymbol, DEFAULT_REGION_RULES, formatDisplayFiat, formatInr, toInr } from '../../lib/config';
+import { AssetSymbol, DEFAULT_REGION_RULES, formatDisplayFiat, formatInr, toInr, REGION_LIST } from '../../lib/config';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 import { ComplianceBadge } from '../ui/SharedPrimitives';
 
@@ -371,7 +371,7 @@ export function IndiaTaxToolModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'qryntex-india-vda-tax-summary.csv';
+    a.download = 'qryntex-vda-tax-summary.csv';
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -382,13 +382,13 @@ export function IndiaTaxToolModule() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="text-[11px] font-mono text-amber-100">
-              Educational Ledger Compliance Preview · Section 115BBH & 194S (Sim)
+              Multi-Region Digital Asset Tax Overview · Jurisdiction-aware research workspace
             </div>
             <h1 className="font-display text-2xl font-bold tracking-tight">
-              India VDA Tax & 1% TDS Estimator (Educational Demo)
+              VDA Tax Tool · Multi-Region (Educational Demo)
             </h1>
             <p className="text-xs text-amber-100">
-              Imports your simulated wallet ledger to illustrate 30% VDA gains & 1% TDS calculations. Testnet funds have zero tax liability.
+              Select the jurisdictions relevant to your activity. India’s existing VDA estimate is retained; other jurisdictions are clearly marked until their rules are verified and configured.
             </p>
           </div>
           <button
@@ -403,8 +403,21 @@ export function IndiaTaxToolModule() {
       </div>
 
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-800 dark:text-amber-200">
-        Disclaimer: Educational simulation only — not tax or legal advice. Real-world Indian tax
-        compliance depends on your CA review and licensed exchange/VASP filings.
+        Disclaimer: Educational research and calculation aid only—not tax or legal advice. Rules depend on tax residence, asset classification, transaction type, dates and local law. Do not treat unconfigured jurisdictions as zero-tax jurisdictions.
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+        <div className="text-sm font-bold">Selected tax jurisdictions</div>
+        <p className="text-xs text-slate-500">Choose every region that applies to your activity. The India VDA calculation below remains available; additional jurisdiction calculations will only be enabled after their current official rules and thresholds are verified.</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs">
+          {REGION_LIST.map((region) => (
+            <label key={region.code} className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 p-2">
+              <input type="checkbox" defaultChecked={region.code === 'IND'} />
+              <span>{region.label}</span>
+            </label>
+          ))}
+        </div>
+        <div className="text-[11px] text-amber-700 dark:text-amber-300">Jurisdiction selection is a planning filter, not a determination of tax residency or filing obligations.</div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

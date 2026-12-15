@@ -42,6 +42,7 @@ export async function signInQryntexWallet() {
   return { address, admin: adminVerified, owner: ownerVerified };
 }
 export function getWalletAccessToken() { return accessToken; }
+export function hasWalletSession() { return !!accessToken && !!authenticatedAddress; }
 export function getAuthenticatedWallet() { return authenticatedAddress; }
 export function hasVerifiedAdminSession() { return adminVerified && !!accessToken; }
 export function isOwnerWalletSession() { return ownerVerified && !!accessToken; }

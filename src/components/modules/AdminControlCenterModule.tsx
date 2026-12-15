@@ -381,7 +381,7 @@ export function AdminControlCenterModule() {
                 },
                 {
                   key: 'sponsoredGasEnabled' as const,
-                  title: 'ERC-4337 Paymaster Gas Sponsorship',
+                  title: 'Local Gas Subsidy Simulation (No Paymaster)',
                   desc: 'Sponsor simulated gas fees across transfers, swaps, escrows, and payroll.',
                   on: adminConfig.sponsoredGasEnabled,
                   onColor: 'bg-indigo-600 text-white',

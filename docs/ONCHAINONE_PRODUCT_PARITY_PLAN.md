@@ -28,7 +28,7 @@
 | Work | Freelancer Escrow; Payroll & Streams; Merchant Storefront; Remittance Corridors; Business Treasury; Supply Chain Demo |
 | Markets | DEX & FX Pools; Markets Explorer; Paper Trading (Sim) |
 | Finance | Reputation & Credit; Savings Circles (Sim); India VDA Tax Tool |
-| Ecosystem | Testnet Campaign; Transparency Stats; OCO Token (Test); Mock Block Explorer |
+| Ecosystem | Testnet Campaign; Transparency Stats; QRYN Token (Test); Mock Block Explorer |
 | System | Testnet Guides & FAQ; Privacy Policy & Vault; Settings & Developer; Admin Control Center |
 | Legal | Terms of Use; Privacy; Risk Disclosure |
 
@@ -56,7 +56,7 @@ The shell must preserve the preview's collapsible desktop sidebar, mobile drawer
 | India VDA Tax Tool | Reuse Qryntex regulatory/tax education and jurisdiction research where supported. | Educational only; assumptions/date/source must be shown; not tax advice or filing. |
 | Points, Quests & Referrals | Map to Testnet Business Pilot and local activity dashboard. | Local/self-attested until a separately verified campaign backend is approved. |
 | Transparency Dashboard | Use verified Qryntex telemetry only; otherwise show product/source health, not fabricated DAU/volume/cohorts. | No invented usage, transaction, TVL or revenue metrics. |
-| OCO Token & Governance | Do not carry over OCO branding/token economics. Map to QRYN disclosures and governance research only where applicable. | QRYN is a Base Sepolia test-token profile; no sale, value or mainnet token claim. |
+| QRYN Token & Governance | Do not carry over legacy token branding/token economics. Map to QRYN disclosures and governance research only where applicable. | QRYN is a Base Sepolia test-token profile; no sale, value or mainnet token claim. |
 | Mock Block Explorer | Replace with Qryntex Base Sepolia block/transaction/contract inspection and real explorer links. | Label any sample records as fixtures; never invent on-chain hashes. |
 | Learn & Help | Reuse Qryntex User Guide, FAQs, risk and safety documentation. | Docs must reflect actual Qryntex capability states. |
 | Settings & Developer | Adapt region/currency, theme, privacy, export, network and developer tools from Qryntex. | Never expose secrets or private keys; export only user-owned local data. |

@@ -420,15 +420,19 @@ export function QuestsReferralsModule() {
                         {post.title}
                       </div>
                     </div>
-                    <a
-                      href={post.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-teal-400 hover:underline whitespace-nowrap shrink-0"
-                    >
-                      <span>View</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
+                    {post.url ? (
+                      <a
+                        href={post.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-teal-400 hover:underline whitespace-nowrap shrink-0"
+                      >
+                        <span>View</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ) : (
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">Link pending</span>
+                    )}
                   </div>
 
                   <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{post.excerpt}</p>

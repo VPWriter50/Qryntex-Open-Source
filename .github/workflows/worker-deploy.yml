@@ -79,7 +79,7 @@ jobs:
           if [ -n "${IPFS_GATEWAY_URL:-}" ]; then
             GATEWAY_ORIGIN="$(node -e 'const u = new URL(process.argv[1]); if (u.protocol !== "https:" || u.username || u.password || u.pathname !== "/" || u.search || u.hash) process.exit(1); process.stdout.write(u.origin);' "$IPFS_GATEWAY_URL")"
           fi
-          ALLOWED_ORIGINS="https://qryntex.pages.dev,https://vpwriter50.github.io,https://fix-qryn-native-token-and-re.qryntex.pages.dev"
+          ALLOWED_ORIGINS="https://qryntex.pages.dev,https://vpwriter50.github.io,https://fix-qryn-native-token-and-re.qryntex.pages.dev,https://feat-x402-usdc-base-sepolia-payments.qryntex.pages.dev"
           if [ -n "$GATEWAY_ORIGIN" ]; then
             ALLOWED_ORIGINS="$ALLOWED_ORIGINS,$GATEWAY_ORIGIN"
           fi

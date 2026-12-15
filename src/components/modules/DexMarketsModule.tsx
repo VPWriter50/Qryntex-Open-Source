@@ -151,7 +151,7 @@ export function DexModule() {
       <div className="rounded-2xl border border-indigo-200 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-600 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono text-indigo-100 mb-1">
-            OnChainOneAMMAndFXRouter · Split-Route Aggregator · Fee: {feeBps} bps
+            QryntexAMMAndFXRouter · Split-Route Aggregator · Fee: {feeBps} bps
           </div>
           <h1 className="font-display text-2xl font-bold">DEX, Stablecoin FX & Aggregator Router (Testnet)</h1>
           <p className="text-xs text-indigo-100 mt-1">

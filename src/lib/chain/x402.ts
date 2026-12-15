@@ -54,8 +54,7 @@ async function assertBaseSepoliaAccount(address: `0x${string}`) {
 
 export async function getBaseSepoliaUsdcBalance(address: `0x${string}`): Promise<string> {
   if (!isAddress(address)) throw new Error('The connected wallet address is invalid.');
-  const provider = await assertBaseSepoliaAccount(address);
-  void provider;
+  await assertBaseSepoliaAccount(address);
   const rawBalance = await publicClient.readContract({
     address: BASE_SEPOLIA_USDC_ADDRESS,
     abi: balanceAbi,

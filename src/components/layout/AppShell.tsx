@@ -122,10 +122,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isAdminAuthorized, setIsAdminAuthorized] = useState(false);
-  const [isOwnerWallet, setIsOwnerWallet] = useState(false);
-  const handleAdminAccessChange = useCallback((authorized: boolean, owner: boolean) => {
+  const handleAdminAccessChange = useCallback((authorized: boolean, _owner: boolean) => {
     setIsAdminAuthorized(authorized);
-    setIsOwnerWallet(owner);
   }, []);
 
   const t = getCopy();

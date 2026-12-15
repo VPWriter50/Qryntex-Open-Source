@@ -18,6 +18,7 @@ import {
 import { REMITTANCE_CORRIDORS } from '../../lib/mock/seedData';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 import { ComplianceBadge, StatusTimeline } from '../ui/SharedPrimitives';
+import { X402PaymentPanel } from './X402PaymentPanel';
 
 export function RemittanceModule() {
   const {
@@ -104,6 +105,8 @@ export function RemittanceModule() {
           </div>
         </div>
       </div>
+
+      <X402PaymentPanel />
 
       {/* 13 Global Corridor Selector Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">

@@ -1,4 +1,5 @@
 import { verifyFirebaseIdToken } from "./firebaseAuth.mjs";
+import { handleX402Request } from "./x402.mjs";
 import { buildWalletLoginMessage, isWalletAddress, randomHex, recoverWalletSigner, sha256Hex, WALLET_LOGIN_CHAIN_ID, WALLET_NONCE_TTL_MS, WALLET_SESSION_TTL_MS } from "./walletAuth.mjs";
 const MAX_BODY_BYTES = 1_000_000;
 const LIMITS = { entities: 1_000, evidence: 250, claims: 2_500, relationships: 3_000 };
@@ -315,10 +316,17 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("origin");
     if (!allowedOrigin(origin, env.ALLOWED_ORIGINS)) return json({ error: "Origin is not allowed." }, 403);
-    const cors = origin ? { "access-control-allow-origin": origin, "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "Content-Type,Authorization", "access-control-max-age": "86400", "vary": "Origin" } : {};
+    const cors = origin ? { "access-control-allow-origin": origin, "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "Content-Type,Authorization,PAYMENT-SIGNATURE,X-PAYMENT", "access-control-expose-headers": "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE", "access-control-max-age": "86400", "vary": "Origin" } : {};
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
     try {
+      if (url.pathname.startsWith("/v1/x402/")) {
+        const response = await handleX402Request(request, env);
+        const headers = new Headers(response.headers);
+        for (const [key, value] of Object.entries(cors)) headers.set(key, value);
+        if (origin) headers.set("access-control-expose-headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE");
+        return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+      }
       if (url.pathname==="/v1/auth/nonce" && request.method==="POST") return await createWalletNonce(request,env,cors);
       if (url.pathname==="/v1/auth/verify" && request.method==="POST") return await verifyWalletNonce(request,env,cors);
       if (url.pathname==="/v1/auth/me" && request.method==="GET") {

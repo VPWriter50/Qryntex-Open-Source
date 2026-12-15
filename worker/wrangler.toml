@@ -1,6 +1,7 @@
 name = "qryntex-intelligence-api"
 main = "src/index.mjs"
 compatibility_date = "2026-12-12"
+compatibility_flags = ["nodejs_compat"]
 
 # Reuse the existing Qryntex D1 database only after confirming its ID and migration history.
 # The placeholder is injected by the manually gated Worker deployment workflow.
@@ -15,7 +16,9 @@ compatibility_date = "2026-12-12"
 # Do not commit secrets or real account/database credentials here.
 
 [vars]
-ALLOWED_ORIGINS = "https://qryntex.pages.dev,https://vpwriter50.github.io,http://localhost:5173"
+ALLOWED_ORIGINS = "https://qryntex.pages.dev,https://vpwriter50.github.io,https://fix-qryn-native-token-and-re.qryntex.pages.dev,https://feat-x402-usdc-base-sepolia-payments.qryntex.pages.dev,http://localhost:5173"
+X402_PAY_TO = "REPLACE_WITH_BASE_SEPOLIA_RECEIVER_ADDRESS"
+X402_FACILITATOR_URL = "https://x402.org/facilitator"
 # Firebase project ID is public configuration, not a secret.
 FIREBASE_PROJECT_ID = "qryntex-767a7"
 # Owner wallet allowlist. This is a public address, not a signing secret.

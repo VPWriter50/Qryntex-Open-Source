@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Award, ChevronDown, Copy, ExternalLink, Loader2, Wallet, X } from 'lucide-react';
 import { isAddress } from 'viem';
-import { connectBaseSepolia } from '../../lib/chain/baseSepolia';
+import { signInQryntexWallet } from '../../lib/walletAuth';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 
 const BASE_SEPOLIA_EXPLORER = 'https://sepolia-explorer.base.org/address/';
@@ -11,7 +11,7 @@ function shortAddress(address: string) {
   return address ? `${address.slice(0, 6)}…${address.slice(-4)}` : '';
 }
 
-export function WalletRewardsMenu() {
+export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (authorized: boolean) => void }) {
   const { identity, seasonPoints } = useOnChainOneStore();
   const [address, setAddress] = useState('');
   const [open, setOpen] = useState(false);
@@ -61,8 +61,9 @@ export function WalletRewardsMenu() {
     setConnecting(true);
     setError('');
     try {
-      const result = await connectBaseSepolia();
+      const result = await signInQryntexWallet();
       setAddress(result.address);
+      onAdminAuthorized?.(result.admin);
       setOpen(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Wallet connection failed.');
@@ -147,6 +148,7 @@ export function WalletRewardsMenu() {
             1,000 points = 1 QRYN testnet token. Points shown here are the current browser-local in-app campaign total. Periodic token distributions are not yet automated; eligibility and payouts will be verified and announced separately. Testnet tokens have no monetary value.
           </div>
 
+          <p className="text-[10px] leading-relaxed text-slate-500">Qryntex verifies wallet ownership with a one-time message signature. It never asks for your recovery phrase or private key. Review the message before signing.</p>
           {error && <p role="alert" className="text-[11px] text-rose-600">{error}</p>}
           <div className="flex items-center justify-between gap-2 text-[11px]">
             <button type="button" onClick={copyAddress} className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-indigo-600 cursor-pointer">
@@ -157,7 +159,7 @@ export function WalletRewardsMenu() {
             </a>
           </div>
           <button type="button" onClick={connect} disabled={connecting} className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60 cursor-pointer">
-            {connecting ? 'Opening wallet…' : 'Switch wallet / account'}
+            {connecting ? 'Verifying wallet…' : 'Switch wallet / account'}
           </button>
         </div>
       )}

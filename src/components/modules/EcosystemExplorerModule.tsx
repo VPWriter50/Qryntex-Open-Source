@@ -823,8 +823,8 @@ export function OcoTokenModule() {
 
   const tierProgress = Math.min(100, Math.round((stakedOco / 1500) * 100));
   const ocoSplit = [
-    { name: 'Staked OCO', value: stakedOco, color: '#10B981' },
-    { name: 'Liquid OCO', value: balances.OCO, color: '#4F46E5' },
+    { name: 'Staked QRYN', value: stakedOco, color: '#10B981' },
+    { name: 'Liquid QRYN', value: balances.QRYN, color: '#4F46E5' },
   ];
 
   return (
@@ -836,10 +836,10 @@ export function OcoTokenModule() {
               Utility & Governance Only · No Token Sale · Zero Monetary Value
             </div>
             <h1 className="font-display text-2xl font-bold tracking-tight">
-              Native Utility Token: OCO (Testnet-Only · No Sale)
+              Native Utility Token: QRYN (Testnet-Only · No Sale)
             </h1>
             <p className="text-xs text-emerald-100">
-              Stablecoins (tUSD, tINR, tAED) are the payment currency; OCO powers DEX fee discounts, arbitrator staking, and governance voting.
+              Stablecoins (tUSD, tINR, tAED) are the payment currency; QRYN powers DEX fee discounts, arbitrator staking, and governance voting.
             </p>
           </div>
           <span className="rounded-xl border border-amber-300/40 bg-amber-500/20 px-3.5 py-2 text-xs font-mono font-semibold text-amber-100 whitespace-nowrap shrink-0">
@@ -871,10 +871,10 @@ export function OcoTokenModule() {
           <div className="rounded-xl bg-slate-50 dark:bg-slate-950 p-4 space-y-2 font-mono">
             <div className="flex justify-between text-xs text-slate-500">
               <span>Currently Staked</span>
-              <span>Wallet: {balances.OCO.toLocaleString('en-IN')} OCO</span>
+              <span>Wallet: {balances.QRYN.toLocaleString('en-IN')} QRYN</span>
             </div>
             <div className="text-2xl font-bold tabular-nums text-indigo-600 dark:text-teal-400">
-              {stakedOco.toLocaleString('en-IN')} OCO
+              {stakedOco.toLocaleString('en-IN')} QRYN
             </div>
             <div className="text-xs text-teal-600 dark:text-teal-400 font-semibold">{tier}</div>
             <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
@@ -899,7 +899,7 @@ export function OcoTokenModule() {
               onClick={() => stakeOcoTokens(parseFloat(stakeAmt) || 0)}
               className="h-10 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-4 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Stake OCO
+              Stake QRYN
             </button>
           </div>
         </div>
@@ -933,7 +933,7 @@ export function OcoTokenModule() {
                 <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
                   {p.userVoted ? (
                     <span className="text-teal-600 dark:text-teal-400 font-semibold">
-                      ✓ Voted {p.userVoted} ({stakedOco} OCO weight)
+                      ✓ Voted {p.userVoted} ({stakedOco} QRYN weight)
                     </span>
                   ) : (
                     <div className="flex gap-2">

@@ -71,21 +71,7 @@ const PAIR_CURVES: Record<string, { label: string; unit: string; current: string
       { t: 'Sun', p: 3372.78 },
     ],
   },
-  'QRYN/tUSD': {
-    label: 'QRYN / tUSD (Governance Sim)',
-    unit: '$',
-    current: '$0.1479',
-    domain: [0.13, 0.16],
-    series: [
-      { t: 'Mon', p: 0.138 },
-      { t: 'Tue', p: 0.141 },
-      { t: 'Wed', p: 0.14 },
-      { t: 'Thu', p: 0.144 },
-      { t: 'Fri', p: 0.146 },
-      { t: 'Sat', p: 0.149 },
-      { t: 'Sun', p: 0.1479 },
-    ],
-  },
+
 };
 
 export function DexModule() {
@@ -214,7 +200,7 @@ export function DexModule() {
                   onChange={(e) => setFromAsset(e.target.value as AssetSymbol)}
                   className="h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 text-xs font-bold"
                 >
-                  {(Object.keys(ASSETS) as AssetSymbol[]).map((s) => (
+                  {(Object.keys(ASSETS) as AssetSymbol[]).filter((s) => s !== 'QRYN').map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
                 </select>
@@ -511,8 +497,8 @@ export function DexModule() {
 
 export function MarketsExplorerModule() {
   const { markets, submitMarketListing } = useOnChainOneStore();
-  const [watchlist, setWatchlist] = useState<string[]>(['tUSD', 'tINR', 'QRYN']);
-  const [selectedSymbol, setSelectedSymbol] = useState('QRYN');
+  const [watchlist, setWatchlist] = useState<string[]>(['tUSD', 'tINR']);
+  const [selectedSymbol, setSelectedSymbol] = useState('tUSD');
   const [sortBy, setSortBy] = useState<'marketCapUsd' | 'change24hPct'>('marketCapUsd');
   const [newSym, setNewSym] = useState('');
   const [newName, setNewName] = useState('');

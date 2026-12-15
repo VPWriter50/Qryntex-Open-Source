@@ -202,7 +202,7 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
           </div>
 
           <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-[10px] leading-relaxed text-amber-800 dark:text-amber-200">
-            1,000 points = 1 QRYN testnet token. Points shown here are the current browser-local in-app campaign total. Periodic token distributions are not yet automated; eligibility and payouts will be verified and announced separately. Testnet tokens have no monetary value.
+            New profiles start at 0 points. Campaign points are currently disabled: Qryntex will only add points after verified activity is recorded by the server-side campaign ledger. Local checklist actions, wallet connection and social self-reports do not earn points. Testnet points are not QRYN tokens and have no monetary value.
           </div>
 
           <p className="text-[10px] leading-relaxed text-slate-500">Qryntex verifies wallet ownership with a one-time message signature. It never asks for your recovery phrase or private key. Review the message before signing.</p>

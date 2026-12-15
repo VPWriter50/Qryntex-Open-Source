@@ -77,7 +77,7 @@ export function QuestsReferralsModule() {
   const [postComments, setPostComments] = useState<Record<string, string>>({});
   const [quickCommentNote, setQuickCommentNote] = useState('');
 
-  const refUrl = `https://onchainone.test/?ref=${identity.username}`;
+  const refUrl = `https://qryntex.test/?ref=${identity.username}`;
   const completedCount = quests.filter((q) => q.completed).length;
   const followsDoneCount = socialFollows.filter((f) => f.verified).length;
   const engMetCount = socialEngagements.filter((e) => e.count >= e.minRequired).length;

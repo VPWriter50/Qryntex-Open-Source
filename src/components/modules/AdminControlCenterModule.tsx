@@ -259,7 +259,7 @@ export function AdminControlCenterModule() {
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-900 via-indigo-950 to-rose-950 text-white p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="text-[11px] font-mono text-rose-200">
-            Admin Control Center (/admin) · Full Manual Governance · 24 Modules · 14 Open Regions
+            Admin Control Center (/admin) · Full Manual Governance · 24 Modules · 14 Demo Regions
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
             Platform Control Center & Manual Operations
@@ -1889,12 +1889,12 @@ export function AdminControlCenterModule() {
             </div>
           </div>
 
-          {/* 14-Region Open Access Geo-Matrix */}
+          {/* 14-Region Demo Feature Matrix */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 overflow-x-auto">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
                 <ShieldAlert className="h-4 w-4 text-indigo-500" />
-                <span>14-Region Open Access Feature Matrix (Click Any Pill to Toggle)</span>
+                <span>14-Region Demo Feature Matrix (local demo controls only)</span>
               </div>
               <div className="flex flex-wrap gap-1.5 text-xs">
                 <button
@@ -1902,7 +1902,7 @@ export function AdminControlCenterModule() {
                   onClick={() => store.adminBulkSetRegionFlags('fiatOnRamp', 'Available')}
                   className="h-7 rounded border border-slate-300 dark:border-slate-700 px-2.5 font-semibold cursor-pointer"
                 >
-                  All On-Ramps Available
+                  Mark All On-Ramps Available (Demo)
                 </button>
                 <button
                   type="button"

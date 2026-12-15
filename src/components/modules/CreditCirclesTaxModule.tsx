@@ -371,7 +371,7 @@ export function IndiaTaxToolModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'onchainone-india-vda-tax-summary.csv';
+    a.download = 'qryntex-india-vda-tax-summary.csv';
     a.click();
     URL.revokeObjectURL(url);
   }

@@ -11,7 +11,8 @@
     "build:ipfs": "tsc -b && vite build --mode ipfs",
     "verify:ipfs": "node scripts/verify-ipfs-build.mjs",
     "smoke:ipfs": "node scripts/smoke-ipfs-gateway-path.mjs",
-    "test:ipfs-publisher": "node --test scripts/publish-ipfs.test.mjs"
+    "test:ipfs-publisher": "node --test scripts/publish-ipfs.test.mjs",
+    "test:workspace-register": "node scripts/verify-workspace-register.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

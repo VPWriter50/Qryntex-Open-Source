@@ -310,3 +310,63 @@ The redesign is not complete until:
 - The disclaimer is visually clear without hiding full terms.
 - A first-time user can complete a safe sample journey without needing outside assistance.
 - Desktop and mobile layouts pass accessibility and regression checks.
+
+
+## 10. Implemented in the current experience-upgrade branch
+
+The following additions are implemented in this branch. They remain subject to the pull request's CI and owner review; they are not a production deployment.
+
+### 10.1 Shared reference register
+
+A browser-local Shared Reference Register is available in the Business, Payments/Settlement, Markets, Identity & Trust/Approval Guard, Intelligence and Community workspaces.
+
+It supports:
+- A title and stable reference (for example, an internal PO number, transaction hash or provider asset ID).
+- A manually selected related division and record type.
+- A source label and optional HTTP(S) evidence URL.
+- An explicit scope: browser-local operator entry, public source or Base Sepolia reference.
+- An operator review label: unreviewed, operator-reviewed or conflict noted.
+- Context and limitation notes, plus JSON export and removal.
+
+**Storage and synchronization:** Records are stored in `localStorage` under `qryntex.workspace.references.v1`. The same browser profile can display a reference in both the source and related divisions. A browser storage event refreshes open tabs. This is not a backend, multi-user collaboration, automatic integration with Business/Payments records, or cross-device synchronization.
+
+**Evidence boundary:** The register is an index of user-entered references. It does not fetch, validate, reconcile or independently corroborate source records. “Operator reviewed” is not a verification badge. Only HTTP and HTTPS URLs are accepted. Do not store secrets, identity documents or confidential business information.
+
+### 10.2 Transaction preflight
+
+Settlement now presents a state-derived preflight for wallet connection, Base Sepolia network, verified escrow/token configuration, seller-address format, amount parsing, test-token balance and current allowance. The transaction handler continues to re-read allowance before creating escrow; the checklist is not a replacement for contract checks.
+
+Approval Guard now presents a state-derived preflight for wallet, supported Base network, token/spender address format, fresh allowance read and revocation eligibility. Revocation remains available on Base Sepolia only; Base Mainnet remains read-only. A zero allowance applies to the inspected token/spender pair only.
+
+### 10.3 Workspace loading and navigation
+
+Settlement, Business, Intelligence Engine and Approval Guard are lazy-loaded behind an accessible loading status. This defers these workspace bundles until needed. The production build should be checked for chunk-size changes; other inline and statically imported modules may still contribute to the initial bundle.
+
+### 10.4 Legal disclosure navigation
+
+Privacy and Terms now provide an in-document jump list with stable section anchors. Both documents disclose the manual, browser-local Shared Reference Register and its storage, export and verification limitations.
+
+## 11. Manual acceptance checklist
+
+Complete these checks in a local preview or a reviewed PR build before any production release:
+
+1. Open Business, create a reference linked to Intelligence, then open Intelligence and confirm the same record appears there.
+2. Open Payments/Settlement, create a Base Sepolia reference linked to Business, then confirm it appears in Business.
+3. Repeat from Markets, Identity & Trust and Community to verify all six division labels and route placements.
+4. Open two tabs on the same origin, add a reference in one, and confirm the other tab refreshes after the storage event.
+5. Export JSON and confirm the export clearly identifies browser-local scope and the non-verification limitation.
+6. Attempt a malformed URL and confirm it is rejected; confirm HTTP(S) links open in a new tab with `rel=noreferrer`.
+7. Remove a reference and confirm it disappears from all division views after refresh.
+8. In Settlement, verify the preflight changes as wallet/network/contracts/seller/amount/balance/allowance change. Confirm the create handler still performs its own fresh allowance read.
+9. In Approval Guard, confirm Base Mainnet stays read-only and the revoke preflight becomes eligible only for a fresh non-zero Base Sepolia allowance.
+10. Use the Legal Centre jump links with keyboard and screen reader; confirm each anchor lands at the matching section.
+11. Test all added panels at mobile widths and in light/dark themes.
+12. Confirm the PR build passes. Do not merge or deploy until reviewed and explicitly approved.
+
+## 12. Known remaining release gates
+
+- The shared register is deliberately browser-local. Durable multi-user cross-device continuity requires a separately designed, provisioned and security-reviewed backend; it is not included in this $0 scope.
+- No automatic reconciliation is claimed between the new reference register and the existing Business, settlement or graph domain records. That requires explicit canonical IDs, provenance mapping and migration tests.
+- Full route-by-route screen-reader and keyboard testing still requires a human review of the rendered application.
+- The build's existing static App module and other statically imported tools may continue to produce a large entry chunk. Use the CI bundle report to guide further safe code splitting.
+- Independent security review, legal review and production deployment approval remain separate release gates.

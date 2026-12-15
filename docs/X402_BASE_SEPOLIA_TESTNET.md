@@ -47,9 +47,7 @@ Circle states that testnet tokens have no financial value and are not backed by 
 
 ### 1. Choose a Base Sepolia receiver wallet
 
-Set the GitHub Actions repository variable `X402_PAY_TO` to a wallet address controlled by the Qryntex test operator on Base Sepolia. It is a public receiving address, not a private key. Do not use a mainnet-only address configuration or a third-party address without permission.
-
-The guarded Worker deployment workflow injects this value into `worker/wrangler.toml`. If the variable is absent, the x402 endpoints remain disabled.
+The project owner-provided Base Sepolia receiver is configured as the public `X402_PAY_TO` value in `worker/wrangler.toml`. It is a public receiving address, not a private key. The optional GitHub Actions repository variable `X402_PAY_TO` can override that value during the guarded deployment. Do not use a third-party address without permission.
 
 ### 2. Deploy the Worker manually
 

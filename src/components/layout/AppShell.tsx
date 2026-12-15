@@ -51,6 +51,7 @@ import { RouteId } from '../../types/onchainone';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 import { TestnetBanner, ToastStack } from '../ui/SharedPrimitives';
 import { ModuleGuideAndFaq } from '../ui/ModuleGuideAndFaq';
+import { WalletRewardsMenu } from './WalletRewardsMenu';
 
 interface NavEntry {
   id: RouteId;
@@ -444,13 +445,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
               </button>
 
-              <button
-                type="button"
-                onClick={() => navigate('onboarding')}
-                className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 px-3 text-xs font-semibold text-indigo-700 dark:text-indigo-300 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>@{identity.username}</span>
-              </button>
+              <WalletRewardsMenu />
 
               <button
                 type="button"

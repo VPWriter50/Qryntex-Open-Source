@@ -555,7 +555,7 @@ export function MarketsExplorerModule() {
         <div className="rounded-xl border border-violet-200 dark:border-violet-900/50 bg-white dark:bg-slate-900 p-4">
           <div className="text-xs font-semibold text-violet-600">Sample Listings</div>
           <div className="font-mono tabular-nums text-2xl font-bold mt-1">
-            {markets.filter((m) => m.verified).length} / {markets.length}
+            {markets.length}
           </div>
         </div>
       </div>

@@ -348,11 +348,11 @@ export const SEED_DEX_ORDERS: DexOrder[] = [
 ];
 
 export const SEED_MARKETS: MarketListing[] = [
-  { symbol: 'tUSD', name: 'Test USD Stablecoin', priceUsd: 1.0, change24hPct: 0.01, volume24hUsd: 4820000, marketCapUsd: 62000000, verified: true, isNew: false, sparkline: [1.0, 0.999, 1.001, 1.0, 1.0, 1.001, 1.0], about: '1:1 USD test settlement stablecoin (no real value).' },
-  { symbol: 'tINR', name: 'Mock INR Stablecoin', priceUsd: 0.01183, change24hPct: 0.04, volume24hUsd: 2940000, marketCapUsd: 28000000, verified: true, isNew: false, sparkline: [0.0118, 0.01181, 0.01182, 0.0118, 0.01183, 0.01182, 0.01183], about: 'Mock Rupee unit used for India remittance and merchant checkout previews.' },
-  { symbol: 'tAED', name: 'Mock AED Stablecoin', priceUsd: 0.2723, change24hPct: 0.02, volume24hUsd: 1450000, marketCapUsd: 19200000, verified: true, isNew: false, sparkline: [0.272, 0.2721, 0.2722, 0.2722, 0.2723, 0.2722, 0.2723], about: 'Mock UAE Dirham stablecoin for GCC-India corridor demos.' },
-  { symbol: 'tETH', name: 'Test Ether', priceUsd: 3372.78, change24hPct: 2.34, volume24hUsd: 19400000, marketCapUsd: 405000000, verified: true, isNew: false, sparkline: [3210, 3255, 3240, 3295, 3320, 3350, 3372.78], about: 'Simulated Ether asset for Base Sepolia pool & fee experiments.' },
-  { symbol: 'tBTC', name: 'Test Bitcoin', priceUsd: 97633.14, change24hPct: 1.85, volume24hUsd: 24100000, marketCapUsd: 920000000, verified: true, isNew: false, sparkline: [94200, 95100, 94900, 96050, 96800, 97120, 97633.14], about: 'Simulated wrapped Bitcoin asset on testnet.' },
+  { symbol: 'tUSD', name: 'Test USD Stablecoin', priceUsd: 1.0, change24hPct: 0.01, volume24hUsd: 4820000, marketCapUsd: 62000000, verified: false, isNew: false, sparkline: [1.0, 0.999, 1.001, 1.0, 1.0, 1.001, 1.0], about: '1:1 USD test settlement stablecoin (no real value).' },
+  { symbol: 'tINR', name: 'Mock INR Stablecoin', priceUsd: 0.01183, change24hPct: 0.04, volume24hUsd: 2940000, marketCapUsd: 28000000, verified: false, isNew: false, sparkline: [0.0118, 0.01181, 0.01182, 0.0118, 0.01183, 0.01182, 0.01183], about: 'Mock Rupee unit used for India remittance and merchant checkout previews.' },
+  { symbol: 'tAED', name: 'Mock AED Stablecoin', priceUsd: 0.2723, change24hPct: 0.02, volume24hUsd: 1450000, marketCapUsd: 19200000, verified: false, isNew: false, sparkline: [0.272, 0.2721, 0.2722, 0.2722, 0.2723, 0.2722, 0.2723], about: 'Mock UAE Dirham stablecoin for GCC-India corridor demos.' },
+  { symbol: 'tETH', name: 'Test Ether', priceUsd: 3372.78, change24hPct: 2.34, volume24hUsd: 19400000, marketCapUsd: 405000000, verified: false, isNew: false, sparkline: [3210, 3255, 3240, 3295, 3320, 3350, 3372.78], about: 'Simulated Ether asset for Base Sepolia pool & fee experiments.' },
+  { symbol: 'tBTC', name: 'Test Bitcoin', priceUsd: 97633.14, change24hPct: 1.85, volume24hUsd: 24100000, marketCapUsd: 920000000, verified: false, isNew: false, sparkline: [94200, 95100, 94900, 96050, 96800, 97120, 97633.14], about: 'Simulated wrapped Bitcoin asset on testnet.' },
 ];
 
 export const SEED_SYNTHETICS: SyntheticAsset[] = [

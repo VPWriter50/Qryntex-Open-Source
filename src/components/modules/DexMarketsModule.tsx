@@ -513,11 +513,11 @@ export function MarketsExplorerModule() {
       <div className="rounded-2xl border border-teal-200 dark:border-teal-900/50 bg-gradient-to-r from-teal-600 via-cyan-600 to-indigo-600 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono text-teal-100 mb-1">
-            Verified Token Registry · Watchlist · 7-Day Trend Indexer
+            Demo Asset Registry · Watchlist · Sample Trends
           </div>
-          <h1 className="font-display text-2xl font-bold">Markets Explorer & Verified Registry</h1>
+          <h1 className="font-display text-2xl font-bold">Markets Explorer & Demo Asset Registry</h1>
           <p className="text-xs text-teal-100 mt-1">
-            Sortable testnet directory with watchlist, 7-day charts, verified badges, and project listing submission.
+            Sortable demo directory with sample assets and illustrative charts. Prices, volumes and trends are synthetic; listings are not independently verified and no live market feed is connected.
           </p>
         </div>
         <div className="flex gap-2 text-xs">
@@ -537,7 +537,7 @@ export function MarketsExplorerModule() {
               sortBy === 'change24hPct' ? 'bg-white text-indigo-700 font-bold' : 'bg-white/15 border border-white/25'
             }`}
           >
-            Sort: 24h %
+            Sort: Sample 24h %
           </button>
         </div>
       </div>
@@ -545,7 +545,7 @@ export function MarketsExplorerModule() {
       {/* Markets KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="rounded-xl border border-teal-200 dark:border-teal-900/50 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-semibold text-teal-600">Simulated 24h Volume</div>
+          <div className="text-xs font-semibold text-teal-600">Simulated Sample Volumeume</div>
           <div className="font-mono tabular-nums text-2xl font-bold mt-1">${(totalVol / 1e6).toFixed(2)}M</div>
         </div>
         <div className="rounded-xl border border-indigo-200 dark:border-indigo-900/50 bg-white dark:bg-slate-900 p-4">
@@ -553,7 +553,7 @@ export function MarketsExplorerModule() {
           <div className="font-mono tabular-nums text-2xl font-bold mt-1">{watchlist.length} Starred</div>
         </div>
         <div className="rounded-xl border border-violet-200 dark:border-violet-900/50 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-semibold text-violet-600">Verified Listings</div>
+          <div className="text-xs font-semibold text-violet-600">Sample Listings</div>
           <div className="font-mono tabular-nums text-2xl font-bold mt-1">
             {markets.filter((m) => m.verified).length} / {markets.length}
           </div>
@@ -567,7 +567,7 @@ export function MarketsExplorerModule() {
               <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
                 <th className="py-2 pr-2">Watch</th>
                 <th className="py-2 pr-3">Asset</th>
-                <th className="py-2 pr-3 text-right">Price (USD)</th>
+                <th className="py-2 pr-3 text-right">Illustrative Price (USD)</th>
                 <th className="py-2 pr-3 text-right">24h %</th>
                 <th className="py-2 text-right">24h Vol</th>
               </tr>
@@ -692,7 +692,7 @@ export function MarketsExplorerModule() {
               }}
               className="w-full h-9 rounded-lg bg-indigo-600 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Submit to Testnet Registry
+              Add Demo Listing
             </button>
           </div>
         </div>

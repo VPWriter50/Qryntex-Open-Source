@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Award, ChevronDown, Copy, ExternalLink, Loader2, Wallet, X } from 'lucide-react';
+import { Award, ChevronDown, Copy, ExternalLink, Loader2, LogOut, Wallet, X } from 'lucide-react';
 import { isAddress } from 'viem';
-import { hasWalletSession, loadWalletProfile, saveWalletProfile, signInQryntexWallet } from '../../lib/walletAuth';
+import { hasWalletSession, loadWalletProfile, saveWalletProfile, signInQryntexWallet, signOutQryntexWallet } from '../../lib/walletAuth';
 import { REGION_LIST } from '../../lib/config';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 
@@ -79,6 +79,30 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
       setError(cause instanceof Error ? cause.message : 'Wallet connection failed.');
     } finally {
       setConnecting(false);
+    }
+  };
+
+  const disconnect = async () => {
+    signOutQryntexWallet();
+    setAddress('');
+    setOpen(false);
+    setUsernameDraft('');
+    setDisplayNameDraft('');
+    setRegionDraft('IND');
+    setProfileMessage('');
+    setError('');
+    onAdminAuthorized?.(false);
+    // Revoke the site's account permission when the wallet supports EIP-2255.
+    // Local Qryntex sign-out still succeeds if the provider does not implement it.
+    try {
+      if (window.ethereum) {
+        await window.ethereum.request({
+          method: 'wallet_revokePermissions',
+          params: [{ eth_accounts: {} }],
+        });
+      }
+    } catch {
+      // Some injected wallets do not expose permission revocation to dapps.
     }
   };
 
@@ -191,8 +215,29 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
               Explorer <ExternalLink className="h-3 w-3" />
             </a>
           </div>
+          <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-3 space-y-2">
+            <div className="text-xs font-bold text-slate-900 dark:text-white">Base Sepolia testnet faucets</div>
+            <p className="text-[10px] leading-relaxed text-slate-500">Request test funds directly from the faucet providers. Qryntex does not custody funds or submit faucet claims for you.</p>
+            <a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noreferrer" className="w-full h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-2">
+              Get test ETH · Coinbase <ExternalLink className="h-3 w-3" />
+            </a>
+            <a href="https://faucet.circle.com/" target="_blank" rel="noreferrer" className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800">
+              Get test USDC · Circle <ExternalLink className="h-3 w-3" />
+            </a>
+            <div className="text-[10px] text-slate-500">Circle Base Sepolia USDC contract</div>
+            <div className="flex items-center gap-1.5">
+              <code className="min-w-0 flex-1 truncate text-[10px] font-mono">0x036CbD53842c5426634e7929541eC2318f3dCF7e</code>
+              <button type="button" onClick={async () => { try { await navigator.clipboard.writeText('0x036CbD53842c5426634e7929541eC2318f3dCF7e'); setProfileMessage('Official Base Sepolia USDC contract address copied.'); } catch { setError('Could not copy the USDC contract address.'); } }} className="shrink-0 rounded-md border border-slate-200 dark:border-slate-700 p-1.5 text-slate-500 hover:text-indigo-600" aria-label="Copy USDC contract address">
+                <Copy className="h-3 w-3" />
+              </button>
+            </div>
+            <p className="text-[10px] text-amber-700 dark:text-amber-300">Testnet assets only; no monetary value. Faucet quotas, eligibility and availability are controlled by the providers.</p>
+          </div>
           <button type="button" onClick={connect} disabled={connecting} className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60 cursor-pointer">
             {connecting ? 'Verifying wallet…' : 'Switch wallet / account'}
+          </button>
+          <button type="button" onClick={() => { void disconnect(); }} className="w-full h-9 rounded-lg border border-rose-300/70 dark:border-rose-900/70 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/30 inline-flex items-center justify-center gap-2 cursor-pointer">
+            <LogOut className="h-3.5 w-3.5" /> Disconnect wallet
           </button>
         </div>
       )}

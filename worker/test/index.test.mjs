@@ -118,6 +118,37 @@ test("public content submissions reject unsupported categories before writing", 
   assert.equal(response.status, 400);
 });
 
+test("wallet profile API requires a verified wallet session", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/profile", {
+    method: "GET",
+    headers: { origin: "https://vpwriter50.github.io" }
+  }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    DB: { prepare: () => { throw new Error("Unauthenticated profile requests must not query profile data."); } }
+  });
+  assert.equal(response.status, 401);
+});
+
+test("owner-managed admin wallet API stays closed until server authorization is configured", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/admin/wallets", {
+    method: "GET",
+    headers: { origin: "https://vpwriter50.github.io" }
+  }), {
+    ALLOWED_ORIGINS: "https://vpwriter50.github.io",
+    DB: { prepare: () => { throw new Error("Unconfigured admin requests must not query D1."); } }
+  });
+  assert.equal(response.status, 503);
+});
+
+test("wallet profile and delegated admin migration creates server-side tables", async () => {
+  const migration = await readFile(new URL("../migrations/0006_wallet_profiles_and_admin_allowlist.sql", import.meta.url), "utf8");
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS wallet_profiles/);
+  assert.match(migration, /wallet_address TEXT PRIMARY KEY/);
+  assert.match(migration, /username TEXT NOT NULL UNIQUE/);
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS admin_wallet_allowlist/);
+  assert.match(migration, /revoked_at TEXT/);
+});
+
 test("admin mutation preflight permits the required CRUD methods", async () => {
   const response = await worker.fetch(new Request("https://api.example/v1/admin/records", {
     method: "OPTIONS",

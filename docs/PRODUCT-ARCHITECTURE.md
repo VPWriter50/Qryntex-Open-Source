@@ -3,6 +3,10 @@
 ## Core concept
 Qryntex is a unified intelligence workspace. Its differentiation should come from connecting evidence across markets, ecosystems, projects, capital, contracts, wallets and research—not simply showing more charts.
 
+## Smart Account as shared account context
+
+The Smart Account is the central user account experience across Payments, Business and Markets, with identity, intelligence and community capabilities available through the same six-division shell. Its architecture is composed from reusable account, identity/attestation, token vault, escrow, payment routing, swap/conversion, simulation, read-only data, policy/compliance and event/accounting primitives. This is a target architecture; each primitive must retain an implementation and capability status. Reuse existing wallet authentication, Base Sepolia settlement, Approval Guard, swap and business workflows before introducing parallel implementations. See [Qryntex Smart Account & Financial Super-App](QRYNTEX_SMART_ACCOUNT_AND_FINANCIAL_SUPERAPP.md).
+
 ## User groups and jobs
 | User group | Primary job |
 |---|---|

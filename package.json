@@ -8,7 +8,13 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test:worker": "node --test worker/test/*.test.mjs",
+    "build:ipfs": "vite build --mode ipfs",
+    "verify:ipfs": "node scripts/verify-ipfs-build.mjs",
+    "smoke:ipfs": "node scripts/smoke-ipfs-gateway-path.mjs",
+    "test:ipfs-publisher": "node --test scripts/publish-ipfs.test.mjs",
+    "test:workspace-register": "node scripts/verify-workspace-register.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Home,
   Send,
@@ -91,7 +91,6 @@ export const NAV_ENTRIES: NavEntry[] = [
   { id: 'learn', label: 'Testnet Guides & FAQ', icon: BookOpen, color: 'text-teal-500', group: 'system' },
   { id: 'privacy', label: 'Privacy Policy & Vault', icon: Lock, color: 'text-indigo-500', group: 'system' },
   { id: 'settings', label: 'Settings & Developer', icon: Settings, color: 'text-slate-500', group: 'system' },
-  { id: 'admin', label: 'Admin Control Center', icon: ShieldAlert, color: 'text-rose-500', group: 'system' },
 ];
 
 const LEGAL_META: Partial<Record<RouteId, { label: string; groupTitle: string }>> = {
@@ -122,6 +121,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isAdminAuthorized, setIsAdminAuthorized] = useState(false);
+  const handleAdminAccessChange = useCallback((authorized: boolean, _owner: boolean) => {
+    setIsAdminAuthorized(authorized);
+  }, []);
 
   const t = getCopy();
   const currentRegion = normalizeRegionCode(identity.region);
@@ -158,8 +161,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const activeNav = NAV_ENTRIES.find((n) => n.id === activeRoute);
   const activeGroupTitle = activeNav
     ? groups.find((g) => g.key === activeNav.group)?.title ?? 'Workspace'
-    : LEGAL_META[activeRoute]?.groupTitle ?? 'Workspace';
-  const activeRouteLabel = activeNav?.label ?? LEGAL_META[activeRoute]?.label ?? 'Money Account';
+    : activeRoute === 'admin' ? 'Administration' : LEGAL_META[activeRoute]?.groupTitle ?? 'Workspace';
+  const activeRouteLabel = activeNav?.label ?? (activeRoute === 'admin' ? 'Admin Control Center' : LEGAL_META[activeRoute]?.label ?? 'Money Account');
 
   const quickActions = [
     {
@@ -312,6 +315,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <RotateCcw className="h-3.5 w-3.5 shrink-0" />
             {!collapsed && <span>{t.resetDemo}</span>}
           </button>
+          {isAdminAuthorized && (
+            <button
+              type="button"
+              onClick={() => { navigate('admin'); setMobileMenuOpen(false); }}
+              title="Admin Control Center"
+              className={`w-full h-9 rounded-lg border border-rose-500/30 bg-rose-500/5 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/10 inline-flex items-center justify-center whitespace-nowrap cursor-pointer ${collapsed ? '' : 'gap-1.5 px-2.5'}`}
+            >
+              <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+              {!collapsed && <span>Admin Control Center</span>}
+            </button>
+          )}
         </div>
       </div>
     );
@@ -445,7 +459,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
               </button>
 
-              <WalletRewardsMenu />
+              <WalletRewardsMenu onAdminAccessChange={handleAdminAccessChange} />
 
               <button
                 type="button"
@@ -490,6 +504,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             {(() => {
+              if (activeRoute === 'admin' && !isAdminAuthorized) {
+                return (
+                  <div className="my-8 rounded-2xl border border-rose-300 dark:border-rose-900 bg-white dark:bg-slate-900 p-8 text-center space-y-3">
+                    <ShieldAlert className="h-10 w-10 text-rose-500 mx-auto" />
+                    <h2 className="text-lg font-bold">Administrator access required</h2>
+                    <p className="text-xs text-slate-500 max-w-lg mx-auto">Connect a wallet authorized by the Qryntex owner and complete the signed wallet login. The server verifies the administrator allowlist before this control center is shown.</p>
+                    <p className="text-[10px] text-slate-400">If you are the owner, connect the configured owner wallet in the top-right corner.</p>
+                  </div>
+                );
+              }
               const modCfg = adminConfig.moduleConfigs[activeRoute];
               const isLocked =
                 activeRoute !== 'admin' &&
@@ -570,9 +594,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button type="button" onClick={() => navigate('risk')} className="hover:text-indigo-600 whitespace-nowrap cursor-pointer">
                 {t.riskDisclosure}
               </button>
-              <button type="button" onClick={() => navigate('admin')} className="hover:text-indigo-600 whitespace-nowrap cursor-pointer">
-                /admin
-              </button>
+              {isAdminAuthorized && (
+                <button type="button" onClick={() => navigate('admin')} className="hover:text-rose-600 whitespace-nowrap cursor-pointer">
+                  Admin
+                </button>
+              )}
             </div>
           </footer>
         </div>

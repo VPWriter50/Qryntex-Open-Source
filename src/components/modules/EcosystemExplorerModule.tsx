@@ -228,15 +228,19 @@ export function QuestsReferralsModule() {
 
                   <div className="space-y-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
                     <div className="flex items-center justify-between gap-2">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-teal-400 hover:underline whitespace-nowrap shrink-0"
-                      >
-                        <span>Open {meta.name}</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
+                      {item.url ? (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-teal-400 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          <span>Open {meta.name}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      ) : (
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">Official link pending</span>
+                      )}
                       {item.verified && item.verifiedAt && (
                         <span className="font-mono text-[10.5px] text-teal-600 dark:text-teal-400">
                           ✓ {item.userHandle}

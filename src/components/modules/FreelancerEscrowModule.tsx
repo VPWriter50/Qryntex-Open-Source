@@ -79,13 +79,13 @@ export function FreelancerEscrowModule() {
       <div className="rounded-2xl border border-indigo-200 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono text-indigo-100 mb-1">
-            MilestoneEscrowAndArbitration · Partial 50%/100% Release · OCO Staked Jury
+            MilestoneEscrowAndArbitration · Partial 50%/100% Release · QRYN Staked Jury
           </div>
           <h1 className="font-display text-2xl font-bold">
             Freelancer Marketplace, Milestone Escrow & Arbitration
           </h1>
           <p className="text-xs text-indigo-100 mt-1">
-            Lock funds in neutral milestone contracts, submit custom deliverable links, resolve disputes via staked OCO arbitrators, and export proof-of-income.
+            Lock funds in neutral milestone contracts, submit custom deliverable links, resolve disputes via staked QRYN arbitrators, and export proof-of-income.
           </p>
         </div>
         <button
@@ -118,10 +118,10 @@ export function FreelancerEscrowModule() {
         </div>
         <div className="rounded-xl border border-violet-200 dark:border-violet-900/50 bg-white dark:bg-slate-900 p-4">
           <div className="text-xs font-semibold text-violet-600 dark:text-violet-400">
-            3. Arbitrator OCO Stake
+            3. Arbitrator QRYN Stake
           </div>
           <div className="font-mono tabular-nums text-xl font-bold mt-1">
-            {arbitratorStakedOco.toLocaleString('en-IN')} OCO
+            {arbitratorStakedOco.toLocaleString('en-IN')} QRYN
           </div>
         </div>
         <div className="rounded-xl border border-amber-200 dark:border-amber-900/50 bg-white dark:bg-slate-900 p-4">
@@ -184,15 +184,15 @@ export function FreelancerEscrowModule() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
             <div className="flex items-center gap-2 text-sm font-bold">
               <Scale className="h-4 w-4 text-teal-500" />
-              <span>OCO Staked Arbitrator Jury</span>
+              <span>QRYN Staked Arbitrator Jury</span>
             </div>
             <div className="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-xs space-y-1">
               <div className="text-slate-500">Your Arbitrator Stake</div>
               <div className="font-mono tabular-nums text-xl font-bold text-indigo-600 dark:text-teal-400">
-                {arbitratorStakedOco.toLocaleString('en-IN')} OCO
+                {arbitratorStakedOco.toLocaleString('en-IN')} QRYN
               </div>
               <div className="text-[11px] text-slate-500">
-                Available wallet balance: {balances.OCO.toLocaleString('en-IN')} OCO
+                Available wallet balance: {balances.QRYN.toLocaleString('en-IN')} QRYN
               </div>
             </div>
             <div className="flex gap-2">
@@ -207,7 +207,7 @@ export function FreelancerEscrowModule() {
                 onClick={() => stakeArbitratorOco(parseFloat(stakeAmt) || 0)}
                 className="h-9 rounded-lg bg-teal-600 text-white px-3 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Stake OCO
+                Stake QRYN
               </button>
             </div>
           </div>

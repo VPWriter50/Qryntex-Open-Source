@@ -261,36 +261,27 @@ const DEFAULT_SITE_SETTINGS = { companyName:"Qryntex", tagline:"DeFi-native inte
 function parseJson(value, fallback = {}) { try { return value == null ? fallback : JSON.parse(value); } catch { return fallback; } }
 function slugValue(value) { return String(value || "").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80); }
 async function adminIdentity(request, env) {
-  if (!env.ADMIN_WALLET_ADDRESSES && (!env.FIREBASE_PROJECT_ID || !env.ADMIN_UIDS)) return { error:"Admin access is not configured on the server.", status:503 };
+  // Qryntex administration is wallet-only: the configured owner wallet and
+  // wallets explicitly granted by that owner are the sole administrators.
+  if (!env.ADMIN_WALLET_ADDRESSES) return { error:"Owner wallet administration is not configured on the server.", status:503 };
   const authorization = request.headers.get("authorization") || "";
-  if (!authorization.startsWith("Bearer ")) return { error:"Administrator authentication required.", status:401 };
+  if (!authorization.startsWith("Bearer ")) return { error:"Administrator wallet authentication required.", status:401 };
   const bearer=authorization.slice(7).trim();
   // Wallet sessions are opaque 256-bit tokens, not JWTs. Verify them against
   // D1, the browser origin and the configured owner-wallet allowlist.
-  if (/^[a-f0-9]{64}$/i.test(bearer)) {
-    if (!env.ADMIN_WALLET_ADDRESSES) return { error:"Owner wallet administration is not configured on the server.", status:503 };
-    const auth=await walletSession(request,env);
-    if (auth.error) return auth;
-    const ownerWallets=env.ADMIN_WALLET_ADDRESSES.split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);
-    const address=String(auth.session.wallet_address||"").toLowerCase();
-    const owner=ownerWallets.includes(address);
-    let granted=false;
-    if(!owner) {
-      const grant=await env.DB.prepare("SELECT wallet_address FROM wallet_admin_grants WHERE wallet_address=? AND revoked_at IS NULL LIMIT 1").bind(address).first();
-      granted=!!grant;
-    }
-    if (!owner && !granted) return { error:"This connected wallet has not been granted Qryntex administrator access.", status:403 };
-    return { identity:{uid:"wallet:"+address,walletAddress:address,chainId:auth.session.chain_id,authType:"wallet",owner} };
+  if (!/^[a-f0-9]{64}$/i.test(bearer)) return { error:"A valid Qryntex wallet session is required for administrator access.", status:401 };
+  const auth=await walletSession(request,env);
+  if (auth.error) return auth;
+  const ownerWallets=env.ADMIN_WALLET_ADDRESSES.split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);
+  const address=String(auth.session.wallet_address||"").toLowerCase();
+  const owner=ownerWallets.includes(address);
+  let granted=false;
+  if(!owner) {
+    const grant=await env.DB.prepare("SELECT wallet_address FROM wallet_admin_grants WHERE wallet_address=? AND revoked_at IS NULL LIMIT 1").bind(address).first();
+    granted=!!grant;
   }
-  if (!env.FIREBASE_PROJECT_ID || !env.ADMIN_UIDS) return { error:"Admin access is not configured on the server.", status:503 };
-  try {
-    const identity = await verifyFirebaseIdToken(bearer, { projectId:env.FIREBASE_PROJECT_ID, requireVerifiedEmail:true });
-    const allowlist = env.ADMIN_UIDS.split(",").map(value=>value.trim()).filter(Boolean);
-    if (!allowlist.includes(identity.uid)) return { error:"This verified account is not on the Qryntex administrator allowlist.", status:403 };
-    return { identity };
-  } catch {
-    return { error:"A valid, email-verified Qryntex identity is required.", status:401 };
-  }
+  if (!owner && !granted) return { error:"This connected wallet has not been granted Qryntex administrator access.", status:403 };
+  return { identity:{uid:"wallet:"+address,walletAddress:address,chainId:auth.session.chain_id,authType:"wallet",owner} };
 }
 async function auditAdmin(db, actor, action, resourceType, resourceId, details = {}) {
   await db.prepare("INSERT INTO admin_audit_log (id,actor_uid,action,resource_type,resource_id,details_json,created_at) VALUES (?,?,?,?,?,?,?)")

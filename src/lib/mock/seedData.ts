@@ -233,7 +233,7 @@ export const SEED_JOBS: FreelancerJob[] = [
 
 export const SEED_TEAM_MEMBERS: TeamMember[] = [
   { id: 'TM-1', name: 'Ananya Deshmukh', handle: 'ananya.design', role: 'Lead Product Designer', splitPct: 35, monthlySalary: 1400, asset: 'tUSD' },
-  { id: 'TM-2', name: 'Kabir Verma', handle: 'kabir.solidity', role: 'Protqrynl Engineer', splitPct: 40, monthlySalary: 1600, asset: 'tUSD' },
+  { id: 'TM-2', name: 'Kabir Verma', handle: 'kabir.solidity', role: 'Protocol Engineer', splitPct: 40, monthlySalary: 1600, asset: 'tUSD' },
   { id: 'TM-3', name: 'Meera Iyer', handle: 'meera.ops', role: 'Compliance & Ops', splitPct: 25, monthlySalary: 85000, asset: 'tINR' },
 ];
 
@@ -340,7 +340,6 @@ export const SEED_POOLS: LiquidityPool[] = [
   { id: 'pool-tusd-tinr', tokenA: 'tUSD', tokenB: 'tINR', reserveA: 240000, reserveB: 20280000, aprSimPct: 3.8, isStableFx: true, myLpShares: 120 },
   { id: 'pool-taed-tinr', tokenA: 'tAED', tokenB: 'tINR', reserveA: 480000, reserveB: 11040000, aprSimPct: 4.2, isStableFx: true, myLpShares: 0 },
   { id: 'pool-teth-tusd', tokenA: 'tETH', tokenB: 'tUSD', reserveA: 120, reserveB: 404733, aprSimPct: 8.6, isStableFx: false, myLpShares: 2.4 },
-  { id: 'pool-qryn-tusd', tokenA: 'QRYN', tokenB: 'tUSD', reserveA: 1500000, reserveB: 221850, aprSimPct: 11.2, isStableFx: false, myLpShares: 80 },
 ];
 
 export const SEED_DEX_ORDERS: DexOrder[] = [
@@ -354,7 +353,6 @@ export const SEED_MARKETS: MarketListing[] = [
   { symbol: 'tAED', name: 'Mock AED Stablecoin', priceUsd: 0.2723, change24hPct: 0.02, volume24hUsd: 1450000, marketCapUsd: 19200000, verified: true, isNew: false, sparkline: [0.272, 0.2721, 0.2722, 0.2722, 0.2723, 0.2722, 0.2723], about: 'Mock UAE Dirham stablecoin for GCC-India corridor demos.' },
   { symbol: 'tETH', name: 'Test Ether', priceUsd: 3372.78, change24hPct: 2.34, volume24hUsd: 19400000, marketCapUsd: 405000000, verified: true, isNew: false, sparkline: [3210, 3255, 3240, 3295, 3320, 3350, 3372.78], about: 'Simulated Ether asset for Base Sepolia pool & fee experiments.' },
   { symbol: 'tBTC', name: 'Test Bitcoin', priceUsd: 97633.14, change24hPct: 1.85, volume24hUsd: 24100000, marketCapUsd: 920000000, verified: true, isNew: false, sparkline: [94200, 95100, 94900, 96050, 96800, 97120, 97633.14], about: 'Simulated wrapped Bitcoin asset on testnet.' },
-  { symbol: 'QRYN', name: 'Qryntex Token (Test)', priceUsd: 0.1479, change24hPct: 4.12, volume24hUsd: 640000, marketCapUsd: 14790000, verified: true, isNew: true, sparkline: [0.132, 0.136, 0.139, 0.141, 0.143, 0.146, 0.1479], about: 'Test-only utility token for fee discounts, arbitrator staking, and governance. Zero value.' },
 ];
 
 export const SEED_SYNTHETICS: SyntheticAsset[] = [
@@ -472,12 +470,12 @@ export const CAMPAIGN_TRACKS: CampaignTrack[] = [
   {
     id: 'TRK-4',
     title: 'Track 4 · Governance, Credit & Supply Chain Architect',
-    badgeName: 'Genesis Protqrynl Architect',
+    badgeName: 'Genesis Protocol Architect',
     color: '#7C3AED',
     rewardPts: 450,
     summary: 'Stake QRYN tokens, vote on OIPs, trace a 3-role supply chain invoice, and export VDA tax reports.',
     steps: [
-      { label: 'Stake QRYN & Vote OIP', route: 'qryn-token' },
+      { label: 'Stake QRYN & Vote OIP', route: 'oco-token' },
       { label: 'Run 3-Role Supply Invoice', route: 'supply-chain' },
       { label: 'Review VDA Tax Estimator', route: 'tax' },
     ],

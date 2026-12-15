@@ -2643,19 +2643,23 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         return rest;
       },
       merge: (persistedState, currentState) => {
-        const persisted = (persistedState ?? {}) as Partial<OnChainOneState>;
-        const legacyBalances = persisted.balances as
-          | (Partial<Record<AssetSymbol, number>> & { OCO?: number })
-          | undefined;
-        const { OCO: _legacyOcoBalance, ...migratedBalances } = legacyBalances ?? {};
+        const migrateLegacyToken = (value: unknown): unknown => {
+          if (Array.isArray(value)) return value.map(migrateLegacyToken);
+          if (value && typeof value === 'object') {
+            return Object.fromEntries(
+              Object.entries(value as Record<string, unknown>).map(([key, item]) => [
+                key === 'OCO' ? 'QRYN' : key,
+                migrateLegacyToken(item),
+              ])
+            );
+          }
+          return value === 'OCO' ? 'QRYN' : value;
+        };
+        const persisted = migrateLegacyToken(persistedState ?? {}) as Partial<OnChainOneState>;
         return {
           ...currentState,
           ...persisted,
-          balances: {
-            ...currentState.balances,
-            ...migratedBalances,
-            QRYN: migratedBalances.QRYN ?? legacyBalances?.OCO ?? currentState.balances.QRYN,
-          },
+          balances: { ...currentState.balances, ...(persisted.balances ?? {}) },
           adminConfig: {
             ...currentState.adminConfig,
             ...(persisted.adminConfig ?? {}),

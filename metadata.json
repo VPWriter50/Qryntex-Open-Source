@@ -1,6 +1,8 @@
 {
   "name": "Qryntex",
-  "description": "TESTNET-ONLY financial super-app demo for multi-chain custody, batch payouts, programmable token streams, and audit compliance.",
+  "description": "Qryntex is a testnet-only demo of money accounts, simulated payments, escrow, payroll, remittance, trading, and business finance workflows. No real funds, custody, or fiat settlement.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

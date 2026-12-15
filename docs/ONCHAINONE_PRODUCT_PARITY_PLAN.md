@@ -7,7 +7,7 @@
 
 ## Product decision
 
-Qryntex will adopt the OnChainOne preview as its canonical product experience: the same six navigation groups, module order, page hierarchy, responsive application shell, dashboard patterns, typography, visual system, and user journeys. Product identity remains Qryntex. This is a migration of the preview experience into Qryntex, not a second application and not a blind repository replacement.
+**Controlling requirement (user clarification): exact A-to-Z parity with the OnChainOne preview.** Qryntex must look, navigate, behave and present features exactly like `VPWriter50/qryntex-studio-version`—not merely use it as inspiration. Treat the preview as the source of truth for the product surface: shell, navigation, every page, module order, component layout, copy, interactions, responsive behaviour, themes, settings and feature workflows. Keep the Qryntex name/identity where branding is concerned. Existing Qryntex-only features are NOT sacred: remove, replace or hide features that are not part of the preview if needed to achieve exact parity. Do not force-fit the old Qryntex information architecture into the preview. Only retain underlying infrastructure or integrations when they are invisible implementation details or can support the exact preview experience without changing it. If a Qryntex-only capability materially changes the preview's screens, navigation or behaviour, it does not belong in the parity release. The preview's own simulation/testnet boundaries must be represented faithfully and honestly; do not silently upgrade a simulated preview workflow into a different product experience.
 
 ## Non-negotiable preservation rules
 
@@ -95,3 +95,20 @@ These Qryntex capabilities should be reorganized into the preview's six navigati
 - Network, data-source, persistence and execution states are visible and accurate.
 - Existing tests/build pass; no new paid dependency or production infrastructure is introduced.
 - No production deployment occurs without a separate approval.
+
+
+## User clarification — exact parity overrides earlier preservation-first wording
+
+The user's instruction is explicit: **make Qryntex exactly like the OnChainOne preview from A to Z.** The preview is the specification, not a loose inspiration or one of several competing product directions.
+
+Therefore:
+- Reproduce every preview page and feature, not just the shell or visual style.
+- Match navigation, ordering, page structure, component design, labels/copy, states, interactions, responsive layouts, light/dark themes, region/currency settings, privacy controls, command palette and module guidance.
+- Remove, replace or hide Qryntex-only features that are not present in the preview. Do not add legacy Qryntex modules to the preview's navigation merely to preserve them.
+- Do not redesign OnChainOne modules to accommodate Qryntex's previous architecture. Adapt or replace the implementation underneath the UI.
+- Reuse existing Qryntex services only where they can power the preview's corresponding feature without changing its user-facing design or workflow.
+- Match the preview's demo/testnet behaviour and labelling. Where the preview simulates an operation, Qryntex should reproduce that preview experience and clearly preserve its simulation boundary; never claim that a simulated action is a real transaction.
+- Product identity should read Qryntex, while the actual product experience follows OnChainOne.
+- This clarification supersedes any earlier sentence in this document that could be read as requiring all existing Qryntex-only capabilities to remain discoverable or retained in the final product.
+
+The implementation target is a faithful Qryntex-branded reproduction of the complete OnChainOne preview. Before editing source files, inventory the preview's full source tree and compare every relevant file/page with Qryntex. Then port the preview's UI and module implementations systematically, changing only product branding and the minimum environment/configuration needed for Qryntex. Do not make a partial redesign and call it parity.

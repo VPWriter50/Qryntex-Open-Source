@@ -131,7 +131,7 @@ export function PayrollModule() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-base font-bold">
             <Activity className="h-4 w-4 text-teal-500" />
-            <span>Live Per-Second Salary Streams</span>
+            <span>Simulated Per-Second Salary Streams</span>
           </div>
           <span className="text-xs font-mono text-teal-600 dark:text-teal-400 font-semibold">
             Accruing in local demo · No network gas

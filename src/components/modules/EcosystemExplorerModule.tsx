@@ -714,22 +714,22 @@ export function TransparencyModule() {
     <div className="space-y-6">
       <div className="rounded-2xl bg-gradient-to-r from-cyan-600 via-indigo-600 to-teal-600 p-6 text-white shadow-lg">
         <div className="text-[11px] font-mono text-cyan-100 mb-1">
-          Open Testnet Telemetry · Sybil-Filtered Metrics · Base Sepolia Sim
+          Illustrative Sample Metrics · No Live Telemetry
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight">
           Public Transparency & Telemetry Dashboard (Testnet)
         </h1>
         <p className="text-xs text-cyan-100 mt-1">
-          Simulated protocol health comparing raw wallets vs human-verified active users, daily tx count, and 30-day cohort retention.
+          Illustrative fixture data only. These charts do not represent real users, on-chain activity, transaction volume, or retention.
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
-          { label: 'Human-Verified Active', val: latest.verifiedUsers.toLocaleString('en-IN'), color: 'text-teal-600 dark:text-teal-400' },
-          { label: 'Daily Sponsored Txs', val: latest.txCount.toLocaleString('en-IN'), color: 'text-indigo-600 dark:text-indigo-400' },
-          { label: 'Daily Sim Volume', val: `₹${latest.volumeInrCr} Cr`, color: 'text-cyan-600 dark:text-cyan-400' },
-          { label: '7-Day Verified Retention', val: '76%', color: 'text-emerald-600 dark:text-emerald-400' },
+          { label: 'Sample Verified Accounts', val: latest.verifiedUsers.toLocaleString('en-IN'), color: 'text-teal-600 dark:text-teal-400' },
+          { label: 'Sample Daily Tx Count', val: latest.txCount.toLocaleString('en-IN'), color: 'text-indigo-600 dark:text-indigo-400' },
+          { label: 'Sample Simulated Volume', val: `₹${latest.volumeInrCr} Cr`, color: 'text-cyan-600 dark:text-cyan-400' },
+          { label: 'Illustrative Retention', val: '76%', color: 'text-emerald-600 dark:text-emerald-400' },
         ].map((k) => (
           <div key={k.label} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="text-[11px] text-slate-500">{k.label}</div>
@@ -740,7 +740,7 @@ export function TransparencyModule() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
-          <div className="text-sm font-bold text-slate-900 dark:text-white">Daily Active Accounts: Raw vs Human-Verified</div>
+          <div className="text-sm font-bold text-slate-900 dark:text-white">Illustrative Sample Account Counts</div>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={TRANSPARENCY_SERIES}>
@@ -755,7 +755,7 @@ export function TransparencyModule() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
-          <div className="text-sm font-bold text-slate-900 dark:text-white">Daily Simulated Transactions (Sponsored Gas)</div>
+          <div className="text-sm font-bold text-slate-900 dark:text-white">Daily Simulated Transactions (No Network Tx)</div>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={TRANSPARENCY_SERIES}>
@@ -770,7 +770,7 @@ export function TransparencyModule() {
       </div>
 
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
-        <div className="text-sm font-bold text-slate-900 dark:text-white">30-Day Testnet Retention Cohorts</div>
+        <div className="text-sm font-bold text-slate-900 dark:text-white">Illustrative Sample Retention Cohorts</div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono tabular-nums">
             <thead>
@@ -994,7 +994,7 @@ export function MockExplorerModule({
               Mock Block Explorer (Base Sepolia Simulated)
             </h1>
             <p className="text-xs text-slate-200">
-              Inspect simulated blocks, tx hashes, Sponsored gas proofs, and the 8-layer Shared Core contract suite.
+              Inspect fixture blocks and local receipts. Contract addresses are not deployed; gas labels are simulation-only.
             </p>
           </div>
           <div className="relative w-full lg:w-80">
@@ -1015,8 +1015,8 @@ export function MockExplorerModule({
         {[
           { label: 'Latest Block Height', val: `#${blocks[0]?.number ?? 19482315}`, accent: 'text-indigo-600 dark:text-indigo-400' },
           { label: 'Logged Testnet Txs', val: String(transactions.length), accent: 'text-cyan-600 dark:text-cyan-400' },
-          { label: 'Sponsored Gas Txs', val: '100% Paymaster', accent: 'text-teal-600 dark:text-teal-400' },
-          { label: 'Shared Core Layers', val: `${CORE_CONTRACTS.length} Contracts`, accent: 'text-violet-600 dark:text-violet-400' },
+          { label: 'Paymaster Status', val: 'Not Connected', accent: 'text-amber-600 dark:text-amber-400' },
+          { label: 'Architecture Layers', val: `${CORE_CONTRACTS.length} Design Layers`, accent: 'text-violet-600 dark:text-violet-400' },
         ].map((k) => (
           <div key={k.label} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="text-[11px] text-slate-500">{k.label}</div>

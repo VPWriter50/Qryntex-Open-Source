@@ -34,8 +34,8 @@ import {
 
 export const SEED_IDENTITY: UserIdentity = {
   onboarded: true,
-  contact: 'aarav.demo@onchainone.test',
-  username: 'aarav.onchain',
+  contact: 'aarav.demo@qryntex.test',
+  username: 'aarav.qryntex',
   smartAccountAddress: '0x71c7656ec7ab88b098defb751b7401b5f6d8976f',
   passkeyLabel: 'Device Passkey (Simulated)',
   humanScore: 86,
@@ -69,7 +69,7 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     type: 'Merchant Checkout',
     title: 'Paid Demo Merchant Store · Filter Coffee + Almond Cookie',
     plainReceipt: 'You paid 180 tINR to @localstore.demo with Sponsored gas (Testnet).',
-    from: 'aarav.onchain',
+    from: 'aarav.qryntex',
     to: 'localstore.demo',
     asset: 'tINR',
     amount: 180,
@@ -87,7 +87,7 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     title: 'Remittance Corridor: UAE → India (tAED → tINR)',
     plainReceipt: 'Received 1,000 tAED converted to 23,000 tINR via simulated off-ramp corridor.',
     from: 'dubai.sender',
-    to: 'aarav.onchain',
+    to: 'aarav.qryntex',
     asset: 'tINR',
     amount: 23000,
     inrEquivalent: 23000,
@@ -103,7 +103,7 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     type: 'Escrow Fund',
     title: 'Funded Milestone 1: Mobile App Audit UI',
     plainReceipt: 'Locked 450 tUSD inside Milestone Escrow until delivery approval.',
-    from: 'aarav.onchain',
+    from: 'aarav.qryntex',
     to: 'MilestoneEscrow Contract',
     asset: 'tUSD',
     amount: 450,
@@ -120,7 +120,7 @@ export const SEED_PAYMENT_LINKS: PaymentLink[] = [
     title: 'UI Design Retainer Deposit',
     amount: 250,
     asset: 'tUSD',
-    recipientHandle: 'aarav.onchain',
+    recipientHandle: 'aarav.qryntex',
     status: 'Active',
     createdAt: '2026-12-14',
   },
@@ -129,7 +129,7 @@ export const SEED_PAYMENT_LINKS: PaymentLink[] = [
     title: 'Bengaluru Meetup Split Share',
     amount: 650,
     asset: 'tINR',
-    recipientHandle: 'aarav.onchain',
+    recipientHandle: 'aarav.qryntex',
     status: 'Active',
     createdAt: '2026-12-13',
   },
@@ -207,7 +207,7 @@ export const SEED_JOBS: FreelancerJob[] = [
   {
     id: 'JOB-301',
     title: 'Design System & Mobile Accessibility Audit',
-    clientHandle: 'aarav.onchain',
+    clientHandle: 'aarav.qryntex',
     freelancerHandle: 'ananya.design',
     asset: 'tUSD',
     budget: 900,
@@ -221,7 +221,7 @@ export const SEED_JOBS: FreelancerJob[] = [
     id: 'JOB-302',
     title: 'Smart Account Paymaster Stress Test',
     clientHandle: 'studio.kerala',
-    freelancerHandle: 'aarav.onchain',
+    freelancerHandle: 'aarav.qryntex',
     asset: 'tUSD',
     budget: 600,
     proposalNote: 'Benchmark sponsored ERC-4337 bundler throughput on Base Sepolia.',
@@ -285,7 +285,7 @@ export const SEED_MERCHANT_ORDERS: MerchantOrder[] = [
   {
     id: 'ORD-901',
     productName: 'Cold Brew + Almond Cookie Combo',
-    buyerHandle: 'aarav.onchain',
+    buyerHandle: 'aarav.qryntex',
     amount: 180,
     asset: 'tINR',
     status: 'Settled',
@@ -295,7 +295,7 @@ export const SEED_MERCHANT_ORDERS: MerchantOrder[] = [
 ];
 
 export const SEED_WEBHOOKS: WebhookLog[] = [
-  { id: 'WH-01', event: 'checkout.completed', endpoint: 'https://demo-store.local/webhooks/onchainone', statusCode: 200, timestamp: '00:52:11 UTC' },
+  { id: 'WH-01', event: 'checkout.completed', endpoint: 'https://demo-store.local/webhooks/qryntex', statusCode: 200, timestamp: '00:52:11 UTC' },
   { id: 'WH-02', event: 'subscription.dunning', endpoint: 'https://demo-store.local/webhooks/billing', statusCode: 200, timestamp: '00:14:05 UTC' },
 ];
 
@@ -325,7 +325,7 @@ export const SEED_REMITTANCES: RemittanceTransfer[] = [
     id: 'RMT-401',
     corridor: 'UAE → India',
     senderCountry: 'UAE',
-    recipientHandle: 'aarav.onchain',
+    recipientHandle: 'aarav.qryntex',
     sendAmount: 1000,
     sendAsset: 'tAED',
     receiveInr: 23000,
@@ -354,7 +354,7 @@ export const SEED_MARKETS: MarketListing[] = [
   { symbol: 'tAED', name: 'Mock AED Stablecoin', priceUsd: 0.2723, change24hPct: 0.02, volume24hUsd: 1450000, marketCapUsd: 19200000, verified: true, isNew: false, sparkline: [0.272, 0.2721, 0.2722, 0.2722, 0.2723, 0.2722, 0.2723], about: 'Mock UAE Dirham stablecoin for GCC-India corridor demos.' },
   { symbol: 'tETH', name: 'Test Ether', priceUsd: 3372.78, change24hPct: 2.34, volume24hUsd: 19400000, marketCapUsd: 405000000, verified: true, isNew: false, sparkline: [3210, 3255, 3240, 3295, 3320, 3350, 3372.78], about: 'Simulated Ether asset for Base Sepolia pool & fee experiments.' },
   { symbol: 'tBTC', name: 'Test Bitcoin', priceUsd: 97633.14, change24hPct: 1.85, volume24hUsd: 24100000, marketCapUsd: 920000000, verified: true, isNew: false, sparkline: [94200, 95100, 94900, 96050, 96800, 97120, 97633.14], about: 'Simulated wrapped Bitcoin asset on testnet.' },
-  { symbol: 'OCO', name: 'OnChainOne Token (Test)', priceUsd: 0.1479, change24hPct: 4.12, volume24hUsd: 640000, marketCapUsd: 14790000, verified: true, isNew: true, sparkline: [0.132, 0.136, 0.139, 0.141, 0.143, 0.146, 0.1479], about: 'Test-only utility token for fee discounts, arbitrator staking, and governance. Zero value.' },
+  { symbol: 'OCO', name: 'Qryntex Token (Test)', priceUsd: 0.1479, change24hPct: 4.12, volume24hUsd: 640000, marketCapUsd: 14790000, verified: true, isNew: true, sparkline: [0.132, 0.136, 0.139, 0.141, 0.143, 0.146, 0.1479], about: 'Test-only utility token for fee discounts, arbitrator staking, and governance. Zero value.' },
 ];
 
 export const SEED_SYNTHETICS: SyntheticAsset[] = [
@@ -390,7 +390,7 @@ export const SEED_SAVINGS_CIRCLES: SavingsCircle[] = [
     name: 'Indie Builders Monthly Pot (Sim)',
     contributionAmount: 2000,
     asset: 'tINR',
-    members: ['aarav.onchain', 'ananya.design', 'kabir.solidity', 'meera.ops'],
+    members: ['aarav.qryntex', 'ananya.design', 'kabir.solidity', 'meera.ops'],
     currentRound: 2,
     totalRounds: 4,
     potAmount: 8000,
@@ -488,8 +488,8 @@ export const SEED_SOCIAL_FOLLOWS: SocialFollowTask[] = [
   {
     id: 'SOC-TW',
     platform: 'twitter',
-    title: 'Follow OnChainOne on X (Twitter)',
-    channelHandle: '@OnChainOne',
+    title: 'Follow Qryntex on X (Twitter)',
+    channelHandle: '@Qryntex',
     url: 'https://x.com/OnChainOne',
     description: 'Stay updated on Base Sepolia testnet releases, community threads, and builder spotlights.',
     points: 100,
@@ -499,9 +499,9 @@ export const SEED_SOCIAL_FOLLOWS: SocialFollowTask[] = [
   {
     id: 'SOC-TG',
     platform: 'telegram',
-    title: 'Join OnChainOne Official Telegram',
-    channelHandle: 't.me/OnChainOneOfficial',
-    url: 'https://t.me/OnChainOneOfficial',
+    title: 'Join Qryntex Community Telegram',
+    channelHandle: 't.me/QryntexCommunity',
+    url: 'https://t.me/QryntexCommunity',
     description: 'Connect with testnet builders across all 14 regions, share bug reports, and join weekly calls.',
     points: 100,
     userHandle: '',
@@ -585,7 +585,7 @@ export const SEED_SOCIAL_POSTS: SocialPostItem[] = [
     title: 'Weekly Testnet Sprint: Community Feedback & Faucet Drop',
     excerpt: 'Claim your daily test tokens, share your DEX swap route feedback in our Telegram group, and help test our latest features.',
     publishedAt: '3d ago · Community Pin',
-    url: 'https://t.me/OnChainOneOfficial',
+    url: 'https://t.me/QryntexCommunity',
     likedByMe: false,
     repostedByMe: false,
     commentedByMe: false,

@@ -60,7 +60,7 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
   const points = Math.max(0, Number(seasonPoints) || 0);
   const eligibleQryn = Math.floor(points / POINTS_PER_QRYN);
   const progress = points % POINTS_PER_QRYN;
-  const username = identity.username?.trim();
+  const username = usernameDraft.trim() || identity.username?.trim();
   const displayName = username ? `@${username.replace(/^@/, '')}` : shortAddress(address);
 
   const connect = async () => {

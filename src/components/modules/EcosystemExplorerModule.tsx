@@ -545,7 +545,7 @@ export function QuestsReferralsModule() {
             <Sparkles className="h-4 w-4 text-indigo-500" />
             <span>4-Track Genesis Testnet Campaign</span>
           </div>
-          <span className="text-xs text-slate-500 font-mono">14 Regions Eligible · No Restrictions</span>
+          <span className="text-xs text-slate-500 font-mono">14 Regions Configured · Demo Only</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

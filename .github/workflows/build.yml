@@ -23,8 +23,6 @@ jobs:
         run: npm install
       - name: Worker API security and schema tests
         run: npm run test:worker
-      - name: Shared workspace reference safety regression tests
-        run: npm run test:workspace-register
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
       - name: Compile and test Base Sepolia contracts

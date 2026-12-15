@@ -1,0 +1,8 @@
+{
+  "name": "Qryntex",
+  "description": "Qryntex is a testnet-only demo of money accounts, simulated payments, escrow, payroll, remittance, trading, and business finance workflows. No real funds, custody, or fiat settlement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

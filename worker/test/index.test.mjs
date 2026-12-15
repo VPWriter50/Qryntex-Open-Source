@@ -39,6 +39,8 @@ test("allows only configured browser origins", () => {
   assert.equal(allowedOrigin("https://vpwriter50.github.io"), true);
   assert.equal(allowedOrigin("https://qryntex.pages.dev", "https://qryntex.pages.dev,https://vpwriter50.github.io"), true);
   assert.equal(allowedOrigin("https://qryntex.pages.dev", "https://vpwriter50.github.io"), false);
+  assert.equal(allowedOrigin("https://05ef5b1d.qryntex.pages.dev", "https://qryntex.pages.dev,https://05ef5b1d.qryntex.pages.dev"), true);
+  assert.equal(allowedOrigin("https://other-preview.qryntex.pages.dev", "https://qryntex.pages.dev,https://05ef5b1d.qryntex.pages.dev"), false);
   assert.equal(allowedOrigin("https://ipfs.io", "https://vpwriter50.github.io,https://ipfs.io"), true);
   assert.equal(allowedOrigin("https://cid.ipfs.dweb.link", "https://vpwriter50.github.io,https://ipfs.io"), false);
   assert.equal(allowedOrigin("https://attacker.example"), false);
@@ -159,22 +161,24 @@ test("feature-control admin route remains closed without owner authentication", 
   assert.match((await response.json()).error, /not configured/);
 });
 
-test("frontend, D1 migration and Worker API share the complete feature-control key set", async () => {
-  const [frontend, migration, source, app] = await Promise.all([
-    readFile(new URL("../../src/lib/featureControls.ts", import.meta.url), "utf8"),
-    readFile(new URL("../migrations/0005_feature_controls.sql", import.meta.url), "utf8"),
-    readFile(new URL("../src/index.mjs", import.meta.url), "utf8"),
-    readFile(new URL("../../src/App.tsx", import.meta.url), "utf8")
+test("Qryntex frontend is wired to the OnChainOne-parity application shell and modules", async () => {
+  const [app, shell, config] = await Promise.all([
+    readFile(new URL("../../src/App.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../../src/components/layout/AppShell.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../../src/lib/config.ts", import.meta.url), "utf8")
   ]);
-  const frontendKeys = [...frontend.matchAll(/\["([^"]+)",(?:true|false),/g)].map(match => match[1]).sort();
-  const migrationKeys = [...migration.matchAll(/\('([^']+)',[01],/g)].map(match => match[1]).sort();
-  const allowlistStart = source.indexOf("const allowed=new Set([");
-  const allowlistEnd = source.indexOf("]);", allowlistStart);
-  const apiKeys = [...source.slice(allowlistStart, allowlistEnd).matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
-  assert.deepEqual(migrationKeys, frontendKeys);
-  assert.deepEqual(apiKeys, frontendKeys);
-  assert.match(app, /page==="overview"\?"home":page/);
-  assert.match(app, /x\.id==="overview"\?"home":x\.id/);
+  assert.match(config, /APP_NAME = 'Qryntex'/);
+  assert.match(app, /from '\.\/components\/layout\/AppShell'/);
+  for (const module of [
+    "OnboardingFaucetModule", "HomeLandingModule", "HomeMoneyModule",
+    "SendPayModule", "FreelancerEscrowModule", "PayrollTreasuryModule",
+    "MerchantGatewayModule", "RemittanceModule", "DexMarketsModule",
+    "PaperAndSupplyModule", "CreditCirclesTaxModule",
+    "EcosystemExplorerModule", "SupportAdminLegalModule"
+  ]) assert.ok(app.includes(module), `missing preview module: ${module}`);
+  for (const group of ["core", "work", "markets", "finance", "ecosystem", "system"]) {
+    assert.ok(shell.includes(`group: '${group}'`), `missing navigation group: ${group}`);
+  }
 });
 
 test("Business child workspaces cannot be enabled when the parent is disabled or hidden", async () => {

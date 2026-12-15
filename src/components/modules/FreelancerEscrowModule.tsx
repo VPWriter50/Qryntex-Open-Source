@@ -69,7 +69,7 @@ export function FreelancerEscrowModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'onchainone-freelancer-proof-of-income.csv';
+    a.download = 'qryntex-freelancer-proof-of-income.csv';
     a.click();
     URL.revokeObjectURL(url);
   }

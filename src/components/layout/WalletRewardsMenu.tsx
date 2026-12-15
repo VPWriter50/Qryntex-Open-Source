@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Award, ChevronDown, Copy, ExternalLink, Loader2, Wallet, X } from 'lucide-react';
 import { isAddress } from 'viem';
-import { signInQryntexWallet } from '../../lib/walletAuth';
+import { loadWalletProfile, saveWalletProfile, signInQryntexWallet } from '../../lib/walletAuth';
+import { REGION_LIST } from '../../lib/config';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 
 const BASE_SEPOLIA_EXPLORER = 'https://sepolia-explorer.base.org/address/';
@@ -17,6 +18,11 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
   const [open, setOpen] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState('');
+  const [usernameDraft, setUsernameDraft] = useState('');
+  const [displayNameDraft, setDisplayNameDraft] = useState('');
+  const [regionDraft, setRegionDraft] = useState('IND');
+  const [profileSaving, setProfileSaving] = useState(false);
+  const [profileMessage, setProfileMessage] = useState('');
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.ethereum) return;
@@ -64,12 +70,26 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
       const result = await signInQryntexWallet();
       setAddress(result.address);
       onAdminAuthorized?.(result.admin);
+      const profile = await loadWalletProfile();
+      setUsernameDraft(profile.username || '');
+      setDisplayNameDraft(profile.displayName || '');
+      setRegionDraft(profile.regionCode || 'IND');
       setOpen(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Wallet connection failed.');
     } finally {
       setConnecting(false);
     }
+  };
+
+  const saveProfile = async () => {
+    setProfileSaving(true); setProfileMessage(''); setError('');
+    try {
+      const profile = await saveWalletProfile({ username: usernameDraft, displayName: displayNameDraft, regionCode: regionDraft });
+      setUsernameDraft(profile.username); setDisplayNameDraft(profile.displayName); setRegionDraft(profile.regionCode);
+      setProfileMessage('Profile saved to your wallet account. It will load again when you sign in with this wallet.');
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Profile could not be saved.'); }
+    finally { setProfileSaving(false); }
   };
 
   const copyAddress = async () => {
@@ -118,6 +138,18 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
             <button type="button" onClick={() => setOpen(false)} aria-label="Close rewards dashboard" className="h-7 w-7 rounded-lg inline-flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
               <X className="h-4 w-4" />
             </button>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-2">
+            <div className="text-xs font-bold text-slate-900 dark:text-white">Your Qryntex profile</div>
+            <label className="block text-[10px] text-slate-500">Username</label>
+            <input value={usernameDraft} onChange={(event) => setUsernameDraft(event.target.value)} placeholder="e.g. qryntex_user" className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-2.5 text-xs" />
+            <label className="block text-[10px] text-slate-500">Display name</label>
+            <input value={displayNameDraft} onChange={(event) => setDisplayNameDraft(event.target.value)} placeholder="Your display name" className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-2.5 text-xs" />
+            <label className="block text-[10px] text-slate-500">Primary region</label>
+            <select value={regionDraft} onChange={(event) => setRegionDraft(event.target.value)} className="w-full h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 text-xs">{REGION_LIST.map((region) => <option key={region.code} value={region.code}>{region.label}</option>)}</select>
+            <button type="button" disabled={profileSaving} onClick={saveProfile} className="w-full h-9 rounded-lg bg-indigo-600 text-white text-xs font-semibold disabled:opacity-50">{profileSaving ? 'Saving profile…' : 'Save profile'}</button>
+            {profileMessage && <p role="status" className="text-[10px] text-teal-700 dark:text-teal-300">{profileMessage}</p>}
           </div>
 
           <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/5 p-3 space-y-2">

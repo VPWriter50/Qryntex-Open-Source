@@ -106,7 +106,7 @@ export function X402PaymentPanel() {
   async function payForResource() {
     if (!walletAddress || !apiStatus?.enabled) return;
     const approved = window.confirm(
-      'Qryntex will request a wallet signature for exactly ${apiStatus.price} Base Sepolia test USDC. The payment goes to the configured Qryntex test receiver wallet. It is not a fiat payout or a transfer to your remittance beneficiary. Continue?'
+      `Qryntex will request a wallet signature for exactly ${apiStatus.price} Base Sepolia test USDC. The payment goes to ${apiStatus.payTo}. It is not a fiat payout or a transfer to your remittance beneficiary. Continue?`
     );
     if (!approved) return;
 
@@ -169,6 +169,8 @@ export function X402PaymentPanel() {
               {apiStatus.enabled ? 'Enabled' : 'Not enabled'} · {apiStatus.network} · {apiStatus.price} · {apiStatus.facilitatorUrl}
             </p>
           )}
+          {apiStatus?.payTo && <p className="text-[11px] font-mono text-slate-500 break-all">Receiver: {apiStatus.payTo}</p>
+          )}
         </div>
 
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
@@ -205,7 +207,7 @@ export function X402PaymentPanel() {
         </div>
         <button type="button" disabled={busy || !walletAddress || !apiStatus?.enabled} onClick={payForResource}
           className="h-10 rounded-lg bg-teal-700 hover:bg-teal-800 text-white px-4 text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50">
-          <Zap className="h-4 w-4" /> {busy ? 'Processing…' : 'Sign & pay {apiStatus?.price || '0.01'} test USDC'}
+          <Zap className="h-4 w-4" /> {busy ? 'Processing…' : `Sign & pay ${apiStatus?.price || '0.01'} test USDC`}
         </button>
         {!apiStatus?.enabled && (
           <p className="text-[11px] text-amber-700 dark:text-amber-300">

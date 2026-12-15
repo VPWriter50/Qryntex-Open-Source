@@ -1,0 +1,51 @@
+import { connectBaseSepolia } from './chain/baseSepolia';
+
+const API_BASE = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env?.VITE_QRYNTEX_API_URL?.replace(/\/$/, '') ?? '';
+let accessToken: string | null = null;
+let authenticatedAddress: string | null = null;
+let adminVerified = false;
+
+type WalletProvider = { request(args: { method: string; params?: unknown[] }): Promise<unknown> };
+function provider(): WalletProvider {
+  if (!window.ethereum) throw new Error('No injected wallet found. Open Qryntex in your wallet browser or install a supported EVM wallet.');
+  return window.ethereum as WalletProvider;
+}
+async function api(path: string, init: RequestInit = {}) {
+  if (!API_BASE) throw new Error('Wallet sign-in is not activated yet: the Qryntex authentication API URL is not configured.');
+  const response = await fetch(API_BASE + path, {
+    ...init,
+    headers: { 'content-type': 'application/json', ...(init.headers || {}) },
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof payload.error === 'string' ? payload.error : 'Qryntex authentication request failed.');
+  return payload;
+}
+export async function signInQryntexWallet() {
+  const { address } = await connectBaseSepolia();
+  const challenge = await api('/v1/auth/nonce', { method: 'POST', body: JSON.stringify({ address, chainId: 84532 }) });
+  const signature = await provider().request({ method: 'personal_sign', params: [challenge.message, address] });
+  if (typeof signature !== 'string') throw new Error('The wallet did not return a signature.');
+  const session = await api('/v1/auth/verify', { method: 'POST', body: JSON.stringify({ challengeId: challenge.challengeId, address, signature }) });
+  if (typeof session.accessToken !== 'string') throw new Error('Qryntex did not issue a valid session.');
+  accessToken = session.accessToken;
+  authenticatedAddress = address.toLowerCase();
+  adminVerified = false;
+  try {
+    const admin = await api('/v1/admin/me', { headers: { authorization: 'Bearer ' + accessToken } });
+    adminVerified = admin?.admin === true && String(admin?.user?.walletAddress || '').toLowerCase() === authenticatedAddress;
+  } catch {
+    adminVerified = false;
+  }
+  return { address, admin: adminVerified };
+}
+export function getWalletAccessToken() { return accessToken; }
+export function getAuthenticatedWallet() { return authenticatedAddress; }
+export function hasVerifiedAdminSession() { return adminVerified && !!accessToken; }
+export async function verifyExistingAdminSession() {
+  if (!accessToken) return false;
+  try {
+    const admin = await api('/v1/admin/me', { headers: { authorization: 'Bearer ' + accessToken } });
+    adminVerified = admin?.admin === true && String(admin?.user?.walletAddress || '').toLowerCase() === authenticatedAddress;
+  } catch { adminVerified = false; }
+  return adminVerified;
+}

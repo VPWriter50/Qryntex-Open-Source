@@ -14,6 +14,8 @@ import {
   formatDisplayFiat,
   formatInr,
   normalizeRegionCode,
+  REGION_LIST,
+  RegionCode,
 } from '../../lib/config';
 import { REMITTANCE_CORRIDORS } from '../../lib/mock/seedData';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
@@ -32,12 +34,16 @@ export function RemittanceModule() {
   } = useOnChainOneStore();
 
   const [corridorId, setCorridorId] = useState(REMITTANCE_CORRIDORS[0].id);
+  const [fromRegion, setFromRegion] = useState<RegionCode>(REMITTANCE_CORRIDORS[0].region as RegionCode);
+  const [toRegion, setToRegion] = useState<RegionCode>('IND');
   const [sendAmount, setSendAmount] = useState('1000');
   const [recipientHandle, setRecipientHandle] = useState(identity.username);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [sending, setSending] = useState(false);
 
-  const corridor = REMITTANCE_CORRIDORS.find((c) => c.id === corridorId) ?? REMITTANCE_CORRIDORS[0];
+  const selectedCorridor = REMITTANCE_CORRIDORS.find((c) => c.id === corridorId) ?? REMITTANCE_CORRIDORS[0];
+  const corridor = REMITTANCE_CORRIDORS.find((c) => c.region === fromRegion && toRegion === 'IND') ?? selectedCorridor;
+  const corridorSupported = toRegion === 'IND' && corridor.region === fromRegion;
   const effectiveSimFeePct = adminConfig.corridorFeeOverrides[corridor.id] ?? corridor.simFeePct;
   const amt = parseFloat(sendAmount) || 0;
   const grossInr = amt * corridor.rateToInr;
@@ -46,7 +52,7 @@ export function RemittanceModule() {
   const wiseReceiveInr = Math.round(grossInr * (1 - corridor.wiseFeePct / 100));
   const wuReceiveInr = Math.round(grossInr * (1 - corridor.wuFeePct / 100));
 
-  const regCode = normalizeRegionCode(identity.region);
+  const regCode = normalizeRegionCode(toRegion);
   const regionStatus = (regionFlags[regCode] ?? DEFAULT_REGION_RULES[regCode]).remittanceOffRamp;
 
   const compareChartData = [
@@ -61,6 +67,10 @@ export function RemittanceModule() {
 
   async function handleSend() {
     setSending(true);
+    if (!corridorSupported) {
+      setSending(false);
+      return;
+    }
     await executeRemittance(corridor.id, amt, recipientHandle.replace(/^@/, ''));
     setSending(false);
     setStep(3);
@@ -79,7 +89,7 @@ export function RemittanceModule() {
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs bg-white/15 px-3 py-1.5 rounded-xl shrink-0">
-          <span>Off-Ramp ({regCode}):</span>
+          <span>Destination ({regCode}):</span>
           <ComplianceBadge status={regionStatus} />
         </div>
       </div>
@@ -116,10 +126,12 @@ export function RemittanceModule() {
             type="button"
             onClick={() => {
               setCorridorId(c.id);
+              setFromRegion(c.region as RegionCode);
+              setToRegion('IND');
               setStep(1);
             }}
             className={`rounded-xl border p-3 text-left transition-colors cursor-pointer ${
-              corridor.id === c.id
+              fromRegion === c.region && toRegion === 'IND'
                 ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50'
                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-teal-500/50'
             }`}
@@ -144,6 +156,26 @@ export function RemittanceModule() {
               Available: {balances[corridor.sendAsset].toLocaleString('en-IN')} {corridor.sendAsset}
             </span>
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1">
+              <label className="text-xs font-semibold">From Region</label>
+              <select value={fromRegion} onChange={(e) => { setFromRegion(e.target.value as RegionCode); setStep(1); }} className="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 text-sm">
+                {REGION_LIST.map((region) => <option key={region.code} value={region.code}>{region.label}</option>)}
+              </select>
+            </div>
+            <div className="space-y-1">
+              <label className="text-xs font-semibold">To Region</label>
+              <select value={toRegion} onChange={(e) => { setToRegion(e.target.value as RegionCode); setStep(1); }} className="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 text-sm">
+                {REGION_LIST.map((region) => <option key={region.code} value={region.code}>{region.label}</option>)}
+              </select>
+            </div>
+          </div>
+          {!corridorSupported && (
+            <div className="rounded-xl border border-amber-300 dark:border-amber-900 bg-amber-500/10 px-3 py-2.5 text-xs text-amber-800 dark:text-amber-200">
+              This corridor is not configured yet. Current route estimates and test remittance execution support the listed inbound corridors to India only. No transfer can be initiated for this region pair.
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
@@ -190,8 +222,9 @@ export function RemittanceModule() {
             {step === 1 && (
               <button
                 type="button"
+                disabled={!corridorSupported}
                 onClick={() => setStep(2)}
-                className="flex-1 h-11 rounded-xl bg-indigo-600 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex-1 h-11 rounded-xl bg-indigo-600 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span>Preview Corridor Route</span>
                 <ArrowRight className="h-4 w-4" />

@@ -2653,7 +2653,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
               ])
             );
           }
-          return value === 'OCO' ? 'QRYN' : value;
+          return typeof value === 'string' ? value.replaceAll('OCO', 'QRYN') : value;
         };
         const persisted = migrateLegacyToken(persistedState ?? {}) as Partial<OnChainOneState>;
         return {

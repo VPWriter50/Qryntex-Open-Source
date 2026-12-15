@@ -211,9 +211,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="flex items-center gap-2.5 cursor-pointer"
             title={APP_NAME}
           >
-            <span className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-600 via-cyan-600 to-teal-500 text-white font-bold text-sm flex items-center justify-center shrink-0">
-              O
-            </span>
+            <img src="/qryntex-mark.svg" alt="Qryntex" className="h-8 w-8 shrink-0 object-contain" />
             {!collapsed && (
               <span className="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
                 {APP_NAME}

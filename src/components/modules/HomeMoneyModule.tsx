@@ -167,7 +167,7 @@ export function HomeMoneyModule({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `onchainone-activity-${identity.username}.csv`;
+    a.download = `qryntex-activity-${identity.username}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     addToast('Downloaded testnet activity CSV', 'success');

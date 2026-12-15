@@ -244,7 +244,7 @@ export function AdminControlCenterModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'onchainone-admin-audit-log.csv';
+    a.download = 'qryntex-admin-audit-log.csv';
     a.click();
     URL.revokeObjectURL(url);
     store.addToast('Exported Admin Audit CSV', 'success');
@@ -2025,7 +2025,7 @@ export function AdminControlCenterModule() {
                 <span>System Recovery & Data Controls</span>
               </div>
               <p className="text-xs text-slate-500 leading-relaxed">
-                Manage browser persistence for the entire simulated Base Sepolia ledger (`onchainone-testnet-store-v2`).
+                Manage browser persistence for the entire simulated Base Sepolia ledger (`qryntex-testnet-store-v2`).
               </p>
 
               <div className="space-y-2.5">

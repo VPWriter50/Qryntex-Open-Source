@@ -13,7 +13,7 @@ export const CHAIN_CONFIG = {
   adapterMode: 'In-Browser Simulated Ledger (Zustand + localStorage)',
 } as const;
 
-export type AssetSymbol = 'tUSD' | 'tINR' | 'tAED' | 'tETH' | 'tBTC' | 'OCO';
+export type AssetSymbol = 'tUSD' | 'tINR' | 'tAED' | 'tETH' | 'tBTC' | 'QRYN';
 
 export type DisplayCurrency = 'INR' | 'USD' | 'AED' | 'EUR' | 'GBP' | 'SGD';
 
@@ -159,17 +159,17 @@ export const ASSETS: Record<AssetSymbol, AssetMeta> = {
     color: '#F59E0B',
     description: 'Simulated Bitcoin asset on testnet for swap pools and market explorer.',
   },
-  OCO: {
-    symbol: 'OCO',
-    name: 'Qryntex Test Token',
-    unitLabel: 'OCO',
+  QRYN: {
+    symbol: 'QRYN',
+    name: 'Qryntex Native Token (Testnet)',
+    unitLabel: 'QRYN',
     inrRate: 12.5,
     usdRate: 0.1479,
     isStablecoin: false,
     contractAddress: '0x1100000000000000000000000000000000000006',
     decimals: 18,
     color: '#10B981',
-    description: 'Test-only utility token for fee discounts, arbitrator staking, and governance.',
+    description: 'Qryntex ecosystem utility test token for optional fee discounts, arbitrator staking, and governance. Not a stablecoin or payment settlement asset.',
   },
 };
 
@@ -237,7 +237,7 @@ export const DEFAULT_FAUCET_AMOUNTS: Record<AssetSymbol, number> = {
   tAED: 1000,
   tETH: 0.25,
   tBTC: 0.01,
-  OCO: 500,
+  QRYN: 500,
 };
 
 export interface AdminModuleMeta {
@@ -254,7 +254,7 @@ export const ADMIN_MODULE_REGISTRY: AdminModuleMeta[] = [
   { id: 'send-pay', label: 'Send, QR & Pay', section: 'Core Account', summary: '@username transfers, custom QR URIs, split bills, and payment links', defaultStatus: 'Active' },
   { id: 'faucet', label: 'Daily Test Faucet', section: 'Core Account', summary: 'One-click testnet token drip across 6 test assets', defaultStatus: 'Active' },
   { id: 'onboarding', label: 'Identity & Passkey', section: 'Core Account', summary: 'ERC-4337 smart account creation, passkey, and human score', defaultStatus: 'Active' },
-  { id: 'freelancer', label: 'Freelancer Escrow', section: 'Work & Ops', summary: 'Milestone escrow contracts, partial releases, and OCO jury arbitration', defaultStatus: 'Active' },
+  { id: 'freelancer', label: 'Freelancer Escrow', section: 'Work & Ops', summary: 'Milestone escrow contracts, partial releases, and QRYN jury arbitration', defaultStatus: 'Active' },
   { id: 'payroll', label: 'Payroll & Streams', section: 'Work & Ops', summary: 'Multi-recipient batch payroll, % splits, multi-sig, and live streams', defaultStatus: 'Active' },
   { id: 'merchant', label: 'Merchant Storefront', section: 'Work & Ops', summary: 'Demo Merchant Store, checkout widget, webhooks, and subscription dunning', defaultStatus: 'Active' },
   { id: 'remittance', label: 'Remittance Corridors', section: 'Work & Ops', summary: '13 global corridors into India with fee benchmark comparisons', defaultStatus: 'Simulated' },
@@ -268,7 +268,7 @@ export const ADMIN_MODULE_REGISTRY: AdminModuleMeta[] = [
   { id: 'tax', label: 'India VDA Tax Tool', section: 'Credit & Tax', summary: 'Section 115BBH / 194S 30% gains & 1% TDS ledger estimator', defaultStatus: 'Simulated' },
   { id: 'quests', label: 'Testnet Campaign', section: 'Ecosystem & Trust', summary: '4-track Genesis Testnet missions, badges, and verified referrals', defaultStatus: 'Active' },
   { id: 'transparency', label: 'Transparency Stats', section: 'Ecosystem & Trust', summary: 'Public verified vs raw cohort telemetry and retention curves', defaultStatus: 'Active' },
-  { id: 'oco-token', label: 'OCO Token (Test)', section: 'Ecosystem & Trust', summary: 'Non-monetary staking tiers and OIP governance proposal voting', defaultStatus: 'Active' },
+  { id: 'qryn-token', label: 'QRYN Token (Test)', section: 'Ecosystem & Trust', summary: 'Non-monetary staking tiers and OIP governance proposal voting', defaultStatus: 'Active' },
   { id: 'explorer', label: 'Mock Block Explorer', section: 'Ecosystem & Trust', summary: 'Simulated Base Sepolia blocks, tx proofs, and 8-layer core contracts', defaultStatus: 'Active' },
   { id: 'learn', label: 'Testnet Guides & FAQ', section: 'System & Admin', summary: '8-chapter testnet playbook, scam protection, and support desk', defaultStatus: 'Active' },
   { id: 'privacy', label: 'Privacy Policy & Vault', section: 'System & Admin', summary: 'Client-side localStorage byte audit, consent toggles, and erasure', defaultStatus: 'Active' },

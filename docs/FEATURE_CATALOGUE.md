@@ -6,6 +6,10 @@
 
 This catalogue maps the current application navigation to its purpose, a sensible first-use path and the boundary users should understand. The app navigation is organized around Qryntex DealFlow, Business Passport and GrantFlow alongside DeFi & Digital Assets, Intelligence & Research, Build & Test, and Account & Governance. The business product family and testnet pilot rules are documented in [DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md](DEALFLOW-BUSINESS-PASSPORT-GRANTFLOW.md) and [TESTNET-BUSINESS-PILOT-CAMPAIGN.md](TESTNET-BUSINESS-PILOT-CAMPAIGN.md). The 30-module long-range architecture is documented separately. “Available” means an interface or workflow exists in the current build; it does not guarantee that every provider, chain, dataset or backend service is available at all times. A page name is not a promise of execution capability.
 
+## Smart Account-led financial super-app direction
+
+The Smart Account is the shared account context across the six divisions. The long-term product ambition spans payment gateway and P2P journeys, multi-currency and FX discovery, contractor and global-work operations, crypto-to-fiat quote and partner routing, and neobank-style account controls. The current build must not imply live fiat accounts, UPI, cards, payroll payout, off-ramp, deposit protection or licensed banking. See [Smart Account architecture](QRYNTEX_SMART_ACCOUNT_AND_FINANCIAL_SUPERAPP.md).
+
 ## Product pillars and operating areas
 
 - **Business Infrastructure:** Qryntex DealFlow (primary), Qryntex Business Passport and Qryntex GrantFlow. Shared workflows connect counterparties, orders, milestones, invoices, evidence and testnet settlement demonstrations.

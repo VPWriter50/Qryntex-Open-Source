@@ -5,6 +5,7 @@ import { getWalletConnection, onWalletChange, type WalletState } from "../lib/ev
 import dealFlowArt from "../assets/dealflow-visual.svg";
 import businessPassportArt from "../assets/business-passport-visual.svg";
 import grantFlowArt from "../assets/grantflow-visual.svg";
+import SharedWorkspaceRegister from "./SharedWorkspaceRegister";
 
 type Tab="overview"|"dealflow"|"work"|"trade"|"payments"|"treasury"|"trust"|"credit";
 type Partner={id:string;name:string;role:string;country:string;review:string};
@@ -108,6 +109,7 @@ export default function BusinessInfrastructure({onNavigate,featureControls={}}:{
   <section className="biz-bottom-actions"><div><b>Keep a portable copy of this workspace</b><small>Records are stored only in this browser. Import merges by record ID; existing browser records win on conflicts. Export JSON before clearing site data.</small></div><label className="biz-secondary" style={{display:"inline-flex",alignItems:"center",gap:8,cursor:"pointer"}}><ArrowDownLeft size={14}/> Import backup<input type="file" accept="application/json,.json" onChange={importData} style={{display:"none"}}/></label><button className="biz-secondary" onClick={exportData}><ArrowDownLeft size={14}/> Export backup</button><button className="biz-secondary" onClick={()=>onNavigate("settlement")}>Open on-chain Settlement Hub <ArrowUpRight size={13}/></button></section>
   {importNotice&&<div className="biz-callout"><CheckCircle2 size={15}/><span>{importNotice}</span></div>}
   {storageError&&<div className="biz-callout"><CircleAlert size={15}/><span>{storageError}</span></div>}
+  <SharedWorkspaceRegister sourceDivision="business"/>
   <div className="biz-disclaimer"><ShieldCheck size={17}/><div><b>Local-first workflow boundary</b><span>Business, trade, RFQ, return/refund, invoice, expense, recurring-payment, treasury, trust and credit records on this page are local-first browser records. Only the separate milestone escrow page currently submits a supported business transaction to Base Sepolia, after its contract pair is deployed and verified. Test assets have no monetary value. No KYC/KYB, customs, tax, payment, custody, banking or credit service is provided.</span></div></div>
  </div>
 }

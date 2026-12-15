@@ -78,7 +78,7 @@ export function ReputationCreditModule() {
           <div className="text-xs text-slate-500 space-y-1">
             <div>· Verified transactions: {transactions.length}</div>
             <div>· Human score contribution: {identity.humanScore}/100</div>
-            <div>· Freelancer escrow history: {jobs.length} active/settled contracts</div>
+            <div>· Freelancer escrow history: {jobs.length} local demo records</div>
           </div>
 
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 flex items-center justify-between gap-2 text-xs">

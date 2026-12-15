@@ -20,6 +20,7 @@ assert.ok(domain.includes('qryntex.workspace.references.v1'), "Versioned local s
 assert.ok(domain.includes('qryntex:workspace-references-changed'), "Same-tab change event is required");
 assert.match(domain, /url\.protocol === "https:" \|\| url\.protocol === "http:"/, "Evidence links must be HTTP(S) only");
 assert.ok(domain.includes(".slice(0, 500)"), "Reference storage must be bounded");
+assert.ok(domain.includes("appendWorkspaceReference"), "A shared activity writer is required");
 
 assert.ok(register.includes("localStorage.setItem(WORKSPACE_REFERENCE_KEY"), "Register must persist locally");
 assert.ok(register.includes('window.addEventListener("storage", onStorage)'), "Cross-tab storage changes must refresh");
@@ -42,6 +43,9 @@ assert.ok(settlement.includes("preflightChecks"), "Settlement preflight checklis
 assert.ok(settlement.includes('functionName:"allowance"'), "Settlement must re-read allowance");
 assert.ok(settlement.includes("if(current<value)"), "Escrow creation must enforce exact allowance");
 assert.ok(approvals.includes("preflightChecks"), "Approval Guard preflight checklist is required");
+assert.ok(approvals.includes("appendWorkspaceReference"), "Confirmed approval revocations must create shared activity references");
+assert.ok(business.includes("appendWorkspaceReference") && business.includes('recordType:"Purchase order"'), "Local purchase orders must be linked into Payments references");
+assert.ok(settlement.includes("appendWorkspaceReference"), "Confirmed settlement transactions must create shared activity references");
 assert.ok(approvals.includes("snapshot.chainId!==84532") && approvals.includes("current.chainId!==84532"), "Approval revocation must remain Base Sepolia-only");
 
 assert.ok(legal.includes("Shared reference register"), "Privacy/terms must disclose shared reference register");

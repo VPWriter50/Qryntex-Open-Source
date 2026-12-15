@@ -140,13 +140,18 @@ Mainnet writes remain out of scope until all applicable gates are met and separa
 
 ## 8. Current launch status
 
+**Application pilot: DEPLOYED. Contract pilot: NOT YET DEPLOYED.** These are separate release gates.
+
 - Initial Qryntex 2.0 product stack: PRs #52–#59 merged into `main`.
-- Main build: run #841 passed on merge commit `d38cb3a4aa4c88ab4da1a4eb0ef17af60063eb59`.
-- GitHub Pages fallback: https://vpwriter50.github.io/Qryntex-Open-Source/.
-- Current verified public testnet site: https://vpwriter50.github.io/Qryntex-Open-Source/.
-- Cloudflare Pages https://qryntex.pages.dev is not yet verified against the latest merged build.
+- Product experience foundation: PR #70 merged on 2026-12-15 as `904d016ed7d8aa0874dd11c1ca1c66086bfe4ba7`.
+- Post-merge application build and regression suite: GitHub Actions run [#49482103203](https://github.com/VPWriter50/Qryntex-Open-Source/actions/runs/49482103203) passed.
+- Public GitHub Pages testnet deployment: run [#49482103262](https://github.com/VPWriter50/Qryntex-Open-Source/actions/runs/49482103262) passed; published site: https://vpwriter50.github.io/Qryntex-Open-Source/.
+- PR #71 (Smart Account foundation) and PR #72 (global financial platform roadmap) remain open review work; neither is included in this deployed release. Reconcile their shared App/README/documentation changes with the current main branch before merging.
+- Cloudflare Pages https://qryntex.pages.dev has not been redeployed or verified against this release and is not the pilot URL.
 - No IPFS CID or deployed test-contract address is asserted by this runbook.
-- Pinata publisher and hardened Worker deployment safeguards from PR #60 are merged; no Pinata account, gateway or key is configured.
-- Existing Cloudflare Worker: healthy, but Qryntex 2.0 feature-control routes are not yet active. Existing D1 binding and migration history must be verified before upgrade.
-- Base Sepolia contracts: manual deployment procedures exist; this runbook does not claim contract deployment or supply verified addresses.
-- Public IPFS testnet launch: not yet published.
+- Pinata publisher and guarded Worker deployment tooling exist; no configured Pinata account/gateway/key or current IPFS publication is claimed.
+- Existing Cloudflare Worker and D1 feature-control deployment remain separate; verify Worker identity, D1 binding and migration history before any upgrade.
+- Base Sepolia contract source and manual deployment procedures exist. No QRYN test-token, settlement-escrow or EvidenceAnchor deployment address/receipt has been verified for this release. Do not enable escrow UI until the token and escrow are deployed, verified and correctly configured.
+- Public IPFS testnet publication: not yet performed.
+
+**Pilot boundary:** the deployed website is a public testnet product preview. Only the individual Base Sepolia interactions whose contracts, network, configuration, liquidity and wallet confirmation are actually available may be described as operational. Local-first workflows remain local; research and read-only modules remain non-execution features. No real-money service, mainnet write or commercial financial service is launched.

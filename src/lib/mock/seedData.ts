@@ -76,7 +76,7 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     inrEquivalent: 180,
     gasLabel: 'Simulated (no paymaster connected)',
     status: 'Confirmed',
-    contractAddress: '0x4337000000000000000000000000000000000505',
+    contractAddress: 'Not deployed (simulation)',
   },
   {
     id: 'TX-102',
@@ -93,7 +93,7 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     inrEquivalent: 23000,
     gasLabel: 'Simulated (no paymaster connected)',
     status: 'Confirmed',
-    contractAddress: '0x4337000000000000000000000000000000000606',
+    contractAddress: 'Not deployed (simulation)',
   },
   {
     id: 'TX-103',
@@ -110,7 +110,7 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     inrEquivalent: 38025,
     gasLabel: 'Simulated (no paymaster connected)',
     status: 'Confirmed',
-    contractAddress: '0x4337000000000000000000000000000000000404',
+    contractAddress: 'Not deployed (simulation)',
   },
 ];
 

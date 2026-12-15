@@ -328,7 +328,7 @@ It supports:
 - An operator review label: unreviewed, operator-reviewed or conflict noted.
 - Context and limitation notes, plus JSON export and removal.
 
-**Storage and synchronization:** Records are stored in `localStorage` under `qryntex.workspace.references.v1`. The same browser profile can display a reference in both the source and related divisions. A browser storage event refreshes open tabs. This is not a backend, multi-user collaboration, automatic integration with Business/Payments records, or cross-device synchronization.
+**Storage and synchronization:** Records are stored in `localStorage` under `qryntex.workspace.references.v1`. The same browser profile can display a reference in both the source and related divisions. A browser storage event refreshes open tabs. The Business purchase-order action writes a browser-local reference to Payments; confirmed Base Sepolia token approvals, escrow creation, release and refund transactions write receipt references across Payments, Business and Identity & Trust. These records are created only after the corresponding local action or confirmed receipt. They are not a backend, multi-user collaboration, full automatic integration with every Business/Payments record, or cross-device synchronization.
 
 **Evidence boundary:** The register is an index of user-entered references. It does not fetch, validate, reconcile or independently corroborate source records. “Operator reviewed” is not a verification badge. Only HTTP and HTTPS URLs are accepted. Do not store secrets, identity documents or confidential business information.
 
@@ -354,7 +354,7 @@ The build workflow runs `npm run test:workspace-register`. This static contract 
 
 Complete these checks in a local preview or a reviewed PR build before any production release:
 
-1. Open Business, create a reference linked to Intelligence, then open Intelligence and confirm the same record appears there.
+1. Create a Business purchase order and confirm its browser-local reference appears in Payments; add a manual reference linked to Intelligence and confirm it appears in both workspaces.
 2. Open Payments/Settlement, create a Base Sepolia reference linked to Business, then confirm it appears in Business.
 3. Repeat from Markets, Identity & Trust and Community to verify all six division labels and route placements.
 4. Open two tabs on the same origin, add a reference in one, and confirm the other tab refreshes after the storage event.

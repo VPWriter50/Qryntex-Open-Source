@@ -79,13 +79,13 @@ export function FreelancerEscrowModule() {
       <div className="rounded-2xl border border-indigo-200 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono text-indigo-100 mb-1">
-            MilestoneEscrowAndArbitration · Partial 50%/100% Release · QRYN Staked Jury
+            Local Milestone Escrow Simulation · Partial 50%/100% Release · QRYN Test Jury
           </div>
           <h1 className="font-display text-2xl font-bold">
             Freelancer Marketplace, Milestone Escrow & Arbitration
           </h1>
           <p className="text-xs text-indigo-100 mt-1">
-            Lock funds in neutral milestone contracts, submit custom deliverable links, resolve disputes via staked QRYN arbitrators, and export proof-of-income.
+            Simulate milestone funding, partial releases, deliverable notes, and QRYN test-token arbitrator voting in local browser state. No escrow contract is deployed and no real funds are locked.
           </p>
         </div>
         <button
@@ -126,9 +126,9 @@ export function FreelancerEscrowModule() {
         </div>
         <div className="rounded-xl border border-amber-200 dark:border-amber-900/50 bg-white dark:bg-slate-900 p-4">
           <div className="text-xs font-semibold text-amber-600 dark:text-amber-400">
-            4. Active Escrow Contracts
+            4. Active Demo Escrows
           </div>
-          <div className="font-mono tabular-nums text-xl font-bold mt-1">{jobs.length} Contracts</div>
+          <div className="font-mono tabular-nums text-xl font-bold mt-1">{jobs.length} Demo Escrows</div>
         </div>
       </div>
 
@@ -137,7 +137,7 @@ export function FreelancerEscrowModule() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
             <div className="flex items-center gap-2 text-sm font-bold">
               <Briefcase className="h-4 w-4 text-indigo-500" />
-              <span>Post Escrow Job Contract</span>
+              <span>Create Demo Escrow</span>
             </div>
             <input
               type="text"

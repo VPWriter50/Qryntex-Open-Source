@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
-const [domain, register, app, settlement, approvals, legal, docs] = await Promise.all([
+const [domain, register, app, settlement, approvals, business, intelligence, legal, docs] = await Promise.all([
   read("../src/domain/workspaceEvidence.ts"),
   read("../src/components/SharedWorkspaceRegister.tsx"),
   read("../src/App.tsx"),
@@ -27,10 +27,9 @@ assert.ok(register.includes("not independently verified"), "Export must disclose
 assert.ok(register.includes('rel="noreferrer"'), "External evidence links must use noreferrer");
 assert.ok(register.includes("window.confirm("), "Destructive removal must require confirmation");
 
+const routeSources = { payments: settlement, business, markets: app, identity: approvals, intelligence, community: app };
 for (const division of divisions) {
-  assert.ok(app.includes(`sourceDivision="${division}"`) ||
-    ["business", "payments", "identity", "intelligence"].some(x => x === division && app.includes(`sourceDivision="${x}"`)),
-    `No visible route integration for ${division}`);
+  assert.ok(routeSources[division].includes(`sourceDivision="${division}"`), `No visible route integration for ${division}`);
 }
 
 assert.ok(app.includes('lazy(() => import("./components/SettlementHub"))'), "Settlement should be lazy-loaded");
@@ -41,7 +40,7 @@ assert.ok(settlement.includes("preflightChecks"), "Settlement preflight checklis
 assert.ok(settlement.includes('functionName:"allowance"'), "Settlement must re-read allowance");
 assert.ok(settlement.includes("if(current<value)"), "Escrow creation must enforce exact allowance");
 assert.ok(approvals.includes("preflightChecks"), "Approval Guard preflight checklist is required");
-assert.ok(approvals.includes("wallet.chainId!==84532"), "Approval revocation must remain Base Sepolia-only");
+assert.ok(approvals.includes("snapshot.chainId!==84532") && approvals.includes("current.chainId!==84532"), "Approval revocation must remain Base Sepolia-only");
 
 assert.ok(legal.includes("Shared reference register"), "Privacy/terms must disclose shared reference register");
 assert.ok(legal.includes('aria-label="Jump to a disclosure section"'), "Legal sections need accessible navigation");

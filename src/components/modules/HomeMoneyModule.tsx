@@ -876,7 +876,7 @@ export function HomeMoneyModule({
                 <ComplianceBadge status={regionRule.fiatOnRamp} />
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                OnChainOne is designed as an option alongside UPI and traditional financial rails—not
+                Qryntex is designed as an option alongside UPI and traditional financial rails—not
                 a replacement. In production, Rupees and regional currencies enter at the edges strictly
                 through licensed partners. Here, this simulated top-up uses the testnet faucet.
               </p>

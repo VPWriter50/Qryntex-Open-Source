@@ -836,10 +836,10 @@ export function OcoTokenModule() {
               Utility & Governance Only · No Token Sale · Zero Monetary Value
             </div>
             <h1 className="font-display text-2xl font-bold tracking-tight">
-              Native Utility Token: QRYN (Testnet-Only · No Sale)
+              Qryntex Ecosystem Token: QRYN (Testnet-Only · No Sale)
             </h1>
             <p className="text-xs text-emerald-100">
-              Stablecoins (tUSD, tINR, tAED) are the payment currency; QRYN powers DEX fee discounts, arbitrator staking, and governance voting.
+              USDC is the intended primary payment asset in production. This prototype uses mock tUSD/tINR/tAED balances; QRYN is a separate test-only ecosystem token for staking and governance. ETH remains Base's native gas asset.
             </p>
           </div>
           <span className="rounded-xl border border-amber-300/40 bg-amber-500/20 px-3.5 py-2 text-xs font-mono font-semibold text-amber-100 whitespace-nowrap shrink-0">

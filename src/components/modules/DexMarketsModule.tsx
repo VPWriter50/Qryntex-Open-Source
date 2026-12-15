@@ -71,8 +71,8 @@ const PAIR_CURVES: Record<string, { label: string; unit: string; current: string
       { t: 'Sun', p: 3372.78 },
     ],
   },
-  'OCO/tUSD': {
-    label: 'OCO / tUSD (Governance Sim)',
+  'QRYN/tUSD': {
+    label: 'QRYN / tUSD (Governance Sim)',
     unit: '$',
     current: '$0.1479',
     domain: [0.13, 0.16],
@@ -161,7 +161,7 @@ export function DexModule() {
         <div className="flex items-center gap-2 text-xs bg-white/15 px-3 py-1.5 rounded-xl shrink-0">
           <ComplianceBadge status={dexStatus} />
           <span className="font-mono font-semibold">
-            Fee: {feeBps} bps {ocoDiscountBps > 0 ? `(OCO -${ocoDiscountBps} bps)` : ''}
+            Fee: {feeBps} bps {ocoDiscountBps > 0 ? `(QRYN -${ocoDiscountBps} bps)` : ''}
           </span>
         </div>
       </div>
@@ -511,8 +511,8 @@ export function DexModule() {
 
 export function MarketsExplorerModule() {
   const { markets, submitMarketListing } = useOnChainOneStore();
-  const [watchlist, setWatchlist] = useState<string[]>(['tUSD', 'tINR', 'OCO']);
-  const [selectedSymbol, setSelectedSymbol] = useState('OCO');
+  const [watchlist, setWatchlist] = useState<string[]>(['tUSD', 'tINR', 'QRYN']);
+  const [selectedSymbol, setSelectedSymbol] = useState('QRYN');
   const [sortBy, setSortBy] = useState<'marketCapUsd' | 'change24hPct'>('marketCapUsd');
   const [newSym, setNewSym] = useState('');
   const [newName, setNewName] = useState('');

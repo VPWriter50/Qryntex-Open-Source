@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { encodeDeployData, type Abi, type Hex } from "viem";
+import { decodeAbiParameters, encodeDeployData, toFunctionSelector, type Abi, type Hex } from "viem";
 import { CheckCircle2, CircleAlert, ExternalLink, ShieldCheck, Wallet } from "lucide-react";
 import { connectBaseSepoliaWallet, getEvmProvider, getWalletConnection, type WalletState } from "../lib/evidenceAnchor";
 
@@ -85,6 +85,13 @@ export default function BaseSepoliaDeploymentConsole() {
         if (!addressOk(deployment.token)) throw new Error("Deploy and verify the QRYN test token first.");
         const tokenCode = await p.request({ method: "eth_getCode", params: [deployment.token, "latest"] }) as string;
         if (!tokenCode || tokenCode === "0x") throw new Error("Saved QRYN token address has no Base Sepolia bytecode.");
+        const call = async (selector: string) => await p.request({ method: "eth_call", params: [{ to: deployment.token, data: selector }, "latest"] }) as Hex;
+        const [nameData, symbolData, decimalsData, capData] = await Promise.all([call("0x06fdde03"), call("0x95d89b41"), call("0x313ce567"), call(toFunctionSelector("maxSupply()"))]);
+        const [tokenName] = decodeAbiParameters([{ type: "string" }], nameData);
+        const [tokenSymbol] = decodeAbiParameters([{ type: "string" }], symbolData);
+        const [tokenDecimals] = decodeAbiParameters([{ type: "uint8" }], decimalsData);
+        const [tokenCap] = decodeAbiParameters([{ type: "uint256" }], capData);
+        if (tokenName !== "Qryntex Test Token" || tokenSymbol !== "QRYN" || tokenDecimals !== 18 || tokenCap !== 10_000_000n * 10n ** 18n) throw new Error("The saved token address does not match the expected Qryntex QRYN test-token profile.");
         data = encodeDeployData({ abi: artifact.abi, bytecode: artifact.bytecode, args: [deployment.token as Hex] });
       } else {
         data = encodeDeployData({ abi: artifact.abi, bytecode: artifact.bytecode });
@@ -94,6 +101,11 @@ export default function BaseSepoliaDeploymentConsole() {
       setNotice("Review the contract creation, network and estimated gas in your wallet. Nothing is deployed until you approve.");
       const txHash = await p.request({ method: "eth_sendTransaction", params: [request] });
       if (!hashOk(txHash)) throw new Error("Wallet did not return a valid transaction hash.");
+      const pending = { ...deployment };
+      if (kind === "token") pending.tokenTx = txHash;
+      if (kind === "escrow") pending.escrowTx = txHash;
+      if (kind === "evidence") pending.evidenceTx = txHash;
+      persist(pending);
       setNotice("Deployment transaction submitted. Waiting for the Base Sepolia receipt…");
       let receipt: Receipt | null = null;
       for (let i = 0; i < 60; i++) {
@@ -137,9 +149,9 @@ export default function BaseSepoliaDeploymentConsole() {
     {error && <div className="callout warning"><CircleAlert size={16}/><div><b>Deployment blocked</b><span>{error}</span></div></div>}
     {notice && <div className="safety-strip"><CheckCircle2 size={15}/>{notice}</div>}
     <div className="token-operation-grid">
-      <article className="inspector-form"><b>1 · QRYN test token</b><p>Deploys 1,000,000 QRYN initial supply, 10,000,000 QRYN immutable cap, 18 decimals. No monetary value.</p>{deployedRow("QRYN", deployment.token, deployment.tokenTx)}<button type="button" onClick={() => void deploy("token")} disabled={Boolean(busy) || !wallet || !artifacts.token || Boolean(deployment.token)}>{busy === "token" ? "Waiting for wallet / receipt…" : deployment.token ? "Token deployed" : "Review & deploy QRYN"}</button></article>
-      <article className="inspector-form"><b>2 · Settlement escrow</b><p>Constructor permanently fixes the QRYN token address. Deploy only after QRYN is confirmed.</p>{deployedRow("Escrow", deployment.escrow, deployment.escrowTx)}<button type="button" onClick={() => void deploy("escrow")} disabled={Boolean(busy) || !wallet || !artifacts.escrow || !addressOk(deployment.token) || Boolean(deployment.escrow)}>{busy === "escrow" ? "Waiting for wallet / receipt…" : deployment.escrow ? "Escrow deployed" : "Review & deploy escrow"}</button></article>
-      <article className="inspector-form"><b>3 · EvidenceAnchor</b><p>Deploys the evidence-hash registry. Never anchor personal, confidential or sensitive source content.</p>{deployedRow("EvidenceAnchor", deployment.evidence, deployment.evidenceTx)}<button type="button" onClick={() => void deploy("evidence")} disabled={Boolean(busy) || !wallet || !artifacts.evidence || Boolean(deployment.evidence)}>{busy === "evidence" ? "Waiting for wallet / receipt…" : deployment.evidence ? "EvidenceAnchor deployed" : "Review & deploy EvidenceAnchor"}</button></article>
+      <article className="inspector-form"><b>1 · QRYN test token</b><p>Deploys 1,000,000 QRYN initial supply, 10,000,000 QRYN immutable cap, 18 decimals. No monetary value.</p>{deployedRow("QRYN", deployment.token, deployment.tokenTx)}<button type="button" onClick={() => void deploy("token")} disabled={Boolean(busy) || !wallet || !artifacts.token || Boolean(deployment.token) || Boolean(deployment.tokenTx)}>{busy === "token" ? "Waiting for wallet / receipt…" : deployment.token ? "Token deployed" : deployment.tokenTx ? "Deployment submitted — inspect receipt" : "Review & deploy QRYN"}</button></article>
+      <article className="inspector-form"><b>2 · Settlement escrow</b><p>Constructor permanently fixes the QRYN token address. Deploy only after QRYN is confirmed.</p>{deployedRow("Escrow", deployment.escrow, deployment.escrowTx)}<button type="button" onClick={() => void deploy("escrow")} disabled={Boolean(busy) || !wallet || !artifacts.escrow || !addressOk(deployment.token) || Boolean(deployment.escrow) || Boolean(deployment.escrowTx)}>{busy === "escrow" ? "Waiting for wallet / receipt…" : deployment.escrow ? "Escrow deployed" : deployment.escrowTx ? "Deployment submitted — inspect receipt" : "Review & deploy escrow"}</button></article>
+      <article className="inspector-form"><b>3 · EvidenceAnchor</b><p>Deploys the evidence-hash registry. Never anchor personal, confidential or sensitive source content.</p>{deployedRow("EvidenceAnchor", deployment.evidence, deployment.evidenceTx)}<button type="button" onClick={() => void deploy("evidence")} disabled={Boolean(busy) || !wallet || !artifacts.evidence || Boolean(deployment.evidence) || Boolean(deployment.evidenceTx)}>{busy === "evidence" ? "Waiting for wallet / receipt…" : deployment.evidence ? "EvidenceAnchor deployed" : deployment.evidenceTx ? "Deployment submitted — inspect receipt" : "Review & deploy EvidenceAnchor"}</button></article>
     </div>
     <p className="table-note">A confirmed transaction proves contract creation on this testnet, not contract safety or an audit. The experimental escrow has no dispute resolution, delivery oracle, timeout refund or production protections. Test assets have no monetary value. Save the three addresses and receipts outside this browser as well.</p>
   </section>;

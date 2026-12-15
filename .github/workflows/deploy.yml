@@ -26,6 +26,12 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+      - name: Compile Base Sepolia deployment contracts
+        run: forge build
+      - name: Export creation bytecode for browser deployment
+        run: node scripts/export-contract-deployment-artifacts.mjs
       - name: Build static application
         env:
           VITE_QRYNTEX_API_URL: ${{ vars.QRYNTEX_API_URL }}

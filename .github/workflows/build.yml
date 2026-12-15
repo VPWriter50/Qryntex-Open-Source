@@ -29,6 +29,8 @@ jobs:
         uses: foundry-rs/foundry-toolchain@v1
       - name: Compile and test Base Sepolia contracts
         run: forge build && forge test -vvv
+      - name: Export creation bytecode for browser deployment
+        run: node scripts/export-contract-deployment-artifacts.mjs
       - name: Validate Base Sepolia deployment verifier syntax
         run: bash -n contracts/script/verify-base-sepolia.sh
       - name: Validate combined Base Sepolia deployment verifier syntax

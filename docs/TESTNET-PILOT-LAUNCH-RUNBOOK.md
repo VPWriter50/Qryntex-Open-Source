@@ -146,7 +146,8 @@ Mainnet writes remain out of scope until all applicable gates are met and separa
 - Product experience foundation: PR #70 merged on 2026-12-15 as `904d016ed7d8aa0874dd11c1ca1c66086bfe4ba7`.
 - Post-merge application build and regression suite: GitHub Actions run [#49482103203](https://github.com/VPWriter50/Qryntex-Open-Source/actions/runs/49482103203) passed.
 - Public GitHub Pages testnet deployment: run [#49482103262](https://github.com/VPWriter50/Qryntex-Open-Source/actions/runs/49482103262) passed; published site: https://vpwriter50.github.io/Qryntex-Open-Source/.
-- PR #71 (Smart Account foundation) and PR #72 (global financial platform roadmap) remain open review work; neither is included in this deployed release. Reconcile their shared App/README/documentation changes with the current main branch before merging.
+- Smart Account and global platform roadmap: PR #73 merged on 2026-12-15 as `f7fa1e643dea6b6d619f2f2a16e84189c9e5173d`; its complete build-verification workflow passed, including Worker security/schema tests, workspace safety regression, Base Sepolia contract tests, deployment-verifier checks, IPFS pipeline tests, TypeScript/Vite production build and IPFS-path smoke tests.
+- PR #71 and PR #72 were closed as superseded, not merged independently. Their reconciled Smart Account and roadmap changes are included in PR #73.
 - Cloudflare Pages https://qryntex.pages.dev has not been redeployed or verified against this release and is not the pilot URL.
 - No IPFS CID or deployed test-contract address is asserted by this runbook.
 - Pinata publisher and guarded Worker deployment tooling exist; no configured Pinata account/gateway/key or current IPFS publication is claimed.

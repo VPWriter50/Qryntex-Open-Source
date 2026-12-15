@@ -118,14 +118,15 @@ export default function BaseSepoliaDeploymentConsole() {
         setNotice("Transaction is still pending. Check the explorer before retrying; do not submit a duplicate deployment.");
         return;
       }
-      if (receipt.status !== "0x1" || !addressOk(receipt.contractAddress ?? undefined)) {
+      const deployedAddress = receipt.contractAddress;
+      if (receipt.status !== "0x1" || typeof deployedAddress !== "string" || !addressOk(deployedAddress)) {
         failedReceipt = true;
         throw new Error("Deployment receipt did not confirm a successful contract creation. Inspect the transaction before retrying.");
       }
       const next = { ...deployment };
-      if (kind === "token") { next.token = receipt.contractAddress; next.tokenTx = txHash; }
-      if (kind === "escrow") { next.escrow = receipt.contractAddress; next.escrowTx = txHash; }
-      if (kind === "evidence") { next.evidence = receipt.contractAddress; next.evidenceTx = txHash; }
+      if (kind === "token") { next.token = deployedAddress; next.tokenTx = txHash; }
+      if (kind === "escrow") { next.escrow = deployedAddress; next.escrowTx = txHash; }
+      if (kind === "evidence") { next.evidence = deployedAddress; next.evidenceTx = txHash; }
       persist(next);
       setNotice(kind.toUpperCase() + " contract deployment confirmed on Base Sepolia.");
     } catch (e) {

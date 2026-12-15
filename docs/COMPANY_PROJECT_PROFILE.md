@@ -28,6 +28,10 @@ Make complex Web3 activity more understandable, auditable and usable by combinin
 - Evidence provenance, uncertainty and quality indicators.
 - A multichain architecture that expands only when network-specific adapters are validated.
 
+## Smart Account and financial super-app direction
+
+Qryntex is pursuing a Smart Account-led decentralized financial super-app. The Smart Account is intended to become the shared account context across all six divisions—not a separate seventh division. The long-term product ambition includes payment acceptance and transfers, multi-currency experiences, crypto-to-fiat quote and partner routes, global work and contractor workflows, and neobank-style account controls. This is a product direction, not a claim of banking, payment, remittance, payroll or exchange authorization. See the [Smart Account & Financial Super-App architecture](QRYNTEX_SMART_ACCOUNT_AND_FINANCIAL_SUPERAPP.md).
+
 ## Product architecture
 
 ### Business products

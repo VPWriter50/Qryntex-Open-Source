@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { hasVerifiedAdminSession, verifyExistingAdminSession } from './lib/walletAuth';
 import { LedgerTx } from './types/onchainone';
 import { useOnChainOneStore } from './store/useOnChainOneStore';
 import { AppShell } from './components/layout/AppShell';
@@ -42,6 +43,19 @@ import {
   LegalDocView,
   SettingsDeveloperModule,
 } from './components/modules/SupportAdminLegalModule';
+
+function AdminAccessGate() {
+  const [allowed, setAllowed] = useState(hasVerifiedAdminSession());
+  const [checking, setChecking] = useState(true);
+  useEffect(() => {
+    let active = true;
+    void verifyExistingAdminSession().then((result) => { if (active) setAllowed(result); }).finally(() => { if (active) setChecking(false); });
+    return () => { active = false; };
+  }, []);
+  if (checking) return <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm">Verifying administrator wallet…</div>;
+  if (!allowed) return <div className="rounded-2xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-6 space-y-2"><h1 className="text-lg font-bold">Administrator access restricted</h1><p className="text-sm">Connect and sign in with the owner wallet or a wallet explicitly authorized by the owner. The server must confirm administrator access before this console can open.</p></div>;
+  return <AdminControlCenterModule />;
+}
 
 export default function App() {
   const { activeRoute, darkMode, navigate } = useOnChainOneStore();
@@ -113,7 +127,7 @@ export default function App() {
       case 'settings':
         return <SettingsDeveloperModule />;
       case 'admin':
-        return <AdminControlCenterModule />;
+        return <AdminAccessGate />;
       case 'terms':
         return <LegalDocView kind="terms" />;
       case 'privacy':

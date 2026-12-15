@@ -329,7 +329,8 @@ export function SavingsCirclesModule() {
 }
 
 export function IndiaTaxToolModule() {
-  const { transactions } = useOnChainOneStore();
+  const { transactions, identity } = useOnChainOneStore();
+  const [selectedRegions, setSelectedRegions] = useState<string[]>([identity.region || 'IND']);
   const [gainMarginPct, setGainMarginPct] = useState('18');
   const [tdsThresholdInr, setTdsThresholdInr] = useState('10000');
 
@@ -412,12 +413,14 @@ export function IndiaTaxToolModule() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs">
           {REGION_LIST.map((region) => (
             <label key={region.code} className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 p-2">
-              <input type="checkbox" defaultChecked={region.code === 'IND'} />
+              <input type="checkbox" checked={selectedRegions.includes(region.code)} onChange={(event) => setSelectedRegions((current) => event.target.checked ? [...current, region.code] : current.filter((code) => code !== region.code))} />
               <span>{region.label}</span>
             </label>
           ))}
         </div>
         <div className="text-[11px] text-amber-700 dark:text-amber-300">Jurisdiction selection is a planning filter, not a determination of tax residency or filing obligations.</div>
+        <div className="text-xs font-semibold">{selectedRegions.length} selected · India calculation currently configured</div>
+        {selectedRegions.filter((code) => code !== 'IND').length > 0 && <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3 text-xs text-amber-800 dark:text-amber-200">{selectedRegions.filter((code => code !== 'IND')).map((code) => REGION_LIST.find((region) => region.code === code)?.label ?? code).join(', ')}: jurisdiction-specific calculations are awaiting verified rules and source review. No rate or liability is assumed.</div>}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

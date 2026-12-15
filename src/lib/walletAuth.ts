@@ -49,3 +49,15 @@ export async function verifyExistingAdminSession() {
   } catch { adminVerified = false; }
   return adminVerified;
 }
+
+export type WalletProfile = { walletAddress: string; username: string; displayName: string; regionCode: string; createdAt: string | null; updatedAt: string | null };
+export async function loadWalletProfile(): Promise<WalletProfile> {
+  if (!accessToken) throw new Error('Connect and sign in to load your profile.');
+  const result = await api('/v1/profile', { headers: { authorization: 'Bearer ' + accessToken } });
+  return result.profile as WalletProfile;
+}
+export async function saveWalletProfile(input: { username: string; displayName: string; regionCode: string }): Promise<WalletProfile> {
+  if (!accessToken) throw new Error('Connect and sign in before saving your profile.');
+  const result = await api('/v1/profile', { method: 'PUT', headers: { authorization: 'Bearer ' + accessToken }, body: JSON.stringify(input) });
+  return result.profile as WalletProfile;
+}

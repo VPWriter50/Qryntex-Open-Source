@@ -63,7 +63,7 @@ const TAB_ITEMS: { id: AdminTab; label: string; icon: typeof Sliders }[] = [
   { id: 'identity', label: 'Identity & Security', icon: UserCheck },
   { id: 'work', label: 'Work & Commerce', icon: Briefcase },
   { id: 'markets', label: 'DEX, Markets & FX', icon: LineChart },
-  { id: 'ecosystem', label: 'Campaign, OCO & Regions', icon: Globe },
+  { id: 'ecosystem', label: 'Campaign, QRYN & Regions', icon: Globe },
   { id: 'system', label: 'Audit & Snapshots', icon: Database },
 ];
 
@@ -1563,7 +1563,7 @@ export function AdminControlCenterModule() {
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 7: CAMPAIGN, OCO GOVERNANCE, BLOCK INJECTOR & 14-REGION MATRIX */}
+      {/* TAB 7: CAMPAIGN, QRYN GOVERNANCE, BLOCK INJECTOR & 14-REGION MATRIX */}
       {/* ===================================================================== */}
       {tab === 'ecosystem' && (
         <div className="space-y-6">
@@ -1747,12 +1747,12 @@ export function AdminControlCenterModule() {
               </div>
             </div>
 
-            {/* OCO Staking & Governance + Block Tx Injector */}
+            {/* QRYN Staking & Governance + Block Tx Injector */}
             <div className="lg:col-span-6 space-y-6">
               <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 text-xs">
                 <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
                   <Award className="h-4 w-4 text-emerald-500" />
-                  <span>OCO Staking & Governance Proposals</span>
+                  <span>QRYN Staking & Governance Proposals</span>
                 </div>
                 <div className="flex gap-2">
                   <input
@@ -1766,7 +1766,7 @@ export function AdminControlCenterModule() {
                     onClick={() => store.adminSetStakedOco(Number(stakedOcoDraft) || 0)}
                     className="h-8 rounded-lg bg-teal-600 text-white px-3 font-semibold cursor-pointer"
                   >
-                    Set Staked OCO
+                    Set Staked QRYN
                   </button>
                 </div>
                 <div className="flex gap-2">

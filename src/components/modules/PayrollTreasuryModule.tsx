@@ -76,7 +76,7 @@ export function PayrollModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'onchainone-payroll-roster.csv';
+    a.download = 'qryntex-payroll-roster.csv';
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -449,7 +449,7 @@ export function TreasuryModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'onchainone-treasury-accounting.csv';
+    a.download = 'qryntex-treasury-accounting.csv';
     a.click();
     URL.revokeObjectURL(url);
   }

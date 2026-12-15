@@ -126,7 +126,7 @@ export function PayrollModule() {
         </div>
       </div>
 
-      {/* Live Per-Second Salary Streams */}
+      {/* Simulated Per-Second Salary Streams */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-base font-bold">
@@ -407,7 +407,7 @@ export function PayrollModule() {
               {pa.executed ? (
                 <div className="inline-flex items-center gap-1 font-semibold text-teal-600">
                   <CheckCircle2 className="h-4 w-4" />
-                  <span>Executed On-Chain (Sim)</span>
+                  <span>Recorded in Local Demo Ledger</span>
                 </div>
               ) : (
                 <button
@@ -496,7 +496,7 @@ export function TreasuryModule() {
               {formatDisplayFiat(totalTreasuryInr, displayCurrency)}
             </div>
             <p className="text-xs text-slate-500">
-              Live sum of operating test stablecoins and reserve tokens.
+              Simulated sum of demo test assets and reserve tokens.
             </p>
           </div>
           <button

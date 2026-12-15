@@ -2657,7 +2657,7 @@ export const useOnChainOneStore = create<OnChainOneState>()(
         };
         const migrated = migrateLegacyToken(persistedState ?? {}) as Partial<OnChainOneState>;
         const restoredMarkets = Array.isArray(migrated.markets)
-          ? migrated.markets.filter((market) => market && market.symbol !== 'QRYN' && typeof market.symbol === 'string')
+          ? migrated.markets.filter((market) => market && market.symbol !== 'QRYN' && typeof market.symbol === 'string' && typeof market.name === 'string' && Number.isFinite(market.priceUsd) && Number.isFinite(market.change24hPct) && Number.isFinite(market.volume24hUsd) && Number.isFinite(market.marketCapUsd) && Array.isArray(market.sparkline))
           : [];
         const restoredPools = Array.isArray(migrated.pools)
           ? migrated.pools.filter((pool) => pool && pool.tokenA !== 'QRYN' && pool.tokenB !== 'QRYN')

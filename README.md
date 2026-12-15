@@ -6,9 +6,9 @@
 To rename the product globally across every screen, header, footer, and receipt, update `APP_NAME` in `/src/lib/config.ts`.
 
 ## Architecture & Simulated Chain Adapter (`/src/lib/chain/adapter.ts`)
-There is **no real blockchain connection** in this build. All transfers, escrow locks, streams, swaps, and receipts execute against `/src/lib/chain/adapter.ts` backed by persistent browser state (`Zustand` + `localStorage` under key `qryntex-testnet-store-v2`).
+Most product workflows (account balances, transfers, escrow, streams, swaps, remittance, receipts, and fiat conversion) are **local simulations** backed by Zustand + `localStorage` (`qryntex-testnet-store-v2`). A separate Settings → Developer panel can connect an injected wallet to **Base Sepolia (84532)**, read its native test ETH balance, and send user-approved native test ETH. That panel does not provide USDC/ERC-20 settlement, deployed escrow, sponsored gas, or fiat payout.
 
-Every function in `/src/lib/chain/adapter.ts` (`createAccount`, `getBalances`, `transfer`, `claimFaucet`, `createEscrow`, `releaseMilestone`, `openDispute`, `swap`, `addLiquidity`, `stream`) includes explicit `// TODO (wagmi/viem -> Base Sepolia)` markers showing where real Base Sepolia (`chainId: 84532`) contract calls drop in.
+The simulated adapter remains separate from the native test ETH wallet panel. No QRYN or USDC contract is deployed by this branch, and no real stablecoin or fiat payment is enabled.
 
 ### Swapping in Real Base Sepolia Contracts
 1. Deploy `/contracts/QryntexCore.sol` to Base Sepolia using Foundry (`forge test` against `/contracts/QryntexCore.t.sol` first).

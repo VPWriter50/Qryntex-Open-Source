@@ -6,6 +6,10 @@
 **Initial execution environment:** Existing Base Sepolia testnet; Base Mainnet remains read-only  
 **Cost posture:** Reuse the current application, wallet adapters, contracts, data sources and CI. No paid infrastructure is assumed.
 
+## Integrated master roadmap
+
+The detailed product, market, funding, compliance, security and staged delivery plan is maintained in [Global On-Chain Financial Platform — Master Roadmap](GLOBAL_ONCHAIN_FINANCIAL_PLATFORM_ROADMAP.md). This document defines the shared technical architecture; the master roadmap defines the broader product and operating sequence. Both preserve the six-division information architecture and the same release boundaries.
+
 ## 1. Product thesis
 
 Qryntex is evolving from a collection of Web3 intelligence and workflow tools into a unified, decentralized financial operating platform.

@@ -1,6 +1,6 @@
 # Qryntex — TESTNET-ONLY Financial Super-App
 
-**IMPORTANT DISCLAIMER**: Qryntex is a **TESTNET-ONLY, non-custodial** software demonstration built in India for global users. **All tokens (`tUSD`, `tINR`, `tAED`, `tETH`, `tBTC`, `OCO`) have zero real value.** There is no token sale, no custody of user funds, and no licensed fiat settlement in this build.
+**IMPORTANT DISCLAIMER**: Qryntex is a **TESTNET-ONLY, non-custodial** software demonstration built in India for global users. **All tokens (`tUSD`, `tINR`, `tAED`, `tETH`, `tBTC`, `QRYN`) have zero real value.** There is no token sale, no custody of user funds, and no licensed fiat settlement in this build.
 
 ## Single Constant Rename
 To rename the product globally across every screen, header, footer, and receipt, update `APP_NAME` in `/src/lib/config.ts`.
@@ -19,7 +19,7 @@ Every function in `/src/lib/chain/adapter.ts` (`createAccount`, `getBalances`, `
 1. **Onboarding & Identity + Daily Test Faucet** (`Passkey` simulation, `@username`, Human Score, EN/HI toggle, zero private key storage)
 2. **Money Account Home** (Multi-currency balances with INR equivalents, Quick Actions, Savings Vaults, Spending Limits, Allowlists, Sub-Accounts, Social Recovery Guardians, Simulated Partner Top-Up)
 3. **Send / Receive / Pay** (`@username` transfers, Mock Camera QR scanner, Payment Links, Scheduled Payments, Merchant QR)
-4. **Freelancer Escrow** (Milestone contracts, partial/full release, OCO-staked Arbitrator Jury voting, Proof-of-Income CSV)
+4. **Freelancer Escrow** (Milestone contracts, partial/full release, QRYN-staked Arbitrator Jury voting, Proof-of-Income CSV)
 5. **Payroll & Live Salary Streams** (1-click batch payroll, % splits, live ticking per-second streams, Multi-Sig approval queue, CSV import/export)
 6. **Merchant Gateway & Demo Chai Shop** (Interactive checkout, embeddable HTML snippet, escrow refunds, webhook log, subscription dunning)
 7. **Remittance Corridors** (`UAE / US / SG / UK → India` comparison vs Traditional Wire / Wise / Western Union, 3-step tracker)
@@ -33,7 +33,7 @@ Every function in `/src/lib/chain/adapter.ts` (`createAccount`, `getBalances`, `
 15. **India VDA Tax Tool** (30% VDA & 1% TDS educational calculator + accountant CSV export)
 16. **Points, Quests & Referrals** (Action-verified quests & anti-bot integrity explainer)
 17. **Transparency Dashboard** (Recharts charts for verified vs raw DAU, tx volume, 30-day cohorts)
-18. **OCO Token & Governance** (Fee-discount tiers, staking, governance proposal voting)
+18. **QRYN Token & Governance** (Fee-discount tiers, staking, governance proposal voting)
 19. **Mock Block Explorer** (Inspect simulated blocks, tx hashes, Sponsored gas proofs, and 8 Shared Core contracts)
 20. **Learn & Help** (Plain-language guides, scam warnings, support form)
 21. **Settings & Developer** (Data JSON export, language/region controls, Chain Adapter inspector)

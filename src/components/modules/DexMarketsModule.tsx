@@ -23,6 +23,7 @@ import {
   toInr,
 } from '../../lib/config';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
+import { SEED_MARKETS } from '../../lib/mock/seedData';
 import { ComplianceBadge } from '../ui/SharedPrimitives';
 
 const PAIR_CURVES: Record<string, { label: string; unit: string; current: string; domain: [number, number]; series: { t: string; p: number }[] }> = {
@@ -503,10 +504,13 @@ export function MarketsExplorerModule() {
   const [newName, setNewName] = useState('');
   const [newAbout, setNewAbout] = useState('');
 
-  const sorted = [...markets].sort((a, b) => b[sortBy] - a[sortBy]);
-  const selected = markets.find((m) => m.symbol === selectedSymbol) ?? markets[0];
-  const chartData = selected.sparkline.map((v, idx) => ({ day: `D${idx + 1}`, price: v }));
-  const totalVol = markets.reduce((s, m) => s + m.volume24hUsd, 0);
+  // Persisted stores from older builds can contain an empty markets array. Fall back
+  // to the bundled demo registry so the explorer never crashes on selected.sparkline.
+  const explorerMarkets = markets.length > 0 ? markets : SEED_MARKETS;
+  const sorted = [...explorerMarkets].sort((a, b) => b[sortBy] - a[sortBy]);
+  const selected = explorerMarkets.find((m) => m.symbol === selectedSymbol) ?? explorerMarkets[0];
+  const chartData = selected?.sparkline?.map((v, idx) => ({ day: `D${idx + 1}`, price: v })) ?? [];
+  const totalVol = explorerMarkets.reduce((s, m) => s + m.volume24hUsd, 0);
 
   return (
     <div className="space-y-6">
@@ -555,7 +559,7 @@ export function MarketsExplorerModule() {
         <div className="rounded-xl border border-violet-200 dark:border-violet-900/50 bg-white dark:bg-slate-900 p-4">
           <div className="text-xs font-semibold text-violet-600">Sample Listings</div>
           <div className="font-mono tabular-nums text-2xl font-bold mt-1">
-            {markets.length}
+            {explorerMarkets.length}
           </div>
         </div>
       </div>
@@ -635,13 +639,13 @@ export function MarketsExplorerModule() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="font-bold text-base">
-                {selected.symbol} · {selected.name}
+                {selected ? `${selected.symbol} · ${selected.name}` : 'No market data available'}
               </div>
               <span className="font-mono tabular-nums text-sm font-bold text-teal-600">
-                ${selected.priceUsd}
+                {selected ? `${selected.priceUsd}` : '—'}
               </span>
             </div>
-            <p className="text-xs text-slate-500">{selected.about}</p>
+            <p className="text-xs text-slate-500">{selected?.about ?? 'No market data is available yet.'}</p>
             <div className="h-40 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData}>

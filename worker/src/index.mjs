@@ -334,6 +334,33 @@ export default {
         if(auth.error) return json({error:auth.error},auth.status,{...cors,"cache-control":"no-store"});
         return json({authenticated:true,user:{address:auth.session.wallet_address,chainId:auth.session.chain_id},expiresAt:auth.session.expires_at},200,{...cors,"cache-control":"no-store"});
       }
+      if (url.pathname==="/v1/profile" && (request.method==="GET" || request.method==="PUT")) {
+        const auth=await walletSession(request,env);
+        if(auth.error) return json({error:auth.error},auth.status,{...cors,"cache-control":"no-store"});
+        const wallet=String(auth.session.wallet_address).toLowerCase();
+        if(request.method==="GET") {
+          const profile=await env.DB.prepare("SELECT wallet_address AS walletAddress,username,display_name AS displayName,region_code AS regionCode,created_at AS createdAt,updated_at AS updatedAt FROM wallet_profiles WHERE wallet_address=? LIMIT 1").bind(wallet).first();
+          return json({profile:profile||{walletAddress:wallet,username:"",displayName:"",regionCode:"IND",createdAt:null,updatedAt:null}},200,{...cors,"cache-control":"no-store"});
+        }
+        let input; try { input=await readJsonBody(request,4_000); } catch(error) { return json({error:error.message},400,cors); }
+        const username=String(input?.username||"").trim().replace(/^@/,"").toLowerCase();
+        const displayName=String(input?.displayName||"").trim();
+        const regionCode=String(input?.regionCode||"IND").trim().toUpperCase();
+        const allowedRegions=new Set(["IND","EU","UAE","UK","MALAY","JAP","SKOREA","HK","AUS","NZ","SINGAPORE","USA","CANADA","LATAM"]);
+        if(username && !/^[a-z0-9_]{3,24}$/.test(username)) return json({error:"Username must be 3–24 characters using letters, numbers or underscores."},400,cors);
+        if(displayName.length>48) return json({error:"Display name must be 48 characters or fewer."},400,cors);
+        if(!allowedRegions.has(regionCode)) return json({error:"Choose a supported Qryntex region."},400,cors);
+        const now=new Date().toISOString();
+        try {
+          await env.DB.prepare("INSERT INTO wallet_profiles (wallet_address,username,display_name,region_code,created_at,updated_at) VALUES (?,?,?,?,?,?) ON CONFLICT(wallet_address) DO UPDATE SET username=excluded.username,display_name=excluded.display_name,region_code=excluded.region_code,updated_at=excluded.updated_at")
+            .bind(wallet,username,displayName,regionCode,now,now).run();
+        } catch(error) {
+          if(String(error).includes("UNIQUE")) return json({error:"That username is already in use. Choose another."},409,cors);
+          throw error;
+        }
+        const profile=await env.DB.prepare("SELECT wallet_address AS walletAddress,username,display_name AS displayName,region_code AS regionCode,created_at AS createdAt,updated_at AS updatedAt FROM wallet_profiles WHERE wallet_address=? LIMIT 1").bind(wallet).first();
+        return json({saved:true,profile},200,{...cors,"cache-control":"no-store"});
+      }
       if (url.pathname==="/v1/auth/logout" && request.method==="POST") {
         const auth=await walletSession(request,env);
         if(auth.error) return json({error:auth.error},auth.status,{...cors,"cache-control":"no-store"});

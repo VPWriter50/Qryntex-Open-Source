@@ -86,8 +86,8 @@ export function OnboardingIdentityView() {
           </h1>
           <p className="text-sm text-indigo-100 leading-relaxed">
             One passkey-protected smart account and @username for payments, freelancer escrow,
-            payroll, remittance corridors, and DEX experiments. Unrestricted testnet access across all
-            14 global regions (IND, EU, UAE, UK, MALAY, JAP, SKOREA, HK, AUS, NZ, Singapore, USA,
+            payroll, remittance corridors, and DEX experiments. Demo-only access across all
+            14 configured regions (IND, EU, UAE, UK, MALAY, JAP, SKOREA, HK, AUS, NZ, Singapore, USA,
             Canada & LATAM).
           </p>
         </div>
@@ -169,7 +169,7 @@ export function OnboardingIdentityView() {
 
             <div className="space-y-1 sm:col-span-2">
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Global Region Context (All 14 Regions Unrestricted)
+                Global Region Context (14 Demo Regions)
               </label>
               <select
                 value={region}

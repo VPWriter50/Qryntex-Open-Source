@@ -213,7 +213,7 @@ export function MerchantGatewayModule() {
                 onClick={() => setWidgetPreviewOpen((v) => !v)}
                 className="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
-                {widgetPreviewOpen ? 'Hide Widget Preview' : 'Preview Live Widget'}
+                {widgetPreviewOpen ? 'Hide Widget Preview' : 'Preview Demo Widget'}
               </button>
               <button
                 type="button"
@@ -237,7 +237,7 @@ export function MerchantGatewayModule() {
               <div>
                 <div className="font-bold flex items-center gap-1.5 text-slate-900 dark:text-white">
                   <ShieldCheck className="h-4 w-4 text-teal-500" />
-                  <span>&lt;qryntex-checkout&gt; Live Widget</span>
+                  <span>&lt;qryntex-checkout&gt; Demo Widget</span>
                 </div>
                 <div className="text-slate-600 dark:text-slate-300 mt-0.5">
                   Merchant: @localstore.demo · Item: {merchantProducts[0].name} ({merchantProducts[0].price} {merchantProducts[0].asset})

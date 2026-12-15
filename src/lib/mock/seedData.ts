@@ -55,7 +55,7 @@ export const SEED_BALANCES: Record<AssetSymbol, number> = {
 };
 
 export const SEED_BLOCKS: BlockRecord[] = [
-  { number: 19482315, hash: '0x9a11e0c4f8b2d7193a84f2c90e4471b2e6c88a01', timestamp: '2026-12-15 00:52:10 UTC', txCount: 2, gasUsed: 'Sponsored' },
+  { number: 19482315, hash: '0x9a11e0c4f8b2d7193a84f2c90e4471b2e6c88a01', timestamp: '2026-12-15 00:52:10 UTC', txCount: 2, gasUsed: 'Simulated' },
   { number: 19482314, hash: '0x4b72c9f1a0e3d5182c74b9a81f5562c1d9e03b22', timestamp: '2026-12-15 00:46:32 UTC', txCount: 1, gasUsed: 'Sponsored' },
   { number: 19482313, hash: '0x8d04a1e2b9c7f6041a63e8d72a6653b0c8f14c33', timestamp: '2026-12-15 00:38:04 UTC', txCount: 1, gasUsed: 'Sponsored' },
 ];
@@ -68,13 +68,13 @@ export const SEED_TRANSACTIONS: LedgerTx[] = [
     timestamp: '2026-12-15 00:52:10 UTC',
     type: 'Merchant Checkout',
     title: 'Paid Demo Merchant Store · Filter Coffee + Almond Cookie',
-    plainReceipt: 'You paid 180 tINR to @localstore.demo with Sponsored gas (Testnet).',
+    plainReceipt: 'You paid 180 tINR to @localstore.demo in the local test ledger (no network transaction).',
     from: 'aarav.qryntex',
     to: 'localstore.demo',
     asset: 'tINR',
     amount: 180,
     inrEquivalent: 180,
-    gasLabel: 'Sponsored (ERC-4337 Paymaster Sim)',
+    gasLabel: 'Simulated (no paymaster connected)',
     status: 'Confirmed',
     contractAddress: '0x4337000000000000000000000000000000000505',
   },
@@ -411,7 +411,7 @@ export const SEED_SAVINGS_CIRCLES: SavingsCircle[] = [
 
 export const SEED_QUESTS: QuestItem[] = [
   { id: 'Q-1', title: 'Claim Daily Testnet Faucet', description: 'Top up your Money Account with test stablecoins & QRYN.', points: 100, completed: false, targetRoute: 'faucet' },
-  { id: 'Q-2', title: 'Send a Peer Payment by @Username', description: 'Send any test amount with Sponsored gas.', points: 150, completed: false, targetRoute: 'send-pay' },
+  { id: 'Q-2', title: 'Send a Peer Payment by @Username', description: 'Send a local test amount; no network transaction occurs.', points: 150, completed: false, targetRoute: 'send-pay' },
   { id: 'Q-3', title: 'Buy Coffee Pack at Demo Merchant Store', description: 'Complete a merchant gateway checkout.', points: 200, completed: true, targetRoute: 'merchant' },
   { id: 'Q-4', title: 'Simulate Cross-Border Remittance', description: 'Trace any of 13 global corridors into India.', points: 200, completed: true, targetRoute: 'remittance' },
   { id: 'Q-5', title: 'Execute a DEX Split-Route Swap', description: 'Swap test assets using the aggregator preview.', points: 250, completed: false, targetRoute: 'dex' },
@@ -643,13 +643,13 @@ export const LEARN_GUIDES = [
   },
   {
     id: 'guide-2',
-    title: 'Guide 02 · Daily Testnet Faucet & Sponsored Gas',
+    title: 'Guide 02 · Daily Testnet Faucet & Wallet Gas',
     category: 'Smart Accounts',
     route: 'faucet' as RouteId,
-    summary: 'Paymasters cover Base Sepolia network fees in test mode so new users never get stuck needing native gas tokens before trying payments or swaps.',
+    summary: 'Local demo workflows do not submit network transactions. The separate Base Sepolia native ETH wallet panel requires test ETH in the connected wallet; no paymaster is connected.',
     steps: [
       'Visit Daily Test Faucet and mint tUSD, tINR, tAED, tETH, tBTC, and QRYN.',
-      'Observe how every receipt displays "Gas: Sponsored (ERC-4337 Paymaster Sim)".',
+      'Observe that local receipts use a simulation-only gas label; they are not paymaster transactions.',
       'Use Reset Demo Data in the sidebar footer anytime you want a clean slate.',
     ],
   },

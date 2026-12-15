@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Award, ChevronDown, Copy, ExternalLink, Loader2, Wallet, X } from 'lucide-react';
 import { isAddress } from 'viem';
-import { loadWalletProfile, saveWalletProfile, signInQryntexWallet } from '../../lib/walletAuth';
+import { hasWalletSession, loadWalletProfile, saveWalletProfile, signInQryntexWallet } from '../../lib/walletAuth';
 import { REGION_LIST } from '../../lib/config';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
 
@@ -129,6 +129,7 @@ export function WalletRewardsMenu({ onAdminAuthorized }: { onAdminAuthorized?: (
 
       {open && address && (
         <div className="absolute right-0 top-11 z-50 w-[min(340px,calc(100vw-24px))] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-2xl space-y-4">
+          {!hasWalletSession() && <button type="button" onClick={connect} disabled={connecting} className="w-full h-9 rounded-lg bg-indigo-600 text-white text-xs font-semibold disabled:opacity-50">{connecting ? 'Signing in…' : 'Sign in to load your saved profile'}</button>}
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400">Connected wallet · Base Sepolia</div>

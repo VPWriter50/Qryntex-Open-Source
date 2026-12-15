@@ -16,7 +16,7 @@ export default function SharedWorkspaceRegister({ sourceDivision }: { sourceDivi
   const [rows, setRows] = useState<WorkspaceReference[]>(readRows);
   const [title, setTitle] = useState("");
   const [reference, setReference] = useState("");
-  const [relatedDivision, setRelatedDivision] = useState<WorkspaceDivision>("intelligence");
+  const [relatedDivision, setRelatedDivision] = useState<WorkspaceDivision>(sourceDivision === "intelligence" ? "business" : "intelligence");
   const [recordType, setRecordType] = useState("Operational reference");
   const [sourceLabel, setSourceLabel] = useState("");
   const [evidenceUrl, setEvidenceUrl] = useState("");

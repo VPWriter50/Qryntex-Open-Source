@@ -180,7 +180,7 @@ export function SettingsDeveloperModule() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'onchainone-account-export.json';
+    a.download = 'qryntex-account-export.json';
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -306,7 +306,7 @@ export function LegalDocView({ kind }: { kind: 'terms' | 'privacy' | 'risk' }) {
 
   const storageBytes = useMemo(() => {
     try {
-      const raw = localStorage.getItem('onchainone-testnet-store-v2') ?? '';
+      const raw = localStorage.getItem('qryntex-testnet-store-v2') ?? '';
       return new Blob([raw]).size;
     } catch {
       return 0;
@@ -328,7 +328,7 @@ export function LegalDocView({ kind }: { kind: 'terms' | 'privacy' | 'risk' }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `onchainone-privacy-export-${identity.username}.json`;
+    a.download = `qryntex-privacy-export-${identity.username}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -479,7 +479,7 @@ export function LegalDocView({ kind }: { kind: 'terms' | 'privacy' | 'risk' }) {
                 <div className="divide-y divide-slate-200 dark:divide-slate-800 text-xs font-mono">
                   <div className="py-2 flex justify-between">
                     <span className="text-slate-500">Storage Key</span>
-                    <span>onchainone-testnet-store-v2</span>
+                    <span>qryntex-testnet-store-v2</span>
                   </div>
                   <div className="py-2 flex justify-between">
                     <span className="text-slate-500">Logged Testnet Txs</span>

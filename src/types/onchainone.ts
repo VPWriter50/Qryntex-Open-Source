@@ -84,7 +84,7 @@ export interface LedgerTx {
     | 'Liquidity'
     | 'Supply Chain'
     | 'Circle Contribution'
-    | 'OCO Stake'
+    | 'QRYN Stake'
     | 'Governance Vote'
     | 'Admin Override';
   title: string;

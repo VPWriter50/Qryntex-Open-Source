@@ -112,78 +112,8 @@ jobs:
             fi
             sed -i "s|^X402_PAY_TO = .*|X402_PAY_TO = \"$X402_PAY_TO\"|" wrangler.toml
             grep -q "X402_PAY_TO = \"$X402_PAY_TO\"" wrangler.toml
-          elif grep -q 'REPLACE_WITH_BASE_SEPOLIA_RECEIVER_ADDRESS' wrangler.toml; then
-            echo "X402_PAY_TO is not configured; x402 endpoints will remain disabled after deployment."
           else
-            grep -Eq '^X402_PAY_TO = "0x[0-9a-fA-F]{40}"
-
-      - name: Inspect remote migration history and export existing D1
-        working-directory: worker
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          QRYNTEX_D1_BACKUP_PASSPHRASE: ${{ secrets.QRYNTEX_D1_BACKUP_PASSPHRASE }}
-        run: |
-          set -euo pipefail
-          : "${CLOUDFLARE_API_TOKEN:?Missing GitHub Actions secret CLOUDFLARE_API_TOKEN}"
-          : "${QRYNTEX_D1_BACKUP_PASSPHRASE:?Missing GitHub Actions secret QRYNTEX_D1_BACKUP_PASSPHRASE}"
-          if [ "${#QRYNTEX_D1_BACKUP_PASSPHRASE}" -lt 32 ]; then
-            echo "QRYNTEX_D1_BACKUP_PASSPHRASE must contain at least 32 characters."
-            exit 1
-          fi
-          npx wrangler@latest d1 migrations list qryntex-intelligence --remote
-          npx wrangler@latest d1 export qryntex-intelligence --remote --output=./qryntex-d1-pre-migration.sql
-          test -s ./qryntex-d1-pre-migration.sql
-          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in ./qryntex-d1-pre-migration.sql -out ./qryntex-d1-pre-migration.sql.enc -pass env:QRYNTEX_D1_BACKUP_PASSPHRASE
-          test -s ./qryntex-d1-pre-migration.sql.enc
-          sha256sum ./qryntex-d1-pre-migration.sql.enc > ./qryntex-d1-pre-migration.sql.enc.sha256
-          rm -f ./qryntex-d1-pre-migration.sql
-          echo "Encrypted pre-migration export created and checksum recorded."
-
-      - name: Preserve encrypted pre-migration D1 backup
-        uses: actions/upload-artifact@v4
-        with:
-          name: qryntex-d1-encrypted-pre-migration-${{ github.run_id }}
-          path: |
-            worker/qryntex-d1-pre-migration.sql.enc
-            worker/qryntex-d1-pre-migration.sql.enc.sha256
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Apply all D1 migrations to the verified existing database
-        working-directory: worker
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          : "${CLOUDFLARE_API_TOKEN:?Missing GitHub Actions secret CLOUDFLARE_API_TOKEN}"
-          npx wrangler@latest d1 migrations apply qryntex-intelligence --remote
-
-      - name: Deploy Qryntex Worker
-        working-directory: worker
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx wrangler@latest deploy
-
-      - name: Optional Worker health check
-        if: ${{ inputs.health_check_url != '' }}
-        env:
-          HEALTH_CHECK_URL: ${{ inputs.health_check_url }}
-        run: |
-          set -euo pipefail
-          case "$HEALTH_CHECK_URL" in
-            https://*) ;;
-            *) echo "Health check URL must use HTTPS."; exit 1 ;;
-          esac
-          case "$HEALTH_CHECK_URL" in
-            */health) ;;
-            *) echo "Provide the exact Worker URL ending in /health."; exit 1 ;;
-          esac
-          curl --fail --silent --show-error --retry 5 --retry-delay 3 "$HEALTH_CHECK_URL"
-
-      - name: Publish activation reminder
-        run: |
-          echo "Worker deployment completed. Set GitHub Actions repository variable QRYNTEX_API_URL to the deployed Worker base URL, then manually run the existing Deploy Qryntex preview workflow to activate the frontend connection."
- wrangler.toml
+            grep -Eq '^X402_PAY_TO = "0x[0-9a-fA-F]{40}"$' wrangler.toml
             echo "Using the public Base Sepolia receiver configured in wrangler.toml."
           fi
 

@@ -167,10 +167,10 @@ test("Qryntex frontend is wired to the OnChainOne-parity application shell and m
     readFile(new URL("../../src/components/layout/AppShell.tsx", import.meta.url), "utf8"),
     readFile(new URL("../../src/lib/config.ts", import.meta.url), "utf8")
   ]);
-  assert.match(config, /APP_NAME = 'Qryntex'/);
+  assert.match(config, /APP_NAME = 'QRYNTEX'/);
   assert.match(app, /from '\.\/components\/layout\/AppShell'/);
   for (const module of [
-    "OnboardingFaucetModule", "HomeLandingModule", "HomeMoneyModule",
+    "OnboardingFaucetModule", "HomeLandingModule", "HybridIntelligenceModule", "HomeMoneyModule",
     "SendPayModule", "FreelancerEscrowModule", "PayrollTreasuryModule",
     "MerchantGatewayModule", "RemittanceModule", "DexMarketsModule",
     "PaperAndSupplyModule", "CreditCirclesTaxModule",

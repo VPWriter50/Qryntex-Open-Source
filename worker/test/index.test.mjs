@@ -193,7 +193,6 @@ test("server refuses attempts to disable or hide the Home workspace", async () =
 
 
 test("AI assistant route requires an origin-bound wallet session before provider access", async () => {
-  let providerConfigured = false;
   const response = await worker.fetch(new Request("https://api.example/v1/ai/assist", {
     method: "POST",
     headers: { origin: "https://qryntex.pages.dev", authorization: "Bearer " + "a".repeat(64), "content-type": "application/json" },
@@ -202,11 +201,10 @@ test("AI assistant route requires an origin-bound wallet session before provider
     ALLOWED_ORIGINS: "https://qryntex.pages.dev",
     AI_PROVIDER_API_KEY: "must-not-be-used",
     AI_MODEL: "gemini-2.0-flash",
-    DB: { prepare: () => ({ first: async () => null }) }
+    DB: { prepare: () => ({ bind: () => ({ first: async () => null }) }) }
   });
   assert.equal(response.status, 401);
   assert.match((await response.json()).error, /session is invalid/);
-  assert.equal(providerConfigured, false);
 });
 
 test("manual Worker deployment requires both explicit deploy and verified-backup confirmations", async () => {

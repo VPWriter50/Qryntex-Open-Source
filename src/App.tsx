@@ -9,6 +9,7 @@ import {
   TestnetFaucetView,
 } from './components/modules/OnboardingFaucetModule';
 import { HomeLandingModule } from './components/modules/HomeLandingModule';
+import { HybridIntelligenceModule } from './components/modules/HybridIntelligenceModule';
 import { HomeMoneyModule } from './components/modules/HomeMoneyModule';
 import { AdminControlCenterModule } from './components/modules/AdminControlCenterModule';
 import { SendPayModule } from './components/modules/SendPayModule';
@@ -86,6 +87,8 @@ export default function App() {
         return <TestnetFaucetView />;
       case 'home':
         return <HomeLandingModule />;
+      case 'intelligence':
+        return <HybridIntelligenceModule />;
       case 'money-account':
         return <HomeMoneyModule onOpenReceipt={setReceiptTx} />;
       case 'send-pay':

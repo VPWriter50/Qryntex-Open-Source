@@ -1,7 +1,7 @@
-export const APP_NAME = 'Qryntex';
+export const APP_NAME = 'QRYNTEX';
 
 export const APP_TAGLINE =
-  'Cross-border payments orchestration prototype for global users. Testnet-only; no real-value assets, custody, or live fiat settlement.';
+  'Hybrid intelligence for the autonomous economy: AI workflows, quantum-inspired optimization, business finance, commerce, security, and blockchain research. Testnet-only; simulated flows are clearly labelled.';
 
 export const TESTNET_BANNER_TEXT = 'TESTNET: test funds only, no real value.';
 
@@ -169,7 +169,7 @@ export const ASSETS: Record<AssetSymbol, AssetMeta> = {
     contractAddress: '',
     decimals: 18,
     color: '#10B981',
-    description: 'Qryntex ecosystem utility test token for optional fee discounts, arbitrator staking, and governance. Not a stablecoin or payment settlement asset.',
+    description: 'QRYNTEX network-token concept for future utility and governance research. Current balances, staking tiers, and votes are local test simulations with no monetary value or on-chain enforcement.',
   },
 };
 
@@ -260,15 +260,16 @@ export const ADMIN_MODULE_REGISTRY: AdminModuleMeta[] = [
   { id: 'remittance', label: 'Remittance Corridors', section: 'Work & Ops', summary: '13 global corridors into India with fee benchmark comparisons', defaultStatus: 'Simulated' },
   { id: 'treasury', label: 'Business Treasury', section: 'Work & Ops', summary: 'Multi-currency operating reserves and risk-labeled yield vaults', defaultStatus: 'Simulated' },
   { id: 'supply-chain', label: 'Supply Chain Demo', section: 'Work & Ops', summary: '3-role export invoice discounting and due-date auto-settlement', defaultStatus: 'Simulated' },
+  { id: 'intelligence', label: 'AI & Quantum Lab', section: 'Work & Ops', summary: 'Bounded local business agent and quantum-inspired optimization research preview', defaultStatus: 'Simulated' },
   { id: 'dex', label: 'DEX & FX Pools', section: 'DEX & Markets', summary: 'Split-route token swapper, StableFX LP pools, and Limit/DCA order book', defaultStatus: 'Active' },
   { id: 'markets', label: 'Markets Explorer', section: 'DEX & Markets', summary: 'Verified test asset analytics, watchlists, and project submissions', defaultStatus: 'Active' },
   { id: 'paper-trading', label: 'Paper Trading (Sim)', section: 'DEX & Markets', summary: 'Simulated equity, ETF, and commodity paper portfolio', defaultStatus: 'Simulated' },
   { id: 'reputation', label: 'Reputation & Credit', section: 'Credit & Tax', summary: '0-900 portable score and granular partner consent controls', defaultStatus: 'Active' },
   { id: 'savings-circles', label: 'Savings Circles (Sim)', section: 'Credit & Tax', summary: 'Rotating community savings pots and round payout simulator', defaultStatus: 'Simulated' },
-  { id: 'tax', label: 'India VDA Tax Tool', section: 'Credit & Tax', summary: 'Section 115BBH / 194S 30% gains & 1% TDS ledger estimator', defaultStatus: 'Simulated' },
+  { id: 'tax', label: 'India VDA Tax Tool', section: 'Credit & Tax', summary: 'Income-tax Act 2025 Sections 194(1) and 393(1) educational VDA estimator', defaultStatus: 'Simulated' },
   { id: 'quests', label: 'Testnet Campaign', section: 'Ecosystem & Trust', summary: '4-track Genesis Testnet missions, badges, and verified referrals', defaultStatus: 'Active' },
   { id: 'transparency', label: 'Transparency Stats', section: 'Ecosystem & Trust', summary: 'Public verified vs raw cohort telemetry and retention curves', defaultStatus: 'Active' },
-  { id: 'oco-token', label: 'QRYN Token (Test)', section: 'Ecosystem & Trust', summary: 'Non-monetary staking tiers and OIP governance proposal voting', defaultStatus: 'Active' },
+  { id: 'oco-token', label: 'QRYN Token Design', section: 'Ecosystem & Trust', summary: 'QRYN network-token design preview; local-only staking and governance simulation', defaultStatus: 'Active' },
   { id: 'explorer', label: 'Mock Block Explorer', section: 'Ecosystem & Trust', summary: 'Simulated Base Sepolia blocks, tx proofs, and 8-layer core contracts', defaultStatus: 'Active' },
   { id: 'learn', label: 'Testnet Guides & FAQ', section: 'System & Admin', summary: '8-chapter testnet playbook, scam protection, and support desk', defaultStatus: 'Active' },
   { id: 'privacy', label: 'Privacy Policy & Vault', section: 'System & Admin', summary: 'Client-side localStorage byte audit, consent toggles, and erasure', defaultStatus: 'Active' },

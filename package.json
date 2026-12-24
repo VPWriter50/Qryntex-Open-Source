@@ -14,7 +14,8 @@
     "verify:ipfs": "node scripts/verify-ipfs-build.mjs",
     "smoke:ipfs": "node scripts/smoke-ipfs-gateway-path.mjs",
     "test:ipfs-publisher": "node --test scripts/publish-ipfs.test.mjs",
-    "test:workspace-register": "node scripts/verify-workspace-register.mjs"
+    "test:workspace-register": "node scripts/verify-workspace-register.mjs",
+    "test:optimization": "node --import tsx --test src/lib/optimization.test.ts src/lib/forecast.test.ts src/lib/quantumSimulator.test.ts src/lib/businessCsv.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

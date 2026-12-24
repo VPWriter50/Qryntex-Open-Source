@@ -1,4 +1,5 @@
 import { verifyFirebaseIdToken } from "./firebaseAuth.mjs";
+import { handleAiAssistRequest } from "./aiGateway.mjs";
 import { handleX402Request } from "./x402.mjs";
 import { buildWalletLoginMessage, isWalletAddress, randomHex, recoverWalletSigner, sha256Hex, WALLET_LOGIN_CHAIN_ID, WALLET_NONCE_TTL_MS, WALLET_SESSION_TTL_MS } from "./walletAuth.mjs";
 const MAX_BODY_BYTES = 1_000_000;
@@ -357,6 +358,11 @@ export default {
         }
         const profile=await env.DB.prepare("SELECT wallet_address AS walletAddress,username,display_name AS displayName,region_code AS regionCode,created_at AS createdAt,updated_at AS updatedAt FROM wallet_profiles WHERE wallet_address=? LIMIT 1").bind(wallet).first();
         return json({saved:true,profile},200,{...cors,"cache-control":"no-store"});
+      }
+      if (url.pathname==="/v1/ai/assist" && request.method==="POST") {
+        const auth=await walletSession(request,env);
+        if(auth.error) return json({error:auth.error},auth.status,{...cors,"cache-control":"no-store"});
+        return await handleAiAssistRequest(request,env,cors,auth.session.wallet_address);
       }
       if (url.pathname==="/v1/auth/logout" && request.method==="POST") {
         const auth=await walletSession(request,env);

@@ -37,6 +37,7 @@ export interface AdminConfigState {
 export type RouteId =
   | 'onboarding'
   | 'home'
+  | 'intelligence'
   | 'money-account'
   | 'send-pay'
   | 'faucet'

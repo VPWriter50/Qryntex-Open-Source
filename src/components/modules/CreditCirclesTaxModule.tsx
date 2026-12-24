@@ -351,7 +351,7 @@ export function IndiaTaxToolModule() {
     { item: 'Tx Volume', inr: Math.round(summary.taxableVolume), color: '#4F46E5' },
     { item: 'Est. Gains', inr: Math.round(summary.estGains), color: '#0891B2' },
     { item: '30% Tax+Cess', inr: Math.round(summary.vdaTax30 + summary.cess4), color: '#F59E0B' },
-    { item: '1% TDS 194S', inr: Math.round(summary.tds1Pct), color: '#0D9488' },
+    { item: '1% TDS Sec. 393', inr: Math.round(summary.tds1Pct), color: '#0D9488' },
   ];
 
   function exportAccountantCsv() {
@@ -389,7 +389,7 @@ export function IndiaTaxToolModule() {
               VDA Tax Tool · Multi-Region (Educational Demo)
             </h1>
             <p className="text-xs text-amber-100">
-              Select the jurisdictions relevant to your activity. India’s existing VDA estimate is retained; other jurisdictions are clearly marked until their rules are verified and configured.
+              Select the jurisdictions relevant to your activity. India’s estimator references Income-tax Act, 2025 Section 194(1), Table 4 and Section 393(1), Table 8(vi); it remains an illustrative proxy, not a filing calculation. Other jurisdictions stay disabled until their rules are verified.
             </p>
           </div>
           <button
@@ -404,7 +404,7 @@ export function IndiaTaxToolModule() {
       </div>
 
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-800 dark:text-amber-200">
-        Disclaimer: Educational research and calculation aid only—not tax or legal advice. Rules depend on tax residence, asset classification, transaction type, dates and local law. Do not treat unconfigured jurisdictions as zero-tax jurisdictions.
+        Disclaimer: Educational research and calculation aid only—not tax or legal advice. This sample applies a configurable 1% TDS proxy to simulated transaction volume; it does not determine whether a transfer is legally subject to TDS, who must deduct it, or the correct threshold. Rules depend on tax residence, asset classification, transaction type, dates and payer status. Do not use this output for filing or treat unconfigured jurisdictions as zero-tax jurisdictions.
       </div>
 
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
@@ -427,8 +427,8 @@ export function IndiaTaxToolModule() {
         {[
           { label: 'Simulated Tx Volume', val: formatInr(summary.taxableVolume), accent: 'text-indigo-600 dark:text-indigo-400' },
           { label: 'Est. VDA Gains (Configurable)', val: formatInr(summary.estGains), accent: 'text-cyan-600 dark:text-cyan-400' },
-          { label: '30% VDA Tax + 4% Cess (Sim)', val: formatInr(summary.vdaTax30 + summary.cess4), accent: 'text-amber-600 dark:text-amber-400' },
-          { label: '1% TDS Section 194S (Sim)', val: formatInr(summary.tds1Pct), accent: 'text-teal-600 dark:text-teal-400' },
+          { label: '30% VDA Tax Sec. 194(1) Table 4 + 4% Cess (Sim)', val: formatInr(summary.vdaTax30 + summary.cess4), accent: 'text-amber-600 dark:text-amber-400' },
+          { label: '1% TDS Sec. 393(1) Table 8(vi) (Sim)', val: formatInr(summary.tds1Pct), accent: 'text-teal-600 dark:text-teal-400' },
         ].map((card) => (
           <div
             key={card.label}
@@ -479,7 +479,8 @@ export function IndiaTaxToolModule() {
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold">Annual 1% TDS Threshold (₹)</label>
+              <label className="font-semibold">TDS threshold assumption (₹)</label>
+              <p className="text-[10px] text-slate-500">Current general thresholds are ₹10,000 for a non-specified payer and ₹50,000 for a specified payer; confirm applicability before relying on this estimate.</p>
               <input
                 type="number"
                 value={tdsThresholdInr}

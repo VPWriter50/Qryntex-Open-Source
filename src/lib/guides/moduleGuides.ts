@@ -12,20 +12,40 @@ export interface ModuleGuideSpec {
 export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
   home: {
     title: 'Qryntex Home Hub Guide & Ecosystem Map',
-    subtitle: 'Your central platform overview connecting all 24 testnet modules, live balances, 8-layer Shared Core contracts, and the Admin Control Center.',
+    subtitle: 'Your central platform overview connecting all 23 testnet modules, live balances, 8-layer Shared Core architecture map (design placeholders), and the Admin Control Center.',
     useCases: [
       { persona: 'First-Time Explorer', scenario: 'Browses all 6 product pillars from one clean directory before picking a workflow.', outcome: 'Instant clarity on how everything connects.' },
       { persona: 'Operator / Founder', scenario: 'Monitors live portfolio totals, block height, and launches /admin controls in one click.', outcome: 'Unified command view across the super-app.' },
     ],
     userGuideSteps: [
       { step: '1. Check Account Snapshot & Masking', detail: 'View combined portfolio fiat value in your selected currency or mask numbers for privacy.' },
-      { step: '2. Filter the 24-Module Directory', detail: 'Filter by Core Account, Work & Ops, DEX & Markets, Credit & Tax, or Ecosystem.' },
+      { step: '2. Filter the 23-Module Directory', detail: 'Filter by Core Account, Work & Ops, DEX & Markets, Credit & Tax, or Ecosystem.' },
       { step: '3. Claim Faucet or Launch Money Account', detail: 'Use the top Hero buttons to mint test funds or open your full wallet workspace.' },
     ],
     testnetCampaignTip: 'Use the Home Hub directory to track which modules are Active or Simulated and jump directly into Genesis Campaign missions.',
     faqs: [
       { q: 'What is the difference between Home and Money Account?', a: 'Home is the platform-wide overview and module directory; Money Account is your dedicated multi-currency wallet, vaults, and guardrails workspace.' },
       { q: 'Where do I control features manually?', a: 'Open Admin Control Center (/admin) from the sidebar, Home Hub, or footer to toggle modules and adjust any data live.' },
+    ],
+  },
+  intelligence: {
+    title: 'QRYNTEX AI & Quantum Lab Guide',
+    subtitle: 'Explore a bounded local business agent, linear-regression forecast baseline, two-qubit statevector simulator, and quantum-inspired optimization experiment.',
+    useCases: [
+      { persona: 'Business Operator', scenario: 'Runs a local supplier or cash-obligation review on bundled sample data.', outcome: 'A transparent summary with an inspectable workflow trace.' },
+      { persona: 'Research Learner', scenario: 'Applies Hadamard and CNOT gates or compares greedy selection with simulated annealing.', outcome: 'Reproducible classical simulations that explain their assumptions.' },
+    ],
+    userGuideSteps: [
+      { step: '1. Run a Local Agent Task', detail: 'Choose a cash review, supplier exposure brief, or sample data-quality check. No external LLM is called.' },
+      { step: '2. Inspect the Forecast Baseline', detail: 'Review a linear-regression trend fitted to synthetic weekly values; it is not a production forecast.' },
+      { step: '3. Explore the Circuit Simulator', detail: 'Apply H(q0), then CNOT(q0 → q1), and inspect the two-qubit statevector and measurement probabilities.' },
+      { step: '4. Compare Optimization Heuristics', detail: 'Set a sample budget and compare a greedy baseline with deterministic simulated annealing.' },
+    ],
+    testnetCampaignTip: 'Use the lab to learn how QRYNTEX separates deterministic baselines from future AI-provider and quantum-hardware adapters.',
+    faqs: [
+      { q: 'Does the agent call a hosted AI model?', a: 'No. The current workspace uses deterministic local rules on bundled sample data. A server-side AI provider adapter is future work.' },
+      { q: 'Does this use a real quantum computer?', a: 'No. The circuit simulator and optimization heuristic run on a classical CPU. A real QPU connector is optional future work.' },
+      { q: 'Can the results initiate payments?', a: 'No. The current tools are read-only research and planning demonstrations; they do not connect to bank accounts or move funds.' },
     ],
   },
   'money-account': {
@@ -72,13 +92,13 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
   },
   faucet: {
     title: 'Daily Testnet Faucet Guide',
-    subtitle: 'Mint free simulated tUSD, tINR, tAED, tETH, tBTC, and OCO tokens to explore all 22 modules.',
+    subtitle: 'Mint free simulated tUSD, tINR, tAED, tETH, tBTC, and QRYN tokens to explore all 23 modules.',
     useCases: [
       { persona: 'First-Time Tester', scenario: 'Tops up all 6 assets immediately after onboarding.', outcome: 'Ready to test Escrow, DEX, Payroll, and Remittance.' },
       { persona: 'Power Tester', scenario: 'Runs out of tUSD after stress-testing batch payroll.', outcome: 'Re-claims test liquidity in one click.' },
     ],
     userGuideSteps: [
-      { step: '1. Review Drip Allocation', detail: 'Verify the exact test amounts (+500 tUSD, +25,000 tINR, +1,000 tAED, +0.25 tETH, +0.01 tBTC, +500 OCO).' },
+      { step: '1. Review Drip Allocation', detail: 'Verify the exact test amounts (+500 tUSD, +25,000 tINR, +1,000 tAED, +0.25 tETH, +0.01 tBTC, +500 QRYN).' },
       { step: '2. Click Claim Daily Test Funds', detail: 'Wait ~1 second while the simulated Chain Adapter mints tokens and writes block proof.' },
       { step: '3. Start Exploring Campaign Missions', detail: 'Jump back to Money Account or the Testnet Campaign page to put your test funds to work.' },
     ],
@@ -109,17 +129,17 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
   },
   freelancer: {
     title: 'Freelancer Marketplace, Escrow & Staked Arbitration Guide',
-    subtitle: 'Neutral milestone escrow contracts with partial releases, verifiable ratings, proof-of-income CSV, and OCO jury dispute voting.',
+    subtitle: 'Neutral milestone escrow contracts with partial releases, verifiable ratings, proof-of-income CSV, and QRYN jury dispute voting.',
     useCases: [
       { persona: 'Indian Developer / Designer', scenario: 'Works with an international client in tUSD without worrying about non-payment.', outcome: 'Funds are locked upfront before work starts.' },
       { persona: 'Global Startup Client', scenario: 'Releases 50% upon draft preview and final 50% on handover.', outcome: 'Granular milestone protection.' },
-      { persona: 'Community Arbitrator', scenario: 'Stakes OCO test tokens and votes fairly on disputed deliverables.', outcome: 'Decentralized appealable rulings.' },
+      { persona: 'Community Arbitrator', scenario: 'Stakes QRYN test tokens and votes fairly on disputed deliverables.', outcome: 'Decentralized appealable rulings.' },
     ],
     userGuideSteps: [
       { step: '1. Post an Escrow Job', detail: 'Create a 2-milestone contract with @freelancer handle and total tUSD/tINR/tAED budget.' },
       { step: '2. Fund & Deliver Milestones', detail: 'Click Fund Escrow, then Mark Delivered to attach deliverable notes.' },
       { step: '3. Partial or Full Release', detail: 'Test Partial 50% or Release 100% payouts and rate the freelancer for on-chain attestations.' },
-      { step: '4. Test Dispute & OCO Jury', detail: 'Open a dispute, stake OCO on the left panel, and cast Arbitrator Votes until the panel reaches a ruling.' },
+      { step: '4. Test Dispute & QRYN Jury', detail: 'Open a dispute, stake QRYN on the left panel, and cast Arbitrator Votes until the panel reaches a ruling.' },
     ],
     testnetCampaignTip: 'Funding or releasing an escrow milestone counts toward Track 2 (Work & Escrow Builder) in the Campaign.',
     faqs: [
@@ -186,20 +206,20 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
   },
   dex: {
     title: 'DEX, Stablecoin FX & Split-Route Aggregator Guide',
-    subtitle: 'Swap test assets with OCO staker fee discounts, split-route previews, liquidity pools, limit/DCA orders, and order books.',
+    subtitle: 'Swap test assets with illustrative QRYN fee-tier simulations, split-route previews, liquidity pools, limit/DCA orders, and order books.',
     useCases: [
       { persona: 'FX Treasury Operator', scenario: 'Converts tAED or tUSD into tINR via low-slippage StableFX pools.', outcome: 'Tight FX curve pricing without intermediary markups.' },
       { persona: 'Liquidity Provider', scenario: 'Adds tUSD/tINR liquidity and tracks simulated APR and LP share ownership.', outcome: 'Hands-on AMM mechanics practice.' },
     ],
     userGuideSteps: [
       { step: '1. Pick Tokens & Slippage', detail: 'Select Pay and Receive assets, choose slippage tolerance (0.1%–1.0%), and inspect the 70/30 Split-Route preview.' },
-      { step: '2. Execute Swap', detail: 'Sign the swap—if you stake ≥ 500 OCO, you automatically see a -4 bps fee discount.' },
+      { step: '2. Execute Swap', detail: 'Run the simulated swap preview—local QRYN tiers illustrate a possible future fee model; no on-chain discount is enforced.' },
       { step: '3. Provide Liquidity', detail: 'Switch to Liquidity & FX Pools to add or remove LP shares.' },
       { step: '4. Place Limit / DCA Orders', detail: 'Inspect the live simulated Order Book and place Limit or recurring DCA orders.' },
     ],
     testnetCampaignTip: 'Executing a Split-Route Swap unlocks Quest Q-5 (+250 Season Points).',
     faqs: [
-      { q: 'How do I lower my swap fees?', a: 'Stake 500+ OCO on the OCO Token page to activate Tier 2 (-4 bps) or 1,500+ OCO for Tier 3 (-8 bps).' },
+      { q: 'How do I lower my swap fees?', a: 'The QRYN Token Design page shows illustrative local tiers only. No production discount or on-chain staking is active.' },
       { q: 'Is there any real liquidity loss risk here?', a: 'No, all pool reserves and LP shares are testnet-only simulations.' },
     ],
   },
@@ -356,20 +376,20 @@ export const MODULE_GUIDES: Record<RouteId, ModuleGuideSpec> = {
     ],
   },
   'oco-token': {
-    title: 'OCO Test Token, Staking & Governance Guide',
-    subtitle: 'Understand the non-monetary utility of OCO: DEX fee-discount tiers, arbitrator staking, and governance proposal voting.',
+    title: 'QRYN Test Token, Staking & Governance Guide',
+    subtitle: 'Understand the proposed QRYN network-token utility model. Current staking tiers and governance votes are local simulations, not on-chain actions.',
     useCases: [
-      { persona: 'Active DEX Trader', scenario: 'Stakes 500+ OCO to cut swap spreads on tUSD/tINR pairs.', outcome: 'Automatic -4 bps to -8 bps fee discount.' },
-      { persona: 'Protocol Voter', scenario: 'Votes on OIP governance proposals weighted by staked OCO.', outcome: 'Direct voice in simulated protocol parameters.' },
+      { persona: 'Active DEX Trader', scenario: 'Stakes 500+ QRYN to cut swap spreads on tUSD/tINR pairs.', outcome: 'Illustrative fee-tier concept only; not an active discount.' },
+      { persona: 'Protocol Voter', scenario: 'Votes on OIP governance proposals weighted by staked QRYN.', outcome: 'Participation in a local governance UI simulation; no on-chain vote is submitted.' },
     ],
     userGuideSteps: [
-      { step: '1. Check Your Staking Tier Donut', detail: 'View your staked OCO vs wallet OCO and current fee-discount tier.' },
-      { step: '2. Stake Additional OCO', detail: 'Test staking 200+ OCO to reach Tier 2 or Tier 3.' },
+      { step: '1. Check Your Staking Tier Donut', detail: 'View your staked QRYN vs wallet QRYN and current fee-discount tier.' },
+      { step: '2. Stake Additional QRYN', detail: 'Test staking 200+ QRYN to reach Tier 2 or Tier 3.' },
       { step: '3. Vote on Active Proposals', detail: 'Cast For or Against votes on OIP-01 and OIP-02 and verify the governance tx hash.' },
     ],
-    testnetCampaignTip: 'Staking OCO and voting on a governance proposal builds your Ecosystem Integrity track.',
+    testnetCampaignTip: 'Exploring the QRYN design preview contributes to local testnet campaign progress; no token value is implied.',
     faqs: [
-      { q: 'Is there an OCO token sale or ICO?', a: 'No. OCO is strictly test-only with zero real value and zero public sale.' },
+      { q: 'Is there an QRYN token sale or ICO?', a: 'No. QRYN in this repository is a local/testnet design preview with zero monetary value and no public sale.' },
     ],
   },
   explorer: {

@@ -167,10 +167,10 @@ test("Qryntex frontend is wired to the OnChainOne-parity application shell and m
     readFile(new URL("../../src/components/layout/AppShell.tsx", import.meta.url), "utf8"),
     readFile(new URL("../../src/lib/config.ts", import.meta.url), "utf8")
   ]);
-  assert.match(config, /APP_NAME = 'Qryntex'/);
+  assert.match(config, /APP_NAME = 'QRYNTEX'/);
   assert.match(app, /from '\.\/components\/layout\/AppShell'/);
   for (const module of [
-    "OnboardingFaucetModule", "HomeLandingModule", "HomeMoneyModule",
+    "OnboardingFaucetModule", "HomeLandingModule", "HybridIntelligenceModule", "HomeMoneyModule",
     "SendPayModule", "FreelancerEscrowModule", "PayrollTreasuryModule",
     "MerchantGatewayModule", "RemittanceModule", "DexMarketsModule",
     "PaperAndSupplyModule", "CreditCirclesTaxModule",
@@ -189,6 +189,22 @@ test("Business child workspaces cannot be enabled when the parent is disabled or
 test("server refuses attempts to disable or hide the Home workspace", async () => {
   const source = await readFile(new URL("../src/index.mjs", import.meta.url), "utf8");
   assert.match(source, /item\.key==="home"&&\(!item\.enabled\|\|item\.mode==="hidden"\)/);
+});
+
+
+test("AI assistant route requires an origin-bound wallet session before provider access", async () => {
+  const response = await worker.fetch(new Request("https://api.example/v1/ai/assist", {
+    method: "POST",
+    headers: { origin: "https://qryntex.pages.dev", authorization: "Bearer " + "a".repeat(64), "content-type": "application/json" },
+    body: JSON.stringify({ prompt: "hello" })
+  }), {
+    ALLOWED_ORIGINS: "https://qryntex.pages.dev",
+    AI_PROVIDER_API_KEY: "must-not-be-used",
+    AI_MODEL: "gemini-2.0-flash",
+    DB: { prepare: () => ({ bind: () => ({ first: async () => null }) }) }
+  });
+  assert.equal(response.status, 401);
+  assert.match((await response.json()).error, /session is invalid/);
 });
 
 test("manual Worker deployment requires both explicit deploy and verified-backup confirmations", async () => {

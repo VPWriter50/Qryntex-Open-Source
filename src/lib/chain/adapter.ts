@@ -192,10 +192,10 @@ export async function openDispute(params: {
   return buildSimulatedTx({
     type: 'Escrow Fund',
     title: `Opened Arbitrator Dispute: ${params.jobTitle}`,
-    plainReceipt: 'Escrow milestone paused and routed to staked OCO arbitrator jury.',
+    plainReceipt: 'Escrow milestone paused and routed to staked QRYN arbitrator jury.',
     from: params.initiator,
     to: 'StakedArbitration Jury',
-    asset: 'OCO',
+    asset: 'QRYN',
     amount: 0,
     nextBlock: params.nextBlock,
     contractAddress: '0x4337000000000000000000000000000000000404',

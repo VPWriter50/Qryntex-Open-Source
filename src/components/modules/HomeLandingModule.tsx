@@ -45,6 +45,7 @@ import { HybridIntelligenceModule } from './HybridIntelligenceModule';
 
 const MODULE_ICONS: Record<string, typeof Wallet> = {
   home: Layers,
+  intelligence: SearchCode,
   'money-account': Wallet,
   'send-pay': Send,
   faucet: Droplets,

@@ -3,6 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { runGreedySelection, runSimulatedAnnealing, type OptimizationWorkItem } from '../../lib/optimization';
 import { fitLinearForecast } from '../../lib/forecast';
 import { applyCnot, applyHadamard, initialTwoQubitState, measureProbabilities, type TwoQubitState } from '../../lib/quantumSimulator';
+import { requestQryntexAiAssist } from '../../lib/walletAuth';
 
 const DEMO_ITEMS: OptimizationWorkItem[] = [
   { id: 'rent', supplier: 'Workspace & internet', amount: 7200, dueInDays: 2, importance: 10 },
@@ -14,6 +15,50 @@ const DEMO_ITEMS: OptimizationWorkItem[] = [
   { id: 'equipment', supplier: 'Equipment maintenance', amount: 11500, dueInDays: 21, importance: 4 },
   { id: 'marketing', supplier: 'Campaign services', amount: 5000, dueInDays: 28, importance: 2 },
 ];
+
+
+function OptionalAiAssistant() {
+  const [prompt, setPrompt] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [status, setStatus] = useState('');
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit() {
+    setBusy(true);
+    setStatus('');
+    setAnswer('');
+    try {
+      const result = await requestQryntexAiAssist(prompt);
+      setAnswer(result.answer);
+      setRemaining(result.remaining);
+      setStatus(`Response from ${result.provider} · ${result.model}`);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Optional AI inference is unavailable.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-3">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-teal-400">QRYNTEX AI · OPTIONAL PROVIDER</span>
+        <span className="rounded-full border border-amber-300 dark:border-amber-800 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">SERVER CONFIGURATION REQUIRED</span>
+      </div>
+      <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">AI research assistant</h2>
+      <p className="text-xs text-slate-500 dark:text-slate-400">This sends your prompt to the configured external model only after you press Run. It requires an authenticated Base Sepolia wallet session and an owner-configured Worker provider. If unavailable, local analysis above remains usable.</p>
+      <textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} maxLength={6000} rows={4} placeholder="Ask for a research summary, business workflow explanation, or structured analysis…" className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-indigo-500" />
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[10px] text-slate-500">{prompt.length}/6,000 characters · 20 requests/day · 60-second cooldown</span>
+        <button type="button" disabled={busy || !prompt.trim() || prompt.length > 6000} onClick={submit} className="h-9 rounded-lg bg-indigo-600 px-4 text-xs font-semibold text-white disabled:opacity-50">{busy ? 'Requesting…' : 'Run optional AI'}</button>
+      </div>
+      {status && <p role="status" className="text-xs text-slate-600 dark:text-slate-300">{status}{remaining !== null ? ` · ${remaining} requests remaining today` : ''}</p>}
+      {answer && <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 text-xs leading-relaxed whitespace-pre-wrap text-slate-800 dark:text-slate-200">{answer}</div>}
+      <p className="text-[10px] leading-relaxed text-amber-700 dark:text-amber-300">Privacy and safety: prompts are sent to Google Gemini when configured; provider terms and retention apply. Do not submit secrets, private keys, seed phrases, passwords, confidential customer records or sensitive personal data. QRYNTEX does not save the prompt or answer. Responses are advisory only and cannot execute transactions or external actions. Model access may incur costs or be quota-limited; no free or unlimited access is promised.</p>
+    </section>
+  );
+}
 
 function LocalAgentWorkbench() {
   const [task, setTask] = useState('cash-review');
@@ -205,6 +250,7 @@ function QuantumCircuitLab() {
 export function HybridIntelligenceModule() {
   return (
     <div className="space-y-4">
+      <OptionalAiAssistant />
       <LocalAgentWorkbench />
       <ForecastLab />
       <QuantumCircuitLab />

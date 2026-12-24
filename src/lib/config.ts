@@ -1,4 +1,4 @@
-export const APP_NAME = 'Qryntex';
+export const APP_NAME = 'QRYNTEX';
 
 export const APP_TAGLINE =
   'Hybrid intelligence for the autonomous economy: AI workflows, quantum-inspired optimization, business finance, commerce, security, and blockchain research. Testnet-only; simulated flows are clearly labelled.';
@@ -269,7 +269,7 @@ export const ADMIN_MODULE_REGISTRY: AdminModuleMeta[] = [
   { id: 'tax', label: 'India VDA Tax Tool', section: 'Credit & Tax', summary: 'Section 115BBH / 194S 30% gains & 1% TDS ledger estimator', defaultStatus: 'Simulated' },
   { id: 'quests', label: 'Testnet Campaign', section: 'Ecosystem & Trust', summary: '4-track Genesis Testnet missions, badges, and verified referrals', defaultStatus: 'Active' },
   { id: 'transparency', label: 'Transparency Stats', section: 'Ecosystem & Trust', summary: 'Public verified vs raw cohort telemetry and retention curves', defaultStatus: 'Active' },
-  { id: 'oco-token', label: 'QRYN Token (Test)', section: 'Ecosystem & Trust', summary: 'QRYN network-token design preview; local-only staking and governance simulation', defaultStatus: 'Active' },
+  { id: 'oco-token', label: 'QRYN Token Design', section: 'Ecosystem & Trust', summary: 'QRYN network-token design preview; local-only staking and governance simulation', defaultStatus: 'Active' },
   { id: 'explorer', label: 'Mock Block Explorer', section: 'Ecosystem & Trust', summary: 'Simulated Base Sepolia blocks, tx proofs, and 8-layer core contracts', defaultStatus: 'Active' },
   { id: 'learn', label: 'Testnet Guides & FAQ', section: 'System & Admin', summary: '8-chapter testnet playbook, scam protection, and support desk', defaultStatus: 'Active' },
   { id: 'privacy', label: 'Privacy Policy & Vault', section: 'System & Admin', summary: 'Client-side localStorage byte audit, consent toggles, and erasure', defaultStatus: 'Active' },

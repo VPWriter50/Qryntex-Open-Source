@@ -82,3 +82,13 @@ export async function changeAdminWalletGrant(walletAddress: string, action: 'gra
   if (!accessToken || !ownerVerified) throw new Error('Only the owner wallet can manage administrator access.');
   return api('/v1/admin/wallet-access', { method: 'PUT', headers: { authorization: 'Bearer ' + accessToken }, body: JSON.stringify({ walletAddress, action }) });
 }
+
+export async function requestQryntexAiAssist(prompt: string): Promise<{ answer: string; provider: string; model: string; remaining: number; dataHandling: string; limitations: string[] }> {
+  if (!accessToken) throw new Error('Connect and sign in with your Base Sepolia wallet before using optional AI inference.');
+  if (!prompt.trim() || prompt.length > 6_000) throw new Error('Prompt must contain between 1 and 6,000 characters.');
+  return api('/v1/ai/assist', {
+    method: 'POST',
+    headers: { authorization: 'Bearer ' + accessToken },
+    body: JSON.stringify({ prompt }),
+  });
+}

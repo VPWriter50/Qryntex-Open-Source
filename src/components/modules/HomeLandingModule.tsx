@@ -41,6 +41,7 @@ import {
 } from '../../lib/config';
 import { RouteId } from '../../types/onchainone';
 import { useOnChainOneStore } from '../../store/useOnChainOneStore';
+import { HybridIntelligenceModule } from './HybridIntelligenceModule';
 
 const MODULE_ICONS: Record<string, typeof Wallet> = {
   home: Layers,
@@ -386,6 +387,8 @@ export function HomeLandingModule() {
       </section>
 
       <BusinessOperationsWorkbench />
+
+      <HybridIntelligenceModule />
 
       {/* 4-Column Live Ecosystem KPI Strip */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

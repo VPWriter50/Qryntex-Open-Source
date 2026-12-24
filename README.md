@@ -31,7 +31,7 @@ The simulated adapter remains separate from the native test ETH wallet panel. No
 13. **AI & Quantum Lab** (bounded local business agent preview and deterministic simulated-annealing comparison; no external LLM or QPU)
 14. **Reputation & Credit Layer** (Score from payment/escrow history, shareable credentials, lender consent controls)
 15. **Savings Circles** (Chit-style rotating pot tracker marked `"Simulated; legal review required before launch"`)
-16. **India VDA Tax Tool** (30% VDA & 1% TDS educational calculator + accountant CSV export)
+16. **India VDA Tax Tool** (Income-tax Act 2025 Sections 194(1) and 393(1) educational proxy + accountant CSV export; not a filing calculation)
 17. **Points, Quests & Referrals** (Action-verified quests & anti-bot integrity explainer)
 18. **Transparency Dashboard** (Recharts charts for verified vs raw DAU, tx volume, 30-day cohorts)
 19. **QRYN Token Design Preview** (Local-only staking-tier and governance simulations; no token sale or on-chain enforcement)

@@ -98,7 +98,7 @@ Set the model variable in the Worker environment and add the provider key as a s
 
 ```sh
 npx wrangler@latest secret put AI_PROVIDER_API_KEY
-npx wrangler@latest secret put AI_MODEL
+# Set AI_MODEL as a Worker environment variable in the Cloudflare dashboard
 ```
 
 For `AI_MODEL`, use the model identifier currently supported by the provider account. The endpoint is not wired to the frontend yet; no public UI should imply that AI inference is active until a later UI integration and verified Worker deployment.

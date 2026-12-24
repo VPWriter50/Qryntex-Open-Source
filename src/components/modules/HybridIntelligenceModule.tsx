@@ -164,7 +164,7 @@ function QuantumCircuitLab() {
     setState((current) => applyHadamard(current, 0));
     setHistory((current) => [...current, 'H(q0)']);
   };
-  const applyCnot = () => {
+  const applyCnotGate = () => {
     setState((current) => applyCnot(current, 0, 1));
     setHistory((current) => [...current, 'CNOT(q0 → q1)']);
   };
@@ -184,7 +184,7 @@ function QuantumCircuitLab() {
       </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={applyH} className="h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-3 text-xs font-semibold">Apply H to q0</button>
-        <button type="button" onClick={applyCnot} className="h-9 rounded-lg bg-slate-900 dark:bg-slate-700 text-white px-3 text-xs font-semibold">Apply CNOT q0 → q1</button>
+        <button type="button" onClick={applyCnotGate} className="h-9 rounded-lg bg-slate-900 dark:bg-slate-700 text-white px-3 text-xs font-semibold">Apply CNOT q0 → q1</button>
         <button type="button" onClick={reset} className="h-9 rounded-lg border border-slate-200 dark:border-slate-700 px-3 text-xs font-semibold text-slate-600 dark:text-slate-300">Reset circuit</button>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

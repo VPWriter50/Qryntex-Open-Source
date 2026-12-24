@@ -2,7 +2,13 @@
 
 **IMPORTANT STATUS**: QRYNTEX is an evolving **TESTNET-ONLY, non-custodial software demonstration**. The product direction combines AI workflows, machine-learning and statistical intelligence, quantum-inspired optimization research, business finance and commerce workflows, security, and blockchain connectivity. Current local balances, business examples, token staking/governance screens, and most financial workflows are simulations. Test assets (`tUSD`, `tINR`, `tAED`, `tETH`, `tBTC`, `QRYN`) have zero real value in this application. There is no token sale, custody of user funds, licensed fiat settlement, or production financial service in this build.
 
-## Product direction and current working previews\n\nQRYNTEX is one platform with a shared core and six connected areas: **AI, QUANTUM, FINANCE, COMMERCE, SECURITY, and NETWORK**. This branch adds a local Business Cash & Obligations Planner, a bounded deterministic Business Intelligence Agent preview, and a quantum-inspired simulated-annealing experiment compared with a greedy baseline. These features use bundled sample records only. They do not call an external AI model, quantum processor, bank account, payment rail, or production contract.\n\nSee [the hybrid intelligence platform plan](docs/HYBRID_INTELLIGENCE_PLATFORM_PLAN.md) and [the QRYN token and decentralization policy](docs/QRYN_TOKEN_DECENTRALIZATION_POLICY.md).\n\n## Single Constant Rename
+## Product direction and current working previews
+
+QRYNTEX is one platform with a shared core and six connected areas: **AI, QUANTUM, FINANCE, COMMERCE, SECURITY, and NETWORK**. This branch adds a browser-local Business Cash & Obligations Planner with validated CSV import/export, a bounded deterministic Business Intelligence Agent, and a quantum-inspired simulated-annealing experiment compared with a greedy baseline. Imported business records stay in browser memory for the current session and are not uploaded or persisted by this workspace. The optional AI assistant is a separately gated external-provider adapter; it remains unavailable until the Worker and D1 migration are verified and the owner configures a provider. The quantum simulator and optimization heuristic run on a classical CPU.
+
+See [the hybrid intelligence platform plan](docs/HYBRID_INTELLIGENCE_PLATFORM_PLAN.md) and [the QRYN token and decentralization policy](docs/QRYN_TOKEN_DECENTRALIZATION_POLICY.md).
+
+## Single Constant Rename
 To rename the product globally across every screen, header, footer, and receipt, update `APP_NAME` in `/src/lib/config.ts`.
 
 ## Architecture & Simulated Chain Adapter (`/src/lib/chain/adapter.ts`)

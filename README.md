@@ -46,3 +46,8 @@ The region selector contains 14 demo profiles: India, European Union, United Ara
 ## x402 + USDC testnet payments
 
 The Remittance workspace includes a Base Sepolia x402 test-payment panel using Circle-issued test USDC. See [the x402 testnet setup and safety guide](docs/X402_BASE_SEPOLIA_TESTNET.md). The x402 payment unlocks a test HTTP resource only; fiat collection and beneficiary payouts remain simulated.
+
+
+## Optional AI inference boundary
+
+The Worker now contains a separate, optional wallet-authenticated AI gateway. It is disabled until the owner verifies the existing Cloudflare Worker/D1 deployment, applies migration 0008, and explicitly configures a provider model and server-side API key. The frontend does not expose provider credentials, and this branch does not yet connect the AI Lab UI to the endpoint. The local deterministic agent and statistical tools remain the available fallback. See [Worker AI gateway setup and limitations](worker/README.md#optional-server-side-ai-inference). Provider quotas, pricing and data-handling terms must be checked before enabling any external inference; no permanently free or unlimited model access is promised.

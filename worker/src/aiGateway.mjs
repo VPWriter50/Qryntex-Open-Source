@@ -39,6 +39,10 @@ async function consumeQuota(db, walletAddress, now = new Date()) {
 export async function handleAiAssistRequest(request, env, cors, walletAddress, fetchImpl = fetch) {
   if (!env.DB) return new Response(JSON.stringify({ error: "AI usage controls are unavailable." }), { status: 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
   if (!env.AI_PROVIDER_API_KEY || !env.AI_MODEL) return new Response(JSON.stringify({ error: "Optional AI inference is not configured. Local QRYNTEX analysis remains available." }), { status: 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > 8_000) return new Response(JSON.stringify({ error: "Request exceeds 8 KB." }), { status: 413, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
+  const model = String(env.AI_MODEL);
+  if (!/^[A-Za-z0-9._-]{1,100}$/.test(model)) return new Response(JSON.stringify({ error: "Configured AI model identifier is invalid." }), { status: 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
   let raw;
   try {
     const text = await request.text();
@@ -62,8 +66,6 @@ export async function handleAiAssistRequest(request, env, cors, walletAddress, f
     return new Response(JSON.stringify({ error: quota.reason === "daily_limit" ? "Daily AI request limit reached." : "Please wait before making another AI request.", reason: quota.reason, retryAfterSeconds: quota.retryAfterSeconds }), { status: 429, headers });
   }
 
-  const model = String(env.AI_MODEL);
-  if (!/^[A-Za-z0-9._-]{1,100}$/.test(model)) return new Response(JSON.stringify({ error: "Configured AI model identifier is invalid." }), { status: 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
   let providerResponse;
   try {
     providerResponse = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {

@@ -1,6 +1,19 @@
 import React, { useMemo, useState } from 'react';
 
 import { runGreedySelection, runSimulatedAnnealing, type OptimizationWorkItem } from '../../lib/optimization';
+import { fitLinearForecast } from '../../lib/forecast';
+import { applyCnot, applyHadamard, initialTwoQubitState, measureProbabilities, type TwoQubitState } from '../../lib/quantumSimulator';
+
+const DEMO_ITEMS: OptimizationWorkItem[] = [
+  { id: 'rent', supplier: 'Workspace & internet', amount: 7200, dueInDays: 2, importance: 10 },
+  { id: 'components', supplier: 'Northstar components', amount: 18500, dueInDays: 5, importance: 9 },
+  { id: 'packaging', supplier: 'Packaging partner', amount: 12400, dueInDays: 12, importance: 6 },
+  { id: 'tax', supplier: 'Tax provision', amount: 9000, dueInDays: 18, importance: 8 },
+  { id: 'cloud', supplier: 'Cloud and software', amount: 3600, dueInDays: 7, importance: 7 },
+  { id: 'logistics', supplier: 'Regional logistics', amount: 6400, dueInDays: 4, importance: 8 },
+  { id: 'equipment', supplier: 'Equipment maintenance', amount: 11500, dueInDays: 21, importance: 4 },
+  { id: 'marketing', supplier: 'Campaign services', amount: 5000, dueInDays: 28, importance: 2 },
+];
 
 function LocalAgentWorkbench() {
   const [task, setTask] = useState('cash-review');
@@ -118,10 +131,83 @@ function QuantumOptimizationLab() {
   );
 }
 
+
+function ForecastLab() {
+  const observations = [32, 36, 35, 40, 44, 45, 49];
+  const forecast = useMemo(() => fitLinearForecast(observations, 3), []);
+  return (
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-3">
+      <div>
+        <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-teal-400">QRYNTEX ML · CLASSICAL BASELINE</div>
+        <h2 className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Cash trend forecasting experiment</h2>
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">A simple ordinary-least-squares linear regression fitted to synthetic weekly values (₹ thousands). This is an explainable ML/statistical baseline, not a trained production model.</p>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        {observations.map((value, index) => <div key={index} className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2"><div className="text-[10px] text-slate-500">Week {index + 1}</div><div className="font-mono text-sm font-semibold text-slate-800 dark:text-slate-200">₹{value}k</div></div>)}
+        {forecast.predictions.map((value, index) => <div key={index} className="rounded-lg bg-teal-50/70 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-900 p-2"><div className="text-[10px] text-teal-700 dark:text-teal-300">Forecast {index + 1}</div><div className="font-mono text-sm font-semibold text-slate-800 dark:text-slate-200">₹{value.toFixed(1)}k</div></div>)}
+      </div>
+      <div className="text-[10px] text-slate-500">Model: y = intercept + slope × week index · fitted slope: {forecast.slope.toFixed(2)} (₹k/week). Synthetic data only; no external business data is used.</div>
+    </section>
+  );
+}
+
+function QuantumCircuitLab() {
+  const [state, setState] = useState<TwoQubitState>(() => initialTwoQubitState());
+  const [history, setHistory] = useState<string[]>([]);
+  const probabilities = measureProbabilities(state);
+  const formatAmplitude = (re: number, im: number) => {
+    const real = Math.abs(re) < 1e-10 ? '0' : re.toFixed(3);
+    const imaginary = Math.abs(im) < 1e-10 ? '' : `${im >= 0 ? '+' : ''}${im.toFixed(3)}i`;
+    return imaginary ? `${real} ${imaginary}` : real;
+  };
+  const applyH = () => {
+    setState((current) => applyHadamard(current, 0));
+    setHistory((current) => [...current, 'H(q0)']);
+  };
+  const applyCnot = () => {
+    setState((current) => applyCnot(current, 0, 1));
+    setHistory((current) => [...current, 'CNOT(q0 → q1)']);
+  };
+  const reset = () => {
+    setState(initialTwoQubitState());
+    setHistory([]);
+  };
+  return (
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+      <div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-teal-400">QRYNTEX QUANTUM · STATEVECTOR SIMULATOR</span>
+          <span className="rounded-full border border-amber-300 dark:border-amber-800 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">CLASSICAL SIMULATION</span>
+        </div>
+        <h2 className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Two-qubit circuit playground</h2>
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Apply a Hadamard gate to q0, then CNOT(q0 → q1), to prepare a Bell state. The statevector is simulated locally in JavaScript; no quantum hardware or cloud QPU is contacted.</p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={applyH} className="h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-3 text-xs font-semibold">Apply H to q0</button>
+        <button type="button" onClick={applyCnot} className="h-9 rounded-lg bg-slate-900 dark:bg-slate-700 text-white px-3 text-xs font-semibold">Apply CNOT q0 → q1</button>
+        <button type="button" onClick={reset} className="h-9 rounded-lg border border-slate-200 dark:border-slate-700 px-3 text-xs font-semibold text-slate-600 dark:text-slate-300">Reset circuit</button>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+          <div className="text-xs font-bold text-slate-700 dark:text-slate-200">State amplitudes</div>
+          {state.map((amplitude, index) => <div key={index} className="flex justify-between gap-3 font-mono text-xs"><span className="text-slate-500">|{index.toString(2).padStart(2, '0')}⟩</span><span className="text-slate-800 dark:text-slate-200">{formatAmplitude(amplitude.re, amplitude.im)}</span></div>)}
+        </div>
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+          <div className="text-xs font-bold text-slate-700 dark:text-slate-200">Measurement probabilities</div>
+          {probabilities.map((probability, index) => <div key={index} className="space-y-1"><div className="flex justify-between font-mono text-xs"><span className="text-slate-500">|{index.toString(2).padStart(2, '0')}⟩</span><span className="text-slate-800 dark:text-slate-200">{(probability * 100).toFixed(1)}%</span></div><div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div className="h-full bg-teal-500" style={{ width: `${probability * 100}%` }} /></div></div>)}
+        </div>
+      </div>
+      <div className="text-[10px] text-slate-500">Circuit trace: {history.length ? history.join(' → ') : ' |00⟩ (initial state)'}. Probabilities sum to 100% within floating-point tolerance. This is a small educational simulator, not evidence of quantum advantage.</div>
+    </section>
+  );
+}
+
 export function HybridIntelligenceModule() {
   return (
     <div className="space-y-4">
       <LocalAgentWorkbench />
+      <ForecastLab />
+      <QuantumCircuitLab />
       <QuantumOptimizationLab />
     </div>
   );

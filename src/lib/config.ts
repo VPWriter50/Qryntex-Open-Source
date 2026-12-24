@@ -260,6 +260,7 @@ export const ADMIN_MODULE_REGISTRY: AdminModuleMeta[] = [
   { id: 'remittance', label: 'Remittance Corridors', section: 'Work & Ops', summary: '13 global corridors into India with fee benchmark comparisons', defaultStatus: 'Simulated' },
   { id: 'treasury', label: 'Business Treasury', section: 'Work & Ops', summary: 'Multi-currency operating reserves and risk-labeled yield vaults', defaultStatus: 'Simulated' },
   { id: 'supply-chain', label: 'Supply Chain Demo', section: 'Work & Ops', summary: '3-role export invoice discounting and due-date auto-settlement', defaultStatus: 'Simulated' },
+  { id: 'intelligence', label: 'AI & Quantum Lab', section: 'Work & Ops', summary: 'Bounded local business agent and quantum-inspired optimization research preview', defaultStatus: 'Simulated' },
   { id: 'dex', label: 'DEX & FX Pools', section: 'DEX & Markets', summary: 'Split-route token swapper, StableFX LP pools, and Limit/DCA order book', defaultStatus: 'Active' },
   { id: 'markets', label: 'Markets Explorer', section: 'DEX & Markets', summary: 'Verified test asset analytics, watchlists, and project submissions', defaultStatus: 'Active' },
   { id: 'paper-trading', label: 'Paper Trading (Sim)', section: 'DEX & Markets', summary: 'Simulated equity, ETF, and commodity paper portfolio', defaultStatus: 'Simulated' },

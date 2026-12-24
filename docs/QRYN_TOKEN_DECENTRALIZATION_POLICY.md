@@ -88,3 +88,12 @@ No mainnet token launch or token-based financial service until all are true:
 - ordinary product features remain accessible without token ownership.
 
 **Bottom line:** build a useful decentralized platform first. Keep QRYN as a testnet design concept until there is a real network need, verified canonical identity, and a safe lawful way to operate it.
+
+
+## 8. India reference points checked for this design (24 December 2026)
+
+- The Income-tax Act, 2025 treats income from transfer of a virtual digital asset under Section 194(1), Table serial number 4, at 30%, subject to the stated conditions: [Income Tax Department — Section 194](https://wm.incometaxindia.gov.in/w/section-194-78).
+- TDS on consideration for transfer of a virtual digital asset is addressed under Section 393(1), Table serial number 8(vi), at 1%, with payer-category thresholds and conditions: [Income Tax Department — Section 393](https://wm.incometaxindia.gov.in/w/section-393-5).
+- The Government has stated that VDA service providers carrying on specified activities such as exchange between VDAs and fiat, VDA transfers, safekeeping/administration, or instruments enabling control over VDAs are within FIU-IND's AML/CFT reporting framework and must register where the activity makes them reporting entities: [PIB — Ministry of Finance statement](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2308131&lang=1&reg=48).
+
+These are reference points, not a complete legal analysis. The applicable obligations depend on what QRYNTEX actually operates, where users are located, and whether it facilitates or controls regulated activities. Re-check the law and obtain professional advice before a mainnet launch or token-related service.

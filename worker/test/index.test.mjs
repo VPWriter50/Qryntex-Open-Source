@@ -191,6 +191,24 @@ test("server refuses attempts to disable or hide the Home workspace", async () =
   assert.match(source, /item\.key==="home"&&\(!item\.enabled\|\|item\.mode==="hidden"\)/);
 });
 
+
+test("AI assistant route requires an origin-bound wallet session before provider access", async () => {
+  let providerConfigured = false;
+  const response = await worker.fetch(new Request("https://api.example/v1/ai/assist", {
+    method: "POST",
+    headers: { origin: "https://qryntex.pages.dev", authorization: "Bearer " + "a".repeat(64), "content-type": "application/json" },
+    body: JSON.stringify({ prompt: "hello" })
+  }), {
+    ALLOWED_ORIGINS: "https://qryntex.pages.dev",
+    AI_PROVIDER_API_KEY: "must-not-be-used",
+    AI_MODEL: "gemini-2.0-flash",
+    DB: { prepare: () => ({ first: async () => null }) }
+  });
+  assert.equal(response.status, 401);
+  assert.match((await response.json()).error, /session is invalid/);
+  assert.equal(providerConfigured, false);
+});
+
 test("manual Worker deployment requires both explicit deploy and verified-backup confirmations", async () => {
   const workflow = await readFile(new URL("../../.github/workflows/worker-deploy.yml", import.meta.url), "utf8");
   assert.match(workflow, /inputs\.confirm_deploy == 'yes' && inputs\.backup_confirmed == 'yes'/);

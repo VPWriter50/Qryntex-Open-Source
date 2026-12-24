@@ -74,6 +74,8 @@ function OptionalAiAssistant() {
   const [answer, setAnswer] = useState('');
   const [status, setStatus] = useState('');
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [dataHandling, setDataHandling] = useState('');
+  const [limitations, setLimitations] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [authenticated, setAuthenticated] = useState(hasWalletSession());
 
@@ -100,6 +102,8 @@ function OptionalAiAssistant() {
       const result = await requestQryntexAiAssist(prompt);
       setAnswer(result.answer);
       setRemaining(result.remaining);
+      setDataHandling(result.dataHandling);
+      setLimitations(result.limitations || []);
       setStatus(`Response from ${result.provider} · ${result.model}`);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Optional AI inference is unavailable.');
@@ -125,7 +129,7 @@ function OptionalAiAssistant() {
         </div>
       </div>
       {status && <p role="status" className="text-xs text-slate-600 dark:text-slate-300">{status}{remaining !== null ? ` · ${remaining} requests remaining today` : ''}</p>}
-      {answer && <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 text-xs leading-relaxed whitespace-pre-wrap text-slate-800 dark:text-slate-200">{answer}</div>}
+      {answer && <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 space-y-2"><div className="text-xs leading-relaxed whitespace-pre-wrap text-slate-800 dark:text-slate-200">{answer}</div><p className="text-[10px] text-slate-500">{dataHandling}</p>{limitations.length > 0 && <ul className="list-disc pl-4 text-[10px] text-slate-500">{limitations.map((item) => <li key={item}>{item}</li>)}</ul>}</div>}
       <p className="text-[10px] leading-relaxed text-amber-700 dark:text-amber-300">Privacy and safety: prompts are sent to Google Gemini when configured; provider terms and retention apply. Do not submit secrets, private keys, seed phrases, passwords, confidential customer records or sensitive personal data. QRYNTEX does not save the prompt or answer. Responses are advisory only and cannot execute transactions or external actions. Model access may incur costs or be quota-limited; no free or unlimited access is promised.</p>
     </section>
   );

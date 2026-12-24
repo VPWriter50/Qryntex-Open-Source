@@ -832,17 +832,17 @@ export function OcoTokenModule() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="text-[11px] font-mono text-emerald-100">
-              Utility & Governance Only · No Token Sale · Zero Monetary Value
+              TESTNET TOKEN CONCEPT · LOCAL SIMULATION · ZERO VALUE
             </div>
             <h1 className="font-display text-2xl font-bold tracking-tight">
-              Qryntex Ecosystem Token: QRYN (Testnet-Only · No Sale)
+              QRYNTEX Network Token: QRYN (Design Preview)
             </h1>
             <p className="text-xs text-emerald-100">
-              USDC is the intended primary payment asset in production. This prototype uses mock tUSD/tINR/tAED balances; QRYN is a separate test-only ecosystem token for staking and governance. ETH remains Base's native gas asset.
+              This screen demonstrates a possible future network-token utility model. Balances, staking tiers and governance votes here are local simulations, not on-chain actions. No token sale or mainnet utility is enabled. ETH remains Base's native gas asset.
             </p>
           </div>
           <span className="rounded-xl border border-amber-300/40 bg-amber-500/20 px-3.5 py-2 text-xs font-mono font-semibold text-amber-100 whitespace-nowrap shrink-0">
-            Zero Value · No Token Sale
+            Local Simulation · No Token Sale
           </span>
         </div>
       </div>
@@ -851,7 +851,7 @@ export function OcoTokenModule() {
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
             <Coins className="h-4 w-4 text-emerald-500" />
-            <span>Staking & Fee-Discount Tier</span>
+            <span>Illustrative Utility Tiers (Local Simulation)</span>
           </div>
 
           <div className="h-40">
@@ -898,7 +898,7 @@ export function OcoTokenModule() {
               onClick={() => stakeOcoTokens(parseFloat(stakeAmt) || 0)}
               className="h-10 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-4 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Stake QRYN
+              Simulate Stake
             </button>
           </div>
         </div>
@@ -906,7 +906,7 @@ export function OcoTokenModule() {
         <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
             <Vote className="h-4 w-4 text-teal-500" />
-            <span>Testnet Governance Proposals</span>
+            <span>Governance Design Preview · Local Votes</span>
           </div>
           {proposals.map((p) => {
             const totalVotes = Math.max(1, p.votesFor + p.votesAgainst);

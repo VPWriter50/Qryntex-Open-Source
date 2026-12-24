@@ -1,93 +1,6 @@
 import React, { useMemo, useState } from 'react';
 
-type WorkItem = {
-  id: string;
-  supplier: string;
-  amount: number;
-  dueInDays: number;
-  importance: number;
-};
-
-const DEMO_ITEMS: WorkItem[] = [
-  { id: 'rent', supplier: 'Workspace & internet', amount: 7200, dueInDays: 2, importance: 10 },
-  { id: 'components', supplier: 'Northstar components', amount: 18500, dueInDays: 5, importance: 9 },
-  { id: 'packaging', supplier: 'Packaging partner', amount: 12400, dueInDays: 12, importance: 6 },
-  { id: 'tax', supplier: 'Tax provision', amount: 9000, dueInDays: 18, importance: 8 },
-  { id: 'cloud', supplier: 'Cloud and software', amount: 3600, dueInDays: 7, importance: 7 },
-  { id: 'logistics', supplier: 'Regional logistics', amount: 6400, dueInDays: 4, importance: 8 },
-  { id: 'equipment', supplier: 'Equipment maintenance', amount: 11500, dueInDays: 21, importance: 4 },
-  { id: 'marketing', supplier: 'Campaign services', amount: 5000, dueInDays: 28, importance: 2 },
-];
-
-type SolverResult = { selected: string[]; score: number; spent: number };
-
-function scoreSelection(items: WorkItem[], selected: boolean[], budget: number) {
-  const spent = items.reduce((sum, item, index) => sum + (selected[index] ? item.amount : 0), 0);
-  const utility = items.reduce((sum, item, index) => sum + (selected[index] ? item.importance * (1 + 10 / (item.dueInDays + 2)) : 0), 0);
-  const overspend = Math.max(0, spent - budget) / 1000;
-  return { score: utility - 3 * overspend * overspend, spent };
-}
-
-function runAnnealing(items: WorkItem[], budget: number): SolverResult {
-  // Deterministic seeded simulated annealing over binary include/exclude decisions.
-  // This is a classical heuristic inspired by annealing concepts, not a quantum computation.
-  let seed = 20261224;
-  const random = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  let current = items.map(() => false);
-  let currentEval = scoreSelection(items, current, budget);
-  let best = [...current];
-  let bestEval = currentEval;
-  const iterations = 1800;
-
-  for (let step = 0; step < iterations; step += 1) {
-    const temperature = 8 * (1 - step / iterations) + 0.08;
-    const candidate = [...current];
-    const flipIndex = Math.floor(random() * items.length);
-    candidate[flipIndex] = !candidate[flipIndex];
-    const candidateEval = scoreSelection(items, candidate, budget);
-    const delta = candidateEval.score - currentEval.score;
-    if (delta >= 0 || random() < Math.exp(delta / temperature)) {
-      current = candidate;
-      currentEval = candidateEval;
-    }
-    if (currentEval.spent <= budget && currentEval.score > bestEval.score && currentEval.spent <= budget) {
-      best = [...current];
-      bestEval = currentEval;
-    }
-  }
-
-  // Ensure a feasible best result even if the search never accepted one.
-  if (bestEval.spent > budget) {
-    best = items.map(() => false);
-    bestEval = scoreSelection(items, best, budget);
-  }
-  return {
-    selected: items.filter((_, index) => best[index]).map((item) => item.id),
-    score: bestEval.score,
-    spent: bestEval.spent,
-  };
-}
-
-function runGreedy(items: WorkItem[], budget: number): SolverResult {
-  const ordered = [...items].sort((a, b) =>
-    (b.importance * (1 + 10 / (b.dueInDays + 2)) / b.amount) -
-    (a.importance * (1 + 10 / (a.dueInDays + 2)) / a.amount)
-  );
-  const selected: string[] = [];
-  let spent = 0;
-  let score = 0;
-  for (const item of ordered) {
-    if (spent + item.amount <= budget) {
-      selected.push(item.id);
-      spent += item.amount;
-      score += item.importance * (1 + 10 / (item.dueInDays + 2));
-    }
-  }
-  return { selected, spent, score };
-}
+import { runGreedySelection, runSimulatedAnnealing, type OptimizationWorkItem } from '../../lib/optimization';
 
 function LocalAgentWorkbench() {
   const [task, setTask] = useState('cash-review');
@@ -161,8 +74,8 @@ function LocalAgentWorkbench() {
 function QuantumOptimizationLab() {
   const [budget, setBudget] = useState(42000);
   const [hasRun, setHasRun] = useState(false);
-  const greedy = useMemo(() => runGreedy(DEMO_ITEMS, budget), [budget]);
-  const annealed = useMemo(() => runAnnealing(DEMO_ITEMS, budget), [budget]);
+  const greedy = useMemo(() => runGreedySelection(DEMO_ITEMS, budget), [budget]);
+  const annealed = useMemo(() => runSimulatedAnnealing(DEMO_ITEMS, budget), [budget]);
   const greedyNames = new Set(greedy.selected);
   const annealedNames = new Set(annealed.selected);
 

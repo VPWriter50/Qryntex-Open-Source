@@ -74,6 +74,7 @@ export const NAV_ENTRIES: NavEntry[] = [
   { id: 'remittance', label: 'Remittance Corridors', icon: Globe, color: 'text-cyan-500', group: 'work' },
   { id: 'treasury', label: 'Business Treasury', icon: Building2, color: 'text-violet-500', group: 'work' },
   { id: 'supply-chain', label: 'Supply Chain Demo', icon: Package, color: 'text-emerald-500', group: 'work' },
+  { id: 'intelligence', label: 'AI & Quantum Lab', icon: Sparkles, color: 'text-cyan-500', group: 'work' },
 
   { id: 'dex', label: 'DEX & FX Pools', icon: ArrowLeftRight, color: 'text-indigo-500', group: 'markets' },
   { id: 'markets', label: 'Markets Explorer', icon: LineChart, color: 'text-teal-500', group: 'markets' },

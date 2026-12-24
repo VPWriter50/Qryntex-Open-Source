@@ -15,7 +15,7 @@ The simulated adapter remains separate from the native test ETH wallet panel. No
 2. Configure `wagmi` + `viem` + ERC-4337 Paymaster transport for chain ID `84532`.
 3. Replace the simulated promise body of each typed function in `/src/lib/chain/adapter.ts` with `writeContract` / `readContract` calls while keeping the UI components and Zustand selectors untouched.
 
-## Included Modules (22 Modules + Legal Templates)
+## Included Modules (23 Modules + Legal Templates)
 1. **Onboarding & Identity + Daily Test Faucet** (`Passkey` simulation, `@username`, Human Score, EN/HI toggle, zero private key storage)
 2. **Money Account Home** (Multi-currency balances with INR equivalents, Quick Actions, Savings Vaults, Spending Limits, Allowlists, Sub-Accounts, Social Recovery Guardians, Simulated Partner Top-Up)
 3. **Send / Receive / Pay** (`@username` transfers, Mock Camera QR scanner, Payment Links, Scheduled Payments, Merchant QR)
@@ -28,16 +28,17 @@ The simulated adapter remains separate from the native test ETH wallet panel. No
 10. **Paper Trading Sandbox** (Simulated stocks/ETFs/commodities labeled `"Simulated, no value, not securities"`)
 11. **Business Treasury** (Multi-currency reserves, bulk payouts, accounting CSV, risk-labeled yield simulations)
 12. **Supply Chain Finance Demo** (3-role Exporter / Financier / Buyer invoice lifecycle)
-13. **Reputation & Credit Layer** (Score from payment/escrow history, shareable credentials, lender consent controls)
-14. **Savings Circles** (Chit-style rotating pot tracker marked `"Simulated; legal review required before launch"`)
-15. **India VDA Tax Tool** (30% VDA & 1% TDS educational calculator + accountant CSV export)
-16. **Points, Quests & Referrals** (Action-verified quests & anti-bot integrity explainer)
-17. **Transparency Dashboard** (Recharts charts for verified vs raw DAU, tx volume, 30-day cohorts)
-18. **QRYN Token Design Preview** (Local-only staking-tier and governance simulations; no token sale or on-chain enforcement)
-19. **Mock Block Explorer** (Inspect simulated blocks, tx hashes, simulation-only gas labels, and 8 undeployed architecture layers)
-20. **Learn & Help** (Plain-language guides, scam warnings, support form)
-21. **Settings & Developer** (Data JSON export, language/region controls, Chain Adapter inspector)
-22. **Compliance Admin (`/admin`)** (Interactive geo-gating flags, sanctions check mock, incident banner toggle)
+13. **AI & Quantum Lab** (bounded local business agent preview and deterministic simulated-annealing comparison; no external LLM or QPU)
+14. **Reputation & Credit Layer** (Score from payment/escrow history, shareable credentials, lender consent controls)
+15. **Savings Circles** (Chit-style rotating pot tracker marked `"Simulated; legal review required before launch"`)
+16. **India VDA Tax Tool** (30% VDA & 1% TDS educational calculator + accountant CSV export)
+17. **Points, Quests & Referrals** (Action-verified quests & anti-bot integrity explainer)
+18. **Transparency Dashboard** (Recharts charts for verified vs raw DAU, tx volume, 30-day cohorts)
+19. **QRYN Token Design Preview** (Local-only staking-tier and governance simulations; no token sale or on-chain enforcement)
+20. **Mock Block Explorer** (Inspect simulated blocks, tx hashes, simulation-only gas labels, and 8 undeployed architecture layers)
+21. **Learn & Help** (Plain-language guides, scam warnings, support form)
+22. **Settings & Developer** (Data JSON export, language/region controls, Chain Adapter inspector)
+23. **Compliance Admin (`/admin`)** (Interactive geo-gating flags, sanctions check mock, incident banner toggle)
 ## Regional demo coverage
 The region selector contains 14 demo profiles: India, European Union, United Arab Emirates, United Kingdom, Malaysia, Japan, South Korea, Hong Kong, Australia, New Zealand, Singapore, United States, Canada, and Latin America. These profiles enable localised UI and test workflows only. Currency labels and corridor examples are illustrative; no local bank, UPI, ACH, SEPA, Faster Payments, PIX, SPEI, or other fiat rail is connected. Real collection and payout require authorized providers and jurisdiction-specific approvals.
 

@@ -3,7 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { runGreedySelection, runSimulatedAnnealing, type OptimizationWorkItem } from '../../lib/optimization';
 import { fitLinearForecast } from '../../lib/forecast';
 import { applyCnot, applyHadamard, initialTwoQubitState, measureProbabilities, type TwoQubitState } from '../../lib/quantumSimulator';
-import { requestQryntexAiAssist } from '../../lib/walletAuth';
+import { hasWalletSession, requestQryntexAiAssist, signInQryntexWallet } from '../../lib/walletAuth';
 import { exportObligationsCsv, parseObligationsCsv } from '../../lib/businessCsv';
 
 const DEMO_ITEMS: OptimizationWorkItem[] = [
@@ -75,8 +75,24 @@ function OptionalAiAssistant() {
   const [status, setStatus] = useState('');
   const [remaining, setRemaining] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  const [authenticated, setAuthenticated] = useState(hasWalletSession());
+
+  async function signIn() {
+    setBusy(true);
+    setStatus('');
+    try {
+      await signInQryntexWallet();
+      setAuthenticated(true);
+      setStatus('Wallet session established. Authentication uses a message signature only; no transaction is sent.');
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Wallet sign-in is unavailable.');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function submit() {
+    if (!hasWalletSession()) { setAuthenticated(false); setStatus('Sign in with your Base Sepolia wallet first.'); return; }
     setBusy(true);
     setStatus('');
     setAnswer('');
@@ -99,11 +115,14 @@ function OptionalAiAssistant() {
         <span className="rounded-full border border-amber-300 dark:border-amber-800 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">SERVER CONFIGURATION REQUIRED</span>
       </div>
       <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">AI research assistant</h2>
-      <p className="text-xs text-slate-500 dark:text-slate-400">This sends your prompt to the configured external model only after you press Run. It requires an authenticated Base Sepolia wallet session and an owner-configured Worker provider. If unavailable, local analysis above remains usable.</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">This sends your prompt to the configured external model only after you press Run. It requires an authenticated Base Sepolia wallet session (message signature only, no transaction) and an owner-configured Worker provider. If unavailable, local analysis above remains usable.</p>
       <textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} maxLength={6000} rows={4} placeholder="Ask for a research summary, business workflow explanation, or structured analysis…" className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-indigo-500" />
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-[10px] text-slate-500">{prompt.length}/6,000 characters · 20 requests/day · 60-second cooldown</span>
-        <button type="button" disabled={busy || !prompt.trim() || prompt.length > 6000} onClick={submit} className="h-9 rounded-lg bg-indigo-600 px-4 text-xs font-semibold text-white disabled:opacity-50">{busy ? 'Requesting…' : 'Run optional AI'}</button>
+        <div className="flex gap-2">
+          {!authenticated && <button type="button" disabled={busy} onClick={signIn} className="h-9 rounded-lg border border-slate-300 dark:border-slate-700 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-50">{busy ? 'Connecting…' : 'Sign in with wallet'}</button>}
+          <button type="button" disabled={busy || !prompt.trim() || prompt.length > 6000 || !authenticated} onClick={submit} className="h-9 rounded-lg bg-indigo-600 px-4 text-xs font-semibold text-white disabled:opacity-50">{busy ? 'Requesting…' : 'Run optional AI'}</button>
+        </div>
       </div>
       {status && <p role="status" className="text-xs text-slate-600 dark:text-slate-300">{status}{remaining !== null ? ` · ${remaining} requests remaining today` : ''}</p>}
       {answer && <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 text-xs leading-relaxed whitespace-pre-wrap text-slate-800 dark:text-slate-200">{answer}</div>}

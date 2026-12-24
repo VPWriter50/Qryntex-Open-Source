@@ -69,3 +69,21 @@ test("rejects oversized request bodies", async () => {
   const result = await handleAiAssistRequest(new Request("https://api.example/v1/ai/assist", { method: "POST", body: JSON.stringify({ prompt: "x".repeat(9000) }) }), { DB: {}, AI_PROVIDER_API_KEY: "secret", AI_MODEL: "gemini-2.0-flash" }, {}, "0xabc");
   assert.equal(result.status, 413);
 });
+
+test("rejects oversized streamed bodies before reading quota or contacting the provider", async () => {
+  let quotaTouched = false;
+  let providerCalled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(9_000));
+      controller.close();
+    }
+  });
+  const request = new Request("https://api.example/v1/ai/assist", { method: "POST", body, duplex: "half" });
+  const db = { prepare: () => { quotaTouched = true; throw new Error("quota must not be reached"); } };
+  const result = await handleAiAssistRequest(request, { DB: db, AI_PROVIDER_API_KEY: "secret", AI_MODEL: "gemini-2.0-flash" }, {}, "0xabc", async () => { providerCalled = true; });
+  assert.equal(result.status, 413);
+  assert.equal(quotaTouched, false);
+  assert.equal(providerCalled, false);
+});
+

@@ -164,3 +164,28 @@ This public repository is the development home for the open-source QRYNTEX versi
 Before porting any pilot-only code or assets, verify ownership, third-party licenses, dependency licenses, secret removal, data provenance and API terms. Do not copy credentials, private user data or material whose reuse rights are unclear.
 
 The repository's open-source license is a separate owner decision. Until a license is selected and added, do not imply that the repository has a permissive reuse license merely because it is public.
+
+
+## 8. Decentralization and network-token policy
+
+QRYNTEX is decentralization-first and progressively decentralized, but the product must not require token ownership for ordinary use. Core intelligence, business workflows, data export, and public research remain accessible without a wallet.
+
+- Self-custody by default; never request seed phrases or private keys.
+- Provider-neutral AI, data, storage, indexing, and optimization adapters.
+- Chain-portable interfaces; Base Sepolia remains the current testnet target, not a permanent single-chain lock-in.
+- Keep private business records off-chain; anchor only minimal salted hashes, signed attestations, or public transaction references when appropriate.
+- Make user data portable and avoid putting personal or confidential information on public networks.
+- Use a transparent, progressively decentralized governance model. Do not claim full decentralization while a single operator retains unilateral control.
+
+QRYN remains a testnet/design concept in this branch. Its balances, staking tiers, and governance controls are local simulations, not live on-chain functions. A future token may coordinate narrowly scoped governance or network participation, but it must not be a stablecoin, investment promise, mandatory access key, or source of guaranteed yield. Do not launch, sell, distribute, or enable token-based financial services until canonical contract identity, legal/tax obligations, security review, and operating controls are verified.
+
+Any existing separately deployed token must be reconciled explicitly; similarly named assets must not be silently renamed, merged, or treated as canonical. See [QRYN Token and Decentralization Policy](./QRYN_TOKEN_DECENTRALIZATION_POLICY.md).
+
+## 9. Current implementation increment
+
+The development branch now includes:
+- a browser-local Business Cash & Obligations Planner with sample records and due-date-first coverage;
+- a bounded Business Intelligence Agent preview using deterministic local rules, with explicit workflow trace and no external model claim;
+- a quantum-inspired optimization experiment comparing a greedy baseline with a deterministic simulated-annealing heuristic on a sample budget-constrained selection problem.
+
+These are real local demonstrations, not connected business accounts, hosted AI agents, quantum hardware, QPU calls, or production financial services. The next work is to introduce typed data ingestion, provider-neutral AI adapters, reusable audit events, and test coverage before connecting external data or real workflows.

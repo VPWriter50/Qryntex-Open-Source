@@ -266,7 +266,7 @@ export const ADMIN_MODULE_REGISTRY: AdminModuleMeta[] = [
   { id: 'paper-trading', label: 'Paper Trading (Sim)', section: 'DEX & Markets', summary: 'Simulated equity, ETF, and commodity paper portfolio', defaultStatus: 'Simulated' },
   { id: 'reputation', label: 'Reputation & Credit', section: 'Credit & Tax', summary: '0-900 portable score and granular partner consent controls', defaultStatus: 'Active' },
   { id: 'savings-circles', label: 'Savings Circles (Sim)', section: 'Credit & Tax', summary: 'Rotating community savings pots and round payout simulator', defaultStatus: 'Simulated' },
-  { id: 'tax', label: 'India VDA Tax Tool', section: 'Credit & Tax', summary: 'Section 115BBH / 194S 30% gains & 1% TDS ledger estimator', defaultStatus: 'Simulated' },
+  { id: 'tax', label: 'India VDA Tax Tool', section: 'Credit & Tax', summary: 'Income-tax Act 2025 Sections 194(1) and 393(1) educational VDA estimator', defaultStatus: 'Simulated' },
   { id: 'quests', label: 'Testnet Campaign', section: 'Ecosystem & Trust', summary: '4-track Genesis Testnet missions, badges, and verified referrals', defaultStatus: 'Active' },
   { id: 'transparency', label: 'Transparency Stats', section: 'Ecosystem & Trust', summary: 'Public verified vs raw cohort telemetry and retention curves', defaultStatus: 'Active' },
   { id: 'oco-token', label: 'QRYN Token Design', section: 'Ecosystem & Trust', summary: 'QRYN network-token design preview; local-only staking and governance simulation', defaultStatus: 'Active' },

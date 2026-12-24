@@ -69,6 +69,121 @@ const MODULE_ICONS: Record<string, typeof Wallet> = {
   settings: Settings,
 };
 
+type BusinessObligation = {
+  id: number;
+  supplier: string;
+  amount: number;
+  dueDate: string;
+};
+
+const SAMPLE_OBLIGATIONS: BusinessObligation[] = [
+  { id: 1, supplier: 'Northstar Components', amount: 18500, dueDate: '2027-01-05' },
+  { id: 2, supplier: 'Workspace & Internet', amount: 7200, dueDate: '2027-01-02' },
+  { id: 3, supplier: 'Packaging Partner', amount: 12400, dueDate: '2027-01-12' },
+];
+
+function BusinessOperationsWorkbench() {
+  const [cashAvailable, setCashAvailable] = useState(30000);
+  const [obligations, setObligations] = useState<BusinessObligation[]>(SAMPLE_OBLIGATIONS);
+  const [supplier, setSupplier] = useState('');
+  const [amount, setAmount] = useState('5000');
+  const [dueDate, setDueDate] = useState('2027-01-15');
+  const [showForm, setShowForm] = useState(false);
+
+  const totalDue = obligations.reduce((sum, item) => sum + item.amount, 0);
+  const today = new Date().toISOString().slice(0, 10);
+  const overdueCount = obligations.filter((item) => item.dueDate < today).length;
+  let remainingCash = Math.max(0, cashAvailable);
+  const prioritized = [...obligations]
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.amount - b.amount)
+    .map((item) => {
+      const covered = item.amount <= remainingCash;
+      if (covered) remainingCash -= item.amount;
+      return { ...item, covered };
+    });
+
+  function addObligation(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const parsedAmount = Number(amount);
+    if (!supplier.trim() || !Number.isFinite(parsedAmount) || parsedAmount <= 0 || !dueDate) return;
+    setObligations((current) => [
+      ...current,
+      { id: Date.now(), supplier: supplier.trim(), amount: parsedAmount, dueDate },
+    ]);
+    setSupplier('');
+    setAmount('5000');
+    setShowForm(false);
+  }
+
+  return (
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5">
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-teal-400">QRYNTEX FINANCE · FIRST WORKING PREVIEW</span>
+            <span className="rounded-full border border-amber-300 dark:border-amber-800 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">LOCAL SAMPLE DATA</span>
+          </div>
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Business cash & obligations planner</h2>
+          <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400 max-w-2xl">Try a simple cash-availability scenario, add supplier obligations and see a transparent due-date-first allocation. This preview runs in your browser and does not connect to bank accounts or move money.</p>
+        </div>
+        <button type="button" onClick={() => setShowForm((value) => !value)} className="h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 text-xs font-semibold whitespace-nowrap">{showForm ? 'Close form' : '＋ Add obligation'}</button>
+      </div>
+
+      {showForm && (
+        <form onSubmit={addObligation} className="grid grid-cols-1 sm:grid-cols-4 gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3">
+          <label className="sm:col-span-2 text-xs font-medium text-slate-600 dark:text-slate-300">Supplier / obligation<input required value={supplier} onChange={(event) => setSupplier(event.target.value)} placeholder="e.g. Office rent" className="mt-1 w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-white" /></label>
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Amount (INR)<input required min="1" step="0.01" type="number" value={amount} onChange={(event) => setAmount(event.target.value)} className="mt-1 w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-white" /></label>
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-300">Due date<input required type="date" value={dueDate} onChange={(event) => setDueDate(event.target.value)} className="mt-1 w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-white" /></label>
+          <div className="sm:col-span-4 flex justify-end"><button type="submit" className="h-9 rounded-lg bg-slate-900 dark:bg-slate-700 text-white px-4 text-xs font-semibold">Add to scenario</button></div>
+        </form>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
+          <label className="block text-xs font-medium text-slate-500 dark:text-slate-400" htmlFor="qryntex-cash-available">Cash available (INR)</label>
+          <input id="qryntex-cash-available" type="number" min="0" step="100" value={cashAvailable} onChange={(event) => setCashAvailable(Math.max(0, Number(event.target.value) || 0))} className="mt-1 w-full bg-transparent font-mono text-2xl font-bold text-slate-900 dark:text-white outline-none" />
+        </div>
+        <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Total obligations</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-slate-900 dark:text-white">₹{totalDue.toLocaleString('en-IN')}</div>
+          <div className="text-[11px] text-slate-500">{obligations.length} items in this scenario</div>
+        </div>
+        <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Cash after fully covered items</div>
+          <div className={`mt-1 font-mono text-2xl font-bold ${remainingCash > 0 ? 'text-teal-600 dark:text-teal-400' : 'text-amber-600 dark:text-amber-400'}`}>₹{remainingCash.toLocaleString('en-IN')}</div>
+          <div className="text-[11px] text-slate-500">{overdueCount} overdue by calendar date</div>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">Suggested due-date priority</h3>
+          <button type="button" onClick={() => setObligations(SAMPLE_OBLIGATIONS)} className="text-[11px] font-semibold text-indigo-600 dark:text-teal-400 hover:underline">Reset sample</button>
+        </div>
+        {prioritized.length === 0 ? (
+          <p className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-4 text-xs text-slate-500">No obligations added yet. Add one to start a scenario.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead><tr className="border-b border-slate-200 dark:border-slate-700 text-slate-500"><th className="py-2 pr-3 font-medium">Priority</th><th className="py-2 pr-3 font-medium">Supplier</th><th className="py-2 pr-3 font-medium">Due</th><th className="py-2 pr-3 text-right font-medium">Amount</th><th className="py-2 text-right font-medium">Scenario result</th></tr></thead>
+              <tbody>{prioritized.map((item, index) => (
+                <tr key={item.id} className="border-b border-slate-100 dark:border-slate-800 last:border-0">
+                  <td className="py-3 pr-3 font-mono text-slate-500">0{index + 1}</td>
+                  <td className="py-3 pr-3 font-semibold text-slate-800 dark:text-slate-200">{item.supplier}</td>
+                  <td className="py-3 pr-3 font-mono text-slate-500">{item.dueDate}</td>
+                  <td className="py-3 pr-3 text-right font-mono text-slate-800 dark:text-slate-200">₹{item.amount.toLocaleString('en-IN')}</td>
+                  <td className="py-3 text-right"><span className={`inline-flex rounded-full px-2 py-1 text-[10px] font-semibold ${item.covered ? 'bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'}`}>{item.covered ? 'Covered in plan' : 'Cash shortfall'}</span></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      <p className="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">Method: obligations are sorted by due date, then amount; each item is marked covered only when the remaining scenario cash can cover it in full. This is a transparent illustrative heuristic, not accounting advice, a credit decision, a payment instruction or an optimized/quantum-computing result. Data is temporary and resets when the page is refreshed.</p>
+    </section>
+  );
+}
+
 export function HomeLandingModule() {
   const {
     identity,
@@ -269,6 +384,8 @@ export function HomeLandingModule() {
           </div>
         </div>
       </section>
+
+      <BusinessOperationsWorkbench />
 
       {/* 4-Column Live Ecosystem KPI Strip */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

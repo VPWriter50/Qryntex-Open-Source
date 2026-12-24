@@ -86,7 +86,7 @@ export const NAV_ENTRIES: NavEntry[] = [
 
   { id: 'quests', label: 'Testnet Campaign', icon: Trophy, color: 'text-amber-500', group: 'ecosystem' },
   { id: 'transparency', label: 'Transparency Stats', icon: BarChart3, color: 'text-cyan-500', group: 'ecosystem' },
-  { id: 'oco-token', label: 'QRYN Token (Test)', icon: Coins, color: 'text-emerald-500', group: 'ecosystem' },
+  { id: 'oco-token', label: 'QRYN Token Design', icon: Coins, color: 'text-emerald-500', group: 'ecosystem' },
   { id: 'explorer', label: 'Mock Block Explorer', icon: SearchCode, color: 'text-indigo-500', group: 'ecosystem' },
 
   { id: 'learn', label: 'Testnet Guides & FAQ', icon: BookOpen, color: 'text-teal-500', group: 'system' },

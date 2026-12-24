@@ -11,6 +11,30 @@ export function validateAiPrompt(input) {
   return prompt;
 }
 
+async function readLimitedBody(request, maxBytes) {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let output = "";
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > maxBytes) {
+        await reader.cancel("Request body exceeds configured limit.");
+        throw new RangeError("Request exceeds 8 KB.");
+      }
+      output += decoder.decode(value, { stream: true });
+    }
+    output += decoder.decode();
+    return output;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 async function consumeQuota(db, walletAddress, now = new Date()) {
   const day = now.toISOString().slice(0, 10);
   const timestamp = now.toISOString();
@@ -45,11 +69,11 @@ export async function handleAiAssistRequest(request, env, cors, walletAddress, f
   if (!/^[A-Za-z0-9._-]{1,100}$/.test(model)) return new Response(JSON.stringify({ error: "Configured AI model identifier is invalid." }), { status: 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
   let raw;
   try {
-    const text = await request.text();
-    if (new TextEncoder().encode(text).byteLength > 8_000) return new Response(JSON.stringify({ error: "Request exceeds 8 KB." }), { status: 413, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
+    const text = await readLimitedBody(request, 8_000);
     raw = JSON.parse(text);
-  } catch {
-    return new Response(JSON.stringify({ error: "A valid JSON request is required." }), { status: 400, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
+  } catch (error) {
+    const tooLarge = error instanceof RangeError;
+    return new Response(JSON.stringify({ error: tooLarge ? error.message : "A valid JSON request is required." }), { status: tooLarge ? 413 : 400, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors } });
   }
   let prompt;
   try { prompt = validateAiPrompt(raw); } catch (error) {

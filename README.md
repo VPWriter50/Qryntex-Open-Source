@@ -1,8 +1,8 @@
-# Qryntex — TESTNET-ONLY Financial Super-App
+# QRYNTEX — Hybrid Intelligence for the Autonomous Economy
 
-**IMPORTANT DISCLAIMER**: Qryntex is a **TESTNET-ONLY, non-custodial** software demonstration built in India for global users. **All tokens (`tUSD`, `tINR`, `tAED`, `tETH`, `tBTC`, `QRYN`) have zero real value.** There is no token sale, no custody of user funds, and no licensed fiat settlement in this build.
+**IMPORTANT STATUS**: QRYNTEX is an evolving **TESTNET-ONLY, non-custodial software demonstration**. The product direction combines AI workflows, machine-learning and statistical intelligence, quantum-inspired optimization research, business finance and commerce workflows, security, and blockchain connectivity. Current local balances, business examples, token staking/governance screens, and most financial workflows are simulations. Test assets (`tUSD`, `tINR`, `tAED`, `tETH`, `tBTC`, `QRYN`) have zero real value in this application. There is no token sale, custody of user funds, licensed fiat settlement, or production financial service in this build.
 
-## Single Constant Rename
+## Product direction and current working previews\n\nQRYNTEX is one platform with a shared core and six connected areas: **AI, QUANTUM, FINANCE, COMMERCE, SECURITY, and NETWORK**. This branch adds a local Business Cash & Obligations Planner, a bounded deterministic Business Intelligence Agent preview, and a quantum-inspired simulated-annealing experiment compared with a greedy baseline. These features use bundled sample records only. They do not call an external AI model, quantum processor, bank account, payment rail, or production contract.\n\nSee [the hybrid intelligence platform plan](docs/HYBRID_INTELLIGENCE_PLATFORM_PLAN.md) and [the QRYN token and decentralization policy](docs/QRYN_TOKEN_DECENTRALIZATION_POLICY.md).\n\n## Single Constant Rename
 To rename the product globally across every screen, header, footer, and receipt, update `APP_NAME` in `/src/lib/config.ts`.
 
 ## Architecture & Simulated Chain Adapter (`/src/lib/chain/adapter.ts`)
@@ -33,7 +33,7 @@ The simulated adapter remains separate from the native test ETH wallet panel. No
 15. **India VDA Tax Tool** (30% VDA & 1% TDS educational calculator + accountant CSV export)
 16. **Points, Quests & Referrals** (Action-verified quests & anti-bot integrity explainer)
 17. **Transparency Dashboard** (Recharts charts for verified vs raw DAU, tx volume, 30-day cohorts)
-18. **QRYN Token & Governance** (Fee-discount tiers, staking, governance proposal voting)
+18. **QRYN Token Design Preview** (Local-only staking-tier and governance simulations; no token sale or on-chain enforcement)
 19. **Mock Block Explorer** (Inspect simulated blocks, tx hashes, simulation-only gas labels, and 8 undeployed architecture layers)
 20. **Learn & Help** (Plain-language guides, scam warnings, support form)
 21. **Settings & Developer** (Data JSON export, language/region controls, Chain Adapter inspector)

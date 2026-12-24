@@ -4,6 +4,7 @@ import { runGreedySelection, runSimulatedAnnealing, type OptimizationWorkItem } 
 import { fitLinearForecast } from '../../lib/forecast';
 import { applyCnot, applyHadamard, initialTwoQubitState, measureProbabilities, type TwoQubitState } from '../../lib/quantumSimulator';
 import { requestQryntexAiAssist } from '../../lib/walletAuth';
+import { exportObligationsCsv, parseObligationsCsv } from '../../lib/businessCsv';
 
 const DEMO_ITEMS: OptimizationWorkItem[] = [
   { id: 'rent', supplier: 'Workspace & internet', amount: 7200, dueInDays: 2, importance: 10 },
@@ -16,6 +17,57 @@ const DEMO_ITEMS: OptimizationWorkItem[] = [
   { id: 'marketing', supplier: 'Campaign services', amount: 5000, dueInDays: 28, importance: 2 },
 ];
 
+
+
+function BusinessDataWorkbench({ items, onImport, onReset }: { items: OptimizationWorkItem[]; onImport: (next: OptimizationWorkItem[]) => void; onReset: () => void }) {
+  const [status, setStatus] = useState('');
+  const total = items.reduce((sum, item) => sum + item.amount, 0);
+  async function importFile(file?: File) {
+    if (!file) return;
+    if (file.size > 1_000_000) { setStatus('File exceeds the 1 MB import limit.'); return; }
+    try {
+      const parsed = parseObligationsCsv(await file.text());
+      onImport(parsed);
+      setStatus(`Imported ${parsed.length} obligations. Data remains in this browser session only.`);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Could not read this CSV file.');
+    }
+  }
+  function exportFile() {
+    const blob = new Blob([exportObligationsCsv(items)], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'qryntex-obligations.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+  return (
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-3">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-teal-400">QRYNTEX FINANCE · BUSINESS DATA</span>
+        <span className="rounded-full border border-amber-300 dark:border-amber-800 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">LOCAL SESSION ONLY</span>
+      </div>
+      <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">Import business obligations</h2>
+      <p className="text-xs text-slate-500 dark:text-slate-400">Upload a CSV to replace the illustrative records used by the planner, agent and optimization lab. Files are parsed locally in your browser and are not uploaded or saved to a server. Use anonymized data.</p>
+      <div className="flex flex-wrap gap-2 items-center">
+        <label className="inline-flex h-9 items-center rounded-lg bg-indigo-600 px-3 text-xs font-semibold text-white cursor-pointer">Import CSV<input type="file" accept=".csv,text/csv" className="sr-only" onChange={(event) => { void importFile(event.target.files?.[0]); event.currentTarget.value = ''; }} /></label>
+        <button type="button" onClick={exportFile} disabled={!items.length} className="h-9 rounded-lg border border-slate-200 dark:border-slate-700 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-50">Export CSV</button>
+        <button type="button" onClick={() => { onReset(); setStatus('Restored the bundled illustrative sample records.'); }} className="h-9 rounded-lg border border-slate-200 dark:border-slate-700 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200">Restore sample</button>
+        <span className="text-[10px] text-slate-500">{items.length} records · ₹{total.toLocaleString('en-IN')} total</span>
+      </div>
+      <div className="overflow-x-auto rounded-lg border border-slate-100 dark:border-slate-800">
+        <table className="w-full text-left text-xs">
+          <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500"><tr><th className="p-2">Supplier</th><th className="p-2 text-right">Amount</th><th className="p-2 text-right">Due in</th><th className="p-2 text-right">Priority</th></tr></thead>
+          <tbody>{items.slice(0, 8).map((item) => <tr key={item.id} className="border-t border-slate-100 dark:border-slate-800"><td className="p-2 text-slate-700 dark:text-slate-300">{item.supplier}</td><td className="p-2 text-right font-mono">₹{item.amount.toLocaleString('en-IN')}</td><td className="p-2 text-right">{item.dueInDays} days</td><td className="p-2 text-right">{item.importance}/10</td></tr>)}</tbody>
+        </table>
+      </div>
+      {items.length > 8 && <p className="text-[10px] text-slate-500">Showing the first 8 records; all {items.length} records are used in calculations.</p>}
+      {status && <p role="status" className="text-xs text-slate-600 dark:text-slate-300">{status}</p>}
+      <p className="text-[10px] text-amber-700 dark:text-amber-300">CSV columns: supplier, amount, dueInDays, importance. Maximum 500 rows and 1 MB. Do not upload personal, bank-account, tax-identity or confidential customer data. Refreshing the page clears imported records.</p>
+    </section>
+  );
+}
 
 function OptionalAiAssistant() {
   const [prompt, setPrompt] = useState('');
@@ -60,13 +112,13 @@ function OptionalAiAssistant() {
   );
 }
 
-function LocalAgentWorkbench() {
+function LocalAgentWorkbench({ items }: { items: OptimizationWorkItem[] }) {
   const [task, setTask] = useState('cash-review');
   const [completed, setCompleted] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
 
   const taskResult = useMemo(() => {
-    const total = DEMO_ITEMS.reduce((sum, item) => sum + item.amount, 0);
+    const total = items.reduce((sum, item) => sum + item.amount, 0);
     const nextSevenDays = DEMO_ITEMS.filter((item) => item.dueInDays <= 7);
     const concentration = [...DEMO_ITEMS].sort((a, b) => b.amount - a.amount).slice(0, 3);
     if (task === 'supplier-review') {
@@ -129,10 +181,10 @@ function LocalAgentWorkbench() {
   );
 }
 
-function QuantumOptimizationLab() {
+function QuantumOptimizationLab({ items }: { items: OptimizationWorkItem[] }) {
   const [budget, setBudget] = useState(42000);
   const [hasRun, setHasRun] = useState(false);
-  const greedy = useMemo(() => runGreedySelection(DEMO_ITEMS, budget), [budget]);
+  const greedy = useMemo(() => runGreedySelection(items, budget), [budget]);
   const annealed = useMemo(() => runSimulatedAnnealing(DEMO_ITEMS, budget), [budget]);
   const greedyNames = new Set(greedy.selected);
   const annealedNames = new Set(annealed.selected);
@@ -248,13 +300,15 @@ function QuantumCircuitLab() {
 }
 
 export function HybridIntelligenceModule() {
+  const [items, setItems] = useState<OptimizationWorkItem[]>(DEMO_ITEMS);
   return (
     <div className="space-y-4">
+      <BusinessDataWorkbench items={items} onImport={setItems} onReset={() => setItems(DEMO_ITEMS)} />
       <OptionalAiAssistant />
-      <LocalAgentWorkbench />
+      <LocalAgentWorkbench items={items} />
       <ForecastLab />
       <QuantumCircuitLab />
-      <QuantumOptimizationLab />
+      <QuantumOptimizationLab items={items} />
     </div>
   );
 }

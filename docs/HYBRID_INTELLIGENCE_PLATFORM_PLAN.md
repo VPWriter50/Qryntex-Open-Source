@@ -184,8 +184,12 @@ Any existing separately deployed token must be reconciled explicitly; similarly 
 ## 9. Current implementation increment
 
 The development branch now includes:
-- a browser-local Business Cash & Obligations Planner with sample records and due-date-first coverage;
+- a browser-local Business Cash & Obligations Planner with validated CSV import/export (maximum 500 rows and 1 MB), data-quality checks, and due-date/priority analysis;
 - a bounded Business Intelligence Agent preview using deterministic local rules, with explicit workflow trace and no external model claim;
-- a quantum-inspired optimization experiment comparing a greedy baseline with a deterministic simulated-annealing heuristic on a sample budget-constrained selection problem.
+- a quantum-inspired optimization experiment comparing a greedy baseline with a deterministic simulated-annealing heuristic on the same imported/sample obligation set;
+- a wallet-session-authenticated optional AI gateway with server-side credentials, request limits, no prompt/response persistence in this endpoint, and a visible UI that clearly discloses external provider processing;
+- unit tests for CSV validation/export, optimization, forecasting, quantum simulation, Worker route authentication, and streamed request-size enforcement.
 
-These are real local demonstrations, not connected business accounts, hosted LLM agents, QPU calls, or production financial services. The circuit simulator and optimization heuristic execute on a classical CPU; no actual quantum hardware is connected. A real QPU connector remains an optional future adapter and must only be enabled after provider access, quota, pricing, security, and data-handling terms are verified. The next work is to introduce typed data ingestion, provider-neutral AI adapters, reusable audit events, and test coverage before connecting external data or real workflows.
+Business CSV records are parsed in the browser and remain in memory for the current page session; they are not uploaded to QRYNTEX servers or persisted. Users should use anonymized data. The optional external AI assistant remains disabled until the owner verifies the existing Worker/D1 deployment, applies migration 0008, configures the model and server-side key, and reviews provider cost/quota/privacy terms. It is not an unconditional zero-cost capability.
+
+These are local/testnet demonstrations, not connected business accounts, production financial services, hosted autonomous agents, or QPU calls. The circuit simulator and optimization heuristic execute on a classical CPU; no actual quantum hardware is connected. A real QPU connector remains an optional future adapter and must only be enabled after provider access, quota, pricing, security, and data-handling terms are verified.

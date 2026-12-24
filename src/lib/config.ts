@@ -1,7 +1,7 @@
 export const APP_NAME = 'Qryntex';
 
 export const APP_TAGLINE =
-  'Cross-border payments orchestration prototype for global users. Testnet-only; no real-value assets, custody, or live fiat settlement.';
+  'Hybrid intelligence for the autonomous economy: AI workflows, quantum-inspired optimization, business finance, commerce, security, and blockchain research. Testnet-only; simulated flows are clearly labelled.';
 
 export const TESTNET_BANNER_TEXT = 'TESTNET: test funds only, no real value.';
 
@@ -169,7 +169,7 @@ export const ASSETS: Record<AssetSymbol, AssetMeta> = {
     contractAddress: '',
     decimals: 18,
     color: '#10B981',
-    description: 'Qryntex ecosystem utility test token for optional fee discounts, arbitrator staking, and governance. Not a stablecoin or payment settlement asset.',
+    description: 'QRYNTEX network-token concept for future utility and governance research. Current balances, staking tiers, and votes are local test simulations with no monetary value or on-chain enforcement.',
   },
 };
 
@@ -268,7 +268,7 @@ export const ADMIN_MODULE_REGISTRY: AdminModuleMeta[] = [
   { id: 'tax', label: 'India VDA Tax Tool', section: 'Credit & Tax', summary: 'Section 115BBH / 194S 30% gains & 1% TDS ledger estimator', defaultStatus: 'Simulated' },
   { id: 'quests', label: 'Testnet Campaign', section: 'Ecosystem & Trust', summary: '4-track Genesis Testnet missions, badges, and verified referrals', defaultStatus: 'Active' },
   { id: 'transparency', label: 'Transparency Stats', section: 'Ecosystem & Trust', summary: 'Public verified vs raw cohort telemetry and retention curves', defaultStatus: 'Active' },
-  { id: 'oco-token', label: 'QRYN Token (Test)', section: 'Ecosystem & Trust', summary: 'Non-monetary staking tiers and OIP governance proposal voting', defaultStatus: 'Active' },
+  { id: 'oco-token', label: 'QRYN Token (Test)', section: 'Ecosystem & Trust', summary: 'QRYN network-token design preview; local-only staking and governance simulation', defaultStatus: 'Active' },
   { id: 'explorer', label: 'Mock Block Explorer', section: 'Ecosystem & Trust', summary: 'Simulated Base Sepolia blocks, tx proofs, and 8-layer core contracts', defaultStatus: 'Active' },
   { id: 'learn', label: 'Testnet Guides & FAQ', section: 'System & Admin', summary: '8-chapter testnet playbook, scam protection, and support desk', defaultStatus: 'Active' },
   { id: 'privacy', label: 'Privacy Policy & Vault', section: 'System & Admin', summary: 'Client-side localStorage byte audit, consent toggles, and erasure', defaultStatus: 'Active' },

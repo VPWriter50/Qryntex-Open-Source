@@ -80,12 +80,36 @@ After deploying the Worker and applying all D1 migrations, verify `ADMIN_WALLET_
 
 The first scheduled capture runs at the next six-hour UTC boundary. A manual trusted ingestion can be submitted to \`POST /v1/ingest\` with \`Authorization: Bearer <server-side-token>\` and a \`{ "graph": ..., "sourceStatus": ... }\` JSON body. The API does not expose a public write endpoint.
 
+## Optional server-side AI inference
+
+The optional `POST /v1/ai/assist` endpoint is available only to a wallet authenticated through the existing Base Sepolia session flow. It is disabled unless the Worker owner explicitly configures both `AI_PROVIDER_API_KEY` (a Worker secret) and `AI_MODEL` (a Worker variable). The Google API key is sent only from the Worker to the provider using a request header; it is never included in browser code, public configuration or responses.
+
+Configure it only after checking the selected model's current pricing, free-tier eligibility, quota and provider terms. This project does not promise unlimited or permanently free inference. With either setting absent, the endpoint returns a clear unavailable response and the local deterministic analysis remains the fallback.
+
+- `POST /v1/ai/assist` — wallet-session-authenticated text prompt, maximum 6,000 characters.
+- Quota: at most 20 requests per wallet per UTC day, with at least 60 seconds between requests.
+- Quota counters only are stored in D1 by wallet and date. Prompt and response bodies are not persisted by this endpoint.
+- Prompts are transmitted to Google Gemini for inference. Google's own data handling, retention, safety filters and terms apply; do not submit confidential, regulated or personal data unless separately reviewed and authorized.
+- Provider output is untrusted advisory text. It cannot invoke tools, sign transactions, move funds, trade, or modify external accounts. Human review remains mandatory.
+- The endpoint uses a short provider timeout, bounded output, no-store response headers and generic provider error messages. Provider quotas or outages may make it unavailable.
+- Apply migration `0008_ai_usage_limits.sql` before enabling the endpoint. The existing guarded Worker deployment workflow applies pending migrations only after its explicit deployment and backup confirmations.
+
+Set the model variable in the Worker environment and add the provider key as a secret using Wrangler only after confirming the zero-cost operating envelope:
+
+```sh
+npx wrangler@latest secret put AI_PROVIDER_API_KEY
+npx wrangler@latest secret put AI_MODEL
+```
+
+For `AI_MODEL`, use the model identifier currently supported by the provider account. The endpoint is not wired to the frontend yet; no public UI should imply that AI inference is active until a later UI integration and verified Worker deployment.
+
 ## Endpoints
 
 - \`GET /health\` — Worker and D1 connectivity.
 - \`GET /v1/snapshots\` — latest 30 snapshot summaries and source statuses.
 - \`GET /v1/graph/latest\` — latest snapshot with normalized graph arrays.
 - \`POST /v1/ingest\` — optional protected ingestion; 1 MB maximum body.
+- \`POST /v1/ai/assist\` — optional wallet-authenticated AI inference; disabled until provider configuration and migration 0008 are active.
 
 CORS defaults to the Qryntex GitHub Pages origin and local Vite development. Override \`ALLOWED_ORIGINS\` only with explicit trusted origins. No wildcard CORS is used.
 

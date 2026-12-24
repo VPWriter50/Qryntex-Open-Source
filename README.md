@@ -34,7 +34,7 @@ The simulated adapter remains separate from the native test ETH wallet panel. No
 10. **Paper Trading Sandbox** (Simulated stocks/ETFs/commodities labeled `"Simulated, no value, not securities"`)
 11. **Business Treasury** (Multi-currency reserves, bulk payouts, accounting CSV, risk-labeled yield simulations)
 12. **Supply Chain Finance Demo** (3-role Exporter / Financier / Buyer invoice lifecycle)
-13. **AI & Quantum Lab** (bounded local business agent, linear-regression forecast baseline, two-qubit statevector circuit simulator, and deterministic simulated-annealing comparison; no external LLM or QPU)
+13. **AI & Quantum Lab** (bounded local business agent, validated CSV workflow, optional wallet-authenticated server AI adapter disabled pending configuration, linear-regression forecast baseline, two-qubit statevector simulator, and classical simulated-annealing comparison; no QPU)
 14. **Reputation & Credit Layer** (Score from payment/escrow history, shareable credentials, lender consent controls)
 15. **Savings Circles** (Chit-style rotating pot tracker marked `"Simulated; legal review required before launch"`)
 16. **India VDA Tax Tool** (Income-tax Act 2025 Sections 194(1) and 393(1) educational proxy + accountant CSV export; not a filing calculation)
